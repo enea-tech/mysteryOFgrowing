@@ -5,11 +5,11 @@ const L = require('./lib.js'); const M = require('./mocksb.js');
   const ctx = await T.newCtx(mock,{sw:true}); let p = await T.open(ctx,'v9'); await L.seedV9(p); await p.close();
   // v10 con SW attivo
   p = await T.open(ctx,'v10'); await p.evaluate(()=>DL.ready);
-  for(let i=0;i<30;i++){ const v=await p.evaluate(()=>swVersion()).catch(()=>null); if(v&&v.cache==='grow420-v10') break; await p.waitForTimeout(500); await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(); await r.update();}).catch(()=>{}); }
+  for(let i=0;i<30;i++){ const v=await p.evaluate(()=>swVersion()).catch(()=>null); if(v&&v.cache==='grow420-v10-1') break; await p.waitForTimeout(500); await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(); await r.update();}).catch(()=>{}); }
   await p.reload(); await p.waitForTimeout(800); await p.evaluate(()=>DL.ready);
   const ver = await p.evaluate(()=>swVersion());
-  T.ok('Service Worker v10 attivo e controlla la pagina', ver&&ver.cache==='grow420-v10'&&ver.version==='10.0', ver);
-  const caches = await p.evaluate(async()=>{ const c=await caches.open('grow420-v10'); return (await c.keys()).map(k=>k.url); });
+  T.ok('Service Worker v10 attivo e controlla la pagina', ver&&ver.cache==='grow420-v10-1'&&ver.version==='10.1', ver);
+  const caches = await p.evaluate(async()=>{ const c=await caches.open('grow420-v10-1'); return (await c.keys()).map(k=>k.url); });
   T.ok('shell in cache (index, sw, librerie incl. supabase-js fissato)', caches.some(u=>/index\.html$|localhost:\d+\/$/.test(u))&&caches.some(u=>/supabase-js@2\.119\.2/.test(u))&&caches.some(u=>/dexie/.test(u)), caches.length);
   const old = await p.evaluate(async()=>(await caches.keys()));
   T.ok('vecchie cache v9 eliminate', !old.some(k=>/v9/.test(k)), old);

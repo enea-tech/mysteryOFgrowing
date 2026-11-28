@@ -5,8 +5,8 @@
 //  • asset same-origin / CDN / font → stale-while-revalidate: risposta istantanea dalla cache,
 //                          aggiornamento in background
 //  • Supabase, Open-Meteo (meteo) / richieste non-GET → mai toccate (il widget Meteo salva da solo l'ultimo dato)
-const CACHE_NAME = 'grow420-v10';
-const SW_VERSION = '10.0';
+const CACHE_NAME = 'grow420-v10-1';
+const SW_VERSION = '10.1';
 const MAX_RUNTIME_ENTRIES = 160;
 
 const PHASE_ICONS = ['01_Setup', '02_Germinazione', '03_Seedling', '04_Vegetativa', '05_Pre-Fioritura',

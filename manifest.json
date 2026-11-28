@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "GROW 420 — Street Cult Grow Journal",
   "short_name": "GROW 420",
-  "description": "Grow journal professionale con diagnosi, tools, strains e community.",
+  "description": "Grow journal gratuito che funziona anche offline: diario delle piante, diagnosi, calcolatori, guida alle fasi e schede strain.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -24,7 +24,7 @@
   ],
   "categories": ["lifestyle", "utilities", "productivity"],
   "screenshots": [
-    { "src": "assets/screenshot-1.png", "sizes": "390x844",  "type": "image/png", "form_factor": "narrow" },
+    { "src": "assets/screenshot-1.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow" },
     { "src": "assets/screenshot-2.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide" }
   ],
   "shortcuts": [

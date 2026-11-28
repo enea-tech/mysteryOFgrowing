@@ -6,14 +6,27 @@
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="dark">
 <title>GROW 420 — Street Cult Grow Journal</title>
-<meta name="description" content="Grow journal professionale con diagnosi, tools, strains e community. Coltivazione cannabis: guida, diagnosi, calcolatori, journal e community, gratis e offline.">
+<meta name="description" content="Grow journal gratuito che funziona anche offline: diario delle piante, diagnosi dei problemi, calcolatori, guida alle fasi, schede strain e community.">
 <link rel="canonical" href="https://enea-tech.github.io/mysteryOFgrowing/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="GROW 420">
+<meta property="og:locale" content="it_IT">
 <meta property="og:title" content="GROW 420 — Street Cult Grow Journal">
-<meta property="og:description" content="Grow journal professionale con diagnosi, tools, strains e community.">
+<meta property="og:description" content="Il tuo grow journal gratuito, anche offline: diario, diagnosi, calcolatori e guida alle fasi.">
 <meta property="og:url" content="https://enea-tech.github.io/mysteryOFgrowing/">
-<meta property="og:image" content="https://enea-tech.github.io/mysteryOFgrowing/assets/screenshot-2.png">
+<meta property="og:image" content="https://enea-tech.github.io/mysteryOFgrowing/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Schermata iniziale di GROW 420 con il titolo neon e la piantina">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GROW 420 — Street Cult Grow Journal">
+<meta name="twitter:description" content="Il tuo grow journal gratuito, anche offline: diario, diagnosi, calcolatori e guida alle fasi.">
+<meta name="twitter:image" content="https://enea-tech.github.io/mysteryOFgrowing/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Schermata iniziale di GROW 420 con il titolo neon e la piantina">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GROW 420","alternateName":"GROW 420 — Street Cult Grow Journal","url":"https://enea-tech.github.io/mysteryOFgrowing/","description":"Grow journal gratuito che funziona anche offline: diario delle piante, diagnosi dei problemi, calcolatori, guida alle fasi, schede strain e community.","applicationCategory":"LifestyleApplication","operatingSystem":"Web, Android, iOS","inLanguage":"it","image":"https://enea-tech.github.io/mysteryOFgrowing/assets/og-image.jpg","screenshot":"https://enea-tech.github.io/mysteryOFgrowing/assets/screenshot-1.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
 
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icon-96.png">
@@ -23,8 +36,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- grafici e cloud: "defer" = non bloccano la prima schermata; sono pronti prima di DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 /* === PWA & UTILITIES === */
 .offline-badge{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:101;background:rgba(255,102,0,.15);border:1px solid var(--no);color:var(--no);padding:4px 14px;border-radius:99px;font-family:Orbitron;font-size:10px;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(10px);display:none;animation:fadeIn .3s ease}
@@ -130,6 +144,7 @@
 :root{--ng:#39ff14;--np:#bf00ff;--no:#ff6600;--nc:#00ffff;--nk:#ff1493;--ny:#f0e800;--dk:#0a0a0a;--d2:#050505;--cd:#111;--bd:#222}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100vh;min-height:100dvh;background:var(--d2)}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 ::-webkit-scrollbar-track{background:var(--d2)}
 ::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
 ::selection{background:var(--ng);color:#000}
@@ -186,8 +201,6 @@ html,body{min-height:100vh;min-height:100dvh;background:var(--d2)}
 .menu-btn{background:none;border:none;padding:16px 24px;color:#888;font-size:18px;font-family:'Orbitron';text-align:left;cursor:pointer;border-left:4px solid transparent;display:flex;align-items:center;gap:16px;transition:all .2s}
 .menu-btn:hover,.menu-btn.active{color:#fff;border-left-color:currentColor}
 .smoke-canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-.home-bg{position:fixed;inset:0;z-index:0;background:url('assets/bg-home.jpg') center/cover no-repeat;opacity:.6;pointer-events:none}
-.home-bg::after{content:'';position:fixed;inset:0;background:rgba(5,5,5,.2);pointer-events:none}
 .pixel-plant{width:160px;height:160px;object-fit:contain;image-rendering:pixelated;animation:growUp .8s ease,pulseGlow 3s ease infinite,float 4s ease infinite}
 .plant-stage{position:relative;width:220px;height:270px;margin:0 auto 28px}
 .plant-container{position:absolute;top:35px;left:50%;transform:translateX(-50%);width:160px;height:160px}
@@ -291,7 +304,7 @@ html.hue-ok body.stoner-mode .wdg{border-color:hsl(var(--rb) 100% 58% / .45)}
 .install-card .tx b{display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1.5px;color:var(--ng);text-transform:uppercase;margin-bottom:2px}
 .install-card .tx span{display:block;font-size:11px;color:#a0a0a0;line-height:1.4}
 .install-card .go{flex:none;padding:10px 16px;border-radius:12px;border:none;background:var(--ng);color:#000;font-family:Orbitron,sans-serif;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 16px rgba(57,255,20,.35)}
-.install-card .x{flex:none;background:none;border:none;color:#666;font-size:22px;min-width:36px;min-height:44px;cursor:pointer}
+.install-card .x{flex:none;background:none;border:none;color:#999;font-size:22px;min-width:36px;min-height:44px;cursor:pointer}
 .inst-ov{position:fixed;inset:0;z-index:310;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
 .inst-box{background:rgba(17,17,17,.97);border:1px solid rgba(57,255,20,.35);border-radius:22px;padding:26px 22px 22px;max-width:380px;width:100%;box-shadow:0 0 50px rgba(57,255,20,.12)}
 .inst-box .ic{font-size:38px;text-align:center}
@@ -502,7 +515,7 @@ body.stoner-mode .mn-card.joint{border-color:rgba(191,0,255,.5);box-shadow:0 0 2
 .mn-sw::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#777;transition:all .2s}
 .mn-sw.on{background:rgba(191,0,255,.3);border-color:var(--np)}
 .mn-sw.on::after{left:22px;background:var(--np);box-shadow:0 0 10px var(--np)}
-.mn-foot{text-align:center;font-size:10px;color:#555;font-family:Orbitron,sans-serif;letter-spacing:1.5px;padding:2px 0 8px}
+.mn-foot{text-align:center;font-size:10px;color:#8f8f8f;font-family:Orbitron,sans-serif;letter-spacing:1.5px;padding:2px 0 8px}
 @media (prefers-reduced-motion:reduce){.mn-banner{animation:none}.mn-puff{animation-duration:.01s}}
 
 /* ═══ v9 — sistema visivo, Home a sezioni, Trend, Avvisi, Insights, Diario, Galleria, Profilo ═══ */
@@ -824,11 +837,35 @@ body.sheet-lock{overflow:hidden}
 .sy-box{max-width:460px;width:100%;max-height:88vh;overflow:auto;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:18px;padding:18px}.sy-h{font:700 16px Orbitron,Inter,sans-serif;color:#fff;margin-bottom:10px}.sy-b{font-size:13px;color:#aaa;line-height:1.55}.sy-b p{margin:0 0 10px}
 @media (max-width:380px){.sy-cols{grid-template-columns:1fr}}
 
+/* === v10.1 — LEGGIBILITÀ (fase 2) ===
+   Riquadri più pieni + sfocatura dello sfondo dietro: il disegno resta visibile ai bordi
+   ma non passa più sotto i testi. La Stoner Mode (regole !important) resta com'era. */
+.card,.tool-card,.strain-card{background:rgba(13,13,13,.84);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
+.inp::placeholder,input::placeholder,textarea::placeholder{color:#9b9b9b;opacity:1}
+/* bersagli tattili: minimo 40px di altezza */
+.wdg-open{min-height:40px;padding:8px 14px}
+.sy-chip{min-height:36px}
+.inst-bar .go,.go[onclick]{min-height:40px}
+#app .btn{min-height:40px}
+/* testata: il nome resta su una riga anche sui telefoni stretti */
+#header-title{white-space:nowrap}
+/* banner aggiornamento: largo abbastanza da non andare a capo parola per parola */
+.update-banner{width:min(440px,92vw);justify-content:space-between}
+.update-banner>span{flex:1;min-width:0}
+.update-banner button{min-height:40px}
+/* sottotitoli di pagina stanno direttamente sul disegno: ombra scura per staccarli (i titoli neon restano col loro bagliore) */
+#app h1+p,#app h2+p{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.75)}
+/* superfici del browser nel colore del sito */
+::selection{background:rgba(57,255,20,.35);color:#fff}
+:focus-visible{outline:2px solid var(--ng);outline-offset:2px}
+input,textarea{caret-color:var(--ng)}
+
 </style>
 <base target="_self">
 </head>
 <script>if(window.CSS&&CSS.registerProperty)document.documentElement.classList.add("hue-ok")</script>
 <body>
+<noscript><div style="position:relative;z-index:5;max-width:560px;margin:80px auto;padding:24px;font-family:Inter,sans-serif;color:#e8e8e8;text-align:center"><h1 style="font-size:28px;color:#39ff14;margin-bottom:12px">GROW 420</h1><p>Grow journal gratuito che funziona anche offline: diario delle piante, diagnosi dei problemi, calcolatori, guida alle fasi, schede strain e community.</p><p style="margin-top:12px;color:#aaa">Per usare l'app attiva JavaScript nel browser.</p></div></noscript>
 <div class="grunge"></div>
 <div class="page-bg" id="pageBg" aria-hidden="true"></div>
 <div class="offline-badge" id="offlineBadge">🛜 Offline — dati salvati localmente</div>
@@ -903,7 +940,7 @@ let supabaseClient = null;   // creato da Sync.init() con sessione utente (persi
 //  • LocalStorage "grow-plants" resta una cache sincrona compatibile (fase 1): ogni scrittura passa da lsSet → DL.
 //  • Ogni modifica sincronizzabile aggiorna la coda (syncQueue) NELLA STESSA transazione IndexedDB.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION = '10.0';
+const APP_VERSION = '10.1';
 const SHARED_KEYS = ['grow-coa', 'grow-community', 'grow-progress'];
 const DEVICE_PREF_EXCLUDE = /^(grow-(plants|user-id|device-id|cloud|v10|v9|sync|auth|backup)|sb-)/;
 function isDevicePrefKey(k){
@@ -2291,6 +2328,8 @@ const Sync = (function(){
     async function init(){
         if(started) return; started = true;
         await DL.ready;
+        // supabase-js è caricato con "defer": aspetta che il documento sia pronto (a quel punto la libreria c'è)
+        if(document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, {once:true}));
         if(DL.mode !== 'v10' || typeof supabase === 'undefined'){ st.status = 'signedout'; emit(); return; }
         try{ sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:false, storageKey:'sb-grow420-auth'}}); supabaseClient = sb; }
         catch(e){ console.warn('Supabase', e); emit(); return; }
@@ -3663,6 +3702,8 @@ function updateHeader(){
 const item=navItems.find(n=>n.id===currentPage);
 const title=document.getElementById('header-title');
 if(title&&item){title.style.color=item.color;title.style.textShadow='0 0 10px '+item.color}
+// in Home il grande titolo "GROW 420" c'è già: in testata resta solo il logo, niente doppione
+if(title)title.style.visibility=currentPage==='home'?'hidden':''
 }
 function renderBottomNav(){
 const nav=document.getElementById('bottomNav');
@@ -4036,8 +4077,8 @@ let html=`<div>
 if(!plants.length){
 html+=`<div style="text-align:center;padding:60px 20px">
 <div style="font-size:64px;margin-bottom:16px">🌱</div>
-<div style="font-family:Orbitron;font-size:16px;color:#808080;margin-bottom:8px">Nessuna pianta ancora</div>
-<div style="font-size:13px;color:#444;margin-bottom:24px">Inizia il tuo grow journal aggiungendo la prima pianta</div>
+<div style="font-family:Orbitron;font-size:16px;color:#c4c4c4;margin-bottom:8px;text-shadow:0 1px 3px rgba(0,0,0,.9)">Nessuna pianta ancora</div>
+<div style="font-size:13px;color:#a8a8a8;margin-bottom:24px;text-shadow:0 1px 3px rgba(0,0,0,.9)">Inizia il tuo grow journal aggiungendo la prima pianta</div>
 <button onclick="newPlant()" class="btn" style="background:var(--np);color:#fff">Aggiungi Pianta</button>
 </div>`;
 }else{
@@ -4084,7 +4125,7 @@ return `<div>
 <div class="card" style="padding:40px;text-align:center">
 <div style="font-size:48px;margin-bottom:16px">🚫</div>
 <div style="font-family:Orbitron;font-size:16px;color:#808080;margin-bottom:8px">Hai raggiunto il limite di 5 piantine</div>
-<div style="font-size:13px;color:#444;margin-bottom:24px">Elimina una piantina esistente per aggiungerne una nuova.</div>
+<div style="font-size:13px;color:#8f8f8f;margin-bottom:24px">Elimina una piantina esistente per aggiungerne una nuova.</div>
 <button onclick="cancelPlant()" class="btn" style="background:#222;color:#888">Torna al Journal</button>
 </div>
 </div>`;
@@ -4112,7 +4153,7 @@ ${phases.map((ph,i)=>`<option value="${i}" ${edit&&edit.phase===i?'selected':''}
 </select></div>
 <div><div style="font-size:11px;color:#808080;font-family:Orbitron;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Giorno alla Data Inizio</div>
 <input type="number" id="pDay" class="inp" placeholder="1" value="${edit?edit.day:'1'}">
-<div style="font-size:10px;color:#444;margin-top:4px;line-height:1.4">Es. se la pianta era già al giorno 5 quando hai impostato la Data Inizio, scrivi 5. Da qui in poi il contatore avanza da solo ogni giorno — non serve più modificarlo a mano.</div></div>
+<div style="font-size:10px;color:#8f8f8f;margin-top:4px;line-height:1.4">Es. se la pianta era già al giorno 5 quando hai impostato la Data Inizio, scrivi 5. Da qui in poi il contatore avanza da solo ogni giorno — non serve più modificarlo a mano.</div></div>
 <div><div style="font-size:11px;color:#808080;font-family:Orbitron;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Data Inizio</div>
 <input type="date" id="pDate" class="inp" value="${edit?edit.startDate:new Date().toISOString().split('T')[0]}"></div>
 <div><div style="font-size:11px;color:#808080;font-family:Orbitron;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Note</div>
@@ -4168,14 +4209,14 @@ ${[
 {icon:'🧪',label:'Nutrienti',val:phase.nutrients},
 {icon:'⏱️',label:'Durata',val:phase.duration}
 ].map(x=>`<div style="background:rgba(10,10,10,.5);border:1px solid rgba(34,34,34,.5);border-radius:10px;padding:10px">
-<div style="font-size:10px;color:#444;font-family:Orbitron;text-transform:uppercase;margin-bottom:4px">${x.icon} ${x.label}</div>
+<div style="font-size:10px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;margin-bottom:4px">${x.icon} ${x.label}</div>
 <div style="font-size:12px;color:#ccc">${esc(x.val)}</div>
 </div>`).join('')}
 </div>
 </div>
 <div class="card" style="padding:20px;margin-bottom:16px">
 <div style="font-size:11px;color:#808080;font-family:Orbitron;margin-bottom:12px;text-transform:uppercase;letter-spacing:2px">Note</div>
-<div style="font-size:13px;color:#aaa;line-height:1.7;white-space:pre-wrap">${esc(pl.notes)||'<span style="color:#444;font-style:italic">Nessuna nota...</span>'}</div>
+<div style="font-size:13px;color:#aaa;line-height:1.7;white-space:pre-wrap">${esc(pl.notes)||'<span style="color:#8f8f8f;font-style:italic">Nessuna nota...</span>'}</div>
 </div>
 <div class="card" style="padding:20px">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:11px;color:#808080;font-family:Orbitron;text-transform:uppercase;letter-spacing:2px">Album Foto</div><button type="button" onclick="go('gallery')" style="background:none;border:none;color:var(--np);font-size:11px;font-family:Orbitron;cursor:pointer;padding:6px 0">GALLERIA ›</button></div>
@@ -4449,7 +4490,7 @@ async function initJournal(){
             const photos = await getPlantPhotos(journalEditId);
             Diary.photos = photos; Diary.paint();
             grid.innerHTML = photos.map(p => `<img src="${p.data}" class="photo-thumb" loading="lazy" onclick="Gal.openPlant(${journalEditId},${p.id})" alt="Foto pianta">`).join('');
-            if(!photos.length) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#444;font-size:12px;padding:12px">Nessuna foto ancora</div>';
+            if(!photos.length) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#8f8f8f;font-size:12px;padding:12px">Nessuna foto ancora</div>';
         }
     }
 }
@@ -4547,7 +4588,7 @@ ${renderEvidenceBadge(h.evidence,{compact:true})}
 html+=`</div>`;
 }
 
-html+=`<div style="text-align:center;padding:20px;color:#444;font-size:11px">
+html+=`<div style="text-align:center;padding:20px;color:#8f8f8f;font-size:11px">
 Inserisci i dati per vedere le ipotesi ordinate per confidenza.<br>
 Nessuna diagnosi è certa senza contesto e metriche.
 </div>`;
@@ -4952,25 +4993,25 @@ let html=`<div>
 <div style="margin-bottom:14px">
 <input type="text" class="inp" placeholder="Cerca per nome o genetica (es. Gelato, OG Kush)..." value="${esc(strainSearch)}" oninput="setStrainSearch(this.value)" style="background:rgba(10,10,10,.5)">
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Tipo</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Tipo</div>
 <div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:8px">
 ${[{v:'all',l:'Tutti',c:'#fff'},{v:'Indica',l:'Indica',c:'var(--np)'},{v:'Sativa',l:'Sativa',c:'var(--nc)'},{v:'Hybrid',l:'Hybrid',c:'var(--ng)'},{v:'Auto',l:'Auto 🔄',c:'var(--ny)'}].map(f=>`<button onclick="setStrainFilter('${f.v}')" style="padding:8px 16px;border-radius:99px;border:2px solid ${strainFilter===f.v?f.c:'#222'};background:${strainFilter===f.v?f.c+'20':'#111'};color:${strainFilter===f.v?f.c:'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${f.l}</button>`).join('')}
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Difficoltà</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Difficoltà</div>
 <div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:8px">
 ${[{v:null,l:'Tutte',c:'#fff'},{v:'Facilissima',l:'Facilissima',c:'var(--nc)'},{v:'Facile',l:'Facile',c:'var(--ng)'},{v:'Media',l:'Media',c:'var(--ny)'},{v:'Difficile',l:'Difficile',c:'var(--no)'}].map(f=>`<button onclick="setStrainDifficultyFilter(${f.v?`'${f.v}'`:'null'})" style="padding:8px 16px;border-radius:99px;border:2px solid ${strainDifficultyFilter===f.v?f.c:'#222'};background:${strainDifficultyFilter===f.v?f.c+'20':'#111'};color:${strainDifficultyFilter===f.v?f.c:'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${f.l}</button>`).join('')}
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Chemotype (THC:CBD)</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Chemotype (THC:CBD)</div>
 <div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:8px">
 <button onclick="setStrainChemotypeFilter(null)" style="padding:8px 16px;border-radius:99px;border:2px solid ${strainChemotypeFilter===null?'#fff':'#222'};background:${strainChemotypeFilter===null?'#ffffff15':'#111'};color:${strainChemotypeFilter===null?'#fff':'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">Tutti</button>
 ${Object.keys(chemotypeInfo).map(k=>`<button onclick="setStrainChemotypeFilter('${k}')" title="${esc(chemotypeInfo[k].desc)}" style="padding:8px 16px;border-radius:99px;border:2px solid ${strainChemotypeFilter===k?'var(--nk)':'#222'};background:${strainChemotypeFilter===k?'var(--nk)20':'#111'};color:${strainChemotypeFilter===k?'var(--nk)':'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${chemotypeInfo[k].short}</button>`).join('')}
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Terpene dominante</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Terpene dominante</div>
 <div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:8px">
 <button onclick="setStrainTerpeneFilter(null)" style="padding:8px 16px;border-radius:99px;border:2px solid ${strainTerpeneFilter===null?'#fff':'#222'};background:${strainTerpeneFilter===null?'#ffffff15':'#111'};color:${strainTerpeneFilter===null?'#fff':'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">Tutti</button>
 ${getAllTerpenes().map(t=>`<button onclick="setStrainTerpeneFilter('${t}')" style="padding:8px 16px;border-radius:99px;border:2px solid ${strainTerpeneFilter===t?'var(--no)':'#222'};background:${strainTerpeneFilter===t?'var(--no)20':'#111'};color:${strainTerpeneFilter===t?'var(--no)':'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${t}</button>`).join('')}
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Livello di evidenza</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Livello di evidenza</div>
 ${renderEvidenceFilterBar(strainEvidenceFilter,'setStrainEvidenceFilter')}
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">`;
 let filtered=strainFilter==='all'?strains:strains.filter(s=>s.type===strainFilter);
@@ -6481,7 +6522,7 @@ function renderLibrary() {
 <div style="display:flex;overflow-x:auto;gap:8px;padding-bottom:12px;margin-bottom:12px">
 ${cats.map(cat => `<button onclick="setLibraryFilter('${cat.v}')" style="min-width:80px;padding:8px 14px;border-radius:12px;border:2px solid ${libraryFilter === cat.v ? cat.c : '#222'};background:${libraryFilter === cat.v ? cat.c + '20' : '#111'};color:${libraryFilter === cat.v ? cat.c : '#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${cat.l}</button>`).join('')}
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Livello di evidenza</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Livello di evidenza</div>
 ${renderEvidenceFilterBar(libraryEvidenceFilter,'setLibraryEvidenceFilter')}
 <div style="margin-top:16px">`;
     if (!filtered.length) {
@@ -6567,7 +6608,7 @@ function renderDashboard(){
 <div style="text-align:center;padding:60px 20px">
 <div style="font-size:64px;margin-bottom:16px">📊</div>
 <div style="font-family:Orbitron;font-size:16px;color:#808080;margin-bottom:8px">Nessuna pianta da analizzare</div>
-<div style="font-size:13px;color:#444;margin-bottom:24px">Aggiungi piante nel Journal per vedere le statistiche</div>
+<div style="font-size:13px;color:#8f8f8f;margin-bottom:24px">Aggiungi piante nel Journal per vedere le statistiche</div>
 <button onclick="go('journal');newPlant()" class="btn" style="background:var(--np);color:#fff">Aggiungi Pianta</button>
 </div>
 </div>`;
@@ -7029,7 +7070,7 @@ function renderIoT(){
     if(connected){
         html+=`<div class="card gl-c" style="padding:20px;margin-bottom:16px"><div style="font-size:11px;color:#808080;font-family:Orbitron;margin-bottom:12px;text-transform:uppercase;letter-spacing:2px">Lettura Manuale / Simulata</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><div><div class="metric-label">Temp °C</div><input type="number" id="iotTemp" class="metric-inp" placeholder="24.0" step="0.1"></div><div><div class="metric-label">Umid %</div><input type="number" id="iotHum" class="metric-inp" placeholder="55" step="1"></div><div><div class="metric-label">pH</div><input type="number" id="iotPH" class="metric-inp" placeholder="6.2" step="0.1"></div><div><div class="metric-label">EC</div><input type="number" id="iotEC" class="metric-inp" placeholder="1.4" step="0.1"></div></div><button onclick="addSensorReading()" class="btn" style="background:var(--nc);color:#000;width:100%">📡 Inserisci nel Journal</button><div style="font-size:10px;color:#808080;margin-top:8px">I dati verranno aggiunti come log strutturato alla pianta attiva.</div></div>`;
     }
-    html+=`<div style="text-align:center;padding:20px;color:#444;font-size:11px">L'integrazione reale con SensorPush/Xiaomi richiede backend con API proprietarie.<br>Per ora: lettura manuale o simulata → log automatico.</div></div>`;
+    html+=`<div style="text-align:center;padding:20px;color:#8f8f8f;font-size:11px">L'integrazione reale con SensorPush/Xiaomi richiede backend con API proprietarie.<br>Per ora: lettura manuale o simulata → log automatico.</div></div>`;
     return html;
 }
 function toggleIoT(){
@@ -7110,11 +7151,11 @@ function renderShop(){
 <div style="margin-bottom:12px;padding:12px 16px;background:rgba(57,255,20,.06);border:1px solid rgba(57,255,20,.2);border-radius:10px;font-size:11px;color:#777;line-height:1.6">
 ⚠️ I prezzi sono indicativi e soggetti a variazione. Verifica sempre prima dell'acquisto. I link sono dimostrativi — in produzione sostituire con affiliate reali.
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Categoria</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Categoria</div>
 <div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:8px">
 ${[{v:'all',l:'Tutto',c:'#fff'},{v:'illuminazione',l:'💡 LED',c:'var(--ny)'},{v:'tenda',l:'🏕 Tenda',c:'var(--ng)'},{v:'strumento',l:'🔬 Misura',c:'var(--nc)'},{v:'clima',l:'🌬 Clima',c:'var(--np)'},{v:'accessorio',l:'🧰 Accessori',c:'var(--no)'}].map(f=>`<button onclick="shopFilter='${f.v}';renderPage()" style="padding:8px 16px;border-radius:99px;border:2px solid ${shopFilter===f.v?f.c:'#222'};background:${shopFilter===f.v?f.c+'20':'#111'};color:${shopFilter===f.v?f.c:'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${f.l}</button>`).join('')}
 </div>
-<div style="font-size:9px;color:#444;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Budget / Fascia</div>
+<div style="font-size:9px;color:#8f8f8f;font-family:Orbitron;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Budget / Fascia</div>
 <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:8px">
 ${[{v:'all',l:'Tutte',c:'#fff'},{v:'bassa',l:'🟢 Entry',c:'var(--ng)'},{v:'intermedia',l:'🟡 Mid',c:'var(--ny)'},{v:'professionale',l:'🔴 Pro',c:'var(--no)'}].map(f=>`<button onclick="shopFasciaFilter='${f.v}';renderPage()" style="padding:8px 16px;border-radius:99px;border:2px solid ${shopFasciaFilter===f.v?f.c:'#222'};background:${shopFasciaFilter===f.v?f.c+'20':'#111'};color:${shopFasciaFilter===f.v?f.c:'#555'};cursor:pointer;font-family:Orbitron;font-size:11px;flex-shrink:0">${f.l}</button>`).join('')}
 </div>`;
@@ -7143,7 +7184,7 @@ ${renderEvidenceBadge(item.evidence,{compact:true})}
         });
         html+=`</div>`;
     }
-    html+=`<div style="text-align:center;padding:20px;color:#444;font-size:11px;margin-top:12px">Prezzi indicativi — verificare sempre prima dell'acquisto. Link dimostrativi.</div></div>`;
+    html+=`<div style="text-align:center;padding:20px;color:#8f8f8f;font-size:11px;margin-top:12px">Prezzi indicativi — verificare sempre prima dell'acquisto. Link dimostrativi.</div></div>`;
     return html;
 }
 function initShop(){}
@@ -9117,6 +9158,8 @@ updateHeader();
 renderBottomNav();
 renderPage();
 updateInstallUI();
+// Chart.js arriva con "defer": se la prima pagina aperta contiene grafici, ridisegnala quando la libreria è pronta
+document.addEventListener('DOMContentLoaded', () => { if(document.querySelector('#app canvas, #chartContainer')){ try{ renderPage(); }catch(e){} } }, {once:true});
 DL.init().then(() => {
     if(DL.st.hydrated){ try{ renderPage(); }catch(e){} }
     if(DL.mode !== 'v10'){ setTimeout(() => { try{ Toast.show('⚠️ Modalità sicura: i tuoi dati sono intatti nel formato precedente. Esporta un backup e controlla «Verifica dati».', 'warn', 7000); }catch(e){} }, 1200); }
