@@ -28,7 +28,7 @@ const STATIC_ASSETS = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
   './assets/fonts/bangers-400-latin.woff2', './assets/fonts/barlow-condensed-600-latin.woff2', './assets/fonts/inter-latin.woff2',
   './assets/fonts/bangers-400-latin-ext.woff2', './assets/fonts/permanent-marker-400-latin.woff2',
-  ...['gemma', 'gemma-preoccupata', 'sceriffo', 'annaffiatoio', 'ragnetto', 'coccinella', 'luna', 'lampada', 'accendino', 'barattolo', 'termometro', 'grinder', 'splash']
+  ...['gemma', 'gemma-preoccupata', 'sceriffo', 'annaffiatoio', 'ragnetto', 'coccinella', 'luna', 'lampada', 'accendino', 'barattolo', 'termometro', 'grinder', 'splash', 'sposa', 'mc', 'zio', 'canna', 'boombox', 'lava']
     .flatMap(n => ['./assets/mascotte/' + n + '.png', './assets/mascotte/' + n + '-b.png']), './assets/mascotte/wanted.png', './assets/fonts/barlow-condensed-600-latin-ext.woff2', './assets/fonts/inter-latin-ext.woff2'
 ];
 

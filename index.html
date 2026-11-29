@@ -1235,6 +1235,19 @@ body.art-bg .page-bg::after{content:"";position:absolute;inset:0;background:radi
 #app .page div[style*="background:rgba"]{background-color:rgba(25,23,31,.94)!important}
 /* dentro le nuvolette (bianche o gialle) il testo resta a china */
 .al-it,.al-chip,.bln,.masc-bln{--tx:#141414;--tx2:#3E3A34;--tx3:#5C574E}
+/* Stoner Mode: un riflesso olografico arcobaleno attraversa lo schermo, poi sparisce e ritorna */
+body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 18%,rgba(255,40,170,.6) 30%,rgba(255,230,0,.55) 38%,rgba(40,255,160,.55) 46%,rgba(40,170,255,.6) 54%,rgba(170,60,255,.55) 62%,transparent 76%) 0 0/320% 100%;mix-blend-mode:color-dodge;animation:holoSweep 7s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes holoSweep{0%{opacity:0;background-position:115% 0}12%{opacity:.8}55%{opacity:.55;background-position:-15% 0}72%,100%{opacity:0;background-position:-115% 0}}
+@media (prefers-reduced-motion:reduce){body.stoner-mode .stoner-gradient{animation:none;opacity:.18}}
+/* il Ragnetto bandito scende dalla testata appeso al filo, a testa in giù */
+#ragno{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:20%;z-index:90;pointer-events:none;animation:ragnoGiu 9s cubic-bezier(.45,.05,.3,1) forwards}
+.ragno-filo{display:block;width:2px;height:120px;margin:0 auto;background:#e6e0d2}
+.ragno-b{display:block;pointer-events:auto;width:64px;height:64px;margin:-6px auto 0;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% -120px;animation:ragnoDondola 1.8s ease-in-out infinite}
+.ragno-b img{width:100%;height:100%;image-rendering:pixelated;transform:rotate(180deg)}
+.ragno-bln{right:auto;left:70px;top:118px}
+@keyframes ragnoGiu{0%{transform:translateY(-200px)}16%{transform:translateY(0)}80%{transform:translateY(0)}100%{transform:translateY(-200px)}}
+@keyframes ragnoDondola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){#ragno{display:none}}
 </style>
 </head>
 <script>if(window.CSS&&CSS.registerProperty)document.documentElement.classList.add("hue-ok")</script>
@@ -1287,6 +1300,12 @@ cycle:['barattolo','Barattolo',["Il curing è come il vino: chi ha fretta beve a
 tools:['grinder','Grinder',["Macino anche i numeri.","DLI, VPD, ppm: tutto finemente tritato."]],
 gemma:['gemma','Gemma',["Io cresco, tu ricordati di annaffiare.","Non fissarmi, mi fai arrossire i pistilli.","Oggi mi sento… rigogliosa."]],
 'gemma-preoccupata':['gemma-preoccupata','Gemma',["Ehm… c'è qualcosa che non va. Guarda gli avvisi.","Mi gira la testa, e non per il motivo giusto."]],
+sposa:['sposa','La Sposa della Tenda',['Lista dei parassiti da eliminare: lunga. Katana: affilata.','Ragnetto rosso, il prossimo sei tu.']],
+mc:['mc','MC Bandana',['Il mio flow è come il tuo drenaggio: deve scorrere.','Rispetta il grow, il grow rispetta te.']],
+zio:['zio','Lo Zio West Coast',['Prima la genetica, poi tutto il resto.','Ogni seme ha una storia. Leggila prima di piantarlo.']],
+quick:['canna','La Canna',['Scrivi il log prima di accendermi. Dopo non te lo ricordi.','Una nota al giorno, il raccolto è d’oro.']],
+boombox:['boombox','Il Boombox',['Alza il volume: qui si parla di grow.','Domanda, risposta, beat. Così funziona la crew.']],
+lava:['lava','Lampada Lava',['Le foto della tua pianta, ma più psichedeliche.','Guarda le bolle. Ora guarda le tue cime.']],
 sceriffo:['sceriffo','Lo Sceriffo',["In questa tenda la legge sono io.","Qui comanda la Purple."]]};
 const Masc={i:{},f:0,
  n(){return typeof Alerts!=='undefined'?Alerts.vis().length:0},
@@ -1296,6 +1315,11 @@ const Masc={i:{},f:0,
  splash(id){const w=document.getElementById('wdg-'+id);if(!w)return;const im=document.createElement('img');im.src='assets/mascotte/splash.png';im.className='masc-sfx';im.alt='';w.appendChild(im);setTimeout(()=>im.remove(),1100)},
  tick(){if(!document.body.classList.contains('stoner-mode')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;Masc.f^=1;document.querySelectorAll('.masc img[data-s]').forEach((im,n)=>{if(im.dataset.s==='wanted')return;im.src='assets/mascotte/'+im.dataset.s+((Masc.f+n)%2?'-b':'')+'.png'})}};
 setInterval(Masc.tick,320);
+// il Ragnetto scende ogni tanto (più spesso in Stoner Mode); toccalo per una battuta
+const Ragno={j:["Tranquillo, non sono un supereroe. Sono peggio.","Controlla sotto le foglie, io controllo te.","Una ragnatela? No, sono i tuoi fili del Wi-Fi."],i:-1,
+ show(){if(document.getElementById('ragno')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.id='ragno';d.innerHTML='<i class="ragno-filo"></i><button type="button" class="ragno-b" onclick="Ragno.say()" aria-label="Ragnetto bandito: tocca per una battuta"><img src="assets/mascotte/ragnetto.png" alt="" width="32" height="32"></button><span class="masc-bln ragno-bln" role="status"></span>';document.body.appendChild(d);setTimeout(()=>d.remove(),9000)},
+ say(){const b=document.querySelector('#ragno .ragno-bln');if(!b)return;Ragno.i=(Ragno.i+1)%Ragno.j.length;b.textContent=Ragno.j[Ragno.i];b.classList.add('show')}};
+setTimeout(Ragno.show,8000);setInterval(()=>{if(document.body.classList.contains('stoner-mode')||Math.random()<.35)Ragno.show()},30000);
 function cssv(v){let p=cssv.p;if(!p||!p.isConnected){p=cssv.p=document.createElement('div');p.className='card';p.hidden=true;document.body.appendChild(p)}return getComputedStyle(p).getPropertyValue(v).trim()||'#5F5A51'}
 
 // ═══════════════════════════════════════════════════════════
@@ -3359,7 +3383,15 @@ const strains=[
 {name:"Green Cure CBD F1 Auto",type:"Auto",chemotype:"type3",thc:"0–1%",cbd:"18%",flowerTime:"8–10 settimane da seme",yield:"400–500g/m²",difficulty:"Facile",desc:"CBD 18%, THC <1%. Vincitrice categoria CBD Autoflower World Cup 2025. Vigore F1 ibrido, ideale per uso non psicoattivo e contesti legali.",claims:{thc_range:[0,1],cbd_range:[17,19],flower_days:[56,70],yield_g_m2:[400,500],source_type:"seed_bank",source_url:"https://www.zamnesia.com",source_date:"2025-09-01"},lab_results:[],terpenes:["Myrcene","Caryophyllene","Terpinolene"],genetics:"Auto CBD F1 Hybrid — Zamnesia Seeds",effects:["Relax senza psicoattività","Benessere"],flavors:["Floreale","Erbaceo","Dolce"],growNotes:"Chemotype type3 (CBD:THC >18:1). Vigore F1 garantisce uniformità e resistenza. Ideale per contesti con restrizioni THC. Verificare sempre le norme locali — il THC <0.5% la rende compatibile con quadro legale italiano tipo III. Vincitrice Autoflower World Cup 2025 (categoria CBD).",evidence:"source",verifiedSources:[{label:"Zamnesia Seeds",url:"https://www.zamnesia.com",type:"breeder"},{label:"Autoflower World Cup 2025",url:"https://www.autoflowerworldcup.com",type:"industry_event"}]},
 
 // ── CBD / TYPE II-III ─────────────────────────────
-{name:"Cannatonic CBD",type:"Hybrid",chemotype:"type2",thc:"5–7%",cbd:"7–12%",flowerTime:"8–9 settimane",yield:"350–450g/m²",difficulty:"Media",desc:"Chemotype type2 bilanciato (rapporto THC:CBD ~1:1). Effetto psicoattivo attenuato dal CBD. Adatta a contesti con limiti legali di THC.",claims:{thc_range:[5,7],cbd_range:[7,12],flower_days:[56,63],yield_g_m2:[350,450],source_type:"seed_bank",source_url:"https://www.resin-seeds.es",source_date:"2024-06-01"},lab_results:[],terpenes:["Myrcene","Pinene","Caryophyllene"],genetics:"MK Ultra x G13 Haze — Resin Seeds",effects:["Relax equilibrato","Chiarezza mentale","Benessere"],flavors:["Pino","Erbaceo","Agrumi leggeri"],growNotes:"Il bilanciamento THC:CBD varia tra phenotype — consigliato test COA su ogni lotto. Sensibile a muffa in ambienti umidi: aerazione importante. Adatta a contesti medici e terapeutici dove THC elevato non è desiderato.",evidence:"study",verifiedSources:[{label:"Resin Seeds",url:"https://www.resin-seeds.es",type:"breeder"},{label:"Leafly",url:"https://www.leafly.com/strains/cannatonic",type:"aggregator"},{label:"Letteratura chemovar CBD (NCBI)",url:"https://www.ncbi.nlm.nih.gov",type:"scientific"}]}
+{name:"Cannatonic CBD",type:"Hybrid",chemotype:"type2",thc:"5–7%",cbd:"7–12%",flowerTime:"8–9 settimane",yield:"350–450g/m²",difficulty:"Media",desc:"Chemotype type2 bilanciato (rapporto THC:CBD ~1:1). Effetto psicoattivo attenuato dal CBD. Adatta a contesti con limiti legali di THC.",claims:{thc_range:[5,7],cbd_range:[7,12],flower_days:[56,63],yield_g_m2:[350,450],source_type:"seed_bank",source_url:"https://www.resin-seeds.es",source_date:"2024-06-01"},lab_results:[],terpenes:["Myrcene","Pinene","Caryophyllene"],genetics:"MK Ultra x G13 Haze — Resin Seeds",effects:["Relax equilibrato","Chiarezza mentale","Benessere"],flavors:["Pino","Erbaceo","Agrumi leggeri"],growNotes:"Il bilanciamento THC:CBD varia tra phenotype — consigliato test COA su ogni lotto. Sensibile a muffa in ambienti umidi: aerazione importante. Adatta a contesti medici e terapeutici dove THC elevato non è desiderato.",evidence:"study",verifiedSources:[{label:"Resin Seeds",url:"https://www.resin-seeds.es",type:"breeder"},{label:"Leafly",url:"https://www.leafly.com/strains/cannatonic",type:"aggregator"},{label:"Letteratura chemovar CBD (NCBI)",url:"https://www.ncbi.nlm.nih.gov",type:"scientific"}]},
+{name:"Skunk #1",type:"Hybrid",chemotype:"type1",thc:"15–19%",cbd:"<1%",flowerTime:"7–8 settimane",yield:"400–500g/m²",difficulty:"Facile",desc:"La madre di metà delle genetiche moderne: stabile, veloce, aroma pungente.",claims:{thc_range:[15,19],cbd_range:[0,1],flower_days:[45,55],yield_g_m2:[400,500],source_type:"seed_bank",source_url:"https://sensiseeds.com",source_date:""},lab_results:[],terpenes:["Myrcene","Caryophyllene"],genetics:"Afghani x Acapulco Gold x Colombian Gold",effects:["Euforia","Relax"],flavors:["Skunk","Dolce","Terra"],growNotes:"Odore forte: filtro a carboni obbligatorio. Perdona gli errori, ottima per iniziare.",evidence:"source",verifiedSources:[{label:"Sensi Seeds",url:"https://sensiseeds.com",type:"breeder"}]},
+{name:"Jack Herer",type:"Sativa",chemotype:"type1",thc:"18–23%",cbd:"<1%",flowerTime:"8–9 settimane",yield:"400–500g/m²",difficulty:"Media",desc:"Sativa dominante dedicata all'attivista Jack Herer: effetto lucido e creativo.",claims:{thc_range:[18,23],cbd_range:[0,1],flower_days:[50,65],yield_g_m2:[400,500],source_type:"seed_bank",source_url:"https://sensiseeds.com",source_date:""},lab_results:[],terpenes:["Terpinolene","Pinene"],genetics:"Haze x (Northern Lights #5 x Shiva Skunk)",effects:["Energia","Creatività"],flavors:["Pino","Spezie"],growNotes:"Fenotipi variabili: alcuni allungano molto, tieni d'occhio l'altezza in pre-fioritura.",evidence:"source",verifiedSources:[{label:"Sensi Seeds",url:"https://sensiseeds.com",type:"breeder"}]},
+{name:"AK-47",type:"Hybrid",chemotype:"type1",thc:"15–20%",cbd:"<1%",flowerTime:"8–9 settimane",yield:"400–500g/m²",difficulty:"Facile",desc:"Classico pluripremiato anni '90, nome aggressivo ma effetto rilassato.",claims:{thc_range:[15,20],cbd_range:[0,1],flower_days:[53,63],yield_g_m2:[400,500],source_type:"seed_bank",source_url:"https://www.seriousseeds.com",source_date:""},lab_results:[],terpenes:["Myrcene","Pinene"],genetics:"Colombiana x Messicana x Thailandese x Afghana",effects:["Relax","Buonumore"],flavors:["Terra","Legno"],growNotes:"Molto resinosa e odorosa; resa buona anche in spazi piccoli.",evidence:"source",verifiedSources:[{label:"Serious Seeds",url:"https://www.seriousseeds.com",type:"breeder"}]},
+{name:"Super Silver Haze",type:"Sativa",chemotype:"type1",thc:"18–23%",cbd:"<1%",flowerTime:"10–11 settimane",yield:"450–550g/m²",difficulty:"Media",desc:"Haze premiata tre volte alla High Times Cannabis Cup (1997–1999).",claims:{thc_range:[18,23],cbd_range:[0,1],flower_days:[70,77],yield_g_m2:[450,550],source_type:"seed_bank",source_url:"https://greenhouseseeds.nl",source_date:""},lab_results:[],terpenes:["Terpinolene","Limonene"],genetics:"Skunk x Northern Lights x Haze",effects:["Energia","Euforia"],flavors:["Agrumi","Spezie"],growNotes:"Fioritura lunga: serve pazienza e spazio in altezza.",evidence:"source",verifiedSources:[{label:"Green House Seeds",url:"https://greenhouseseeds.nl",type:"breeder"}]},
+{name:"Sour Diesel",type:"Sativa",chemotype:"type1",thc:"19–25%",cbd:"<1%",flowerTime:"10–11 settimane",yield:"400–500g/m²",difficulty:"Media",desc:"Icona della East Coast, inconfondibile aroma di carburante.",claims:{thc_range:[19,25],cbd_range:[0,1],flower_days:[70,77],yield_g_m2:[400,500],source_type:"aggregator",source_url:"https://www.leafly.com",source_date:""},lab_results:[],terpenes:["Caryophyllene","Myrcene","Limonene"],genetics:"Chemdawg 91 x Super Skunk (origine dibattuta)",effects:["Energia","Concentrazione"],flavors:["Diesel","Agrumi"],growNotes:"Stretch marcato in fioritura; odore fortissimo, controlla bene il filtro.",evidence:"source",verifiedSources:[{label:"Leafly",url:"https://www.leafly.com",type:"aggregator"}]},
+{name:"Wedding Cake",type:"Hybrid",chemotype:"type1",thc:"22–27%",cbd:"<1%",flowerTime:"8–9 settimane",yield:"400–500g/m²",difficulty:"Media",desc:"Nota anche come Pink Cookies: dolce, densa, molto resinosa.",claims:{thc_range:[22,27],cbd_range:[0,1],flower_days:[56,63],yield_g_m2:[400,500],source_type:"aggregator",source_url:"https://www.leafly.com",source_date:""},lab_results:[],terpenes:["Limonene","Caryophyllene"],genetics:"Triangle Kush x Animal Mints",effects:["Relax","Buonumore"],flavors:["Vaniglia","Pepe"],growNotes:"Cime compatte: tieni l'umidità sotto controllo in fioritura avanzata.",evidence:"source",verifiedSources:[{label:"Leafly",url:"https://www.leafly.com",type:"aggregator"}]},
+{name:"Gelato",type:"Hybrid",chemotype:"type1",thc:"20–25%",cbd:"<1%",flowerTime:"8–9 settimane",yield:"400–500g/m²",difficulty:"Media",desc:"Dalla famiglia Cookies di San Francisco (fenotipo #33 il più noto).",claims:{thc_range:[20,25],cbd_range:[0,1],flower_days:[56,63],yield_g_m2:[400,500],source_type:"aggregator",source_url:"https://www.leafly.com",source_date:""},lab_results:[],terpenes:["Caryophyllene","Limonene","Humulene"],genetics:"Sunset Sherbet x Thin Mint GSC",effects:["Euforia","Relax"],flavors:["Dolce","Frutti di bosco"],growNotes:"Colori viola con notti fresche a fine fioritura.",evidence:"source",verifiedSources:[{label:"Leafly",url:"https://www.leafly.com",type:"aggregator"}]},
+{name:"Do-Si-Dos",type:"Indica",chemotype:"type1",thc:"20–28%",cbd:"<1%",flowerTime:"8–10 settimane",yield:"350–450g/m²",difficulty:"Media",desc:"Figlia di GSC, sedativa e molto resinosa.",claims:{thc_range:[20,28],cbd_range:[0,1],flower_days:[56,70],yield_g_m2:[350,450],source_type:"aggregator",source_url:"https://www.leafly.com",source_date:""},lab_results:[],terpenes:["Limonene","Caryophyllene","Linalool"],genetics:"GSC x Face Off OG",effects:["Relax","Sonno"],flavors:["Menta","Terra"],growNotes:"Resa media ma resina abbondante: ottima per estrazioni.",evidence:"source",verifiedSources:[{label:"Leafly",url:"https://www.leafly.com",type:"aggregator"}]},
 ];
 
 const diagnosisEngine={
@@ -4320,7 +4352,7 @@ container.appendChild(p)
 lastStageIndex=currentStageIndex;
 }
 const pageBgs={gallery:'assets/art3.jpg',profile:'assets/art1.jpg',home:'assets/art1.jpg',guide:'assets/art2.jpg',journal:'assets/art3.jpg',dashboard:'assets/art3.jpg',diagnosis:'assets/art4.jpg',tools:'assets/art5.jpg',strains:'assets/art6.jpg',compare:'assets/art6.jpg',coa:'assets/art4.jpg',community:'assets/art2.jpg',entities:'assets/art5.jpg',timer:'assets/art7.jpg',reminders:'assets/art7.jpg',iot:'assets/art3.jpg',shop:'assets/art5.jpg',library:'assets/bg-library.jpg'};
-const PAGE_MASC={journal:'gemma',gallery:'water',dashboard:'insights',profile:'gemma',guide:'light',diagnosis:'diag',tools:'tools',timer:'timer',reminders:'moon',iot:'vpd',strains:'sceriffo',library:'cycle',compare:'insights',coa:'cycle',shop:'water',community:'sceriffo',entities:'insights'};
+const PAGE_MASC={journal:'gemma',gallery:'lava',dashboard:'insights',profile:'gemma',guide:'light',diagnosis:'sposa',tools:'tools',timer:'timer',reminders:'moon',iot:'vpd',strains:'zio',library:'cycle',compare:'insights',coa:'cycle',shop:'mc',community:'boombox',entities:'insights'};
 function pageMascot(){const k=PAGE_MASC[currentPage];if(!k)return;const h=document.querySelector('#app .page h1.t-graffiti');if(!h)return;const box=h.parentElement;if(box.querySelector(':scope>.masc'))return;box.classList.add('pg-head');h.insertAdjacentHTML('afterend',Masc.btn(k))}
 function getPageBg(){const url=pageBgs[currentPage];document.body.classList.toggle('art-bg',!!url);document.body.classList.toggle('home-art',currentPage==='home');return url?`background-image:url('${url}')`:''}
 // phaseIconFiles spostato sopra phases per fix dependency
@@ -6796,6 +6828,125 @@ I dati sull'incidenza HLVd in Europa sono meno sistematici rispetto al Nord Amer
         versions: [
             {date:"2026-08-19", author:"GROW 420 Team", content:"Prima versione — HLVd, dudding, trasmissione, diagnosi PCR, prevenzione."}
         ]
+    },
+    {
+        id: 15,
+        title: "Germinazione: Metodi a Confronto",
+        category: "guida",
+        icon: "🌱",
+        color: "#7ACC5A",
+        desc: "Scottex, bicchiere d'acqua o direttamente in terra: come funzionano, pro e contro, e gli errori che fanno marcire il seme.",
+        evidence: "source",
+        meta: {
+            author: "GROW 420 Team",
+            revised: "2026-11-29",
+            sources: [
+                {label: "Sensi Seeds — Germinazione", url: "https://sensiseeds.com/it/blog/"},
+                {label: "Royal Queen Seeds — Germinare i semi", url: "https://www.royalqueenseeds.com/blog"}
+            ]
+        },
+        content: `# Germinazione: Metodi a Confronto
+
+Un seme ha bisogno di tre cose: **umidità, calore (22–26 °C) e buio**. Tutti i metodi cambiano solo il modo di dargliele.
+
+## 1. Scottex (carta umida)
+Semi tra due fogli umidi (non zuppi) in un piatto coperto, al buio. La radichetta compare in 24–72 ore.
+- **Pro:** vedi quando germina, puoi scartare i semi morti.
+- **Contro:** la radichetta è fragile: trapiantala quando è lunga 0,5–1 cm, con la punta verso il basso, senza toccarla con le dita.
+
+## 2. Bicchiere d'acqua
+Semi in acqua a temperatura ambiente per 12–24 ore, poi su scottex o direttamente nel substrato.
+- **Pro:** ammorbidisce i gusci duri.
+- **Contro:** oltre le 24–36 ore il seme rischia di soffocare.
+
+## 3. Direttamente nel substrato
+Seme a 0,5–1 cm di profondità in terriccio leggero o jiffy, mantenuto umido.
+- **Pro:** zero trapianti, zero stress.
+- **Contro:** non vedi cosa succede; se il terreno è troppo bagnato il seme marcisce.
+
+## Errori comuni
+- **Troppa acqua:** è la causa numero uno dei semi che non escono.
+- **Troppo freddo:** sotto i 20 °C tutto rallenta e arrivano le muffe.
+- **Luce forte subito:** la piantina appena uscita vuole luce morbida, non 600 W a 20 cm.
+
+> Se dopo 5–7 giorni non è successo niente, il seme quasi certamente non era vitale.`
+    },
+    {
+        id: 16,
+        title: "Defogliazione e Lollipopping",
+        category: "tecnica",
+        icon: "✂️",
+        color: "#C9A2FF",
+        desc: "Quando togliere foglie e rametti bassi, quanto toglierne e quando invece è meglio non toccare niente.",
+        evidence: "community",
+        meta: {
+            author: "GROW 420 Team",
+            revised: "2026-11-29",
+            sources: [
+                {label: "Grow Weed Easy — Defoliation", url: "https://www.growweedeasy.com"},
+                {label: "Royal Queen Seeds — Lollipopping", url: "https://www.royalqueenseeds.com/blog"}
+            ]
+        },
+        content: `# Defogliazione e Lollipopping
+
+Due tecniche per far arrivare luce e aria dove servono e concentrare l'energia della pianta sulle cime alte.
+
+## Lollipopping
+Si rimuovono i **rametti e le foglie del terzo inferiore** della pianta, che in tenda ricevono poca luce e producono cime piccole e ariose ("popcorn").
+- **Quando:** fine vegetativa o nelle prime 2 settimane di fioritura.
+- **Risultato:** la pianta somiglia a un lecca-lecca: gambo pulito, chioma piena in alto.
+
+## Defogliazione
+Si tolgono alcune **foglie a ventaglio** grandi che coprono i siti di fioritura.
+- **Quando:** inizio fioritura (giorno 1–21). Più tardi lo stress pesa sulla resa.
+- **Quanto:** con moderazione, al massimo il 20–30% delle foglie per intervento.
+
+## Quando NON farlo
+- Piante **autofiorenti**: hanno poco tempo per recuperare, meglio interventi minimi.
+- Piante **malate o stressate** (carenze, caldo, parassiti).
+- Se non vedi un motivo chiaro: le foglie sono i pannelli solari della pianta.
+
+> Lavora con forbici pulite e disinfettate: ogni taglio è una porta per funghi e virus (vedi HLVd).`
+    },
+    {
+        id: 17,
+        title: "Luce: PPFD, DLI e Fotoperiodo",
+        category: "scienza",
+        icon: "💡",
+        color: "#FFE100",
+        desc: "Cosa misurano PPFD e DLI, quanta luce serve in ogni fase e perché i watt della lampada non bastano a capirlo.",
+        evidence: "study",
+        meta: {
+            author: "GROW 420 Team",
+            revised: "2026-11-29",
+            sources: [
+                {label: "Apogee Instruments — PPFD e DLI", url: "https://www.apogeeinstruments.com"},
+                {label: "Fluence — Cannabis Lighting Guide", url: "https://fluence.science"}
+            ]
+        },
+        content: `# Luce: PPFD, DLI e Fotoperiodo
+
+I watt dicono quanta corrente consuma la lampada, non quanta luce arriva alla pianta. Per quello servono due misure.
+
+## PPFD
+**Photosynthetic Photon Flux Density**: quanti fotoni utili alla fotosintesi arrivano su 1 m² ogni secondo (µmol/m²/s). Si misura con un quantum meter o, in modo approssimativo, con alcune app.
+
+| Fase | PPFD indicativo |
+|---|---|
+| Piantina | 100–300 |
+| Vegetativa | 300–600 |
+| Fioritura | 600–900 (oltre i 900 serve CO₂ aggiunta) |
+
+## DLI
+**Daily Light Integral**: tutta la luce ricevuta in un giorno (mol/m²/giorno).
+DLI = PPFD × ore di luce × 0,0036. Esempio: 600 PPFD × 12 h ≈ 26 mol.
+
+## Fotoperiodo
+- **Vegetativa:** 18/6 (18 ore di luce, 6 di buio).
+- **Fioritura:** 12/12. Il buio deve essere **totale**: anche piccole perdite di luce possono stressare la pianta.
+- **Autofiorenti:** fioriscono da sole, di solito tra 18/6 e 20/4 per tutto il ciclo.
+
+> Usa il calcolatore DLI nei Tools per controllare la tua lampada.`
     }
 ];
 
@@ -7446,7 +7597,13 @@ const entityDB=[
     {id:3,name:"Grow Weed Easy",type:"source",country:"USA",rating:4.4,coa:false,verified:true,strains:[],desc:"Guida gratuita con approccio evidence-based. Fonte tecnica affidabile.",url:"https://www.growweedeasy.com"},
     {id:4,name:"Cannalysis",type:"lab",country:"USA",rating:4.8,coa:true,verified:true,strains:[],desc:"Laboratorio ISO 17025 specializzato in cannabis. Pannelli completi.",url:"https://www.cannalysis.com"},
     {id:5,name:"SensorPush",type:"fornitore",country:"USA",rating:4.3,coa:false,verified:true,strains:[],desc:"Sensori wireless temp/umidità per grow room. Integrazione API disponibile.",url:"https://www.sensorpush.com"},
-    {id:6,name:"AC Infinity",type:"fornitore",country:"USA",rating:4.6,coa:false,verified:true,strains:[],desc:"Ventilazione e climatizzazione smart per grow tent.",url:"https://www.acinfinity.com"}
+    {id:6,name:"AC Infinity",type:"fornitore",country:"USA",rating:4.6,coa:false,verified:true,strains:[],desc:"Ventilazione e climatizzazione smart per grow tent.",url:"https://www.acinfinity.com"},
+    {id:7,name:"Sensi Seeds",type:"breeder",country:"Paesi Bassi",coa:false,verified:false,strains:["Skunk #1","Jack Herer","Northern Lights"],desc:"Tra le seed bank più antiche (anni '80), custode di molte genetiche classiche.",url:"https://sensiseeds.com"},
+    {id:8,name:"Serious Seeds",type:"breeder",country:"Paesi Bassi",coa:false,verified:false,strains:["AK-47"],desc:"Catalogo piccolo e molto stabile, famosa per AK-47.",url:"https://www.seriousseeds.com"},
+    {id:9,name:"Green House Seeds",type:"breeder",country:"Paesi Bassi",coa:false,verified:false,strains:["Super Silver Haze"],desc:"Seed bank di Amsterdam nota per le Haze e per i molti premi alle Cannabis Cup.",url:"https://greenhouseseeds.nl"},
+    {id:10,name:"Dutch Passion",type:"breeder",country:"Paesi Bassi",coa:false,verified:false,strains:[],desc:"Pioniera dei semi femminizzati e tra le prime a lavorare sulle autofiorenti.",url:"https://dutch-passion.com"},
+    {id:11,name:"Fast Buds",type:"breeder",country:"USA / Spagna",coa:false,verified:false,strains:[],desc:"Specializzata in autofiorenti ad alta resa.",url:"https://2fast4buds.com"},
+    {id:12,name:"SC Labs",type:"lab",country:"USA",coa:false,verified:false,strains:[],desc:"Laboratorio di analisi cannabinoidi e terpeni (California): esempio di COA completo e leggibile.",url:"https://www.sclabs.com"},
 ];
 let entityFilter='all';
 function renderEntities(){
@@ -7456,7 +7613,7 @@ function renderEntities(){
     html+=`<div style="display:flex;flex-direction:column;gap:12px">`;
     filtered.forEach(e=>{
         const typeColor=e.type==='breeder'?'var(--ng)':e.type==='lab'?'var(--nc)':e.type==='fornitore'?'var(--ny)':'var(--np)';
-        html+=`<div class="card" style="padding:16px;background:var(--surf);border:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div style="font-weight:700;font-size:16px;font-family:var(--f-lab)">${esc(e.name)}</div><div style="font-size:11px;color:var(--tx3)">${esc(e.country)} • ⭐ ${e.rating}</div></div><span class="badge" style="background:${typeColor}20;color:${typeColor};border:1px solid ${typeColor}50">${e.type.toUpperCase()}</span></div><div style="font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:10px">${esc(e.desc)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${e.verified?`<span class="badge" style="background:rgba(46,158,68,.1);color:var(--ng);border:1px solid var(--ng)">✅ Verificato</span>`:''}${e.coa?`<span class="badge" style="background:rgba(10,155,214,.1);color:var(--nc);border:1px solid var(--nc)">📋 COA Caricata</span>`:''}</div>${e.strains.length?`<div style="font-size:11px;color:var(--tx3)">🧬 Varietà: ${e.strains.map(s=>`<span style="color:var(--tx2)">${esc(s)}</span>`).join(', ')}</div>`:''}<div style="margin-top:10px"><a href="${esc(e.url)}" target="_blank" rel="noopener" style="color:var(--nc);font-size:12px;text-decoration:none">🔗 Visita sito →</a></div></div>`;
+        html+=`<div class="card" style="padding:16px;background:var(--surf);border:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div style="font-weight:700;font-size:16px;font-family:var(--f-lab)">${esc(e.name)}</div><div style="font-size:11px;color:var(--tx3)">${esc(e.country)}${e.rating != null ? ' • ⭐ ' + e.rating : ''}</div></div><span class="badge" style="background:${typeColor}20;color:${typeColor};border:1px solid ${typeColor}50">${e.type.toUpperCase()}</span></div><div style="font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:10px">${esc(e.desc)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${e.verified?`<span class="badge" style="background:rgba(46,158,68,.1);color:var(--ng);border:1px solid var(--ng)">✅ Verificato</span>`:''}${e.coa?`<span class="badge" style="background:rgba(10,155,214,.1);color:var(--nc);border:1px solid var(--nc)">📋 COA Caricata</span>`:''}</div>${e.strains.length?`<div style="font-size:11px;color:var(--tx3)">🧬 Varietà: ${e.strains.map(s=>`<span style="color:var(--tx2)">${esc(s)}</span>`).join(', ')}</div>`:''}<div style="margin-top:10px"><a href="${esc(e.url)}" target="_blank" rel="noopener" style="color:var(--nc);font-size:12px;text-decoration:none">🔗 Visita sito →</a></div></div>`;
     });
     html+=`</div></div>`;
     return html;
@@ -7540,7 +7697,13 @@ const shopItems=[
     // ── SUBSTRATO / NUTRIENTI ──────────────────────────────
     {id:15,name:"Terra Biobizz Light Mix 50L + Perlite 10L",category:"accessorio",phase:"setup",price:"€25–35",fascia:"bassa",popularity:90,evidence:"source",affiliate:"https://www.amazon.it/s?k=biobizz+light+mix+50l",desc:"Biobizz Light Mix: terra leggera, nutrienti leggeri per le prime 2-3 sett. Aggiungere 20% perlite per drenaggio ottimale."},
     {id:16,name:"Canna Coco Professional Plus 50L + CalMag",category:"accessorio",phase:"setup",price:"€30–45",fascia:"intermedia",popularity:88,evidence:"source",affiliate:"https://www.amazon.it/s?k=canna+coco+professional",desc:"Coco coir bufferizzato di qualità. Abbinare CalMag (es. Plagron Calcium/Magnesium) obbligatoriamente per evitare lockout nelle prime settimane."},
-    {id:17,name:"Kit pH Up/Down + EC pen + soluzioni calibrazione",category:"strumento",phase:"all",price:"€25–40",fascia:"bassa",popularity:85,evidence:"source",affiliate:"https://www.amazon.it/s?k=ph+up+down+kit+coltivazione",desc:"pH Up (KOH) + pH Down (acido fosforico/citrico) + soluzioni di calibrazione 4.0 e 7.0 pH. Essenziale per ogni grow, qualunque substrato."}
+    {id:17,name:"Kit pH Up/Down + EC pen + soluzioni calibrazione",category:"strumento",phase:"all",price:"€25–40",fascia:"bassa",popularity:85,evidence:"source",affiliate:"https://www.amazon.it/s?k=ph+up+down+kit+coltivazione",desc:"pH Up (KOH) + pH Down (acido fosforico/citrico) + soluzioni di calibrazione 4.0 e 7.0 pH. Essenziale per ogni grow, qualunque substrato."},
+    {id:18,name:"Termoigrometro digitale con memoria",category:"strumento",phase:"all",price:"€12–20",fascia:"bassa",evidence:"community",affiliate:"https://www.amazon.it/s?k=termoigrometro%20digitale%20bluetooth",desc:"Temperatura e umidità all'altezza delle cime, con minime e massime: il dato che serve per il VPD. Meglio uno in tenda e uno fuori."},
+    {id:19,name:"Vasi in tessuto 11L (5 pezzi)",category:"accessorio",phase:"veg",price:"€15–25",fascia:"bassa",evidence:"community",affiliate:"https://www.amazon.it/s?k=vasi%20in%20tessuto%2011%20litri",desc:"Le radici respirano e si potano da sole ai bordi: meno ristagni e trapianti più facili. Asciugano prima, annaffia di conseguenza."},
+    {id:20,name:"Forbici da trimming a punta fine",category:"accessorio",phase:"raccolta",price:"€10–20",fascia:"bassa",evidence:"community",affiliate:"https://www.amazon.it/s?k=forbici%20trimming%20punta%20curva",desc:"Per manicure e lollipopping. Tienine due paia: una si pulisce dalla resina con alcol mentre usi l'altra."},
+    {id:21,name:"Timer digitale per le luci",category:"accessorio",phase:"all",price:"€8–15",fascia:"bassa",evidence:"community",affiliate:"https://www.amazon.it/s?k=timer%20digitale%20presa",desc:"Il fotoperiodo deve essere preciso al minuto, soprattutto in fioritura. Scegli un modello che regga la potenza della tua lampada."},
+    {id:22,name:"Ventilatore a clip 15 cm",category:"clima",phase:"all",price:"€15–25",fascia:"bassa",evidence:"community",affiliate:"https://www.amazon.it/s?k=ventilatore%20a%20clip%20tenda%20grow",desc:"Muove l'aria tra le foglie: steli più robusti, meno muffe e meno sacche di calore sotto la lampada."},
+    {id:23,name:"Rete SCROG elastica 60×60",category:"accessorio",phase:"veg",price:"€10–15",fascia:"bassa",evidence:"community",affiliate:"https://www.amazon.it/s?k=rete%20scrog%20grow",desc:"Per allargare la chioma e portare tutte le cime alla stessa altezza dalla luce (tecnica Screen of Green)."},
 ];
 let shopFilter='all';
 let shopFasciaFilter='all';
@@ -7578,7 +7741,7 @@ ${[{v:'all',l:'Tutte',c:'#fff'},{v:'bassa',l:'🟢 Entry',c:'var(--ng)'},{v:'int
 <div style="font-size:10px;color:${fasciaColor};font-family:var(--f-lab);margin-top:2px">${fasciaLabel}</div>
 </div>
 </div>
-<div style="font-size:11px;color:var(--tx3);margin-bottom:8px">${esc(item.category)} • 🔥 ${item.popularity}%</div>
+<div style="font-size:11px;color:var(--tx3);margin-bottom:8px">${esc(item.category)}${item.popularity != null ? ' • 🔥 ' + item.popularity + '%' : ''}</div>
 <div style="font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:10px">${esc(item.desc)}</div>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 ${renderEvidenceBadge(item.evidence,{compact:true})}
