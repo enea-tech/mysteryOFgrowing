@@ -5,8 +5,8 @@
 //  • asset same-origin / CDN / font → stale-while-revalidate: risposta istantanea dalla cache,
 //                          aggiornamento in background
 //  • Supabase, Open-Meteo (meteo) / richieste non-GET → mai toccate (il widget Meteo salva da solo l'ultimo dato)
-const CACHE_NAME = 'grow420-v11';
-const SW_VERSION = '11.0';
+const CACHE_NAME = 'grow420-v12';
+const SW_VERSION = '12.0';
 const MAX_RUNTIME_ENTRIES = 160;
 
 const PHASE_ICONS = ['01_Setup', '02_Germinazione', '03_Seedling', '04_Vegetativa', '05_Pre-Fioritura',
@@ -27,7 +27,9 @@ const STATIC_ASSETS = [
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
   './assets/fonts/bangers-400-latin.woff2', './assets/fonts/barlow-condensed-600-latin.woff2', './assets/fonts/inter-latin.woff2',
-  './assets/fonts/bangers-400-latin-ext.woff2', './assets/fonts/barlow-condensed-600-latin-ext.woff2', './assets/fonts/inter-latin-ext.woff2'
+  './assets/fonts/bangers-400-latin-ext.woff2', './assets/fonts/permanent-marker-400-latin.woff2',
+  ...['gemma', 'gemma-preoccupata', 'sceriffo', 'annaffiatoio', 'ragnetto', 'coccinella', 'luna', 'lampada', 'accendino', 'barattolo', 'termometro', 'grinder', 'splash']
+    .flatMap(n => ['./assets/mascotte/' + n + '.png', './assets/mascotte/' + n + '-b.png']), './assets/mascotte/wanted.png', './assets/fonts/barlow-condensed-600-latin-ext.woff2', './assets/fonts/inter-latin-ext.woff2'
 ];
 
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];

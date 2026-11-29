@@ -886,11 +886,11 @@ input,textarea{caret-color:var(--ng)}
   --dk:#141414;--d2:#141414;--cd:#222120;--bd:var(--line);
 }
 /* la vignetta: carta, inchiostro */
-.card,.wdg,.hs-card,.dash-card,.strain-card,.tool-card,.timeline-card,.reminder-card,.mn-card,.inst-box,.install-card,.sheet,.sy-box,.sy-dlg,#glossaryGlobal,.update-banner,.tr-tip,.pf-t,.bln{
-  --tx:#161616;--tx2:#3E3A34;--tx3:#5C574E;--surf:#E6DECB;--sunk:rgba(20,20,20,.055);--line:rgba(20,20,20,.2);
-  --ng:#1E7A33;--np:#6B2BAE;--no:#B4440A;--nc:#006E9E;--nk:#B8006A;--ny:#7A5C00;
-  --fld-bg:var(--white);--fld-bd:var(--ink);--focus:var(--ink);
-  --v9-line:var(--line);--v9-line2:rgba(20,20,20,.3);--v9-tx:var(--tx);--v9-tx2:var(--tx2);--v9-tx3:var(--tx3);--v9-ok:#1E7A33;--v9-warn:#B4440A;
+.card,.wdg,.hs-card,.dash-card,.strain-card,.tool-card,.timeline-card,.reminder-card,.mn-card,.inst-box,.install-card,.sheet,.sy-box,.sy-dlg,#glossaryGlobal,.update-banner,.tr-tip,.pf-t{
+  --tx:#F3EDE0;--tx2:#D3CCBE;--tx3:#ADA597;--surf:#26232e;--sunk:rgba(243,237,224,.06);--line:rgba(243,237,224,.18);
+  --ng:#7ACC5A;--np:#C9A2FF;--no:#FF8A3D;--nc:#45C4F5;--nk:#FF5AAE;--ny:#FFE100;
+  --fld-bg:#121117;--fld-bd:rgba(243,237,224,.34);--focus:#FFE100;
+  --v9-line:var(--line);--v9-line2:rgba(243,237,224,.26);--v9-tx:var(--tx);--v9-tx2:var(--tx2);--v9-tx3:var(--tx3);--v9-ok:#7ACC5A;--v9-warn:#FF8A3D;
   color:var(--tx);
 }
 
@@ -1018,6 +1018,76 @@ body.stoner-mode .card,body.stoner-mode .strain-card,body.stoner-mode .tool-card
 .page.same .wdg,.page.same .hs-card,.page.same .al-chip,.page.same .bln,.page.same .wdg-empty>.wdg-empty-ic+div{animation:none}
 @media(max-width:480px){.plant-stage{height:262px;margin-bottom:30px}.plant-ring{top:20px}.plant-container,.plant-particles{top:38px}}
 #installBtn.ready::after{animation:none;background:var(--yel);border:2px solid var(--ink);width:10px;height:10px;top:7px;right:7px}
+
+/* ═══ PROVA HOME — identità Street Cult: arte a tutta pagina, graffiti, vignette scure per sezione, mascotte pixel ═══ */
+@font-face{font-family:"Permanent Marker";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/permanent-marker-400-latin.woff2") format("woff2")}
+body.home-art .page-bg{position:fixed;inset:0;background-size:cover;background-position:center 30%;z-index:0}
+body.home-art .page-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(16,9,28,.92) 1.5px,transparent 1.9px) 0 0/5px 5px,rgba(16,9,28,.22)}
+#app[data-page=home] .page>div>div:first-child>h1.t-graffiti{font-family:"Permanent Marker",var(--f-disp)!important;font-size:clamp(50px,14vw,80px)!important;color:#7CFF4F!important;letter-spacing:.01em;transform:rotate(-3deg);
+  text-shadow:-2px -2px 0 #141414,2px -2px 0 #141414,-2px 2px 0 #141414,2px 2px 0 #141414,0 3px 0 #141414,6px 6px 0 #E6007E!important}
+#app[data-page=home] h1.t-graffiti+p.t-tech{display:inline-block;background:#141414;color:var(--yel)!important;padding:5px 12px 3px;margin-top:10px}
+#sec-now{--sec:#7ACC5A;--secr:122,204,90}#sec-env{--sec:#45C4F5;--secr:69,196,245}#sec-grow{--sec:#C9A2FF;--secr:201,162,255}#sec-explore{--sec:#FF8A3D;--secr:255,138,61}
+#app[data-page=home] :is(.wdg,.hs-card,.install-card){
+  --tx:#F3EDE0;--tx2:#D3CCBE;--tx3:#ADA597;--surf:#26232e;--sunk:rgba(243,237,224,.06);--line:rgba(243,237,224,.18);
+  --ng:#7ACC5A;--np:#C9A2FF;--no:#FF8A3D;--nc:#45C4F5;--nk:#FF5AAE;--ny:#FFE100;--fld-bg:#121117;--fld-bd:rgba(243,237,224,.34);--focus:#FFE100;
+  --v9-line:var(--line);--v9-line2:rgba(243,237,224,.26);--v9-tx:var(--tx);--v9-tx2:var(--tx2);--v9-tx3:var(--tx3);--v9-ok:#7ACC5A;--v9-warn:#FF8A3D;
+  background:#19171f;border:3px solid var(--sec,#7ACC5A);box-shadow:0 0 0 2px #0d0c10;color:var(--tx)}
+#app[data-page=home] .hs-card{--sec:#7ACC5A}
+#app[data-page=home] .install-card{--sec:#FFE100}
+#app[data-page=home] .wdg{--wc:var(--sec)!important;--wcr:var(--secr)!important}
+#app[data-page=home] .wdg-t{background:var(--sec)}
+#app[data-page=home] .wdg-ic{background:#19171f;color:var(--sec)}
+#app[data-page=home] :is(.wdg-btn,.install-card .go){background:var(--sec);color:#141414;border-color:#141414}
+#app[data-page=home] .wdg-btn:hover{background:#F3EDE0}
+#app[data-page=home] .wdg-btn.ghost{background:transparent;color:var(--tx);border-color:var(--line)}
+#app[data-page=home] .wdg-open{background:#19171f;color:var(--tx);border-color:var(--sec)}
+#app[data-page=home] .wdg-open:hover{background:var(--sec);color:#141414}
+#app[data-page=home] .wdg-ring{background:conic-gradient(var(--wc) calc(var(--p)*1%),rgba(243,237,224,.12) 0)}
+#app[data-page=home] .wdg-ring::before{background:#19171f}
+#app[data-page=home] :is(.wdg-empty,.tr-empty){background:radial-gradient(rgba(243,237,224,.09) 1.1px,transparent 1.5px) 0 0/7px 7px}
+#app[data-page=home] .wdg-dot:not(.on) i{background:radial-gradient(rgba(243,237,224,.18) 1px,transparent 1.4px) 0 0/5px 5px}
+#app[data-page=home] .wdg-dot.on i{border-color:#F3EDE0}
+#app[data-page=home] :is(.wdg-dot.today i,.hm-c.today,.hm-c.sel,.cyc-seg.sel){outline-color:#F3EDE0}
+#app[data-page=home] .cyc-seg.cur{color:#141414}
+#app[data-page=home] .phase-tip{background:var(--sunk);color:var(--tx2);border-color:var(--line)}
+#app[data-page=home] .hs-act button{background:transparent;color:var(--tx);border-color:var(--line)}
+#app[data-page=home] .hs-act button:hover{background:var(--sec);color:#141414}
+#app[data-page=home] .install-card .ic{color:var(--tx)}
+/* titoli di sezione leggibili sopra l'illustrazione */
+#app[data-page=home] .sec-h .sn{background:#141414;color:var(--sec,#F3EDE0);padding:5px 12px 2px;box-shadow:0 0 0 2px var(--sec,#F3EDE0)}
+#app[data-page=home] .sec-h .sd{background:rgba(20,20,20,.88);padding:2px 8px;color:#D3CCBE}
+#app[data-page=home] .sec-h .sl{background:var(--sec,rgba(243,237,224,.3))}
+#app[data-page=home] .sec-h .sx{background:#141414}
+#app[data-page=home] .wdg-bar h2{background:#141414;padding:5px 12px 2px}
+#app[data-page=home] .wdg-tabs .wdg-chip:not(.on),#app[data-page=home] .wdg-edit:not(.on){background:#141414}
+/* il palco della pianta torna a galleggiare sull'illustrazione */
+#app[data-page=home] .plant-stage{background:none;border:none;box-shadow:none}
+#app[data-page=home] .plant-ring-bg{fill:rgba(20,16,28,.84);stroke:#141414}
+#app[data-page=home] .plant-ring-progress{stroke-width:8}
+#app[data-page=home] .wdg-grid{gap:60px 16px;margin-top:56px}
+#app[data-page=home] .hs-card{margin-top:48px}
+
+/* mascotte pixel: sbucano dal bordo della vignetta, parlano solo se le tocchi */
+.masc{position:absolute;z-index:3;padding:0;border:0;background:none;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent}
+.masc img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.masc:active img{transform:translateY(2px)}
+.wdg>.masc{right:14px;top:-50px;width:56px;height:56px}
+.hs-card>.masc-sceriffo{right:10px;top:-54px;width:60px;height:60px}
+#app[data-page=home] .hs-leaf{position:relative;width:64px;height:64px;background:none;border:none;overflow:visible}
+.hs-leaf .masc{position:static;width:64px;height:64px}
+.masc-bln{position:absolute;z-index:4;right:76px;top:-56px;width:max-content;max-width:min(230px,62vw);background:#FFFDF7;color:#141414;border:2px solid #141414;border-radius:16px;padding:7px 11px;
+  font:600 13px/1.35 "Inter",sans-serif;box-shadow:0 0 0 2px #F3EDE0;opacity:0;transform:scale(.85);transform-origin:100% 70%;transition:opacity .18s,transform .3s cubic-bezier(.16,1,.3,1);pointer-events:none;text-align:left}
+.masc-bln.show{opacity:1;transform:none}
+.masc-bln::before{content:"";position:absolute;right:-14px;top:14px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #141414}
+.masc-bln::after{content:"";position:absolute;right:-10px;top:16px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #FFFDF7}
+.hs-leaf .masc-bln{left:74px;right:auto;top:0;transform-origin:0 50%}
+.hs-leaf .masc-bln::before{left:-14px;right:auto;border-width:8px 13px 8px 0;border-color:transparent #141414 transparent transparent}
+.hs-leaf .masc-bln::after{left:-10px;right:auto;border-width:6px 10px 6px 0;border-color:transparent #FFFDF7 transparent transparent}
+.masc-sfx{position:absolute;left:50%;top:50%;width:192px;height:192px;margin:-96px 0 0 -96px;image-rendering:pixelated;pointer-events:none;z-index:5;animation:sfxPop 1s steps(5) forwards}
+@keyframes sfxPop{0%{transform:scale(.5);opacity:0}20%{transform:scale(1.1);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+body.stoner-mode .masc img{animation:mascHop .64s steps(2,jump-none) infinite}
+@keyframes mascHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){body.stoner-mode .masc img,.masc-sfx{animation:none}}
 .al-it.warn,.al-chip.warn{background:var(--bln)}
 .dash-problem-item{background:var(--white);border:2px solid var(--ink);border-radius:4px}
 .dash-problem-date{color:var(--tx3)}
@@ -1088,7 +1158,7 @@ img.wdg-empty-ic{width:52px;height:52px;image-rendering:pixelated;object-fit:con
 .t-tech{font-family:var(--f-lab)}
 
 /* Home: testata da copertina e palco della pianta come vignetta d'apertura */
-#app[data-page=home] .page>div>div:first-child>h1.t-graffiti{font-size:clamp(56px,15vw,84px)!important;color:var(--yel)!important;text-shadow:3px 3px 0 var(--mag)!important;margin-bottom:6px!important;transform:rotate(-2deg)}
+#app[data-page=home] .page>div>div:first-child>h1.t-graffiti{margin-bottom:6px!important}
 .plant-stage{width:auto;max-width:560px;height:300px;margin:0 auto 34px;background-color:#2a2622;background-size:cover;background-position:center 28%;border:3px solid var(--ink);border-radius:4px;box-shadow:0 0 0 2px var(--paper)}
 .plant-ring{top:30px}
 .plant-container,.plant-particles{top:48px}
@@ -1118,6 +1188,53 @@ body.has-splash #app>.page{padding-top:calc(clamp(116px,24vw,210px) + 38px)}
 #glossaryGlobal{background:var(--paper);border:3px solid var(--ink);border-radius:4px;box-shadow:0 0 0 2px var(--paper)}
 .glossary-term{color:inherit;border-bottom:2px dotted currentColor}
 .offline-badge{background:var(--yel);color:var(--ink);border:2px solid var(--ink);font:600 13px var(--f-lab);letter-spacing:.05em;border-radius:3px}
+
+/* ═══ v12 — STREET CULT A FUMETTI su tutte le pagine: vignette scure col colore della pagina, arte a tutta pagina, graffiti ═══ */
+#app{--sec:#7ACC5A;--secr:122,204,90}
+#app[data-page=journal],#app[data-page=gallery],#app[data-page=entities]{--sec:#C9A2FF;--secr:201,162,255}
+#app[data-page=dashboard],#app[data-page=profile],#app[data-page=tools],#app[data-page=iot],#app[data-page=compare],#app[data-page=coa]{--sec:#45C4F5;--secr:69,196,245}
+#app[data-page=diagnosis]{--sec:#FF8A3D;--secr:255,138,61}
+#app[data-page=timer],#app[data-page=reminders],#app[data-page=community]{--sec:#FFE100;--secr:255,225,0}
+#app[data-page=strains]{--sec:#FF5AAE;--secr:255,90,174}
+#app[data-page=library]{--sec:#E0C070;--secr:224,192,112}
+/* vignette: inchiostro su fondo, bordo nel colore della pagina */
+.card,.wdg,.hs-card,.dash-card,.strain-card,.tool-card,.timeline-card,.reminder-card,.mn-card,.inst-box,.install-card,.sy-box,.pf-t{background:#19171f;border:3px solid var(--sec,#7ACC5A);box-shadow:0 0 0 2px #0d0c10}
+.card,.strain-card,.tool-card{border:3px solid var(--sec,#7ACC5A)!important;box-shadow:0 0 0 2px #0d0c10!important}
+body.stoner-mode .card,body.stoner-mode .strain-card,body.stoner-mode .tool-card,body.stoner-mode .mn-card{background:#19171f!important}
+.mn-card{--sec:#7ACC5A}
+.sheet,.update-banner,#glossaryGlobal{background:#19171f;border-color:var(--sec,#7ACC5A);box-shadow:0 0 0 2px #0d0c10}
+.sheet-grab{background:var(--line)}
+.wdg-btn,.mn-btn,.al-b,.install-card .go,.inst-box .ok,.update-banner button{background:var(--sec,#7ACC5A);color:#141414;border-color:#141414}
+.wdg-btn:hover,.mn-btn:hover,.al-b:hover{background:#F3EDE0}
+.wdg-btn.ghost,.mn-btn.ghost,.al-b.ghost{background:transparent;color:var(--tx);border-color:var(--line)}
+.wdg-btn.ghost:hover,.mn-btn.ghost:hover,.al-b.ghost:hover{background:var(--sec,#7ACC5A);color:#141414}
+.al-it .al-b{border-color:#141414}
+.al-it .al-b.ghost{background:#FFFDF7;color:#141414;border-color:#141414}
+.wdg-open,.wdg-ctl{background:#19171f;color:var(--tx);border-color:var(--sec,#7ACC5A)}
+.phase-tip{background:var(--sunk);color:var(--tx2);border-color:var(--line)}
+.prog{background:radial-gradient(rgba(243,237,224,.16) 1px,transparent 1.4px) 0 0/5px 5px,#121117;border:1.5px solid var(--line)}
+.wdg-dot:not(.on) i,.sk{background:radial-gradient(rgba(243,237,224,.16) 1px,transparent 1.4px) 0 0/5px 5px}
+.dash-problem-item{background:var(--sunk);border:2px solid var(--line)}
+.pf-t b{color:var(--tx)}
+/* l'illustrazione della pagina torna a tutta pagina, con il retino */
+body.art-bg .page-bg{position:fixed;inset:0;background-size:cover;background-position:center 30%;z-index:0}
+body.art-bg .page-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(16,9,28,.92) 1.5px,transparent 1.9px) 0 0/5px 5px,rgba(16,9,28,.28)}
+/* titoli di pagina in graffiti, nel colore della pagina, con contorno a china */
+#app h1.t-graffiti{font-family:"Permanent Marker",var(--f-disp);letter-spacing:.01em;line-height:1.05;display:inline-block;transform:rotate(-2deg);
+  text-shadow:-2px -2px 0 #141414,2px -2px 0 #141414,-2px 2px 0 #141414,2px 2px 0 #141414,0 3px 0 #141414,4px 5px 0 #141414}
+#app h1.t-graffiti+p.t-tech{display:table;background:#141414;color:var(--sec,#F3EDE0)!important;padding:5px 12px 3px;margin-top:8px}
+#app .page>div>div:first-child>h1.t-graffiti+p.t-tech{margin-left:auto;margin-right:auto}
+.pg-head{position:relative}
+.pg-head>.masc{position:relative;display:inline-block;vertical-align:top;margin:-14px 0 0 8px;width:60px;height:60px}
+.pg-head>.masc-bln{left:0;right:auto;top:100%;margin-top:12px;transform-origin:30% 0}
+.pg-head>.masc-bln::before{left:40px;right:auto;top:-13px;border-width:0 8px 13px 8px;border-color:transparent transparent #141414 transparent}
+.pg-head>.masc-bln::after{left:42px;right:auto;top:-9px;border-width:0 6px 10px 6px;border-color:transparent transparent #FFFDF7 transparent}
+/* testo e riquadri che stanno direttamente sull'illustrazione */
+#app .page>div>div>p:not([class]),#app .empty-pg>p:not(.bln){text-shadow:0 1px 2px #000}
+/* riquadri con fondo trasparente scritti direttamente sull'illustrazione: fondo pieno, si leggono */
+#app .page div[style*="background:rgba"]{background-color:rgba(25,23,31,.94)!important}
+/* dentro le nuvolette (bianche o gialle) il testo resta a china */
+.al-it,.al-chip,.bln,.masc-bln{--tx:#141414;--tx2:#3E3A34;--tx3:#5C574E}
 </style>
 </head>
 <script>if(window.CSS&&CSS.registerProperty)document.documentElement.classList.add("hue-ok")</script>
@@ -1158,6 +1275,27 @@ body.has-splash #app>.page{padding-top:calc(clamp(116px,24vw,210px) + 38px)}
 // Icone disegnate (sprite in cima al body) e colori del tema letti dal CSS per i canvas di Chart.js
 const ICO_ALIAS={log:'quick',dash:'dashboard',diag:'diagnosis',strain:'strains',rem:'reminders'};
 function ico(n){return '<svg class="ico" aria-hidden="true"><use href="#i-'+(ICO_ALIAS[n]||n)+'"/></svg>'}
+// Mascotte pixel: chi sta su quale widget, le battute (cambiano a ogni tocco), SPLASH e ballo in Stoner Mode
+const MASC={water:['annaffiatoio','Annaffiatoio',["Annaffiare è un'arte: non annegarla.","Lei beve, tu no. Non ancora.","Due dita di terra asciutta? Allora sì."]],
+light:['lampada','Lampada',["18 ore di luce: più sole di te in tutto l'inverno.","Occhiali da sole? Per forza, guarda quanti watt.","Al buio lei riposa. Tu no, a quanto pare."]],
+moon:['luna','Luna',["Luna piena, cime piene.","Io lavoro di notte, come te."]],
+vpd:['termometro','Termometro',["Non è febbre: è VPD.","Sudo io, così non sudi tu.","Troppo secco? Alza l'umidità, non la voce."]],
+timer:['accendino','Accendino',["Le 4:20 arrivano due volte al giorno.","Il tempo vola. Tu resta concentrato."]],
+diag:['ragnetto','Ragnetto bandito',["Controlla sotto le foglie. Io sono lì.","Mi cercano tutti. Nessuno mi trova."]],
+insights:['coccinella','Coccinella',["Gli afidi li mangio io. Tu pensa all'acqua.","Vice-sceriffo, turno di notte.","I numeri non mentono. Io neanche."]],
+cycle:['barattolo','Barattolo',["Il curing è come il vino: chi ha fretta beve aceto.","Aprimi una volta al giorno. Solo per l'aria, eh."]],
+tools:['grinder','Grinder',["Macino anche i numeri.","DLI, VPD, ppm: tutto finemente tritato."]],
+gemma:['gemma','Gemma',["Io cresco, tu ricordati di annaffiare.","Non fissarmi, mi fai arrossire i pistilli.","Oggi mi sento… rigogliosa."]],
+'gemma-preoccupata':['gemma-preoccupata','Gemma',["Ehm… c'è qualcosa che non va. Guarda gli avvisi.","Mi gira la testa, e non per il motivo giusto."]],
+sceriffo:['sceriffo','Lo Sceriffo',["In questa tenda la legge sono io.","Qui comanda la Purple."]]};
+const Masc={i:{},f:0,
+ n(){return typeof Alerts!=='undefined'?Alerts.vis().length:0},
+ btn(key){const m=MASC[key];if(!m)return'';return '<button type="button" class="masc masc-'+key+'" onclick="Masc.say(this,\''+key+'\')" aria-label="'+m[1]+': tocca per una battuta"><img src="assets/mascotte/'+m[0]+'.png" data-s="'+m[0]+'" alt="" width="32" height="32"></button><span class="masc-bln" role="status"></span>'},
+ jokes(key){const j=MASC[key][2].slice();if(key==='sceriffo'){const n=Masc.n();j.unshift(n?'Ci sono '+n+(n===1?' avviso':' avvisi')+'. Sella il cavallo.':'Nessun avviso: la città è tranquilla.')}return j},
+ say(b,key){const j=Masc.jokes(key);Masc.i[key]=((Masc.i[key]??-1)+1)%j.length;const bl=b.nextElementSibling;if(!bl)return;bl.textContent=j[Masc.i[key]];bl.classList.add('show');clearTimeout(bl._t);bl._t=setTimeout(()=>bl.classList.remove('show'),3400)},
+ splash(id){const w=document.getElementById('wdg-'+id);if(!w)return;const im=document.createElement('img');im.src='assets/mascotte/splash.png';im.className='masc-sfx';im.alt='';w.appendChild(im);setTimeout(()=>im.remove(),1100)},
+ tick(){if(!document.body.classList.contains('stoner-mode')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;Masc.f^=1;document.querySelectorAll('.masc img[data-s]').forEach((im,n)=>{if(im.dataset.s==='wanted')return;im.src='assets/mascotte/'+im.dataset.s+((Masc.f+n)%2?'-b':'')+'.png'})}};
+setInterval(Masc.tick,320);
 function cssv(v){let p=cssv.p;if(!p||!p.isConnected){p=cssv.p=document.createElement('div');p.className='card';p.hidden=true;document.body.appendChild(p)}return getComputedStyle(p).getPropertyValue(v).trim()||'#5F5A51'}
 
 // ═══════════════════════════════════════════════════════════
@@ -1202,7 +1340,7 @@ let supabaseClient = null;   // creato da Sync.init() con sessione utente (persi
 //  • LocalStorage "grow-plants" resta una cache sincrona compatibile (fase 1): ogni scrittura passa da lsSet → DL.
 //  • Ogni modifica sincronizzabile aggiorna la coda (syncQueue) NELLA STESSA transazione IndexedDB.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION = '11.0';
+const APP_VERSION = '12.0';
 const SHARED_KEYS = ['grow-coa', 'grow-community', 'grow-progress'];
 const DEVICE_PREF_EXCLUDE = /^(grow-(plants|user-id|device-id|cloud|v10|v9|sync|auth|backup)|sb-)/;
 function isDevicePrefKey(k){
@@ -4059,6 +4197,7 @@ if(samePage&&MORPH_PAGES.has(currentPage)){morphInto(app,pageHtml)}
 else{app.innerHTML=pageHtml;if(samePage)window.scrollTo(0,keepY)}
 app.dataset.page=currentPage;
 a11yLabelInputs(app);
+pageMascot();
 switch(currentPage){
 case'home':initHome();break;
 case'dashboard':initDashboard();break;
@@ -4133,7 +4272,7 @@ let html=`<div style="position:relative">
 <p class="t-tech" style="font-size:11px;text-transform:uppercase;letter-spacing:3px;opacity:.6">Street Cult Grow Journal</p>
 </div>
 ${renderInstallCard()}
-<div class="plant-stage" style="background-image:url('${pageBgs.home}')">
+<div class="plant-stage">
 <div class="plant-glow" style="background:radial-gradient(circle,${stageColor}45 0%,transparent 70%)"></div>
 <svg class="plant-ring" viewBox="0 0 200 200">
 <circle class="plant-ring-bg" cx="100" cy="100" r="88"/>
@@ -4144,10 +4283,10 @@ ${renderInstallCard()}
 <div class="plant-particles" id="plantParticles" data-morph-skip></div>
 <div class="plant-badge" style="color:${stageColor}">${phaseName}</div>
 </div>
-<div class="hs-card">
-${active?`<div class="hs-top"><span class="hs-leaf" aria-hidden="true"><img src="assets/${phaseIconFiles[active.phase]||phaseIconFiles[0]}" alt=""></span><div class="hs-id"><div class="hs-name">${esc(active.name)}</div><div class="hs-sub">${active.strain?esc(active.strain)+' • ':''}Giorno ${calcPlantDay(active)}</div></div><button type="button" class="al-chip" onclick="Alerts.open()" aria-label="Apri il centro avvisi">${Alerts.chipHtml()}</button></div>
+<div class="hs-card">${Masc.btn('sceriffo')}
+${active?`<div class="hs-top"><span class="hs-leaf">${Masc.btn(Masc.n()?'gemma-preoccupata':'gemma')}</span><div class="hs-id"><div class="hs-name">${esc(active.name)}</div><div class="hs-sub">${active.strain?esc(active.strain)+' • ':''}Giorno ${calcPlantDay(active)}</div></div><button type="button" class="al-chip" onclick="Alerts.open()" aria-label="Apri il centro avvisi">${Alerts.chipHtml()}</button></div>
 <div class="hs-badges"><span class="hs-bd ph">${phases[active.phase]?.name||'Setup'}</span><span class="hs-bd">${esc(active.type)}</span><span class="hs-bd">Attiva</span></div>`
-:`<div class="hs-top"><span class="hs-leaf" aria-hidden="true"><img src="assets/stage0.png" alt=""></span><div class="hs-id"><div class="hs-name">Nessuna pianta attiva</div><div class="hs-sub">Aggiungi la prima dal Journal</div></div><button type="button" class="al-chip" onclick="Alerts.open()" aria-label="Apri il centro avvisi">${Alerts.chipHtml()}</button></div>`}
+:`<div class="hs-top"><span class="hs-leaf">${Masc.btn('gemma')}</span><div class="hs-id"><div class="hs-name">Nessuna pianta attiva</div><div class="hs-sub">Aggiungi la prima dal Journal</div></div><button type="button" class="al-chip" onclick="Alerts.open()" aria-label="Apri il centro avvisi">${Alerts.chipHtml()}</button></div>`}
 <div class="hs-prog"><div class="hs-pct">${overall}%</div><div class="hs-bar" role="progressbar" aria-valuenow="${overall}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso totale"><i style="width:${overall}%"></i></div><div class="hs-cnt">${completed}/${totalSteps} step</div></div>
 <div class="hs-act">${active?(plants.length>1?`<button type="button" onclick="showPlantSelector()">Cambia pianta</button>`:`<button type="button" onclick="openPlant(${getActivePlantIndex()})">Scheda pianta</button>`):`<button type="button" onclick="go('journal');newPlant()">Aggiungi pianta</button>`}<button type="button" onclick="go('profile')">Profilo</button></div>
 </div>
@@ -4181,7 +4320,9 @@ container.appendChild(p)
 lastStageIndex=currentStageIndex;
 }
 const pageBgs={gallery:'assets/art3.jpg',profile:'assets/art1.jpg',home:'assets/art1.jpg',guide:'assets/art2.jpg',journal:'assets/art3.jpg',dashboard:'assets/art3.jpg',diagnosis:'assets/art4.jpg',tools:'assets/art5.jpg',strains:'assets/art6.jpg',compare:'assets/art6.jpg',coa:'assets/art4.jpg',community:'assets/art2.jpg',entities:'assets/art5.jpg',timer:'assets/art7.jpg',reminders:'assets/art7.jpg',iot:'assets/art3.jpg',shop:'assets/art5.jpg',library:'assets/bg-library.jpg'};
-function getPageBg(){const url=currentPage==='home'?'':pageBgs[currentPage];document.body.classList.toggle('has-splash',!!url);return url?`background-image:url('${url}')`:''}
+const PAGE_MASC={journal:'gemma',gallery:'water',dashboard:'insights',profile:'gemma',guide:'light',diagnosis:'diag',tools:'tools',timer:'timer',reminders:'moon',iot:'vpd',strains:'sceriffo',library:'cycle',compare:'insights',coa:'cycle',shop:'water',community:'sceriffo',entities:'insights'};
+function pageMascot(){const k=PAGE_MASC[currentPage];if(!k)return;const h=document.querySelector('#app .page h1.t-graffiti');if(!h)return;const box=h.parentElement;if(box.querySelector(':scope>.masc'))return;box.classList.add('pg-head');h.insertAdjacentHTML('afterend',Masc.btn(k))}
+function getPageBg(){const url=pageBgs[currentPage];document.body.classList.toggle('art-bg',!!url);document.body.classList.toggle('home-art',currentPage==='home');return url?`background-image:url('${url}')`:''}
 // phaseIconFiles spostato sopra phases per fix dependency
 let guideState={activePhase:0,tab:'steps'};
 
@@ -4342,7 +4483,7 @@ let html=`<div>
 if(!plants.length){
 html+=`<div class="empty-pg">
 <p class="bln"><b>Nessuna pianta ancora</b>Inizia il tuo grow journal aggiungendo la prima pianta</p>
-<img src="assets/stage0.png" alt="">
+<img src="assets/mascotte/gemma.png" alt="">
 <button onclick="newPlant()" class="btn" style="background:var(--npf)">Aggiungi pianta</button>
 </div>`;
 }else{
@@ -6871,7 +7012,7 @@ function renderDashboard(){
 </div>
 <div class="empty-pg">
 <p class="bln"><b>Nessuna pianta da analizzare</b>Aggiungi piante nel Journal per vedere le statistiche</p>
-<img src="assets/stage0.png" alt="">
+<img src="assets/mascotte/gemma.png" alt="">
 <button onclick="go('journal');newPlant()" class="btn" style="background:var(--npf)">Aggiungi pianta</button>
 </div>
 </div>`;
@@ -7542,7 +7683,7 @@ function wdgPlant(){
     return {plants, idx, pl: plants[idx] || null};
 }
 function wdgNeedPlant(){
-    return `<div class="wdg-empty"><img class="wdg-empty-ic" src="assets/stage0.png" alt=""><div>Nessuna pianta attiva</div><button type="button" class="wdg-btn" onclick="go('journal');newPlant()">Aggiungi pianta</button></div>`;
+    return `<div class="wdg-empty"><img class="wdg-empty-ic" src="assets/mascotte/gemma.png" alt=""><div>Nessuna pianta attiva</div><button type="button" class="wdg-btn" onclick="go('journal');newPlant()">Aggiungi pianta</button></div>`;
 }
 const wdgDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const wdgRange = s => {
@@ -7569,11 +7710,11 @@ const VPD_RANGES = {clone:[0.4,0.8], veg:[0.8,1.2], bloom_early:[1.2,1.4], bloom
 function vpdKeyForPhase(p){ return p <= 2 ? 'clone' : p === 3 ? 'veg' : p === 4 ? 'bloom_early' : p === 5 ? 'bloom_mid' : p === 6 ? 'bloom_late' : 'veg'; }
 function vpdCalc(T, RH){ return 0.6108 * Math.exp(17.27 * T / (T + 237.3)) * (1 - RH / 100); }
 function vpdStatus(v, lo, hi){
-    if(v < lo - 0.15) return {c:'#6B2BAE', t:'Troppo basso', h:'Aria troppo satura: rischio muffa. Alza la temperatura o abbassa l\'umidità.'};
-    if(v < lo)        return {c:'#8A5A00', t:'Un po\' basso', h:'Abbassa leggermente l\'umidità.'};
-    if(v <= hi)       return {c:'#1E7A33', t:'Ottimale',     h:'Ottimo per questa fase. Non toccare niente.'};
-    if(v <= hi + 0.2) return {c:'#8A5A00', t:'Un po\' alto',  h:'Controlla l\'idratazione, alza leggermente l\'umidità.'};
-    return {c:'#B4440A', t:'Troppo alto', h:'Stress idrico: stomi chiusi. Alza l\'umidità o abbassa la temperatura.'};
+    if(v < lo - 0.15) return {c:'#C9A2FF', t:'Troppo basso', h:'Aria troppo satura: rischio muffa. Alza la temperatura o abbassa l\'umidità.'};
+    if(v < lo)        return {c:'#FFD93D', t:'Un po\' basso', h:'Abbassa leggermente l\'umidità.'};
+    if(v <= hi)       return {c:'#7ACC5A', t:'Ottimale',     h:'Ottimo per questa fase. Non toccare niente.'};
+    if(v <= hi + 0.2) return {c:'#FFD93D', t:'Un po\' alto',  h:'Controlla l\'idratazione, alza leggermente l\'umidità.'};
+    return {c:'#FF8A3D', t:'Troppo alto', h:'Stress idrico: stomi chiusi. Alza l\'umidità o abbassa la temperatura.'};
 }
 function vpdArc(cx, cy, r, v0, v1, max){
     const p = v => { const a = Math.PI * (1 - v / max); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
@@ -7695,8 +7836,8 @@ const WDG_BODY = {
 <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
 <circle cx="50" cy="50" r="40" fill="none" stroke="#F2C200" stroke-width="10" stroke-dasharray="${onLen.toFixed(1)} ${(C - onLen + 0.01).toFixed(1)}" transform="rotate(${(startMin / 1440 * 360 - 90).toFixed(1)} 50 50)" style="filter:none)"/>
 <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" fill="#fff" stroke="#0d0d0d" stroke-width="2"/>
-<text x="50" y="49" text-anchor="middle" fill="${isOn ? '#141414' : '#2F5FB3'}" font-size="13" font-weight="800" font-family="Barlow Condensed">${isOn ? 'ON' : 'OFF'}</text>
-<text x="50" y="63" text-anchor="middle" fill="#5C574E" font-size="9" font-family="Barlow Condensed">${h}/${24 - h}</text></svg>`;
+<text x="50" y="49" text-anchor="middle" fill="${isOn ? '#FFE100' : '#7aa7ff'}" font-size="13" font-weight="800" font-family="Barlow Condensed">${isOn ? 'ON' : 'OFF'}</text>
+<text x="50" y="63" text-anchor="middle" fill="#A9A193" font-size="9" font-family="Barlow Condensed">${h}/${24 - h}</text></svg>`;
         const info = h >= 24
             ? '💡 Luci sempre accese (24/0)'
             : isOn ? `💡 Luci accese · si spengono tra <b style="color:var(--tx)">${fmt(left)}</b>` : `🌙 Luci spente · si accendono tra <b style="color:var(--tx)">${fmt(left)}</b>`;
@@ -7740,7 +7881,7 @@ function wdgInner(id){
     let body;
     try{ body = WDG_BODY[id](); }catch(e){ console.warn('widget', id, e); body = '<div class="wdg-muted">Widget non disponibile</div>'; }
     const open = d.go && !Wst.editing ? `<button type="button" class="wdg-open" onclick="go('${d.go}')" aria-label="Apri ${d.title}">Apri ›</button>` : '';
-    return `<div class="wdg-h"><span class="wdg-ic" aria-hidden="true">${ico(id)}</span><h3 class="wdg-t">${d.title}</h3>${open}${ctl}</div><div class="wdg-body">${body}</div>`;
+    return `${Wst.editing ? '' : Masc.btn(id)}<div class="wdg-h"><span class="wdg-ic" aria-hidden="true">${ico(id)}</span><h3 class="wdg-t">${d.title}</h3>${open}${ctl}</div><div class="wdg-body">${body}</div>`;
 }
 function wdgCard(id, n){
     const d = WDG_DEFS.find(x => x.id === id);
@@ -7849,6 +7990,7 @@ const Wdg = {
         try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
         Toast.show('💧 Annaffiatura registrata', 'success', 1800);
         refreshWidget('water');
+        Masc.splash('water');
     },
     undoWater(){
         const {plants, pl} = wdgPlant();
@@ -8526,11 +8668,11 @@ function mnBadgesHtml(s){
 // ═══════════════════════════════════════════════════════════
 const V9D = 864e5, V9H = 36e5;
 const ENV_DEFS = {
-    temp:    {l:'Temp', full:'Temperatura',      u:'°C',   dec:1, c:'#B83A1A', rgb:'184,58,26',  lo:0, hi:60},
-    humidity:{l:'UR',   full:'Umidità relativa', u:'%',    dec:0, c:'#0068A8', rgb:'0,104,168',  lo:0, hi:100},
-    vpd:     {l:'VPD',  full:'VPD',              u:' kPa', dec:2, c:'#6B2BAE', rgb:'107,43,174', lo:0, hi:6},
-    ph:      {l:'pH',   full:'pH',               u:'',     dec:1, c:'#00737A', rgb:'0,115,122',  lo:0, hi:14},
-    ec:      {l:'EC',   full:'EC',               u:'',     dec:1, c:'#8E2C9E', rgb:'142,44,158', lo:0, hi:15}
+    temp:    {l:'Temp', full:'Temperatura',      u:'°C',   dec:1, c:'#FF8A5C', rgb:'255,138,92',  lo:0, hi:60},
+    humidity:{l:'UR',   full:'Umidità relativa', u:'%',    dec:0, c:'#5AAEFF', rgb:'90,174,255',  lo:0, hi:100},
+    vpd:     {l:'VPD',  full:'VPD',              u:' kPa', dec:2, c:'#B388FF', rgb:'179,136,255', lo:0, hi:6},
+    ph:      {l:'pH',   full:'pH',               u:'',     dec:1, c:'#4FD8E8', rgb:'79,216,232',  lo:0, hi:14},
+    ec:      {l:'EC',   full:'EC',               u:'',     dec:1, c:'#E0A8FF', rgb:'224,168,255', lo:0, hi:15}
 };
 // "25/11/2026, 14:30:15" (it-IT) → timestamp locale
 function wdgLogTs(s){
