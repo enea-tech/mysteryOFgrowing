@@ -1266,8 +1266,10 @@ body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 
 @media (prefers-reduced-motion:reduce){body.stoner-mode .stoner-gradient{animation:none;opacity:.18}}
 /* il Ragnetto bandito scende dalla testata appeso al filo, a testa in giù */
 #ragno{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:20%;z-index:90;pointer-events:none;animation:ragnoGiu 9s cubic-bezier(.45,.05,.3,1) forwards}
-.ragno-filo{display:block;width:2px;height:120px;margin:0 auto;background:#e6e0d2}
-.ragno-b{display:block;pointer-events:auto;width:64px;height:64px;margin:-6px auto 0;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% -120px;animation:ragnoDondola 1.8s ease-in-out infinite}
+/* filo e ragno dondolano insieme attorno all'attacco in alto; il filo si piega appena all'indietro mentre oscilla */
+.ragno-sw{transform-origin:50% 0;animation:ragnoDondola 1.8s ease-in-out infinite}
+.ragno-filo{display:block;width:16px;height:120px;margin:0 auto;overflow:visible}
+.ragno-b{display:block;pointer-events:auto;width:64px;height:64px;margin:-6px auto 0;padding:0;border:0;background:none;cursor:pointer}
 .ragno-b img{width:100%;height:100%;image-rendering:pixelated;transform:rotate(180deg)}
 .ragno-bln{right:auto;left:70px;top:118px}
 @keyframes ragnoGiu{0%{transform:translateY(-200px)}16%{transform:translateY(0)}80%{transform:translateY(0)}100%{transform:translateY(-200px)}}
@@ -1373,7 +1375,7 @@ const Capo={on:false,t:0,
   Capo.t=setTimeout(()=>{Capo.t=0;if(!Capo.on||document.getElementById('capoSync'))return;const d=document.createElement('div');d.id='capoSync';d.setAttribute('role','status');d.innerHTML=Capo.img('ansia')+'<span>Spedisco le piante sulle nuvole…</span>';document.body.appendChild(d)},800)}};
 // il Ragnetto scende ogni tanto (più spesso in Stoner Mode); toccalo per una battuta
 const Ragno={j:["Tranquillo, non sono un supereroe. Sono peggio.","Controlla sotto le foglie, io controllo te.","Una ragnatela? No, sono i tuoi fili del Wi-Fi."],i:-1,
- show(){if(document.getElementById('ragno')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.id='ragno';d.innerHTML='<i class="ragno-filo"></i><button type="button" class="ragno-b" onclick="Ragno.say()" aria-label="Ragnetto bandito: tocca per una battuta"><img src="assets/mascotte/ragnetto.png" alt="" width="32" height="32"></button><span class="masc-bln ragno-bln" role="status"></span>';document.body.appendChild(d);setTimeout(()=>d.remove(),9000)},
+ show(){if(document.getElementById('ragno')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.id='ragno';d.innerHTML='<div class="ragno-sw"><svg class="ragno-filo" width="16" height="120" viewBox="0 0 16 120" aria-hidden="true"><path d="M8 0Q8 60 8 120" fill="none" stroke="#e6e0d2" stroke-width="2"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M8 0Q8 60 8 120;M8 0Q11 60 8 120;M8 0Q8 60 8 120;M8 0Q5 60 8 120;M8 0Q8 60 8 120"/></path></svg><button type="button" class="ragno-b" onclick="Ragno.say()" aria-label="Ragnetto bandito: tocca per una battuta"><img src="assets/mascotte/ragnetto.png" alt="" width="32" height="32"></button></div><span class="masc-bln ragno-bln" role="status"></span>';document.body.appendChild(d);setTimeout(()=>d.remove(),9000)},
  say(){const b=document.querySelector('#ragno .ragno-bln');if(!b)return;Ragno.i=(Ragno.i+1)%Ragno.j.length;b.textContent=Ragno.j[Ragno.i];b.classList.add('show')}};
 setTimeout(Ragno.show,8000);setInterval(()=>{if(document.body.classList.contains('stoner-mode')||Math.random()<.35)Ragno.show()},30000);
 function cssv(v){let p=cssv.p;if(!p||!p.isConnected){p=cssv.p=document.createElement('div');p.className='card';p.hidden=true;document.body.appendChild(p)}return getComputedStyle(p).getPropertyValue(v).trim()||'#5F5A51'}
