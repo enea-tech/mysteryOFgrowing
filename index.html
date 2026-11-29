@@ -1250,9 +1250,8 @@ body.art-bg .page-bg::after{content:"";position:absolute;inset:0;background:radi
 .hdr-bln{left:14px;right:auto;top:100%;margin-top:12px;transform-origin:20% 0}
 .hdr-bln::before{left:22px;right:auto;top:-13px;border-width:0 8px 13px 8px;border-color:transparent transparent #141414 transparent}
 .hdr-bln::after{left:24px;right:auto;top:-9px;border-width:0 6px 10px 6px;border-color:transparent transparent #FFFDF7 transparent}
-/* boccate dalla canna della mascotte (la brace è a 9,31 nello sprite 48×48); in Stoner Mode anelli arcobaleno */
+/* boccate dalla canna della mascotte (la brace è a 9,31 nello sprite 48×48) */
 .capo-puff{position:absolute;left:9px;top:30px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(225,225,232,.8);filter:blur(2px);pointer-events:none;z-index:5;animation:capoPuff 1.6s ease-out forwards}
-.capo-puff.rb{background:none;border:2px solid var(--pc);filter:none}
 @keyframes capoPuff{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx,8px),-34px) scale(2.6)}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}#capoSync img,.mn-say .capo-box.pop img{animation:none}.capo-puff{display:none}}
 /* testo e riquadri che stanno direttamente sull'illustrazione */
@@ -1354,16 +1353,15 @@ const Masc={i:{},f:0,
  splash(id){const w=document.getElementById('wdg-'+id);if(!w)return;const im=document.createElement('img');im.src='assets/mascotte/splash.png';im.className='masc-sfx';im.alt='';w.appendChild(im);setTimeout(()=>im.remove(),1100)},
  tick(){if(!document.body.classList.contains('stoner-mode')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;Masc.f^=1;document.querySelectorAll('.masc img[data-s]').forEach((im,n)=>{if(im.dataset.s==='wanted')return;im.src='assets/mascotte/'+im.dataset.s+((Masc.f+n)%2?'-b':'')+'.png'})}};
 setInterval(Masc.tick,320);
-// la mascotte nella testata: fuma qualche boccata quando completi qualcosa; in Stoner Mode è fumata, balla e fa anelli arcobaleno
+// la mascotte nella testata: fuma qualche boccata quando completi qualcosa; in Stoner Mode è fumata e balla
 const HdrCapo={t:0,
  stoner(){return document.body.classList.contains('stoner-mode')},
  sync(){const im=document.querySelector('#hdrCapo img');if(!im)return;const f=HdrCapo.stoner()||HdrCapo.t?'capo-fumato':'capo-chill';if(im.dataset.s!==f){im.dataset.s=f;im.src='assets/mascotte/'+f+'.png'}},
- puff(n,rainbow){const b=document.getElementById('hdrCapo');if(!b||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const C=['#E6007E','#FFE100','#00A0E3'];
-  for(let i=0;i<n;i++){const p=document.createElement('i');p.className='capo-puff'+(rainbow?' rb':'');p.style.setProperty('--dx',(Math.random()*22-4)+'px');p.style.setProperty('--pc',C[i%3]);p.style.animationDelay=(i*.22)+'s';b.appendChild(p);setTimeout(()=>p.remove(),1600+i*220+100)}},
+ puff(n){const b=document.getElementById('hdrCapo');if(!b||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<n;i++){const p=document.createElement('i');p.className='capo-puff';p.style.setProperty('--dx',(Math.random()*22-4)+'px');p.style.animationDelay=(i*.22)+'s';b.appendChild(p);setTimeout(()=>p.remove(),1600+i*220+100)}},
  say(t){const bl=document.querySelector('#hdrCapo+.masc-bln');if(!bl)return;bl.textContent=t;bl.classList.add('show');clearTimeout(bl._t);bl._t=setTimeout(()=>bl.classList.remove('show'),3400)},
  J:["Fatto! Questa me la sono guadagnata.","Lavoro finito: si accende.","Grower produttivo, grower premiato.","Bel colpo. Faccio un tiro per te."],
- celebrate(t){clearTimeout(HdrCapo.t);HdrCapo.t=setTimeout(()=>{HdrCapo.t=0;HdrCapo.sync()},6000);HdrCapo.sync();HdrCapo.puff(4,HdrCapo.stoner());HdrCapo.say(t||HdrCapo.J[Math.floor(Math.random()*HdrCapo.J.length)])}};
-setInterval(()=>{if(HdrCapo.stoner())HdrCapo.puff(3,true)},2600);
+ celebrate(t){clearTimeout(HdrCapo.t);HdrCapo.t=setTimeout(()=>{HdrCapo.t=0;HdrCapo.sync()},6000);HdrCapo.sync();HdrCapo.puff(4);HdrCapo.say(t||HdrCapo.J[Math.floor(Math.random()*HdrCapo.J.length)])}};
 document.addEventListener('DOMContentLoaded',HdrCapo.sync,{once:true});   // Stoner Mode salvato: la faccia giusta già all'apertura
 // la mascotte di GROW 420: il grower col berretto a foglie (facce: chill, fumato, ansia, boh). In Stoner Mode balla come il cast.
 const Capo={on:false,t:0,
