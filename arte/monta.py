@@ -4,8 +4,8 @@ import os;S=os.environ.get('USCITA','scena/img/');o=lambda n:Image.open(f'fin/{n
 A=Image.open('fin/garage.png').convert('RGB');B=Image.open('fin/garage_neon.png').convert('RGB')
 A.crop((0,0,1080,1722)).save(S+'garage.webp',quality=86,method=6);A.crop((0,1546,1080,1722)).save(S+'banco.webp',quality=88,method=6)
 n=B.crop((620,290,1010,470)).convert('RGBA');m=Image.new('L',n.size,0);ImageDraw.Draw(m).rectangle((14,14,375,165),fill=255);n.putalpha(m.filter(ImageFilter.GaussianBlur(6)));n.save(S+'neon.webp',quality=90,method=6)
-for p in('zorbo','nebula','kaktus','micelio','sgrinfio','tarantola','lumacosmo'):
-    for e in('','-chiusi','-parla','-contento','-duro')+(('-guscio',) if p=='lumacosmo' else ()):o(p+e).resize((900,900),LZ).save(S+p+e+'.webp',quality=84,method=6)
+for p in('zorbo','nebula','kaktus','micelio','sgrinfio','tarantola','lumacosmo','resina'):
+    for e in('','-chiusi','-parla','-contento','-duro')+(('-guscio',) if p=='lumacosmo' else ('-guarda',) if p=='resina' else ()):o(p+e).resize((900,900),LZ).save(S+p+e+'.webp',quality=84,method=6)
 def tinta(im,h,s=1.15,v=1.05):
     a=np.asarray(im).astype(float)/255;r,g,b=a[...,0],a[...,1],a[...,2];mx=a[...,:3].max(-1);mn=a[...,:3].min(-1);d=mx-mn+1e-9
     H=np.where(mx==r,((g-b)/d)%6,np.where(mx==g,(b-r)/d+2,(r-g)/d+4))/6;S_=d/(mx+1e-9);m=np.clip((H-.64)/.03,0,1)*np.clip((.95-H)/.03,0,1)*np.clip((S_-.1)/.06,0,1)*np.clip((mx-.1)/.08,0,1)
@@ -19,7 +19,7 @@ P=[(800,30),(1240,190),(1540,560),(1550,1010),(1290,1400),(860,1560),(400,1450),
 m=Image.new('L',(1600,1600),0);ImageDraw.Draw(m).polygon(P,fill=255);b=Image.new('L',(1600,1600),0);ImageDraw.Draw(b).line(P+P[:2],fill=255,width=64,joint='curve');q=Image.new('RGBA',(400,400),(0,0,0,0));q.paste(bg,(0,0),m.resize((400,400),LZ));q.paste((18,12,20,255),(0,0),b.resize((400,400),LZ));q.resize((256,256),LZ).save(S+'fiore-occhio.webp',quality=88)
 for n in['seme','spora','goccia','foglia-secca','brodo-cometa','brodo-rugiada','brodo-stella','disco']:quad(o(n),192).save(S+n+'.webp',quality=90)
 # ritrattini per la testata e toppa K (turno di guardia), ritagliati dai disegni interi
-for n,q in(('zorbo',(310,380,890,960)),('nebula',(300,420,900,1020)),('kaktus',(250,150,950,850)),('micelio',(280,330,920,970)),('sgrinfio',(275,290,885,900)),('tarantola',(300,300,890,890)),('lumacosmo',(215,360,765,910))):o(n).crop(q).resize((160,160),LZ).save(S+n+'-mini.webp',quality=88)
+for n,q in(('zorbo',(310,380,890,960)),('nebula',(300,420,900,1020)),('kaktus',(250,150,950,850)),('micelio',(280,330,920,970)),('sgrinfio',(275,290,885,900)),('tarantola',(300,300,890,890)),('lumacosmo',(215,360,765,910)),('resina',(330,330,890,890))):o(n).crop(q).resize((160,160),LZ).save(S+n+'-mini.webp',quality=88)
 # la mano di Sgrinfio (aperta e chiusa, stesso ritaglio), la mano svelta da baratto e lo zerbino steso
 for n in('aperta','chiusa'):o('mano-'+n).crop((0,440,1110,840)).resize((777,280),LZ).save(S+'mano-'+n+'.webp',quality=86,method=6)
 quad(o('mano-aperta').crop((378,430,1110,850)).rotate(38,Image.BICUBIC,expand=True),192).save(S+'mano-svelta.webp',quality=90)
@@ -32,6 +32,14 @@ c=lambda n,q,z,k=88:o('po-'+n).crop(q).resize(z,LZ).save(S+n+'.webp',quality=k,m
 c('busta',(20,364,1180,840),(900,369),86);c('ok',(108,196,1092,1004),(290,238));c('no',(92,248,1118,934),(290,194));c('lunga',(10,520,1190,700),(1000,153),86);c('traccia',(230,60,1090,1160),(344,440),86);quad(o('po-scia'),192).save(S+'scia.webp',quality=90);quad(o('po-specchio').crop((230,80,970,960)),160).save(S+'specchio.webp',quality=90)
 def penombra(im,t):a=np.asarray(im).astype(float);a[...,:3]*=np.array(t);return Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA')
 penombra(o('po-buca').crop((70,310,1150,910)),(.74,.66,.84)).resize((288,160),LZ).save(S+'buca.webp',quality=88,method=6);penombra(o('po-calza').crop((350,140,990,1000)),(.86,.76,.90)).resize((160,215),LZ).save(S+'calza.webp',quality=88,method=6)
+# la colata di Resina: i vetri a strati con lo stesso ritaglio (dietro, resina, davanti, troppo pieno), superficie, getto, mestolo; poi il fiore in ambra, il registro sul frigo e la laurea al muro
+c=lambda n,q,z,k=88,t=(1,1,1):penombra(o('re-'+n).crop(q),t).resize(z,LZ).save(S+n+'.webp',quality=k,method=6)
+for v in('becher','beuta','pallone'):
+    for n in('retro','pieno','fronte','colato'):c(f'{v}-{n}',(180,190,1060,1170),(440,490),84)
+c('pelo',(40,516,1160,684),(480,72));c('riccio',(385,560,815,740),(172,72));c('getto',(530,0,670,1200),(60,514),86);c('mestolo',(0,220,1130,660),(565,220),86)
+c('registro',(74,390,1110,760),(300,107),88,(.80,.70,.86));c('laurea',(120,70,1090,980),(260,244),86,(.82,.74,.88))
+q=o('re-sasso-sotto');f=o('fiore');f=f.crop(f.getbbox());f=f.resize((int(f.width*600/f.height),600),LZ).rotate(-14,Image.BICUBIC,expand=True);a=np.asarray(f).astype(float);a[...,:3]=a[...,:3]*np.array([1.0,.80,.58])*.92+np.array([40,18,0]);a[...,3]*=.94;f=Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA')
+q.alpha_composite(f,(604-f.width//2,590-f.height//2));q.alpha_composite(o('re-sasso-sopra'));q.save('fin/fiore-ambra.png');quad(q,256).save(S+'fiore-ambra.webp',quality=90)
 import math
 im=o('kaktus');z=im.width/1200;cx,cy,g,k=(33+1046*.95)*z,(-2+1132*.95)*z,math.radians(9),.95*z*.98
 P=[(cx+k*(x*math.cos(g)-y*math.sin(g)),cy+k*(x*math.sin(g)+y*math.cos(g))) for x,y in((-58,-40),(4,-46),(58,-38),(62,6),(54,44),(-6,48),(-60,40),(-64,0))]

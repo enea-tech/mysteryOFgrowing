@@ -12,10 +12,11 @@ if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dic
 if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
 if n.startswith('po-'):k=dict(onda=1.2,vol=.3,ao=.35,giri=20,linea=.7,morbido=.13)
+if n.startswith('re-'):k=dict(onda=0,vol=.3,ao=.35,giri=20,linea=.8,morbido=.10)
 if n=='mensola':k=dict(onda=3,vol=.55,ao=.5,linea=.75)
 if n.startswith('bulbo'):k=dict(onda=3,vol=.62,ao=.5,giri=26,linea=.7,morbido=.12)
 if n.startswith('muffetta'):k=dict(onda=2.5,vol=.66,ao=.5,giri=40,linea=.7,morbido=.3)
-r=Image.open(f'strati/{n}.png').convert('RGBA') if n in('po-scia','po-lunga','po-traccia','po-ok','po-no') else finitura(Image.open(f'strati/{n}.png'),**k)   # cielo e inchiostro restano come sono
+r=Image.open(f'strati/{n}.png').convert('RGBA') if n in('po-scia','po-lunga','po-traccia','po-ok','po-no') or n.startswith('re-') and n not in('re-mestolo','re-registro','re-laurea') else finitura(Image.open(f'strati/{n}.png'),**k)   # cielo, inchiostro e vetro restano come sono
 if n.startswith('resina'):   # la luce e' gia' una sola: la finitura entra a meta', cosi' ciocche, filo ritorto e insetto restano nitidi
     import numpy as np;o=np.asarray(Image.open(f'strati/{n}.png').convert('RGBA'),np.float32);q=np.asarray(r,np.float32).copy();q[...,:3]=q[...,:3]*.36+o[...,:3]*.64;r=Image.fromarray(q.round().astype('uint8'),'RGBA')
 if n.startswith('lumacosmo'):
