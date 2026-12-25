@@ -1654,6 +1654,16 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 .oct-roba span{display:flex;align-items:center;gap:4px;font-size:18px}.oct-roba>span>img{width:29px;height:29px}
 .oct-roba .oct-cura{filter:drop-shadow(0 0 0 #ffd76a) drop-shadow(1.5px 0 0 #ffd76a) drop-shadow(-1.5px 0 0 #ffd76a)}.oct-b.oct-br img{width:46px;height:46px;margin:-2px 0 -4px}
 .oct-roba .oct-no{color:#ffab8f}
+/* tenere il tempo: un disco, un anello che si stringe, quattro colpi */
+.oct-batti{display:flex;align-items:center;justify-content:center;gap:clamp(14px,7vw,34px);flex:1;min-height:128px;margin-top:auto;background:#241630;color:var(--carta);overflow:hidden;touch-action:none}
+.oct-batti:active{transform:none;box-shadow:0 4px 0 var(--ink)}
+.oct-piatto{position:relative;flex:none;width:92px;height:92px;margin:0 26px}.oct-piatto img{position:absolute;inset:-4px;width:100px;height:100px}
+.oct-anello{position:absolute;inset:-2px;border:5px solid var(--lime);border-radius:50%;will-change:transform}
+.oct-calmo .oct-anello{border-color:#6a5478}
+.oct-lato{display:grid;gap:8px;width:118px;text-align:center}
+.oct-conta{font:400 27px/1.1 "Permanent Marker",cursive;color:#ffd9a0;min-height:30px}
+.oct-colpi{display:flex;justify-content:center;gap:5px}.oct-colpi i{width:26px;height:26px;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1;border:2px solid #8f7a9c;border-radius:50% 46% 52% 48%;color:#cdbfa8}
+.oct-colpi .oct-si{background:var(--lime);border-color:var(--ink);color:#1b121d}.oct-colpi .oct-no{background:var(--ink);border-color:#8f7a9c}
 #oct-avviso{position:absolute;left:12px;right:12px;top:62px;z-index:7;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:var(--ink);border:3px solid var(--arancio);border-radius:13px 10px 15px 11px;padding:8px 14px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 #oct-avviso.oct-giu{top:auto;bottom:8px}#oct-avviso.oct-on{opacity:1;transform:none}
 @media(max-height:620px){#oct-fronte{min-height:206px}#oct-nube{font-size:17px;top:54px}}
@@ -1764,15 +1774,15 @@ const int=(v,d=0,mx=1e9)=>Math.floor(num(v,d,mx));
 const strs=(a,n=400)=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&/^[\w-]{1,24}$/.test(x)))].slice(0,n):[];
 const nums=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).slice(0,60).forEach(k=>{if(/^\w{1,16}$/.test(k))r[k]=num(o[k])});return r};
 // la Tana: rispetto r, visite v, attesa a, promessa t, turno u di ogni visitatore; tre vasi con crescita g e acqua a
-function tanaVuota(){const p=()=>({r:0,v:0,a:0,t:0,u:0,d:0});return{p:{zorbo:p(),nebula:p(),kaktus:p()},ultimo:'',turno:0,guardia:0,fine:0,inv:{viola:0,brace:0,occhio:0},pre:{viola:0,brace:0,occhio:0},brodi:{cometa:0,rugiada:0,stella:0},semi:{brace:0,occhio:0},vasi:[{p:'viola',g:1,a:1,f:0},{p:'viola',g:.55,a:.25,f:0},null],migl:{lampada:0,acqua:0,terra:0,nonna:0,porta:0,turni:0,tubi:0},aiuto:1}}
+function tanaVuota(){const p=()=>({r:0,v:0,a:0,t:0,u:0,d:0});return{p:{zorbo:p(),nebula:p(),kaktus:p(),micelio:p()},ultimo:'',turno:0,guardia:0,musica:0,fine:0,inv:{viola:0,brace:0,occhio:0},pre:{viola:0,brace:0,occhio:0},brodi:{cometa:0,rugiada:0,stella:0},semi:{brace:0,occhio:0},vasi:[{p:'viola',g:1,a:1,f:0},{p:'viola',g:.55,a:.25,f:0},null],migl:{lampada:0,acqua:0,terra:0,nonna:0,porta:0,turni:0,tubi:0,cassa:0,dischi:0,lombrico:0},aiuto:1}}
 function pulisciTana(j){
  const d=tanaVuota(),o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};if(!j||typeof j!=='object'||!Array.isArray(j.vasi))return d;
  Object.keys(d.p).forEach(c=>{const x=o(o(j.p)[c]);d.p[c]={r:int(x.r,0,9999),v:int(x.v,0,1e6),a:x.a?1:0,t:x.t===-1?-1:num(x.t,0,600),u:int(x.u),d:int(x.d,0,3)}});
  if(typeof j.ultimo==='string'&&Object.keys(d.p).includes(j.ultimo))d.ultimo=j.ultimo;
- d.turno=int(j.turno);d.guardia=num(j.guardia,0,240);d.fine=j.fine?1:0;d.aiuto=int(j.aiuto,1,9);
+ d.turno=int(j.turno);d.guardia=num(j.guardia,0,240);d.musica=num(j.musica,0,240);d.fine=int(j.fine,0,9);d.aiuto=int(j.aiuto,1,9);
  ['inv','pre','brodi','semi'].forEach(k=>Object.keys(d[k]).forEach(q=>d[k][q]=int(o(j[k])[q],0,9999)));Object.keys(d.pre).forEach(q=>d.pre[q]=Math.min(d.pre[q],d.inv[q]));
  Object.keys(d.migl).forEach(k=>d.migl[k]=o(j.migl)[k]?1:0);
- [['nebula',9,'nonna'],['kaktus',4,'porta'],['kaktus',9,'turni'],['kaktus',15,'tubi']].forEach(([c,r,k])=>{if(d.p[c].r>=r)d.migl[k]=1});   // i favori seguono il rispetto
+ [['nebula',9,'nonna'],['kaktus',4,'porta'],['kaktus',9,'turni'],['kaktus',15,'tubi'],['micelio',4,'cassa'],['micelio',9,'dischi'],['micelio',15,'lombrico']].forEach(([c,r,k])=>{if(d.p[c].r>=r)d.migl[k]=1});   // i favori seguono il rispetto
  d.vasi=[0,1,2].map(i=>{const v=j.vasi[i];if(!v||typeof v!=='object')return i<2||d.p.zorbo.r>=9?{p:null}:null;if(!Object.keys(d.inv).includes(v.p))return{p:null};const z={p:v.p,g:num(v.g,0,1),a:num(v.a,0,1),f:int(v.f,0,2)};if(v.s)z.s=1;if(v.r)z.r=1;if(v.x)z.x=2;return z});
  [['brace',1],['occhio',3]].forEach(([k,n])=>{if(d.p.zorbo.v>=n&&!d.semi[k]&&!d.inv[k]&&!d.vasi.some(v=>v&&v.p===k))d.semi[k]=1});   // mai senza semi rari
  return d;
@@ -2071,7 +2081,7 @@ function disegna(dt){
 // ═══ il primo mondo è dipinto: parete, due mensole e sei piante, ognuna in una striscia con le sue cinque fasi ═══
 const ORTO='assets/orto/scena/',PIA=['muffetta','bulbo','fungo','elettrico','golosa','regina'],
  BORDO=[.74,.715,.7,.745,.735,.77],            // dove finisce il vaso: sopra la pianta si muove, sotto sta tutto fermo
- VISI={1:'zorbo',2:'nebula'};                  // compagni già ridisegnati (gli altri restano a pixel finché non tocca a loro)
+ VISI={1:'zorbo',2:'nebula',4:'micelio'};            // compagni già ridisegnati (gli altri restano a pixel finché non tocca a loro)
 let dipOk=0,dipEl=null,fasi=[],saltiP=[],sporaIm=null,sporche=false,scenaOra='';   // dipOk: 0 sto guardando se i disegni ci sono, 1 ci sono, -1 niente rete (scena a pixel)
 const dipinto=()=>S.mondo===0&&dipOk>=0,scenaDi=()=>dipinto()?(dipOk?'dip':'attesa'):'pixel';
 // prima solo la parete: se manca (primo avvio senza rete) non si chiede altro
@@ -2815,7 +2825,7 @@ function avvisoMiss(){const n=S.g.m.map(miss).concat(OB).filter(m=>pronta(m,m.id
 document.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('#app[data-page=tools] .tool-card');if(!c)return;setTimeout(()=>{const r=c.querySelector('[id$="R"]');if(r&&/\d/.test(r.textContent)&&!/^\s*Inserisci/.test(r.textContent))API.ev('calc',[...c.parentElement.children].indexOf(c)+'.'+oggi())},60)},{passive:true});
 // ═══ suoni (Web Audio, spenti all'inizio) e scheda "Altro" ═══
 let ac=null,acT={};
-const NOTE={toc:[[150,.09,'square',.1,0,105],[140,.09,'square',.1,.19,98]],acqua:[[620,.12,'sine',.09,0,434],[480,.14,'sine',.07,.09,336]],vocina:[[108,.05,'triangle',.06,0,76]],tap:[[330,.05,'square',.03]],racc:[[523,.06,'square',.05],[784,.09,'square',.05,.05]],compra:[[392,.07,'triangle',.12],[587,.1,'triangle',.12,.06]],liv:[[523,.09,'square',.06],[659,.09,'square',.06,.09],[784,.09,'square',.06,.18],[1047,.2,'square',.06,.27]],sblocco:[[440,.1,'triangle',.14],[554,.1,'triangle',.14,.1],[659,.1,'triangle',.14,.2],[880,.3,'triangle',.14,.3]],no:[[165,.12,'sawtooth',.05]],voce:[[300,.05,'square',.04],[420,.05,'square',.04,.07],[350,.06,'square',.04,.14]],salto:[[220,.9,'sine',.16,0,1760],[110,.9,'triangle',.12,.1,880]]};
+const NOTE={basso:[[92,.2,'triangle',.16,0,52],[184,.05,'sine',.05,0,120]],toc:[[150,.09,'square',.1,0,105],[140,.09,'square',.1,.19,98]],acqua:[[620,.12,'sine',.09,0,434],[480,.14,'sine',.07,.09,336]],vocina:[[108,.05,'triangle',.06,0,76]],tap:[[330,.05,'square',.03]],racc:[[523,.06,'square',.05],[784,.09,'square',.05,.05]],compra:[[392,.07,'triangle',.12],[587,.1,'triangle',.12,.06]],liv:[[523,.09,'square',.06],[659,.09,'square',.06,.09],[784,.09,'square',.06,.18],[1047,.2,'square',.06,.27]],sblocco:[[440,.1,'triangle',.14],[554,.1,'triangle',.14,.1],[659,.1,'triangle',.14,.2],[880,.3,'triangle',.14,.3]],no:[[165,.12,'sawtooth',.05]],voce:[[300,.05,'square',.04],[420,.05,'square',.04,.07],[350,.06,'square',.04,.14]],salto:[[220,.9,'sine',.16,0,1760],[110,.9,'triangle',.12,.1,880]]};
 suona=k=>{
  if(!S||!S.opt.suoni||!NOTE[k])return;const n=performance.now();if(n-(acT[k]||0)<55)return;acT[k]=n;
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.005;
@@ -2969,7 +2979,7 @@ const VISITE_K=[
    {t:'Qui puoi riposare.',r:1,f:'contento',d:'Riposo in piedi. Ma l\'ho sentito.'},
    {t:'E i tubi cosa dicono?',r:0,d:'Che il tuo idraulico aveva fretta.'}]}],
   vuole:{brace:3},tempo:300,offre:{spore:32,guardia:2,s_brace:1},
-  poi:'Ti copro le spalle. E i vasi.'},
+  poi:'Ti copro le spalle. E i vasi. Ah: sotto il pavimento c\'è uno che suona. Prima o poi sale.'},
  {parla:[
   {t:'L\'occhio è guarito a metà. L\'altra metà la tengo per ricordo.',s:[
    {t:'Colpa della porta bassa.',r:1,f:'contento',d:'Esatto. Lo dico da settimane.'},
@@ -2983,6 +2993,42 @@ const VISITE_K=[
 const GIRI_K=[
  {parla:[{t:'Sono tornato. Comandante sta bene. Beve una volta al mese, come me.',s:[{t:'Salutamelo.',r:1,f:'contento',d:'Già fatto. Ha mosso una foglia.'},{t:'Una volta al mese?',r:0,d:'E mi sembra di esagerare.'}]}],vuole:{viola:3,brace:1},tempo:240,offre:{spore:32,guardia:2},poi:'Prendo il turno. Tu fai le tue cose.'},
  {parla:[{t:'In corridoio c\'era uno che spiava. Ora non c\'è.',s:[{t:'Grazie.',r:1,f:'contento',d:'Dovere.'},{t:'Che gli hai fatto?',r:0,d:'L\'ho guardato.'}]}],vuole:{brace:2,occhio:1},tempo:360,offre:{spore:70,guardia:3},poi:'Se torna, lo guardo di nuovo.'}
+];
+/* DJ Micelio: niente trattativa. Si tiene il tempo sul disco: quattro colpi, e più sono precisi più aggiunge. Sbagliare non costa niente */
+const VISITE_M=[
+ {parla:[
+  {t:'Senti? No, non con le orecchie. Con le suole.',s:[
+   {t:'Un basso. Viene da sotto.',r:1,f:'contento',d:'Centosei metri più giù. Lì la festa non è mai finita.'},
+   {t:'Credevo fosse il frigo.',r:0,d:'Il frigo è in si bemolle. Bravo, ma scolastico.'},
+   {t:'Puoi abbassare?',r:-1,f:'duro',d:'Abbassare i bassi. Faccio finta di non aver sentito.'}]},
+  {t:'DJ Micelio. Suono per chi ha radici: è l\'unico pubblico che non se ne va prima della fine.',s:[
+   {t:'E le piante ballano?',r:1,f:'contento',d:'Crescono. Se ci fai caso è la stessa cosa, fatta piano.'},
+   {t:'Quanto chiedi a serata?',r:0,d:'Fiori. Le monete fanno rumore in tasca, e io ho l\'orecchio delicato.'}]},
+  {t:'Funziona così: tu mi dai i fiori, io ti lascio un disco. Se tieni il tempo, aggiungo qualcosa.'}],
+  vuole:{viola:3},offre:{spore:16,disco:2},
+  poi:'Gira già. Guarda la Viola: fa sì con la testa. Quando fa sì, il set funziona.'},
+ {parla:[
+  {t:'Questo è Ugo. È il cavo delle cuffie. È anche un lombrico. Le due carriere non si escludono.',s:[
+   {t:'Piacere, Ugo.',r:1,f:'contento',d:'Ha fatto un giro su sé stesso. Per lui è un abbraccio.'},
+   {t:'E il suono passa?',r:0,d:'Passa. Esce un po\' terroso, ma è quello che cerco.'}]},
+  {t:'Sto montando un pezzo nuovo. Ho la goccia dei tubi, il frigo, una porta che bussa. Mi manca il profumo.',s:[
+   {t:'Un pezzo che profuma?',r:1,f:'contento',d:'Le piante non hanno orecchie. Bisogna pur venirsi incontro.'},
+   {t:'La porta che bussa sei tu.',r:0,d:'Lo so. È la parte migliore.'}]}],
+  vuole:{brace:2,viola:2},offre:{spore:34,disco:2,s_brace:1},
+  poi:'La Brace tiene il tempo da sola. Un giorno la porto in tournée.'},
+ {parla:[
+  {t:'Scusa la goccia. Quando un pezzo mi piace, il cappello si scioglie.',s:[
+   {t:'Vuol dire che qui ti piace.',r:1,f:'contento',d:'Vuol dire che la prossima volta porto un secchio.'},
+   {t:'Fa male?',r:0,d:'No. È inchiostro. Ci firmo i dischi.'}]},
+  {t:'Per il finale mi serve un Occhio Pigro. Deve guardare il pubblico e chiudersi sull\'ultima nota.',s:[
+   {t:'È nato per quello.',r:1,f:'contento',d:'Ha talento. E la palpebra a tempo.'},
+   {t:'E se si chiude prima?',r:0,d:'Allora il pezzo era lungo. Ha sempre ragione il fiore.'}]}],
+  vuole:{occhio:1,brace:2},offre:{spore:66,disco:3,s_occhio:1},
+  poi:'Se una notte senti vibrare il pavimento, è la tua dedica. Lato B, in fondo.'}
+];
+const GIRI_M=[
+ {parla:[{t:'Passavo sotto. Poi ho pensato: passo sopra.',s:[{t:'Sali quando vuoi.',r:1,f:'contento',d:'Attento. Io i "quando vuoi" li prendo in battere.'},{t:'Com\'è la festa, giù?',r:0,d:'Piena di gente piantata lì. In senso buono.'}]}],vuole:{viola:4},offre:{spore:28,disco:2},poi:'Alza i bassi, che le radici ascoltano.'},
+ {parla:[{t:'Ho campionato il tuo neon. Ronza in quattro quarti.',s:[{t:'Suona a orecchio.',r:1,f:'contento',d:'Come tutti i grandi.'},{t:'E i diritti d\'autore?',r:0,d:'Parlane con la spina.'}]}],vuole:{brace:2,occhio:1},offre:{spore:70,disco:3,s_occhio:1},poi:'Questo pezzo te lo lascio. L\'altro l\'ho campionato da un lombrico, e Ugo ci tiene.'}
 ];
 const BRODI={
  cometa:{n:'Brodo di cometa',e:'cresce di colpo'},
@@ -3000,21 +3046,26 @@ const GENTE={
   torna:'Rieccomi. Senza fretta, come d\'accordo.',tenuta:'Hai detto che lo facevi. L\'hai fatto. Non capita spesso.',tardi:'In ritardo. Però ci sei.',
   promette:'Parola data. Io non la scrivo. La ricordo.',onesto:'Meglio un no chiaro che un sì storto. Torno quando li hai.',
   si:'Kaktus annuisce',no:'Kaktus non dimentica',tieni:'C\'è altro?',ciao:'A presto, Kowalski',
-  doni:{1:['Quando apri la porta, ai vasi ci penso io. Tu parla.','Durante le visite le piante non hanno più sete.'],2:['Ho ripreso il passo di una volta. I turni li faccio più lunghi.','I turni di guardia ora durano 60 secondi.'],3:['Ho sistemato i tubi. L\'idraulico aveva fretta, io no.','Kaktus ha riparato i tubi: la sete arriva due volte più piano, per sempre.']}}
+  doni:{1:['Quando apri la porta, ai vasi ci penso io. Tu parla.','Durante le visite le piante non hanno più sete.'],2:['Ho ripreso il passo di una volta. I turni li faccio più lunghi.','I turni di guardia ora durano 60 secondi.'],3:['Ho sistemato i tubi. L\'idraulico aveva fretta, io no.','Kaktus ha riparato i tubi: la sete arriva due volte più piano, per sempre.']}},
+ micelio:{n:'DJ Micelio',visite:VISITE_M,giri:GIRI_M,gradi:[[0,'Faccia nuova'],[4,'In lista'],[9,'Dietro la console'],[15,'Stessa frequenza']],tratta:{},ritmo:1,passo:{spore:6},colmo:{disco:1},torna:'Rieccomi. Ho lasciato il pezzo in pausa: riprendiamo da dove eravamo.',
+  ascolta:'Orecchio aperto e bocca chiusa. Ne vorrei di più, di pubblico così.',
+  esiti:[[4,'Quattro su quattro. Hai le radici nei piedi.','contento'],[2,'Ci sei quasi. Il quarto che manca lo metto io.','contento'],[1,'Uno buono. Da lì si costruisce un disco intero.','neutro'],[0,'Fuori tempo dall\'inizio alla fine. Coerente. Ti rispetto.','neutro']],
+  si:'DJ Micelio fa sì con la testa',no:'DJ Micelio ha perso il tempo',tieni:'C\'è un bis?',ciao:'Alla prossima, DJ',
+  doni:{1:['Ti ho messo una cassa sotto il bancone. Non la senti tu, la sentono loro.','La cassa di Micelio: le piante crescono più in fretta, per sempre.'],2:['Da oggi ti porto le versioni lunghe. Quelle che di solito tengo per me.','I dischi ora suonano 60 secondi.'],3:['Ugo ha un cugino. Cerca casa, non fa rumore e mangia le foglie secche.','Il cugino di Ugo toglie da solo le foglie secche, per sempre.']}}
 };
 
 const CART='assets/orto/scena/',pre=s=>s.split(' ').filter(Boolean).map(x=>'oct-'+x).join(' '),valore=valoreTana;
 const $=i=>document.getElementById('oct-'+i);
-let modo='casa',sel=0,scena=null,conto=5,scritto=null,faccia='neutro',senzaRete=false,tic=0,palp=3,resto=6,campana=0;
-const CHI=['zorbo','nebula','kaktus'],noto=c=>c=='zorbo'||S.tana.p[c].v||S.tana.p[c].a,noti=()=>CHI.some(c=>S.tana.p[c].v||S.tana.p[c].a),durata=()=>S.tana.migl.turni?60:40,min=s=>s>60?Math.ceil(s/60)+' minuti':'un minuto';
+let modo='casa',sel=0,scena=null,conto=5,scritto=null,faccia='neutro',senzaRete=false,tic=0,palp=3,resto=2,campana=0;
+const CHI=['zorbo','nebula','kaktus','micelio'],noto=c=>c=='zorbo'||S.tana.p[c].v||S.tana.p[c].a,noti=()=>CHI.some(c=>S.tana.p[c].v||S.tana.p[c].a),durata=()=>S.tana.migl.turni?60:40,suonata=()=>S.tana.migl.dischi?60:40,min=s=>s>60?Math.ceil(s/60)+' minuti':'un minuto';
 const img=(n,c='')=>`<img src="${CART}${n}.webp" alt="" class="${pre(c)}" draggable="false">`;
 // le facce si scaricano prima che il visitatore bussi: 1 in arrivo, 2 pronte, -1 manca la rete
 const facce={},facceDi=c=>['','-chiusi','-parla','-contento','-duro'].map(e=>c+e);
 function prepara(c){if(facce[c]>0)return;facce[c]=1;Promise.all(facceDi(c).map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=no;i.src=CART+n+'.webp'}))).then(()=>{facce[c]=2},()=>{facce[c]=-1})}
-const ICO=k=>k=='spore'?'spora':k=='guardia'?k:k.startsWith('s_')?'seme':k.startsWith('b_')?'brodo-'+k.slice(2):'fiore-'+k;
+const ICO=k=>k=='spore'?'spora':k=='guardia'||k=='disco'?k:k.startsWith('s_')?'seme':k.startsWith('b_')?'brodo-'+k.slice(2):'fiore-'+k;
 const nome=(k,n=2)=>k=='spore'?'Spore':k.startsWith('s_')?(n>1?'semi':'seme')+' di '+PIANTE[k.slice(2)].n:k.startsWith('b_')?BRODI[k.slice(2)].n:PIANTE[k].n;
 let mira='';const chi=()=>scena?scena.c:mira||S.tana.ultimo||'zorbo',grado=(c=chi())=>GENTE[c].gradi.reduce((a,g,i)=>S.tana.p[c].r>=g[0]?i:a,0);
-const SU={toc:()=>suona('toc'),acqua:()=>suona('acqua'),ok:()=>suona('compra'),no:()=>suona('no'),voce:()=>suona('vocina')};
+const SU={toc:()=>suona('toc'),acqua:()=>suona('acqua'),ok:()=>suona('compra'),no:()=>suona('no'),voce:()=>suona('vocina'),basso:()=>suona('basso')};
 /* facce */
 let F=[];const FI={neutro:0,chiusi:1,parla:2,contento:3,duro:4};
 const mostra=n=>{for(let i=0;i<F.length;i++)F[i].classList.toggle('oct-on',i==FI[n])};
@@ -3026,19 +3077,22 @@ function di(t,f,poi){
  d.innerHTML='<span></span><span style="opacity:0"></span>';let i=0;finisci=fine;
  scritto=setInterval(()=>{i+=2;d.firstChild.textContent=t.slice(0,i);d.lastChild.textContent=t.slice(i);if(i%6==0){mostra((i/6)%2?'parla':faccia);SU.voce()}if(i>=t.length)fine()},36);
 }
-let finisci=null,tAvv,dopo='';
+let finisci=null,tAvv,dopo='',toccato=-1e4;
 function avviso(t){const a=$('avviso');if(!a)return;a.textContent=t;a.classList.toggle('oct-giu',!!scena);a.classList.add('oct-on');clearTimeout(tAvv);tAvv=setTimeout(()=>a.classList.remove('oct-on'),2600)}
 function vola(i,nomi){nomi.forEach((n,k)=>{const e=document.createElement('img');e.src=CART+n+'.webp';e.className='oct-vola';e.style.cssText=`left:${[16.8,50,83.2][i]}%;bottom:26%;--x:${(k-(nomi.length-1)/2)*46}px;animation-delay:${k*.08}s`;const m=$('mondo');if(!m)return;m.append(e);setTimeout(()=>e.remove(),calmo()?700:1100)})}
 /* visite */
 const ordine=c=>{const g=GENTE[c],v=S.tana.p[c].v;return v<g.visite.length?g.visite[v]:g.giri[(v-g.visite.length)%g.giri.length]};
 const ho=(k,o)=>o.pregio?S.tana.pre[k]:S.tana.inv[k];
 const manca=o=>Object.entries(o.vuole).filter(([k,n])=>ho(k,o)<n).map(([k,n])=>`${n-ho(k,o)} × ${PIANTE[k].n}${o.pregio?' curata':''}`);
-/* chi può venire: Nebula arriva dopo due visite di Zorbo, Kaktus quando Nebula lo ha annunciato; chi aspetta qualcosa torna solo quando ce l'hai */
-const PUO={zorbo:()=>1,nebula:()=>S.tana.p.zorbo.v>=2,kaktus:()=>S.tana.p.zorbo.v>=3&&S.tana.p.nebula.v>=2||S.tana.p.kaktus.v};
+/* chi può venire: Nebula arriva dopo due visite di Zorbo, Kaktus quando Nebula lo ha annunciato, Micelio quando Kaktus lo ha sentito dai tubi; chi aspetta qualcosa torna solo quando ce l'hai */
+const PUO={zorbo:()=>1,nebula:()=>S.tana.p.zorbo.v>=2,kaktus:()=>S.tana.p.zorbo.v>=3&&S.tana.p.nebula.v>=2||S.tana.p.kaktus.v,micelio:()=>S.tana.p.kaktus.v>=2||S.tana.p.micelio.v};
 /* poi si alternano: passa chi manca da più tempo. Prima di tutti, chi aspetta una promessa pronta */
 const prossimo=()=>{const l=CHI.filter(c=>PUO[c]()&&(!S.tana.p[c].a||!manca(ordine(c)).length)),q=c=>(c==S.tana.ultimo?1e6:0)+(S.tana.p[c].t>0&&rinviato!=c?-2e6:0)+(S.tana.p[c].u||0);return l.sort((a,b)=>q(a)-q(b))[0]};
 let atteso='zorbo',rinviato='';
 const bussa=()=>!!$('mondo')&&$('mondo').classList.contains('oct-bussa');
+// le figure piccole che compaiono solo più avanti: si scaricano adesso, così ci sono anche senza rete
+let icone=0;
+function scorta(){icone=1;[...CHI.map(c=>c+'-mini'),'disco','guardia','brodo-cometa','brodo-rugiada','brodo-stella','fiore-viola','fiore-brace','fiore-occhio','pianta-brace','pianta-occhio','pianta-foglie','foglia-secca','goccia','seme'].forEach(n=>{const i=new Image();i.onerror=()=>{icone=0};i.src=CART+n+'.webp'})}
 function chiama(){atteso=prossimo();if(!atteso)return;if(facce[atteso]!==2){prepara(atteso);conto=facce[atteso]===-1?20:1;return}$('mondo').classList.add('oct-bussa');SU.toc();if(modo=='casa')fronte()}
 function apri(){
  if(scena)return;
@@ -3059,6 +3113,22 @@ function tratta(k){
  scena.passo=Math.min(3,scena.passo+T.p);fronte();di(T.d[T.p?Math.min(2,scena.passo-1):0],T.f||(scena.paz==0?'duro':'neutro'),torna)
 }
 const torna=()=>{scena.fase='baratto';fronte()};
+/* il tempo: un anello si stringe sul disco una volta ogni PASSO secondi. I primi due giri si ascolta, poi quattro colpi. Con gli effetti calmi l'anello sta fermo e si seguono i numeri */
+const PASSO=.9;
+function ritmo(){if(!scena||scena.una||!scena.g.ritmo)return;scena.una=1;scena.fase='ritmo';scena.tb=0;scena.giro=-1;scena.colpi=[];posa('chiusi');$('nube').classList.remove('oct-on');fronte();const e=$('fronte').querySelector('.oct-batti');e&&e.focus({preventScroll:true})}
+function segnaColpo(k,ok){scena.colpi[k]=ok?1:0;const e=$('fronte').querySelectorAll('.oct-colpi i')[k];if(e){e.className=ok?'oct-si':'oct-no';e.textContent=ok?'♪':'–'}}
+function batti(){
+ if(!scena||scena.fase!='ritmo')return;const k=(calmo()?Math.floor((scena.tb+.2)/PASSO):Math.round(scena.tb/PASSO))-2;if(k<0||k>3||scena.colpi[k]!==undefined)return;
+ const e=scena.tb-(k+2)*PASSO,ok=calmo()?e<.6:Math.abs(e)<=.21;segnaColpo(k,ok);if(ok)SU.toc();
+}
+function batte(dt){
+ const s=scena;s.tb+=dt;const g=Math.floor(s.tb/PASSO),f=s.tb/PASSO-g,a=$('fronte').querySelector('.oct-anello'),t=$('fronte').querySelector('.oct-conta');
+ if(a&&!calmo()){a.style.transform='scale('+(1.42-.42*f).toFixed(3)+')';a.style.opacity=(.25+.75*f).toFixed(2)}
+ if(g!=s.giro){s.giro=g;if(g>0){SU.basso();if(!calmo()&&$('facce').animate)$('facce').animate([{transform:'none'},{transform:'translateY(1.5%) rotate(.5deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})}testo(t,g<2?'Ascolta':calmo()?String(Math.min(4,g-1)):g<6?'Batti':'')}
+ for(let k=0;k<4;k++)if(s.colpi[k]===undefined&&s.tb>(k+2)*PASSO+(calmo()?.6:.3))segnaColpo(k,0);
+ if(s.tb>5*PASSO+.75){const n=s.colpi.filter(Boolean).length,x=s.g.esiti.find(q=>n>=q[0]);s.passo=Math.max(0,n-1);s.fase='attendi';if(n==4){s.r++;segno(1);SU.ok()}fronte();di(x[1],x[2],torna)}
+}
+function ascolta(){if(scena.una)return;scena.una=1;scena.passo=1;scena.fase='attendi';fronte();di(scena.g.ascolta,'contento',torna)}
 function affare(){
  const q=scena.o,v=q.vuole,o=offerta(),p=S.tana.p[scena.c];if(manca(q).length)return;
  for(const k in v){S.tana.inv[k]-=v[k];S.tana.pre[k]=q.pregio?S.tana.pre[k]-v[k]:Math.min(S.tana.pre[k],S.tana.inv[k])}
@@ -3067,8 +3137,8 @@ function affare(){
  scena.fase='attendi';for(;p.d<g1;){scena.doni.push(++p.d);const e=EFFETTI[scena.c][p.d];e&&e()}salva();testata();   // d = regali già dati
  scena.fatto=1;fronte();di(q.poi,'contento',()=>{scena.fase='premio';fronte()});
 }
-const dai=o=>{for(const k in o)if(k=='spore')guadagna(o[k]);else if(k=='guardia'){S.tana.guardia=Math.min(240,S.tana.guardia+o[k]*durata());S.tana.vasi.forEach(v=>{if(v&&v.p)v.a=1})}else if(k[0]=='s')S.tana.semi[k.slice(2)]+=o[k];else S.tana.brodi[k.slice(2)]+=o[k]};
-const EFFETTI={zorbo:{2(){if(!S.tana.vasi[2])S.tana.vasi[2]={p:null}},3(){S.tana.semi.occhio+=2}},nebula:{1(){S.tana.brodi.stella++},2(){S.tana.migl.nonna=1},3(){for(const k in S.tana.brodi)S.tana.brodi[k]+=2}},kaktus:{1(){S.tana.migl.porta=1},2(){S.tana.migl.turni=1},3(){S.tana.migl.tubi=1}}};
+const dai=o=>{for(const k in o)if(k=='spore')guadagna(o[k]);else if(k=='guardia'){S.tana.guardia=Math.min(240,S.tana.guardia+o[k]*durata());S.tana.vasi.forEach(v=>{if(v&&v.p)v.a=1})}else if(k=='disco')S.tana.musica=Math.min(240,S.tana.musica+o[k]*suonata());else if(k[0]=='s')S.tana.semi[k.slice(2)]+=o[k];else S.tana.brodi[k.slice(2)]+=o[k]};
+const EFFETTI={zorbo:{2(){if(!S.tana.vasi[2])S.tana.vasi[2]={p:null}},3(){S.tana.semi.occhio+=2}},nebula:{1(){S.tana.brodi.stella++},2(){S.tana.migl.nonna=1},3(){for(const k in S.tana.brodi)S.tana.brodi[k]+=2}},kaktus:{1(){S.tana.migl.porta=1},2(){S.tana.migl.turni=1},3(){S.tana.migl.tubi=1}},micelio:{1(){S.tana.migl.cassa=1},2(){S.tana.migl.dischi=1},3(){S.tana.migl.lombrico=1}}};
 function premio(){
  if(!scena.doni.length){esce();return}
  const n=scena.doni.shift(),[t,a]=scena.g.doni[n];scena.fase='attendi';fronte();salva();testata();disegna();
@@ -3076,7 +3146,7 @@ function premio(){
 }
 function promette(si){const p=S.tana.p[scena.c];p.a=1;p.t=si?scena.o.tempo:0;if(scena.r)p.r=Math.max(0,p.r+scena.r);salva();testata();scena.fase='attendi';fronte();di(si?scena.g.promette:scena.g.onesto,si?'contento':'neutro',()=>{scena.fase='premio';fronte()})}
 function rinvia(){const p=S.tana.p[scena.c];rinviato=scena.c;p.a=1;if(scena.r)p.r=Math.max(0,p.r+scena.r);salva();esce()}
-function esce(){const f=scena.fatto&&!S.tana.fine&&CHI.every(c=>S.tana.p[c].v>=GENTE[c].visite.length);if(f)S.tana.fine=1;clearInterval(scritto);scritto=null;scena=null;$('nube').classList.remove('oct-on');$('mondo').classList.remove('oct-dentro','tocca');modo=f?'fine':'casa';conto=f?30:12;testata();disegna();fronte();if(dopo){const a=dopo;dopo='';setTimeout(()=>{avviso(a);SU.ok()},700)}}
+function esce(){const f=scena.fatto&&S.tana.fine<2&&CHI.every(c=>S.tana.p[c].v>=GENTE[c].visite.length);if(f)S.tana.fine=2;clearInterval(scritto);scritto=null;scena=null;$('nube').classList.remove('oct-on');$('mondo').classList.remove('oct-dentro','tocca');modo=f?'fine':'casa';conto=f?30:12;testata();disegna();fronte();if(dopo){const a=dopo;dopo='';setTimeout(()=>{avviso(a);SU.ok()},700)}}
 /* piante */
 function vaso(i){
  const v=S.tana.vasi[i];if(modo=='versa'){versa(i);return}sel=i;
@@ -3085,11 +3155,11 @@ function vaso(i){
  if(v.g>=1){const n=(2+(v.f==2?1:0)+S.tana.migl.terra)*(v.x||1),cur=!v.s;S.tana.inv[v.p]+=n;if(cur)S.tana.pre[v.p]+=n;const sp=Math.round(PIANTE[v.p].sp*valore());guadagna(sp);daiXp(2+S.liv*.5);conta('racc');if(v.p!='viola')S.tana.semi[v.p]++;vola(i,[...Array(n).fill('fiore-'+v.p),'spora']);avviso(`${n} fiori di ${PIANTE[v.p].n}${cur?' curati':''}, ${fmt(sp)} Spore${v.p!='viola'?' e il suo seme':''}`);SU.ok();S.tana.vasi[i]={p:null};S.tana.aiuto=Math.max(S.tana.aiuto,2);if(!scena&&modo!='semi')modo='casa'}
  else if(v.f==1){v.f=2;vola(i,['foglia-secca']);avviso('Foglia secca tolta: un fiore in più al raccolto');SU.ok()}
  else if(v.a<.75){v.a=1;vola(i,['goccia','goccia']);SU.acqua()}
- else avviso(`${PIANTE[v.p].n}: ${Math.ceil((1-v.g)*PIANTE[v.p].tempo/vel())} secondi. Non ha sete.`);
+ else avviso(`${PIANTE[v.p].n}: ${Math.ceil((1-v.g)*PIANTE[v.p].tempo/velOra())} secondi. Non ha sete.`);
  salva();testata();disegna();fronte();
 }
 function pianta(p){const v=S.tana.vasi[sel];if(!v||v.p)return;if(p!='viola'){if(!S.tana.semi[p])return;S.tana.semi[p]--}S.tana.vasi[sel]={p,g:0,a:.6,f:0};modo='casa';SU.acqua();salva();disegna();fronte()}
-const vel=()=>1+S.tana.migl.lampada*.35+S.tana.migl.nonna*.2;
+const vel=()=>1+S.tana.migl.lampada*.35+S.tana.migl.nonna*.2+S.tana.migl.cassa*.15,velOra=()=>vel()*(S.tana.musica>0?1.5:1);
 const puo=(v,k)=>v&&v.p&&v.g<1&&!(k=='rugiada'&&v.r)&&!(k=='stella'&&v.x);
 function versa(i){
  const v=S.tana.vasi[i],k=mestolo;if(!puo(v,k)||!S.tana.brodi[k]){avviso(v&&v.p?'A questa pianta non serve.':'Qui non c\'è niente che cresce.');return}
@@ -3098,7 +3168,7 @@ function versa(i){
 }
 let mestolo='cometa';const orologio=s=>{s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function disegna(){
- const O=CHI.filter(c=>S.tana.p[c].t>0),st=(S.tana.guardia>0?`<span class="oct-bollo" role="img" aria-label="Kaktus fa la guardia">${img('guardia')}${orologio(S.tana.guardia)}</span>`:'')+O.map(c=>`<span class="oct-bollo" role="img" aria-label="Promessa a ${GENTE[c].n}">${img(c+'-mini','tondo')}${orologio(S.tana.p[c].t)}</span>`).join('');
+ const O=CHI.filter(c=>S.tana.p[c].t>0),st=(S.tana.guardia>0?`<span class="oct-bollo" role="img" aria-label="Kaktus fa la guardia">${img('guardia')}${orologio(S.tana.guardia)}</span>`:'')+(S.tana.musica>0?`<span class="oct-bollo" role="img" aria-label="Gira un disco: le piante crescono più in fretta">${img('disco')}${orologio(S.tana.musica)}</span>`:'')+O.map(c=>`<span class="oct-bollo" role="img" aria-label="Promessa a ${GENTE[c].n}">${img(c+'-mini','tondo')}${orologio(S.tana.p[c].t)}</span>`).join('');
  if($('stato').dataset.h!=st){$('stato').dataset.h=st;$('stato').innerHTML=st}
  S.tana.vasi.forEach((v,i)=>{const e=$('v'+i),k=v?v.p||'vuoto':'no';
   if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=k=='no'?'<span class="oct-posto">Vaso<br>in arrivo</span>':img('vaso')+(v.p?`<span class="oct-dond">${img('pianta-foglie','fg')}${img(PIANTE[v.p].img,'fi')}</span>`:'')+'<span class="oct-s"></span><span class="oct-barra"><i></i></span>'}
@@ -3140,45 +3210,51 @@ function fronte(){
  else if(modo=='brodi')h=`<p>Un mestolo per pianta, mentre cresce. Quale versi?</p><div class="oct-file oct-tre">${Object.keys(BRODI).map(k=>b('mestolo',`${img('brodo-'+k)}<small>${BRODI[k].e}, × ${S.tana.brodi[k]}</small>`,'br',`data-k="${k}" aria-label="${BRODI[k].n}, ${S.tana.brodi[k]}" ${S.tana.brodi[k]?'':'disabled'}`)).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`;
  else if(modo=='versa')h=`<p><b>${BRODI[mestolo].n}</b>, ne hai ${S.tana.brodi[mestolo]}. ${S.tana.vasi.some(v=>puo(v,mestolo))?'Tocca una pianta che cresce.':'Ora non c\'è nessuna pianta a cui darlo.'}</p><div class="oct-file">${b('brodi','Rimetti il mestolo')}</div>`;
  else if(modo=='semi'){const libero=S.tana.vasi.findIndex(v=>v&&!v.p);if(!(S.tana.vasi[sel]&&!S.tana.vasi[sel].p))sel=libero;
-  h=`<p>${libero<0?'I vasi sono tutti occupati. Ecco i semi che hai.':'Cosa pianti nel vaso '+['a sinistra','al centro','a destra'][sel]+'?'}</p><div class="oct-file oct-tre">${Object.keys(PIANTE).map(k=>{const n=k=='viola'?1:S.tana.semi[k];return b('pianta',`${PIANTE[k].n}<small>${k=='viola'?'sempre':n?'× '+n:'dal baratto'}, ${Math.round(PIANTE[k].tempo/vel())} s</small>`,'v',`data-k="${k}" ${n&&libero>=0?'':'disabled'}`)}).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`}
+  h=`<p>${libero<0?'I vasi sono tutti occupati. Ecco i semi che hai.':'Cosa pianti nel vaso '+['a sinistra','al centro','a destra'][sel]+'?'}</p><div class="oct-file oct-tre">${Object.keys(PIANTE).map(k=>{const n=k=='viola'?1:S.tana.semi[k];return b('pianta',`${PIANTE[k].n}<small>${k=='viola'?'sempre':n?'× '+n:'dal baratto'}, ${Math.round(PIANTE[k].tempo/velOra())} s</small>`,'v',`data-k="${k}" ${n&&libero>=0?'':'disabled'}`)}).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`}
  else if(modo=='banco')h=`<p>Con i Cristalli 🔮 migliori la Tana. Ne hai <b>${fmt(S.cri)}</b>: arrivano da missioni e livelli.</p><div class="oct-file oct-tre">${[['acqua','Vasi col fondo','sete più lenta',4],['lampada','Lampada viola','crescita +35%',8],['terra','Terra grassa','un fiore in più',14]].map(([k,t,d,c])=>b('migliora',`${t}<small>${S.tana.migl[k]?'fatto':d+', '+c+' 🔮'}</small>`,S.tana.migl[k]?'':'v',`data-k="${k}" data-c="${c}" ${S.tana.migl[k]||S.cri<c?'disabled':''}`)).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`;
- else if(modo=='fine')h=`<p><b>Per ora la storia si ferma qui.</b> Zorbo, Nonna Nebula e Kaktus continuano a passare con altri scambi. Nel corridoio, intanto, si sente un basso che si avvicina.</p><div class="oct-file">${b('casa','Continua','v')}</div>`;
+ else if(modo=='fine')h=`<p><b>Per ora la storia si ferma qui.</b> Zorbo, Nonna Nebula, Kaktus e DJ Micelio continuano a passare con altri scambi. Sul pianerottolo, intanto, è sparito lo zerbino.</p><div class="oct-file">${b('casa','Continua','v')}</div>`;
  else if(modo=='visita'&&scena){const s=scena;
   if(s.fase=='attendi')h=`<div class="oct-file">${b('salta','Salta','','style="opacity:.75"')}</div>`;
   else if(s.fase=='parla')h=`<div class="oct-file">${s.o.parla[s.n].s.map((c,i)=>b('scegli',c.t,'scelta',`data-i="${i}"`)).join('')}</div>`;
   else if(s.fase=='avanti')h=`<div class="oct-file">${b('avanti',s.n<s.o.parla.length?'Continua':'Parliamo dello scambio','f')}</div>`;
+  else if(s.fase=='ritmo')h=`<p>Batti sul disco quando ${calmo()?'cambia il numero':'l\'anello arriva all\'orlo'}. Quattro colpi: se sbagli non perdi niente.</p><button type="button" class="oct-b oct-batti" data-a="batti" aria-label="Batti il tempo"><span class="oct-piatto">${img('disco')}<span class="oct-anello"></span></span><span class="oct-lato"><span class="oct-conta" aria-live="polite">Ascolta</span><span class="oct-colpi" aria-hidden="true"><i>·</i><i>·</i><i>·</i><i>·</i></span></span></button>`;
   else if(s.fase=='premio')h=`<div class="oct-file">${b('premio',s.doni.length?s.g.tieni:s.g.ciao,'f')}</div>`;
   else if(s.fase=='baratto'){const m=manca(s.o),TT=s.g.tratta,kk=Object.keys(TT).filter(k=>!TT[k].una||!s.una),fin=s.chiusa||s.passo>=3;
    h=`<div class="oct-scambio"><div><h3>${s.o.pregio?'Tu dai, curati':'Tu dai'}</h3>${roba(s.o.vuole,s.o)}</div><svg viewBox="0 0 30 40" fill="none" stroke="#f08a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13H25L18 6M26 27H5L12 34"/></svg><div><h3>${s.g.b||s.g.n} dà</h3>${roba(offerta())}</div></div>
-   ${s.g.unica?`<p class="oct-nota">${S.tana.p[s.c].t>0?'Parola mantenuta: '+fmt(12*s.k)+' Spore in più.':'Offerta unica.'} Un turno di guardia: ${durata()} secondi senza sete${S.tana.guardia+(s.o.offre.guardia||0)*durata()>240?', fino a 4 minuti in tutto':''}.</p>`:fin?'':`<div class="oct-file ${kk.length<3?'oct-due':'oct-tre'}" style="margin-top:0">${kk.map(k=>b('tratta',`${TT[k].t}<small>${TT[k].e}</small>`,'',`data-k="${k}"`)).join('')}</div>`}
+   ${s.g.unica?`<p class="oct-nota">${S.tana.p[s.c].t>0?'Parola mantenuta: '+fmt(12*s.k)+' Spore in più.':'Offerta unica.'} Un turno di guardia: ${durata()} secondi senza sete${S.tana.guardia+(s.o.offre.guardia||0)*durata()>240?', fino a 4 minuti in tutto':''}.</p>`:s.g.ritmo?s.una?`<p class="oct-nota">Un disco suona ${suonata()} secondi: finché gira, le piante crescono una volta e mezza più in fretta.</p>`:`<div class="oct-file oct-due" style="margin-top:0">${b('ritmo','Tieni il tempo<small>fino a un disco in più</small>','f')}${b('ascolta','Ascolta e basta<small>poco di più</small>')}</div>`:fin?'':`<div class="oct-file ${kk.length<3?'oct-due':'oct-tre'}" style="margin-top:0">${kk.map(k=>b('tratta',`${TT[k].t}<small>${TT[k].e}</small>`,'',`data-k="${k}"`)).join('')}</div>`}
    ${s.g.unica&&m.length&&!S.tana.p[s.c].a?`<div class="oct-file oct-due">${b('onesto','Non prometto<small>nessun rancore</small>')}${b('prometti',`Hai la mia parola<small>entro ${min(s.o.tempo)}</small>`,'v')}</div>`:`<div class="oct-file oct-due">${b('rinvia',m.length?'Torna quando ce l\'ho':'Non ora')}${b('affare',m.length?`Ti mancano<small>${m.join(', ')}</small>`:'Affare fatto','v',m.length?'disabled':'')}</div>`}`}}
  if(e.dataset.h!=h){e.dataset.h=h;const a=document.activeElement,k=a&&e.contains(a)&&a.dataset.a;e.innerHTML=h;if(k){const n=e.querySelector(`[data-a="${k}"]:not(:disabled)`)||e.querySelector('.b:not(:disabled)');n&&n.focus({preventScroll:true})}}
 }
-const AZ={apri,brodi(){modo='brodi';disegna();fronte()},mestolo(d){mestolo=d.k;modo='versa';disegna();fronte()},gente(){if(!scena){const l=CHI.filter(noto);if(l.length<2){avviso(noti()?'Per ora conosci solo Zorbo.':'Per ora non conosci nessuno. Aspetta che bussino.');return}mira=l[(l.indexOf(chi())+1)%l.length];testata()}},prometti(){promette(1)},onesto(){promette(0)},esci(){go('home')},orto(){go('orto')},frigo(){if(!scena){modo=modo=='frigo'?'casa':'frigo';fronte()}},semi(){if(!scena){modo='semi';fronte()}},banco(){modo='banco';fronte()},casa(){modo='casa';disegna();fronte()},vaso(d){vaso(+d.i)},pianta(d){pianta(d.k)},
+const AZ={apri,brodi(){modo='brodi';disegna();fronte()},mestolo(d){mestolo=d.k;modo='versa';disegna();fronte()},gente(){if(!scena){const l=CHI.filter(noto);if(l.length<2){avviso(noti()?'Per ora conosci solo Zorbo.':'Per ora non conosci nessuno. Aspetta che bussino.');return}mira=l[(l.indexOf(chi())+1)%l.length];testata()}},ritmo,ascolta,batti(d,e){if(!e||e.timeStamp-toccato>450)batti()},prometti(){promette(1)},onesto(){promette(0)},esci(){go('home')},orto(){go('orto')},frigo(){if(!scena){modo=modo=='frigo'?'casa':'frigo';fronte()}},semi(){if(!scena){modo='semi';fronte()}},banco(){modo='banco';fronte()},casa(){modo='casa';disegna();fronte()},vaso(d){vaso(+d.i)},pianta(d){pianta(d.k)},
  migliora(d){if(S.cri<+d.c||S.tana.migl[d.k])return;S.cri-=+d.c;S.tana.migl[d.k]=1;SU.ok();salva();testata();fronte()},scegli(d){scegli(+d.i)},avanti(){battuta()},premio,affare,rinvia,tratta(d){tratta(d.k)},salta(){finisci&&finisci()},suono(){S.opt.suoni=!S.opt.suoni;if(S.opt.suoni)suona('liv');salva();testata()}};
 // lontano=true: sei nell'orto o fuori dal gioco. Le piante crescono, ma niente sete, foglie secche, promesse o visite
 function passo(dt,lontano){
- if(lontano){S.tana.vasi.forEach(v=>{if(v&&v.p&&v.g<1){v.g=Math.min(1,v.g+dt*vel()/PIANTE[v.p].tempo);if(v.f==1&&v.g>=1){v.f=0;v.s=1}}});return}
+ const m=Math.min(dt,S.tana.musica),dg=dt+m*.5;S.tana.musica-=m;   // dg = tempo di crescita, più lungo se gira un disco
+ if(lontano){S.tana.vasi.forEach(v=>{if(v&&v.p&&v.g<1){v.g=Math.min(1,v.g+dg*vel()/PIANTE[v.p].tempo);if(v.f==1&&v.g>=1){v.f=0;v.s=1}}});return}
  const ferma=S.tana.guardia>0||scena&&S.tana.migl.porta;S.tana.guardia=Math.max(0,S.tana.guardia-dt);
  if(!scena&&!bussa())CHI.forEach(c=>{const p=S.tana.p[c];if(p.t>0){p.t-=dt;if(p.t<=0){if(manca(ordine(c)).length){p.t=-1;p.r=Math.max(0,p.r-2);avviso('Promessa scaduta. '+GENTE[c].no+'. Rispetto -2');SU.no();salva();testata()}else p.t=1}}});
- S.tana.vasi.forEach(v=>{if(!v||!v.p||v.g>=1)return;const t=PIANTE[v.p].tempo;if(!v.r&&!ferma)v.a=Math.max(0,v.a-dt/(S.tana.migl.acqua?60:30)/(S.tana.migl.tubi?2:1));if(v.a<=0)v.s=1;else v.g=Math.min(1,v.g+dt*vel()/t);if(v.f==0&&v.g>.42)v.f=v.p=='viola'&&S.tana.p.zorbo.v==0?0:1;if(v.f==1&&v.g>=1){v.f=0;v.s=1}});
+ S.tana.vasi.forEach(v=>{if(!v||!v.p||v.g>=1)return;const t=PIANTE[v.p].tempo;if(!v.r&&!ferma)v.a=Math.max(0,v.a-dt/(S.tana.migl.acqua?60:30)/(S.tana.migl.tubi?2:1));if(v.a<=0)v.s=1;else v.g=Math.min(1,v.g+dg*vel()/t);if(v.f==0&&v.g>.42)v.f=S.tana.migl.lombrico?2:v.p=='viola'&&S.tana.p.zorbo.v==0?0:1;if(v.f==1&&v.g>=1){v.f=0;v.s=1}});
  if(!scena&&!bussa()){if(prossimo())conto-=dt;if(conto<=0){conto=12;chiama()}}
 }
 
 function giroT(dt){
  if(!$('mondo')){passo(dt,1);return}
- tic+=dt;palp-=dt;if(palp<0){palp=2.6+Math.random()*3.2;if(scena&&!scritto&&faccia!='contento'&&!calmo()){mostra('chiusi');setTimeout(()=>{if(!scritto)mostra(faccia)},150)}}
+ if(scena&&scena.fase=='ritmo')batte(dt);
+ tic+=dt;palp-=dt;if(palp<0){palp=2.6+Math.random()*3.2;if(scena&&!scritto&&faccia!='contento'&&faccia!='chiusi'&&!calmo()){mostra('chiusi');setTimeout(()=>{if(!scritto)mostra(faccia)},150)}}
  if(tic<.25)return;const d=tic;tic=0;passo(d);disegna();testo($('spore'),fmt(S.spore));
  if(modo=='casa'||modo=='versa')fronte();else if(scena&&scena.fase=='baratto')fronte();else $('porta').classList.toggle('oct-vivo',bussa());
  campana+=d;if(campana>5.2){campana=0;if(bussa())SU.toc()}
- resto-=d;if(resto<0){resto=4;const c=CHI.find(x=>!facce[x]);if(c)prepara(c)}   // il resto delle figure, con calma
+ resto-=d;if(resto<0){resto=2.5;const c=CHI.find(x=>!facce[x]);if(!icone)scorta();else if(c)prepara(c)}   // il resto delle figure, con calma
 }
 const DIETRO=()=>[...document.body.children].filter(e=>e.id!='ocTana'&&!e.classList.contains('oc-ov')&&/^(DIV|HEADER|NAV|MAIN|FOOTER|SECTION|BUTTON|A)$/.test(e.tagName)&&e.id!='ocTap'&&!/toast/i.test(e.id+e.className));
 function monta(){
  if($('mondo'))return;
  const e=document.createElement('div');e.id='ocTana';e.setAttribute('role','region');e.setAttribute('aria-label','La Tana');e.classList.toggle('oct-calmo',calmo());e.innerHTML='<div id="oct-tela"><div id="oct-scena"><div id="oct-mondo"><div id="oct-neon" class="oct-pezzo"></div><button type="button" class="oct-punto" id="oct-mensola" data-a="semi" aria-label="Mensola dei semi"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 24L24 8L46 10L48 34L70 30L98 20V92L2 91Z"/></svg></button><button type="button" class="oct-punto" id="oct-frigo" data-a="frigo" aria-label="Frigorifero: la tua scorta"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 8Q16 0 50 0Q86 0 93 8Q100 50 97 99H4Q0 50 8 8Z"/></svg></button><button type="button" class="oct-punto" id="oct-porta" data-a="apri" aria-label="Porta"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M1 1L99 0L100 99L1 100Z"/></svg></button><div id="oct-toc" class="oct-pezzo">TOC TOC</div><div id="oct-ospite"><div><span id="oct-facce"></span></div></div><div id="oct-banco" class="oct-pezzo"></div><button type="button" class="oct-vaso" id="oct-v0" data-a="vaso" data-i="0"></button><button type="button" class="oct-vaso" id="oct-v1" data-a="vaso" data-i="1"></button><button type="button" class="oct-vaso" id="oct-v2" data-a="vaso" data-i="2"></button></div><div id="oct-su"><div class="oct-targa"><img src="assets/orto/scena/spora.webp" alt=""><span id="oct-spore" aria-label="Spore">0</span></div><button type="button" class="oct-targa" id="oct-risp" data-a="gente" aria-label="Rispetto dei visitatori: tocca per cambiare"><img id="oct-viso" src="assets/orto/scena/zorbo-mini.webp" alt=""><span><small id="oct-grado"></small><span class="oct-ti"><i id="oct-ri"></i></span></span></button><button type="button" class="oct-targa" id="oct-suono" data-a="suono" aria-label="Suoni" aria-pressed="false"></button></div><div id="oct-stato"></div><div id="oct-nube" aria-live="polite"><b id="oct-nome">Zorbo</b><span id="oct-detto"></span><svg viewBox="0 0 44 29"><path d="M3 0Q12 16 8 27Q26 18 40 0Z" fill="#efe6cf"/><path d="M3 2Q12 16 8 27Q26 18 40 2" fill="none" stroke="#120c14" stroke-width="4" stroke-linejoin="round"/></svg></div><div id="oct-avviso" role="status"></div><div class="oc-ann" id="ocAnn" role="status"></div></div><section id="oct-fronte" aria-label="Azioni"></section></div>';
  document.body.appendChild(e);document.documentElement.classList.add('oct-aperta');DIETRO().forEach(x=>{if(!x.inert){x.inert=true;x.dataset.octInert=1}});
- e.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(t&&!t.disabled)AZ[t.dataset.a](t.dataset);else if(finisci&&ev.target.closest('#oct-scena'))finisci()});
+ e.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(t&&!t.disabled)AZ[t.dataset.a](t.dataset,ev);else if(finisci&&ev.target.closest('#oct-scena'))finisci()});
+ // il colpo conta quando il dito scende, non quando si alza
+ const giu=ev=>{const t=ev.target.closest('[data-a=batti]');if(!t||ev.type=='keydown'&&(ev.repeat||ev.key!=' '&&ev.key!='Enter'))return;if(ev.type=='keydown')ev.preventDefault();toccato=ev.timeStamp;batti()};
+ e.addEventListener('pointerdown',giu);e.addEventListener('keydown',giu);
  const g=new Image();g.onload=()=>{senzaRete=false};g.onerror=()=>{senzaRete=true;if(modo=='casa')fronte()};g.src=CART+'garage.webp';
  CHI.forEach(c=>{if(facce[c]===-1)facce[c]=0});prepara(prossimo()||'zorbo');
  modo='casa';scena=null;conto=Math.min(Math.max(conto,3),6);tic=0;testata();disegna();fronte();
