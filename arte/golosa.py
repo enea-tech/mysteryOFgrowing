@@ -13,8 +13,8 @@ LU=(-.5,-.62,.6)
 def luce(nx,ny,nz):return max(0,min(1,.5+.56*(nx*LU[0]+ny*LU[1]+nz*LU[2])-.06))
 # ── un tubo di pelle: due bordi appaiati (fuori, dentro). punto(t,s) ci cammina sopra, t lungo, s di traverso
 class Tubo:
-    def __init__(s,FU,DE,n=10):s.F=cr(FU,False,n);s.D=cr(DE,False,n);s.N=len(s.F)
-    def p(s,t,k):a=at(s.F,max(0,min(1,t)));b=at(s.D,max(0,min(1,t)));return (a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k)
+    def __init__(s,FU,DE,n=10):s.F=cr(FU,False,n);s.D=cr(DE,False,n);s.N=len(s.F);s.w=lambda t:t
+    def p(s,t,k):t=s.w(t);a=at(s.F,max(0,min(1,t)));b=at(s.D,max(0,min(1,t)));return (a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k)
     def riga(s,k,a,b,n=9,o=0):return [s.p(a+(b-a)*i/(n-1),k+o*math.sin(i*1.4+k*20)) for i in range(n)]
     def pelle(s,pal,nt=120,ns=9,t0=0,t1=1,fus=lambda t:0,sfuma=0):
         r=''
@@ -28,34 +28,41 @@ class Tubo:
     def giro(s):return s.F+s.D[::-1]
 # ── la spirale: un raggio che si stringe girando attorno alla faccia (angoli in gradi, antiorari da destra)
 CX,CY=560,482
-RG=cr([(-30,370),(0,376),(30,382),(60,372),(90,350),(120,328),(150,312),(180,302),(210,300),(240,306),(262,310),(285,304),(305,284),(330,242),(360,212),(390,210),(420,212),(450,212),(480,206),(510,202),(540,204),(570,214),(600,234),(625,260),(645,284),(660,300)],False,10)
+RG=cr([(-30,368),(0,378),(30,394),(60,388),(90,358),(120,328),(150,308),(180,296),(210,297),(240,308),(262,314),(285,308),(305,288),(330,250),(345,234),(360,224),(390,207),(420,206),(450,208),(480,203),(510,203),(540,212),(570,222),(600,238),(625,262),(645,286),(660,304)],False,10)
+PIE=((22,13,9),(52,11,8),(80,12,8),(103,9,7),(126,10,7),(150,8,6),(174,7,6))   # pieghe: angolo, profondita', larghezza
 def raggio(g):
     for a,b in zip(RG,RG[1:]):
-        if a[0]<=g<=b[0]:return a[1]+(b[1]-a[1])*(g-a[0])/(b[0]-a[0]+1e-9)
-    return RG[-1][1]
+        if a[0]<=g<=b[0]:R=a[1]+(b[1]-a[1])*(g-a[0])/(b[0]-a[0]+1e-9);break
+    else:R=RG[-1][1]
+    if g<300:
+        for q,p_,l in PIE:R-=p_*math.exp(-((g-q)/l)**2*2.2)
+        R+=3*math.sin(g*.11)
+    elif 372<g<560:
+        for q,p_,l in PIE:R+=p_*.55*math.exp(-((g-360-q)/l)**2*2.2)
+    return R
 def po(g,k=1,r=None):r=raggio(g)*k if r is None else r;return (CX+math.cos(math.radians(g))*r,CY-math.sin(math.radians(g))*r)
-ANG=list(range(0,301,15))
+ANG=list(range(0,301,5))
 FU=[(822,985),(818,900),(830,826),(858,748),(896,656),(922,560)]+[po(g) for g in ANG]
 DE=[(566,985),(574,900),(604,838),(666,768),po(324),po(342)]+[po(g+360) for g in ANG]
-CO=Tubo(FU,DE)
-tg=lambda g:(5+ANG.index(0)+1+g/15-0)/(len(FU)-1)   # da angolo a posizione lungo il tubo
+CO=Tubo(FU,DE);CO.w=lambda t:(t*26 if t*26<6 else 6+(t*26-6)*3)/66   # t scorre regolare anche se la spirale ha piu' punti
+tg=lambda g:(5+ANG.index(0)+1+g/15)/26   # da angolo a posizione lungo il tubo
 def pal(t):
-    if t<.3:return tra(VE,PR,(t-.1)/.2)
+    if t<.38:return tra(VE,PR,(t-.12)/.26)
     return tra(PR,CA,(t-.62)/.38)
-ESTERNA=[(818,960),(818,900),(830,826),(858,748),(896,656),(922,570)]+[po(g) for g in range(0,301,15)]
-INTERNA=[po(g) for g in range(285,541,15)]+[po(g,1,q) for g,q in((555,203),(570,203),(585,205),(600,210),(612,218))]   # si perde nella guancia: il mento e' gia' collo
+ESTERNA=[(818,960),(818,900),(830,826),(858,748),(896,656),(922,570)]+[po(g) for g in range(0,301,5)]
+INTERNA=[po(g) for g in range(285,541,5)]+[po(g,1,q) for g,q in((552,210),(566,206),(580,204),(594,206),(608,212))]   # si perde nella guancia: il mento e' gia' collo
 GAMBO=[(568,960),(574,900),(604,838),(644,792),(668,768)]
-VISO=[po(g) for g in range(300,661,12)]
+VISO=[po(g) for g in range(300,661,6)]
 UN=nuovo();o=[]
 CORPO=f'<clipPath id="c{UN}"><path d="{path(CO.giro())}"/><path d="{path(cr(VISO,True,4))}"/></clipPath>'
 # ── riccioli: germogli della stessa felce, nati dalla schiena del corpo
-def filo(x,y,g,A,w,verso,giri=1.3,curva=0,k=.15):
+def filo(x,y,g,A,w,verso,giri=1.3,curva=0,k=.17):
     P=[(x,y)];Wd=[w*1.75];n=12;g=math.radians(g)
     for i in range(n):
         t=(i+1)/n;g+=math.radians(curva)/n;P.append((P[-1][0]+math.cos(g)*A/n,P[-1][1]+math.sin(g)*A/n));Wd.append(w*(1+.75*max(0,1-t*2.1)**2))
-    R0=w*1.3;c=(P[-1][0]-math.sin(g)*R0*verso,P[-1][1]+math.cos(g)*R0*verso);a0=math.atan2(P[-1][1]-c[1],P[-1][0]-c[0]);m=int(giri*22)
+    R0=w*1.12;c=(P[-1][0]-math.sin(g)*R0*verso,P[-1][1]+math.cos(g)*R0*verso);a0=math.atan2(P[-1][1]-c[1],P[-1][0]-c[0]);m=int(giri*22)
     for i in range(1,m+1):
-        f=i/m*giri*6.283;R=R0*math.exp(-k*f);P.append((c[0]+math.cos(a0+f*verso)*R,c[1]+math.sin(a0+f*verso)*R));Wd.append(w*(1-.1*min(1,f))*math.exp(-k*f*.8)*(1 if i<m-2 else .8))
+        f=i/m*giri*6.283;R=R0*math.exp(-k*f);P.append((c[0]+math.cos(a0+f*verso)*R,c[1]+math.sin(a0+f*verso)*R));Wd.append(w*(1-.08*min(1,f))*math.exp(-k*f*.8)*(1 if i<m-2 else .8))
     return P,Wd,c
 def tubo_da(P,Wd):
     F,D=[],[];N=len(P)
@@ -66,17 +73,17 @@ def ricciolo(x,y,g,A,w,verso,pl,giri=1.3,curva=0):
     P,W,C0=filo(x,y,g,A,w,verso,giri,curva);T=tubo_da(P,W);e=P[-1];z=W[-1]*.62
     giu=f'<path d="{path(T.giro())}" fill="{INK}" stroke="{INK}" stroke-width="{10+w*.2:.0f}" stroke-linejoin="round"/><circle cx="{e[0]:.0f}" cy="{e[1]:.0f}" r="{z+9:.0f}" fill="{INK}"/>'
     ex,ey=e[0]*.62+C0[0]*.38,e[1]*.62+C0[1]*.38;z=w*.27;giu+=f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="{z+9:.0f}" fill="{INK}"/>'
-    n=len(P);su=T.pelle(lambda t:tra(pl,VG,t*3.2),int(n*1.4),6,sfuma=.13)+f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="{z:.0f}" fill="{VG[1]}"/>'+sf(ex-z*.3,ey-z*.35,z*.5,z*.4,VG[0],1,0)
     dn=dentro(CO.giro());a=next(i for i in range(len(T.F)) if not dn(*T.F[i]))/len(T.F);b=next(i for i in range(len(T.D)) if not dn(*T.D[i]))/len(T.D)
+    n=len(P);su=T.pelle(lambda t:tra(pl,VG,t*3.2),int(n*1.4),6,sfuma=max(.02,min(a,b)*.85))+f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="{z:.0f}" fill="{VG[1]}"/>'+sf(ex-z*.3,ey-z*.35,z*.5,z*.4,VG[0],1,0)
     su+=brush(T.riga(0,max(0,a-.03),1,26),5+w*.12,.1,.03)+brush(T.riga(1,max(0,b-.03),1,26),5+w*.12,.1,.03)
     su+=brush(T.riga(.36,.06,.9,18),w*.1,.3,.4)+brush(T.riga(.68,.1,.72,14),w*.09,.3,.4)+brush(T.riga(.5 if verso>0 else .22,.2,.5,8),w*.12,.4,.4,'#fff0de',.85)
-    lato=1 if verso<0 else 0;su+=hatch(T.riga(.99,.12,.7),T.riga(.6,.14,.7),int(A/9)+8,4,.05,lo=.4,hi=.95)
+    lato=1 if verso<0 else 0;su+=hatch(T.riga(.99,.12,.7),T.riga(.6,.14,.7),int(A/11)+6,4,.05,lo=.3,hi=.8)
     return giu,su
 RI=[]
 def sch(g,A,w,v,rot=0,giri=1.3,cu=0):x,y=po(g,.93);RI.append(ricciolo(x,y,-g+rot,A,w,v,pal(tg(g)),giri,cu))
 VG=('#f0f0a0','#9fb74e','#4a6633')
-for g,w,ro,gi,al in((13,46,8,1.4,1.7),(43,37,-4,1.2,1.95),(69,36,9,1.35,1.6),(92,27,-8,1.2,1.9),(113,27,6,1.4,1.7),(132,22,-6,1.2,2.0),(149,22,8,1.3,1.6),(165,18,-4,1.2,1.9),(179,17,6,1.2,1.6)):x,y=po(g,.93);RI.append(ricciolo(x,y,-g+4+ro,w*al+8,w,-1,pal(tg(g)),gi,-24+ro))
-x,y=CO.p(.205,.12);RI.append(ricciolo(x,y,-4,76,40,-1,pal(.205),1.3,-34))
+for g,w,ro,gi,al in((8,62,14,1.3,1.35),(38,48,-10,1.15,1.75),(66,41,12,1.35,1.3),(92,28,-14,.95,1.5),(114,35,4,1.3,1.6),(138,25,-10,1.1,1.45),(161,27,8,1.2,1.35)):x,y=po(g,.88);RI.append(ricciolo(x,y,-g+4+ro,w*al+24,w,-1,pal(tg(g)),gi,-24+ro))
+x,y=CO.p(.158,.34);RI.append(ricciolo(x,y,-12,112,36,-1,pal(.15),1.05,-26))
 o+=[a for a,b in RI]
 # ── pelle del corpo ──
 sm=lambda a,b,x:(lambda k:k*k*(3-2*k))(max(0,min(1,(x-a)/(b-a))))
@@ -99,8 +106,11 @@ for s,seg in((.17,((.02,.2),(.23,.47),(.5,.72))),(.36,((.0,.3),(.34,.62),(.66,.7
 for _ in range(150):   # fibre sottili
     a=random.uniform(0,.86);s=random.uniform(.04,.96);g_+=brush(CO.riga(s,a,a+random.uniform(.02,.06),4),random.uniform(2.5,4.5),.3,.6,pal(a)[random.choice((0,2,2))],.6)
 # pieghe di grasso dove il collo si piega: nascono dal bordo interno
-for g,l in((12,.2),(24,.13),(58,.15),(72,.21),(86,.13),(121,.2),(135,.14),(172,.21),(186,.15)):
-    t=tg(g);P=[CO.p(t+.004*math.sin(k)+.012*(k/5)**2,1-l*k/5) for k in range(6)];g_+=brush(P,12,.05,.7)+brush([(x-6,y-4) for x,y in P],5,.1,.7,pal(t)[0],.4)
+for i,(g,p_,l_) in enumerate(PIE):
+    t=tg(g);A=(.36,.15,.13,.17,.3,.14,.16)[i];B=(.15,.13,.17,.12,.15,.13,.12)[i]
+    P=[CO.p(t+(.05*A+.004)*(k/5)**1.6,A*k/5) for k in range(6)];g_+=brush(P,13,.05,.75)+brush([(x-7,y-3) for x,y in P[:5]],6,.1,.7,pal(t)[0],.45)
+    P=[CO.p(t-.004+.014*(k/5)**1.6,1-B*k/5) for k in range(6)];g_+=brush(P,11,.05,.75)
+    g_+=sf(*CO.p(t+.006,.12),13,20,'#4a1f42',.4,0)
 for t,l in((.1,.3),(.125,.44),(.2,.34),(.225,.22)):P=[CO.p(t+.01*(k/5)**2,l*k/5) for k in range(6)];g_+=brush(P,11,.05,.7)
 g_+=hatch(CO.riga(.995,.0,.44,14),CO.riga(.7,.01,.44,14),0,5)
 g_+=hatch(CO.riga(.01,.0,.46,16),CO.riga(.26,.01,.46,16),46,6,.05,lo=.2,hi=.75)+hatch(CO.riga(.99,.5,.78,14),CO.riga(.74,.5,.78,14),26,4,-.05,lo=.3,hi=.8)+hatch(CO.riga(.01,.78,1,12),CO.riga(.34,.78,.99,12),36,6,.05,lo=.3,hi=.95)
@@ -125,9 +135,9 @@ o.append(brush(GAMBO,19,.02,.25)+brush(ESTERNA,23,.02,.1)+brush(INTERNA,13,.06,.
 o+=[b for a,b in RI]
 # ── faccia ──
 F=[];pl=('#c98074','#f3bfa6');pd=('#aa5f66','#dc9a8e')
-VQ=cr(VISO,True,4);FY=20;nel=lambda s:clip([(x,y-FY) for x,y in VQ],s);nelv=lambda s:clip(VQ,s)
+VQ=cr(VISO,True,4);FY=20;GI=math.radians(5);inv=lambda x,y:(560+(x-560)*math.cos(GI)+(y-FY-482)*math.sin(GI),482-(x-560)*math.sin(GI)+(y-FY-482)*math.cos(GI));nel=lambda s:clip([inv(x,y) for x,y in VQ],s);nelv=lambda s:clip(VQ,s)
 # guance piene, occhiaie, naso rosso
-F.append(nel(sf(424,566,46,50,'#ffd6b8',.8,1)+sf(414,590,60,70,'#e08a80',.5,1)+sf(676,556,60,56,'#d8807e',.55,1)+sf(474,474,70,30,'#7a3a50',.55,1)+sf(650,470,66,30,'#66304c',.6,1)+sf(560,330,110,40,'#f6c9ae',.55,1)+sf(566,700,120,34,'#7a3654',.5,1)))
+F.append(nel(sf(560,290,150,40,'#a99a5c',.3,1)+sf(690,560,44,46,'#ea9a8c',.75,1)+sf(672,536,18,14,'#fff0dc',.7,0)+sf(418,548,22,18,'#fff4e2',.85,0)+sf(424,566,46,50,'#ffd6b8',.8,1)+sf(414,590,60,70,'#e08a80',.5,1)+sf(676,556,60,56,'#d8807e',.55,1)+sf(474,474,70,30,'#7a3a50',.55,1)+sf(650,470,66,30,'#66304c',.6,1)+sf(560,330,110,40,'#f6c9ae',.55,1)+sf(566,700,120,34,'#7a3654',.5,1)))
 F.append(occhio(476,430,58,46,7,24,'#d6d24e','#6f7d2c',(17,8),1,1.05,1,pl)+occhio(648,424,56,46,-8,23,'#d6d24e','#6f7d2c',(15,9),-1,1.05,2,pd))
 def sopr(P,n,l):   # sopracciglia di peli, non strisce
     Q=cr(P);z='';dx=1 if P[-1][0]>P[0][0] else -1
@@ -143,9 +153,9 @@ F.append(shape([(500,540),(560,566),(626,540),(630,562),(562,588),(500,564)],'#5
 F.append(brush([(536,430),(529,464),(505,490),(490,520),(503,547),(528,547)],13,.45,.2)+brush([(526,546),(560,564),(594,547)],10,.2,.2)+brush([(594,547),(621,545),(632,516),(614,485),(594,462)],13,.2,.5)+shape([(512,534),(526,526),(538,536),(524,545)],INK)+shape([(590,534),(604,525),(616,532),(604,543)],INK))
 # solchi del viso: guance che spingono sulla bocca
 for P,w in(([(494,540),(462,556),(446,588),(452,632)],13),([(630,536),(664,548),(690,574)],13),([(388,512),(420,498),(456,506)],9),([(408,520),(432,512)],5),([(668,500),(704,492),(734,506)],9),([(384,540),(380,580),(394,622)],7)):F.append(nel(brush(P,w,.3,.5)))
-for _ in range(150):   # barba di due giorni sul mento
+for _ in range(420):   # barba di due giorni sul mento
     g=random.uniform(205,335);k=random.uniform(.6,.98);x,y=po(g+360 if g<300 else g,k);y-=FY
-    if y>672 or x<440 or x>690:F.append(nel(brush([(x,y),(x+random.uniform(-2,3),y+random.uniform(5,10))],3.6,.1,.6,INK,.75)))
+    if y>680 and 450<x<704:F.append(nel(brush([(x,y),(x+random.uniform(-2,3),y+random.uniform(5,10))],3.6,.1,.6,INK,.75)))
 # bocca: labbra grasse, socchiuse mentre mastica
 BO=[(476,604),(516,594),(560,600),(610,592),(664,592),(662,622),(630,646),(570,654),(512,644),(484,626)]
 LS=[(462,604),(482,584),(520,570),(548,568),(564,576),(582,566),(614,564),(654,574),(682,592),(660,598),(612,598),(562,606),(514,600),(480,610)]
@@ -162,18 +172,18 @@ LN=[(580,628),(612,616),(648,614),(684,600),(706,572),(716,546),(732,536),(748,5
 LQ=cr(LN,True);F.append(shape([(x+4,y+12) for x,y in LN],'#2c1026','opacity=".5" filter="url(#b2)"')+shape(LN,'#cf4f5c')+clip(LQ,sf(690,600,34,40,'#f4908a',.9,1)+sf(720,640,40,26,'#6e1f3a',.85,1)+sf(596,636,26,30,'#3a0f22',.9,1)+brush([(604,638),(654,636),(700,612),(728,564)],7,.2,.4,'#5e1a30')+dots(690,610,50,40,46,1.4,2.8,'#ffc0b0',.7)+brush([(660,622),(694,604),(714,572)],7,.4,.4,'#fff0e4',.9)+hatch([(740,590),(712,640),(660,660)],[(722,584),(698,622),(652,642)],14,4,.05))+brush(LN[1:],12,.25,.25))
 # mento, colate d'unto e di sugo
 def sugo(P,w):return brush(P,w+9,.1,.03,mn=.6)+brush(P,w,.1,.03,'#b8441f',mn=.6)+f'<ellipse cx="{P[-1][0]}" cy="{P[-1][1]}" rx="{w*.66:.1f}" ry="{w*.85:.1f}" fill="#b8441f"/>'+brush([(x-w*.2,y) for x,y in P],w*.3,.2,.3,'#ffb27a',.95)
-F.append(nel(brush([(470,712),(520,738),(580,746),(640,734),(690,700)],9,.4,.5)+brush([(476,722),(526,748),(584,756)],5,.4,.6,'#f0b5a0',.7)))
+F.append(nel(sf(566,752,110,16,'#5a2648',.5,1)+brush([(446,694),(486,728),(546,746),(612,742),(668,716),(704,674)],12,.35,.4)+brush([(470,730),(530,758),(604,756)],7,.4,.6,'#f6c2aa',.8)+brush([(506,772),(560,780),(618,772)],7,.4,.5)))
 F.append(sugo([(500,668),(497,694),(500,722)],13)+sugo([(528,684),(528,698),(529,708)],10))
 F.append(nel(''.join(shape([(x-z,y),(x-z*.3,y-z*.8),(x+z*.9,y-z*.5),(x+z,y+z*.5),(x-z*.3,y+z*.7)],random.choice(('#e6bd7a','#c98f4c','#f1d7a0')),f'stroke="{INK}" stroke-width="2.5"') for x,y,z in((470,582,5),(462,626,6),(486,690,6),(454,664,5),(700,664,5),(560,724,6),(604,730,5),(444,612,4)))))
-o.append(f'<g transform="translate(0 {FY})">'+''.join(F)+'</g>')
+o.append(f'<g transform="translate(0 {FY}) rotate(5 560 482)">'+''.join(F)+'</g>')
 # ── viticci che imboccano ──
 def viticcio(P,w0,w1,pl,nasce=1):
     Q=cr(P,False,14);n=len(Q);T=tubo_da(Q,[w0*(1+1.7*nasce*max(0,1-i/n*4)**2)+(w1-w0)*i/n for i in range(n)]);k=int(n*.1) if nasce else 0
-    H=T.F[k:]+T.D[k:][::-1];G=[(x+7,y+14) for x,y in H];om=f'<path d="{path(G)}" fill="#1d0c20" opacity=".6" filter="url(#b2)"/>'
+    k0=int(n*.05) if nasce else 0;H=T.F[k:]+T.D[k:][::-1];G=[(x+7,y+14) for x,y in T.F[k*2:]+T.D[k*2:][::-1]];om=f'<path d="{path(G)}" fill="#1d0c20" opacity=".55" filter="url(#b2)"/>'
     r=clip(CO.giro(),om)+nelv(om) if nasce else ''
-    r+=f'<path d="{path(T.F[k+4:]+T.D[k+4:][::-1])}" fill="{INK}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>'+T.pelle(lambda t:tra(pl,VG,t*3) if nasce else VG,int(n*1.2),5)
-    if nasce:r+=brush(T.F[k-4:k+16:3],9,.7,.1)+brush(T.D[k-4:k+16:3],9,.7,.1)
-    return r+brush(T.riga(.3,.16,.95,n//3),w1*.24,.2,.3,'#f6f3c4',.85)+brush(T.riga(.74,.12,.95,n//3),w1*.22,.2,.3,VG[2],.8)
+    if nasce:r+=T.pelle(lambda t:tra(pl,VG,t*3),int(n*1.2),5,sfuma=.09)+brush(T.F[k0::4],11,.3,.02)+brush(T.D[k0::4],11,.3,.02)
+    else:r+=f'<path d="{path(T.giro())}" fill="{INK}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>'+T.pelle(lambda t:VG,int(n*1.2),5)
+    return r+brush(T.riga(.3,.16,.95,n//3),min(w1,14)*.26,.2,.3,'#f6f3c4',.9)+brush(T.riga(.74,.12,.95,n//3),w1*.22,.2,.3,VG[2],.8)
 def pane(x,y,z,rot,seme=1,sp=1):   # fetta di pane a cassetta gia' morsa, intinta nel sugo
     st=random.getstate();random.seed(seme);f=lambda a,b:(x+(a*sp*math.cos(rot)-b*math.sin(rot))*z,y+(a*sp*math.sin(rot)+b*math.cos(rot))*z)
     cr_=[(-.88,.12),(-1.02,-.22),(-.92,-.64),(-.44,-.88),(0,-.76),(.42,-.9),(.94,-.62),(1.02,-.2),(.86,.14),(.84,.6),(.8,.92),(.4,.98),(.08,.96)];mo=[(.1,.72),(-.1,.62),(-.3,.66),(-.36,.42),(-.56,.34),(-.76,.4)]
@@ -187,9 +197,10 @@ random.seed(77)
 def presa(q,P,w=14,z=1.05):   # il giro davanti: attraversa il pane da bordo a bordo
     G=tubo_da(cr(P,False,12),[w]*(12*(len(P)-1)+1));m=[(sum(p[0] for p in q)/len(q),sum(p[1] for p in q)/len(q))][0];Q=[(m[0]+(x-m[0])*z,m[1]+(y-m[1])*z) for x,y in q]
     return clip(Q,f'<path d="{path([(x+4,y+9) for x,y in G.giro()])}" fill="#3a1a14" opacity=".6" filter="url(#b0)"/><path d="{path(G.giro())}" fill="{INK}" stroke="{INK}" stroke-width="13"/>'+G.pelle(lambda t:VG,36,6)+brush(G.riga(.3,.1,.9),4,.2,.3,'#f6f3c4',.9))
-pa,qa=pane(420,612,48,-.3,3);pb,qb=pane(778,508,60,.3,8)
-va=viticcio([(306,520),(292,574),(300,630),(336,664),(376,656),(404,624)],24,14,pal(tg(186)))+viticcio([(420,600),(410,566),(390,548),(372,556),(378,570)],12,5,PR,0)+pa+presa(qa,[(384,652),(412,628),(424,596),(416,556)])
-vb=viticcio([(778,812),(822,756),(852,690),(850,628),(822,580),(790,540)],26,14,pal(.12))+viticcio([(780,500),(764,452),(778,424),(802,424),(802,442)],12,5,PR,0)+pb+presa(qb,[(826,566),(802,534),(776,494),(764,436)],15)+presa(qb,[(858,528),(822,500),(802,470),(796,430)],13,1.0)
+A_=lambda L:[(x-14,y+22) for x,y in L]
+pa,qa=pane(406,634,50,-.3,3);pb,qb=pane(778,508,60,.3,8)
+va=viticcio([(304,520),(288,574),(290,636),(322,682),(362,680),(390,646)],30,19,pal(tg(186)))+viticcio(A_([(420,600),(410,566),(390,548),(372,556),(378,570)]),12,5,PR,0)+pa+presa(qa,A_([(384,652),(412,628),(424,596),(416,556)]))
+vb=viticcio([(778,812),(822,756),(852,690),(850,628),(822,580),(790,540)],32,20,pal(.12))+viticcio([(780,500),(764,452),(778,424),(802,424),(802,442)],12,5,PR,0)+pb+presa(qb,[(826,566),(802,534),(776,494),(764,436)],15)+presa(qb,[(858,528),(822,500),(802,470),(796,430)],13,1.0)
 # ── pentola: smalto vecchio, bordo nero scheggiato, manico bruciato ──
 random.seed(31)
 PX,PY,PRX,PRY=606,908,292,42
@@ -200,10 +211,11 @@ q=cr(V)+el(0,180)[1:-1]
 b=f'<path d="{path(q)}" fill="{SM[1]}"/>'+sf(420,1010,66,120,SM[0],.85)+sf(408,980,20,60,'#c9dbe0',.8,1)+sf(840,1040,100,170,SM[2],.95)+sf(600,1176,320,44,'#120c14',.95,1)+sf(338,1020,26,40,SM[2],.8,1)+sf(372,1022,16,46,'#a9c2cc',.7,1)
 for _ in range(230):   # smalto punteggiato
     x,y=random.uniform(318,894),random.uniform(940,1140);z=random.uniform(1.3,4.2);b+=f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{z:.1f}" ry="{z*random.uniform(.6,1):.1f}" fill="{"#dfe6e0" if x<720 else "#8fa3b4"}" opacity="{random.uniform(.5,.95):.2f}"/>'
-for x,y,z in((470,1090,26),(742,1010,20),(566,1128,18),(806,1096,15)):   # scheggiature: ferro nudo e ruggine
-    P=[(x+math.cos(k/9*6.283)*z*random.uniform(.6,1.25),y+math.sin(k/9*6.283)*z*random.uniform(.5,1)) for k in range(9)];b+=shape(P,'#241a20',f'stroke="#8fb0be" stroke-width="3" stroke-linejoin="round"')+shape([(a*.62+x*.38+2,b_*.62+y*.38+4) for a,b_ in P],'#43262a')+dots(x+2,y+3,z*.55,z*.4,14,1.2,3.2,'#8a4c30',.9)+brush([(x-z*.1,y+z*.7),(x,y+z*1.5),(x+2,y+z*2.2)],6,.1,.8,'#7a3f26',.8)
+for x,y,z in((436,1104,22),(806,1106,18),(724,972,13)):
+    P=[(x+math.cos(k/11*6.283)*z*random.uniform(.55,1.3)*1.25,y+math.sin(k/11*6.283)*z*random.uniform(.45,.95)) for k in range(11)]
+    b+=shape([(a+2,c_+3) for a,c_ in P],'#c4d6da')+shape(P,'#2b2228')+clip(cr(P,True),sf(x-z*.3,y-z*.4,z*.7,z*.3,'#120c12',.9,0)+dots(x+z*.3,y+z*.35,z*.9,z*.3,20,1.4,3.6,'#7a4128',.95)+dots(x,y,z,z*.6,8,1,2.2,'#b06a3c',.8))+brush([(x+z*.2,y+z*.6),(x+z*.25,y+z*1.3),(x+z*.15,y+z*1.9)],7,.1,.8,'#6b3a26',.7)
 for _ in range(60):x=random.uniform(330,884);l=random.uniform(16,60);b+=brush([(x,1172),(x+random.uniform(-5,5),1172-l*.5),(x+random.uniform(-9,9),1172-l)],random.uniform(6,14),.05,.8,'#120c14',.7)   # fuliggine
-b+=brush([(320,962),(336,1010),(328,1060)],1,.1,.1)+brush([(352,968),(366,1012),(356,1060)],8,.4,.5)+brush([(358,972),(374,1014),(364,1058)],5,.4,.5,'#c9dbe0',.8)
+b+=sf(356,1014,17,50,'#16202e',.85,1)+sf(384,1020,11,46,'#d6e6ea',.85,1)+brush([(346,970),(362,1012),(352,1062)],6,.45,.5)
 b+=hatch([(894,930),(888,1050),(862,1130)],[(820,950),(812,1050),(794,1140)],34,6,.05,lo=.3,hi=1)+sf(600,952,280,14,'#0f0a14',.6,1)
 # manico
 MA=[(872,966),(930,948),(1010,926),(1090,900),(1126,884)]
@@ -212,8 +224,8 @@ mh=f'<path d="{path(MT.giro())}" fill="{INK}" stroke="{INK}" stroke-width="22" s
 for s in(.14,.3,.45,.6,.76,.88):a=random.uniform(.05,.3);mh+=brush(MT.riga(s,a,random.uniform(.7,.98),12,.05),random.uniform(4,7),.2,.5,INK,.8)
 mh+=brush(MT.riga(.26,.5,.94,8),6,.3,.4,'#e8bd86',.9)+f'<ellipse cx="1096" cy="898" rx="13" ry="10" transform="rotate(-20 1096 898)" fill="{INK}"/>'+brush([(1084,904),(1096,910),(1109,902)],4,.3,.3,'#e8bd86',.8)
 for _ in range(16):t=random.uniform(.1,.55);x,y=MT.p(t,random.uniform(.1,.9));z=random.uniform(4,10);mh+=shape([(x-z,y),(x-z*.2,y-z*.7),(x+z,y-z*.2),(x+z*.4,y+z*.6)],random.choice(('#120c10','#3a2a28','#6a4a3c')))
-FE=[(862,934),(906,930),(930,928),(938,948),(932,972),(906,984),(862,998)]
-mh2=shape(FE,'#5d5a68',f'stroke="{INK}" stroke-width="11" stroke-linejoin="round"')+clip(cr(FE,True),sf(896,942,40,9,'#b9b6c4',.9,0)+sf(900,984,50,12,'#241f2c',.9,0)+dots(900,960,34,26,26,1.5,5,'#8a4a2a',.7))+''.join(f'<circle cx="{x}" cy="{y}" r="8" fill="#8d8a98" stroke="{INK}" stroke-width="5"/><circle cx="{x-2}" cy="{y-3}" r="2.6" fill="#f0eef4"/>' for x,y in((886,950),(884,976)))
+FE=[(846,944),(872,934),(908,930),(938,930),(950,946),(946,970),(922,984),(886,994),(850,998),(840,972)]
+mh2=clip(q,sf(846,984,40,36,'#0a0810',.75,1))+shape(FE,'#67646f',f'stroke="{INK}" stroke-width="11" stroke-linejoin="round"')+clip(cr(FE,True),sf(884,942,46,8,'#d2cfda',.95,0)+sf(892,990,56,12,'#241f2c',.9,0)+sf(944,958,10,30,'#2a2432',.8,0)+dots(890,966,44,24,34,1.4,4,'#8a4a2a',.7)+brush([(928,932),(921,956),(926,984)],6,.15,.2)+brush([(934,934),(928,956),(932,980)],4,.2,.3,'#d2cfda',.8))+''.join(shape([(x-9,y),(x-5,y-8),(x+4,y-8),(x+9,y-1),(x+5,y+7),(x-5,y+7)],'#96929e',f'stroke="{INK}" stroke-width="5"')+f'<ellipse cx="{x-2}" cy="{y-3}" rx="3.4" ry="2.4" fill="#f4f2f7"/>' for x,y in((868,956),(870,980)))
 # bordo e terra
 dietro=f'<path d="{path(el(0,360))}" fill="#120c12"/>'+brush(el(180,360),30,.02,.02,mn=.9)+brush(el(180,360),14,.02,.02,'#2f2b38',mn=.9)+brush([(x,y-3) for x,y in el(200,290)],4,.3,.3,'#8d8a9c',.8)
 XB,HW,YL,DP=694,124,900,21
@@ -229,8 +241,12 @@ ombra=clip(CO.giro(),''.join(sf(x,attacco(x)-4,24,11,'#1d1014',.55,1) for x in r
 bric=''.join(zolla(x,attacco(x)-abs(random.gauss(0,12))-3,random.uniform(1.6,3.8)) for x in[random.uniform(XB-110,XB+110) for _ in range(28)])
 bordo_=brush(V,21,.02,.02)+brush(el(180,0),30,.02,.02,mn=.9)+brush(el(180,0),15,.02,.02,'#2f2b38',mn=.9)+brush([(x,y-3) for x,y in el(168,96)],5,.25,.35,'#a9a6b8',.9)
 # sugo colato: prima una macchia larga che scavalca il bordo, poi le gocce che ne scendono
-SU=[(420,930),(446,914),(480,922),(520,918),(566,930),(610,926),(644,934),(664,950),(650,972),(632,990),(618,966),(596,968),(588,1010),(574,1052),(558,1060),(546,1044),(548,1000),(534,972),(510,974),(502,1000),(490,1010),(478,994),(474,966),(444,960)]
-sg=shape([(x+6,y+9) for x,y in SU],'#0f0a14','opacity=".55" filter="url(#b0)"')+shape(SU,'#a83a1c',f'stroke="{INK}" stroke-width="10" stroke-linejoin="round"')+clip(cr(SU,True),sf(520,946,90,9,'#e2703a',.95,0)+sf(560,1040,16,24,'#7a2414',.8,0)+sf(640,970,26,18,'#7a2414',.8,0)+dots(560,966,100,40,18,2,5,'#6a1f12',.7)+brush([(470,942),(520,950),(580,954)],7,.3,.4,'#ffd0a0',.95)+brush([(556,990),(554,1024),(558,1042)],6,.2,.4,'#ffd0a0',.9)+brush([(486,974),(486,992)],5,.2,.4,'#ffd0a0',.85))
+orlo=lambda x,d=0:PY+PRY*math.sqrt(max(0,1-((x-PX)/PRX)**2))+d
+SU=[(398,orlo(398,-6)),(424,orlo(424,-22)),(462,orlo(462,-29)),(510,orlo(510,-26)),(556,orlo(556,-30)),(604,orlo(604,-24)),(640,orlo(640,-18)),(658,orlo(658,2)),(654,orlo(654,26)),(640,1000),(628,1004),(620,986),(604,978),(594,1000),(586,1058),(574,1082),(560,1074),(552,1040),(544,996),(526,984),(508,990),(500,1022),(488,1036),(476,1026),(472,994),(456,982),(438,990),(428,986),(422,968),(404,956)]
+SQ=cr(SU,True);sg=clip(q,f'<path d="{path([(x+7,y+12) for x,y in SQ])}" fill="#0a0810" opacity=".6" filter="url(#b0)"/>')+shape(SU,'#a83a1c')+clip(SQ,brush([(x,orlo(x,17)) for x in range(400,670,20)],16,.1,.1,'#6a1c10',.75)+brush([(x,orlo(x,-1)) for x in range(410,660,18)],13,.25,.25,'#e4703a',.95)+brush([(x,orlo(x,-3)) for x in range(440,560,15)],6,.35,.4,'#ffe0b8',.95)+brush([(x,orlo(x,-3)) for x in range(588,632,10)],5,.35,.4,'#ffe0b8',.9)
+  +sf(578,1060,14,26,'#6a1c10',.8,0)+sf(498,1016,10,20,'#6a1c10',.75,0)+brush([(562,994),(560,1034),(566,1062)],7,.25,.4,'#ffc48c',.95)+brush([(482,996),(482,1018)],5,.25,.4,'#ffc48c',.9)+brush([(634,970),(634,988)],5,.25,.4,'#ffc48c',.85)+dots(530,orlo(530,-16),110,8,26,2,5,'#5e2414',.7))
+sg+=brush([(x,y) for x,y in SQ if y>orlo(x,-4)][::5],12,.12,.12)+brush([(x,y) for x,y in SQ if y<orlo(x,-10)][::5],5,.3,.3)
+random.seed(4);sg+=''.join(zolla(x,orlo(x,-28)+random.uniform(-5,4),random.uniform(3,7)) for x in[random.uniform(414,640) for _ in range(26)])
 b=clip(q,b)
 tutto=mh+dietro+bocca_t+''.join(o)+ombra+bric+davanti+b+bordo_+mh2+sg+va+vb
 F_='<filter id="{}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="{}"/></filter>'
