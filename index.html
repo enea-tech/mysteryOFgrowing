@@ -1312,7 +1312,7 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-tit{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .oc-tit h1{font-size:clamp(28px,8.4vw,40px)}
 .oc-tit p.t-tech{max-width:100%}
-.oc-col{display:grid;gap:16px}
+.oc-col{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:900px){.oc-col{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.oc-sx{position:sticky;top:78px}}
 .oc-top{display:grid;grid-template-columns:1.35fr .8fr 1.1fr;gap:0;background:var(--c-pan);border:3px solid var(--sec);border-bottom:none;box-shadow:0 0 0 2px #0d0c10}
 .oc-top>div{padding:9px 10px 7px;min-width:0;border-right:2px solid var(--line)}
@@ -1394,6 +1394,16 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-me-b:active{transform:translateY(2px)}
 .oc-bln{position:absolute;z-index:6;right:80px;top:2px;width:max-content;max-width:min(230px,56vw);padding:8px 12px;background:#FFFDF7;color:#141414;border:2.5px solid #141414;border-radius:16px 16px 2px 16px;font:600 14px/1.35 Inter,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:scale(.85);transform-origin:100% 60%;transition:opacity .16s,transform .26s cubic-bezier(.16,1,.3,1),visibility .2s}
 .oc-bln.su{opacity:1;visibility:visible;transform:none}
+.oc-salto{text-align:center;padding:4px 4px 14px}
+.oc-salto canvas{width:192px;height:120px;image-rendering:pixelated}
+.oc-salto h2,.oc-h3{font:400 25px/1.1 var(--f-disp);letter-spacing:.03em;color:var(--tx);margin:4px 0 8px}
+.oc-h3{font-size:21px;margin:14px 0 6px;text-align:left}
+.oc-salto p,.oc-pross{font-size:14px;line-height:1.5;color:var(--tx2);margin-bottom:8px}.oc-salto p b,.oc-pross b{color:var(--tx)}
+.oc-pross{margin:12px 0 0}
+.oc-dati{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.oc-dati span{padding:9px 4px 7px;background:var(--c-pan2);border:2px solid var(--line);font:600 13px/1.2 var(--f-lab);color:var(--tx2)}
+.oc-dati b{display:block;font:400 21px/1.1 var(--f-disp);letter-spacing:.02em;color:var(--ny)}
+.wdg-btn[aria-disabled=true]{opacity:.62}
 /* con una skin attiva, i testi appoggiati direttamente sull'illustrazione hanno sempre un fondo pieno */
 html[data-oc-skin] .pg-head .t-tech{display:table;background:var(--c-bar);padding:5px 12px 3px;color:var(--tx2)}
 html[data-oc-skin] #app .page div:not([class]):not(:has(:not(br,b,small,span))):not(:is(.card,.wdg,.hs-card,.dash-card,.strain-card,.tool-card,.timeline-card,.reminder-card,.install-card,.sy-box,.pf-t,.oc,.plant-stage,.wdg-grid,.hm,.masc) *){background-color:rgba(var(--c-panr),.95);padding-left:8px;padding-right:8px}
@@ -1726,7 +1736,7 @@ const SPR=[
 // ═══ disegno: tutto in pixel, a bassa risoluzione ═══
 const tela=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);const x=c.getContext('2d');x.imageSmoothingEnabled=false;return[c,x]};
 const R=(x,c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
-function disco(x,c,cx,cy,r,ry){ry=ry||r;x.fillStyle=c;for(let y=-Math.floor(ry);y<=ry;y++){const m=Math.round(r*Math.sqrt(Math.max(0,1-y*y/(ry*ry+.01))));x.fillRect(Math.round(cx)-m,Math.round(cy)+y,m*2+1,1)}}
+function disco(x,c,cx,cy,r,ry){ry=ry||r;x.fillStyle=c;for(let y=-Math.floor(ry);y<=ry;y++){const m=Math.round(r*Math.sqrt(Math.max(0,1-y*y/(ry*ry+.01))));if(!m&&ry>2)continue;x.fillRect(Math.round(cx)-m,Math.round(cy)+y,m*2+1,1)}}
 function linea(x,c,x0,y0,x1,y1,s=1){x.fillStyle=c;const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let i=0;i<=n;i++)x.fillRect(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),s,s)}
 const seme=n=>()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // contorno scuro di un pixel attorno alla figura
@@ -1836,6 +1846,104 @@ function disegna(dt){
  if(typeof disegnaCompagni==='function')disegnaCompagni(cx,dt);
  for(let q=part.length-1;q>=0;q--){const a=part[q];a.v-=dt;if(a.v<=0){part.splice(q,1);continue}a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=70*dt;R(cx,a.c,a.x,a.y,a.v>.4?2:1,a.v>.4?2:1)}
 }
+// ═══ mondi 2–6 ═══
+const terra=(x,W,H,h,c,c2,r,n=30)=>{R(x,c,0,h,W,H-h);for(let y=h+4,k=5;y<H;y+=k,k+=3)R(x,c2,0,y,W,1);for(let q=0;q<n;q++)R(x,c2,r()*W,h+r()*(H-h),2+r()*6,1)};
+const stelle=(x,W,h,n,r,c='#fff')=>{for(let q=0;q<n;q++){x.globalAlpha=.3+r()*.7;R(x,c,r()*W,r()*h,1,1)}x.globalAlpha=1};
+const occhiello=(x,X,Y,r,c)=>{disco(x,'#fffdf0',X,Y,r);disco(x,c||'#1a1024',X+1,Y,Math.max(1,r-2))};
+MONDI.push(
+{nome:'Palude Fluo',sub:'Le lucciole hanno gli occhiali. Tu no.',col:'#2EF2C8',
+ piante:['Ninfea Miope','Canna Fosforina','Alga Canterina','Bollicina Pigra','Fungo Palombaro','Loto Stralunato'],
+ pal:['#0f6e5c','#1fb38c','#7dffc4','#d23ad8','#ff9df0','#e8ff5a','#4a2a78','#7a4ec0'],
+ bg(x,W,H,h1,h2){const r=seme(21);for(let y=0;y<h1;y+=4)R(x,['#1a0f3c','#22124a','#2c1659','#3a1a68','#4a1f76'][Math.floor(y/h1*5)],0,y,W,4);stelle(x,W,h1*.6,26,r,'#c8ffe8');
+  disco(x,'#e8ff5a',W*.8,h1*.3,10);disco(x,'#fbffc0',W*.8-2,h1*.3-2,6);disco(x,'#22124a',W*.8+5,h1*.3-3,7);
+  for(let q=0;q<9;q++){const a=q*W/8,h=16+r()*26;R(x,'#160b30',a-2,h1-h,4,h);for(let z=0;z<4;z++)linea(x,'#160b30',a,h1-h+z*4,a+(z%2?-10:10),h1-h+z*4+7,2)}
+  // acqua viola
+  R(x,'#3b1a78',0,h1,W,H-h1);for(let y=h1+3,k=4;y<H;y+=k,k+=2)for(let q=0;q<W;q+=16)R(x,(y+q)%3?'#4c249a':'#5e32b8',q+r()*10,y,6+r()*8,1);
+  [[.17,.55],[.5,.55],[.83,.55],[.17,.93],[.5,.93],[.83,.93]].forEach(([a,b])=>{disco(x,'#1c5b4a',W*a,H*b,20,4);disco(x,'#2a8a68',W*a-2,H*b-1,16,2)});
+  // funghi che fanno le bolle
+  [[.06,.44,7],[.93,.46,9],[.36,.42,5]].forEach(([a,b,s])=>{R(x,'#ffe6c8',W*a-1,H*b-s,3,s+3);disco(x,'#ff6fd0',W*a,H*b-s,s,s*.6);R(x,'#ffc6ee',W*a-s*.5,H*b-s-1,2,1);R(x,'#ffc6ee',W*a+s*.3,H*b-s-2,2,1)})},
+ vivo(x,W,H,t,h1){
+  [[.06,.38],[.93,.38],[.36,.38]].forEach(([a,b],i)=>{for(let q=0;q<3;q++){const k=((t*.16+q/3+i*.21)%1),r=1+k*2.4;x.globalAlpha=1-k;x.fillStyle='#bff6ff';const X=W*a+Math.sin(k*7+i)*4,Y=H*b-k*46;for(let g=0;g<10;g++)x.fillRect(Math.round(X+Math.cos(g/10*6.28)*r),Math.round(Y+Math.sin(g/10*6.28)*r),1,1)}});x.globalAlpha=1;
+  for(let i=0;i<4;i++){const X=Math.round(W*(.2+i*.21)+Math.sin(t*.5+i*2)*14),Y=Math.round(h1*.62+Math.sin(t*.9+i*1.7)*13);x.globalAlpha=.22;disco(x,'#e8ff5a',X,Y,5);x.globalAlpha=1;R(x,'#e8ff5a',X-1,Y,3,3);R(x,'#141414',X-3,Y-2,3,2);R(x,'#141414',X+1,Y-2,3,2);R(x,'#7df',X-2,Y-2,1,1);R(x,'#7df',X+2,Y-2,1,1);R(x,Math.floor(t*4+i)%2?'#d8fff2':'#8ad8c4',X-1,Y-4,1,2)}
+  for(let i=0;i<5;i++)R(x,'#8b5cf0',(i*41+t*3)%W,h1+8+i*17,9,1)}
+},
+{nome:'Luna Storta',sub:'Pende un po\' a sinistra. È normale.',col:'#C9D6FF',
+ piante:['Crateria','Muschio Grigio Topo','Girasasso','Polverella','Cactus di Gesso','Fior di Marea'],
+ pal:['#4b5a8c','#7f92c8','#d5e0ff','#c98a5a','#ffd2a0','#ffb3da','#5c5f78','#8f93b0'],
+ bg(x,W,H,h1,h2){const r=seme(33);R(x,'#0b0d1c',0,0,W,H);stelle(x,W,h1,70,r);
+  disco(x,'#2f6fd0',W*.2,h1*.36,13);disco(x,'#4aa36a',W*.2-4,h1*.36-3,5,4);disco(x,'#4aa36a',W*.2+5,h1*.36+4,4,3);disco(x,'#0b0d1c',W*.2+8,h1*.36-6,9);
+  // suolo inclinato
+  for(let q=0;q<W;q++){const y=h1-5+Math.round(q/W*9);R(x,'#6e7694',q,y,1,H-y);R(x,'#aab2cf',q,y,1,2)}
+  for(let q=0;q<46;q++)R(x,q%3?'#626a88':'#7e86a6',r()*W,h1+8+r()*(H-h1),2+r()*5,1);
+  // crateri a forma di vaso
+  [[.33,.5,1],[.67,.62,1.3],[.08,.74,1.1],[.93,.8,1],[.36,.8,1.2]].forEach(([a,b,k])=>{const X=W*a,Y=H*b;disco(x,'#4c5370',X,Y,10*k,3*k);disco(x,'#353b54',X,Y+1,8*k,2*k);for(let z=0;z<7*k;z++)R(x,'#434a66',X-(6*k-z*.5),Y+2+z,(6*k-z*.5)*2,1);R(x,'#9aa2c2',X-10*k,Y-1,4,1)})},
+ vivo(x,W,H,t,h1){
+  // bandiera di un pianeta che non esiste
+  const X=Math.round(W*.68),Y=h1-32;R(x,'#d7dcf0',X,Y,1,36);for(let q=0;q<18;q++){const o=Math.round(Math.sin(t*1.4-q*.35)*1.6*(q/18));R(x,'#ff5aae',X+1+q,Y+1+o,1,4);R(x,'#ffe14a',X+1+q,Y+5+o,1,4);R(x,'#45c4f5',X+1+q,Y+9+o,1,3);if(q>5&&q<12)R(x,'#141414',X+1+q,Y+4+o+(q%2?0:2),1,2)}
+  // cometa lenta
+  const k=(t*.035)%1,cx=W*(1.2-k*1.5),cy=h1*(.1+k*.5);for(let q=0;q<16;q++){x.globalAlpha=(1-q/16)*.8;R(x,q<3?'#fff':'#ffd2a0',cx+q*1.6,cy-q*.6,2,1)}x.globalAlpha=1;
+  // polvere
+  for(let i=0;i<10;i++){x.globalAlpha=.5;R(x,'#c9d6ff',(i*23+t*2.2)%W,h1+4+((i*37)%50)+Math.sin(t*.5+i)*2,1,1)}x.globalAlpha=1}
+},
+{nome:'Mercato dei Tre Soli',sub:'Tre soli, tre ombre, zero scontrini.',col:'#FFB040',
+ piante:['Erba Contrattata','Trifoglio Trisole','Lanternina','Spezia Parlante','Palma a Rate','Corona di Mezzogiorno'],
+ pal:['#7a5a10','#c89a1c','#ffe07a','#d8452a','#ff9c5c','#45e0d0','#1f6a72','#35a0a4'],
+ bg(x,W,H,h1,h2){const r=seme(44);for(let y=0;y<h1;y+=4)R(x,['#7a2a5c','#a83a58','#d05a4c','#ec8448','#f8b45c'][Math.floor(y/h1*5)],0,y,W,4);
+  [['#fff0b8','#ffd84d',.2,.24,9],['#ffe0c0','#ff8a4d',.5,.16,7],['#ffd8ec','#ff6fa8',.76,.3,6]].forEach(([a,b,X,Y,q])=>{disco(x,b,W*X,h1*Y,q+2);disco(x,a,W*X,h1*Y,q)});
+  // cupole lontane
+  for(let q=0;q<7;q++){const X=q*W/6+r()*6,h=12+r()*14;R(x,'#7c3350',X-7,h1-h,14,h);disco(x,'#7c3350',X,h1-h,7,6);R(x,'#7c3350',X,h1-h-10,1,5)}
+  terra(x,W,H,h1,'#b8743c','#a4622f',r,40);
+  // bancarelle
+  [[.02,'#45c4f5','#fff3da'],[.36,'#e6007e','#ffe14a'],[.7,'#5a3fc0','#8cff9e']].forEach(([a,c,d],i)=>{const X=Math.round(W*a),w=Math.round(W*.28),Y=h1-22;R(x,'#4a2418',X+2,Y+8,2,20);R(x,'#4a2418',X+w-4,Y+8,2,20);R(x,'#6a3820',X,Y+20,w,8);R(x,'#8a4c2a',X,Y+20,w,2);
+   for(let q=0;q<w;q+=6){R(x,(q/6)%2?c:d,X+q,Y,Math.min(6,w-q),7);disco(x,(q/6)%2?c:d,X+q+2,Y+7,2,2)}
+   for(let q=0;q<4;q++){const X2=X+6+q*(w-10)/4;disco(x,['#ff5aae','#8cff9e','#ffe14a','#c9a2ff'][(q+i)%4],X2,Y+17,3);R(x,'#fff',X2-1,Y+15,1,1)}
+   // tre ombre per ogni bancarella
+   x.globalAlpha=.16;[-9,2,13].forEach(o=>{for(let y=0;y<9;y++)R(x,'#2a0f1c',X+o*(y/9)+2,Y+28+y,w-4,1)});x.globalAlpha=1});
+  // e per ogni vaso
+  x.globalAlpha=.2;[[.17,.55],[.5,.55],[.83,.55],[.17,.93],[.5,.93],[.83,.93]].forEach(([a,b])=>[-1,0,1].forEach(o=>{for(let y=0;y<10;y++)R(x,'#2a0f1c',W*a-8+o*y*1.3,H*b+y,16-y*.6,1)}));x.globalAlpha=1},
+ vivo(x,W,H,t,h1){
+  // lanterne sul filo e mercanti che contrattano
+  for(let q=0;q<W;q+=2)R(x,'#4a2418',q,Math.round(h1*.5+Math.sin(q/W*9.4)**2*-6),1,1);
+  for(let i=0;i<5;i++){const X=W*(.1+i*.2),Y=h1*.5-Math.sin(X/W*9.4)**2*6+Math.sin(t+i)*1;R(x,'#4a2418',X,Y,1,3);disco(x,['#ffe14a','#ff5aae','#45c4f5'][i%3],X,Y+5,3);R(x,'#fffbe0',X-1,Y+4,2,2)}
+  [[.24,'#7acc5a'],[.58,'#c9a2ff'],[.92,'#ff8a3d']].forEach(([a,c],i)=>{const X=Math.round(W*a),Y=Math.round(h1-6+Math.sin(t*1.6+i*2)*1.2);disco(x,'#141414',X,Y,5,6);disco(x,c,X,Y,4,5);const s=Math.floor(t*.7+i)%4===0;R(x,s?c:'#fff',X-2,Y-2,2,2);R(x,s?c:'#fff',X+1,Y-2,2,2);R(x,'#141414',X-1,Y-1,1,1);R(x,'#141414',X+2,Y-1,1,1);R(x,'#141414',X-1,Y+2,Math.floor(t*2+i)%3?1:3,1)})}
+},
+{nome:'Dentro il Frattale',sub:'Guarda meglio. Ancora. Ancora.',col:'#8CFF9E',
+ piante:['Foglia di Foglia','Ramo Ricorsivo','Broccolo Infinito','Eco Verde','Specchiella','Pianta Madre²'],
+ pal:Object.assign(['#1c8a5c','#4ee08a','#c8ffb0','#7a3fe0','#d0a0ff','#ff8ce1','#23407c','#3f70c8'],{fr:1}),
+ bg(x,W,H,h1,h2){R(x,'#120f2e',0,0,W,H);
+  // quadrati dentro quadrati dentro quadrati
+  const C=['#1c1648','#2a1c66','#3a2388','#4c2aa8','#3a57c0','#2c86c8','#2cb8b0','#58d890'];
+  C.forEach((c,i)=>{const k=1-i/8.6,w=W*k,h=h1*2.05*k;R(x,c,W/2-w/2,h1*.98-h/2-(1-k)*4,w,h)});
+  const tri=(X,Y,s,n)=>{if(n===0||s<3){for(let y=0;y<s;y++)R(x,n%2?'#0e0b26':'#171240',X-y/1.6,Y-s+y,y*1.25+1,1);return}tri(X-s*.32,Y,s/2,n-1);tri(X+s*.32,Y,s/2,n-1);tri(X,Y-s/2,s/2,n-1)};
+  for(let q=0;q<4;q++)tri(W*(.08+q*.28),h1+2,34,3);
+  // scacchiera che si rimpicciolisce verso l'orizzonte
+  for(let y=h1;y<H;y++){const k=(y-h1)/(H-h1)+.06,s=26*k,riga=Math.floor(Math.log(k)*5);for(let q=-14;q<14;q++){R(x,(q+riga)&1?'#241a5c':'#1a1244',W/2+q*s*1.0,y,Math.ceil(s),1)}}},
+ vivo(x,W,H,t,h1){
+  const cx=W/2,cy=h1*.46;for(let r=0;r<3;r++)for(let i=0;i<6;i++){const a=i/6*6.283+t*(.12+.05*r)*(r%2?-1:1),R1=9+r*11;x.globalAlpha=.9-r*.2;const X=cx+Math.cos(a)*R1,Y=cy+Math.sin(a)*R1*.8;disco(x,['#ff8ce1','#7debff','#f7ff8c'][r],X,Y,3-r*.6);R(x,'#fff',X-1,Y-1,1,1);for(let j=0;j<4;j++){const b=a*3+j*1.57;R(x,'#8cff9e',X+Math.cos(b)*5,Y+Math.sin(b)*4,1,1)}}x.globalAlpha=1;
+  disco(x,'#f7ff8c',cx,cy,3);for(let i=0;i<5;i++){const k=(t*.05+i/5)%1;x.globalAlpha=.5*(1-k);const s=k*W*.5;x.fillStyle='#c58cff';for(let q=0;q<24;q++){const a=q/24*6.283;x.fillRect(Math.round(cx+Math.cos(a)*s),Math.round(cy+Math.sin(a)*s*.6),1,1)}}x.globalAlpha=1}
+},
+{nome:'Casa del Mistero',sub:'Non bussare. Sa già che ci sei.',col:'#E6E6FF',
+ piante:['Buio in Vaso','Palpebra','Silenziella','Radice di Domanda','Iride Selvatica','Fiore della Porta'],
+ pal:['#3a3560','#6e66a8','#d8d4ff','#e6e6ff','#ffffff','#ffb3ec','#1c1a30','#3c3860'],
+ bg(x,W,H,h1,h2){const r=seme(66);R(x,'#050409',0,0,W,H);stelle(x,W,H,90,r,'#cfc9f0');
+  // sentiero che sale alla porta
+  for(let y=h1;y<H;y++){const k=(y-h1)/(H-h1),w=10+k*W*.95;R(x,Math.floor(Math.log(k+.05)*7)&1?'#12101e':'#181528',W/2-w/2,y,w,1)}
+  const X=Math.round(W/2),Y=h1+2;R(x,'#2a2640',X-13,Y-34,26,36);R(x,'#ffb3ec',X-11,Y-32,22,34);R(x,'#3b1f4c',X-10,Y-31,20,33);R(x,'#52306a',X-8,Y-28,7,11);R(x,'#52306a',X+1,Y-28,7,11);R(x,'#52306a',X-8,Y-14,7,13);R(x,'#52306a',X+1,Y-14,7,13);R(x,'#ffe14a',X+6,Y-15,2,2)},
+ vivo(x,W,H,t,h1){
+  const X=Math.round(W/2),sveglio=S&&S.completi.includes(6),cy=Math.round(h1*.3),r=Math.round(Math.min(W*.4,h1*.95)),b=Math.sin(t*.55),
+   ap=sveglio?(Math.sin(t*.45)>.985?.1:1):.035+.035*Math.max(0,b),ry=Math.max(1,r*.36*ap);
+  x.globalAlpha=.1;disco(x,'#cbb3ff',X,cy,r*1.12,r*.5);x.globalAlpha=1;
+  // corona di foglie
+  for(let q=0;q<9;q++){const a=-Math.PI*(q+.5)/9,l=5+(q%2)*3;linea(x,q%2?'#6e66a8':'#4ee08a',X+Math.cos(a)*r,cy+Math.sin(a)*r*.36-2,X+Math.cos(a)*(r+l),cy+Math.sin(a)*(r*.36+l)-2,2)}
+  for(let y=-Math.floor(r*.36);y<=r*.36;y++){const m=Math.round(r*(1-Math.pow(Math.abs(y)/(r*.36+.01),1.7)));if(m>0)R(x,y<0?'#4a4470':'#3a3560',X-m,cy+y,m*2,1)}
+  for(let y=-Math.floor(ry);y<=ry;y++){const m=Math.round(r*.94*(1-Math.pow(Math.abs(y)/(ry+.01),1.7)));if(m>0)R(x,'#f0edff',X-m,cy+y,m*2,1)}
+  if(ap>.5){const ix=X+Math.sin(t*.6)*r*.22,R0=ry*.86;['#cbb3ff','#ffb3ec','#b3f0ff','#fffbd1'].forEach((c,q)=>disco(x,c,ix,cy,R0*(1-q*.17)));disco(x,'#050409',ix,cy,R0*.4);R(x,'#fff',ix+2,cy-4,2,2)}
+  else{for(let q=-3;q<=3;q++)linea(x,'#d8d4ff',X+q*r*.24,cy+2,X+q*r*.27,cy+7-Math.abs(q),1);
+   // dorme: tre zeta che salgono
+   for(let q=0;q<3;q++){const k=(t*.13+q/3)%1,zx=Math.round(X+r*.62+k*16),zy=Math.round(cy-8-k*22);x.globalAlpha=1-k;R(x,'#e6e6ff',zx,zy,4,1);linea(x,'#e6e6ff',zx+3,zy+1,zx,zy+3);R(x,'#e6e6ff',zx,zy+4,4,1)}x.globalAlpha=1}
+  // luce sotto la porta
+  x.globalAlpha=.3+.2*Math.sin(t*.9);R(x,'#ffe14a',X-10,h1+3,20,1);R(x,'#ffe14a',X-13,h1+5,26,1);x.globalAlpha=1}
+});
 // ═══ pagina del gioco ═══
 let tParla=6,raf=0,ultimo=0,tUi=0,tSalva=0,qta=1,tab='vasi',ultimoMondo=-1;
 const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -2087,7 +2195,7 @@ let prova=null;                              // anteprima del Camerino: {c:'sk',
 const indosso=c=>{const v=prova&&prova.c===c?prova.id:S.look[c];return c==='pg'?(sbloccato('pg',+v)?+v:0):v&&sbloccato(c,v)?v:c==='sk'?'street':''};
 
 // colori scritti nei dati dell'app (fasi, libreria, grafici): [verde,arancio,viola,ciano,rosa,giallo]
-const TINTE={'#2E9E44':0,'#6DB56D':0,'#4EA86A':0,'#7ACC5A':0,'#8FB87A':3,'#0A9BD6':3,'#5AAEFF':3,'#8E3CCB':2,'#7A4EA8':2,'#C9A2FF':2,'#B388FF':2,'#E8590C':1,'#C47A3A':1,'#FF8A5C':1,'#E6007E':4,'#E0A8FF':4,'#F2C200':5,'#C4A35A':5,'#B8A84A':5,'#FFE100':5,'#4FD8E8':0};
+const TINTE={'#2E9E44':0,'#6DB56D':0,'#4EA86A':0,'#7ACC5A':0,'#8FB87A':3,'#0A9BD6':3,'#5AAEFF':3,'#8E3CCB':2,'#7A4EA8':2,'#C9A2FF':2,'#B388FF':2,'#E8590C':1,'#C4823A':1,'#4A8AB5':3,'#8A7A4A':5,'#C47A3A':1,'#FF8A5C':1,'#E6007E':4,'#E0A8FF':4,'#F2C200':5,'#C4A35A':5,'#B8A84A':5,'#FFE100':5,'#4FD8E8':0};
 let skAttiva='street';
 const tinta=h=>{if(skAttiva==='street')return h;const i=TINTE[String(h).toUpperCase()];return i===undefined?h:skDi(skAttiva).c[i]};
 const rgbDi=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join();
@@ -2223,6 +2331,40 @@ Object.assign(API,{
 API.angolo=()=>{carica();if(!S.eta||!S.opt.home)return'';return `<div class="oc-casa"><button type="button" class="oc-casa-b" onclick="OrtoCosmico.casaParla()" aria-label="${E(PG[indosso('pg')].n)}: tocca per una frase">${sprHtml(indosso('pg'),72)}</button><div class="oc-bln oc-bln-h" id="ocBlnH" role="status"></div></div>`};
 API.casaParla=()=>{parla('ocBlnH','<button type="button" class="oc-nasc" onclick="OrtoCosmico.casa(false)">Nascondi</button>');suona('voce')};
 API.casa=v=>{S.opt.home=!!v;salvaFuori();if(!v){const c=document.querySelector('.oc-casa');if(c)c.remove();Toast.show('Nascosta. La ritrovi nell\'Orto, scheda Altro.','info',3200)}};
+// ═══ Salto Dimensionale e bonus permanenti ═══
+const BONUS=[
+ {id:'radici',n:'Radici profonde',d:'+10% di resa, per sempre',c:10,max:20},
+ {id:'dita',n:'Dita annaffiatrici',d:'+25% di forza a ogni tocco',c:8,max:12},
+ {id:'sonno',n:'Sonno fertile',d:'+10% di raccolto offline',c:8,max:10}
+];
+const costoBonus=b=>b.c*(B(b.id)+1);
+const criSalto=()=>{const s=OC_CONFIG.salto;return S.mondi<s.mondoMin?0:s.cristalli+s.perMondo*(S.mondi-s.mondoMin)};
+function salta(){
+ const c=criSalto();if(!c)return 0;
+ S.salti++;S.cri+=c;S.spore=0;S.mondi=1;S.mondo=0;S.vasi=vuoto().vasi;cresc.forEach(r=>r.fill(0));cresc[0][0]=1e-6;S.pend={s:0,xp:0,sec:0};
+ avvisa('salto',c);return c;
+}
+function prossimoSblocco(){let m=null;tutti().forEach(([c,v])=>{if(v.r&&v.r.liv>S.liv&&(!m||v.r.liv<m[1].r.liv))m=[c,v]});return m}
+TAB.push(['salto','Portale']);
+PAN.salto={
+ html(){const s=OC_CONFIG.salto,ok=S.mondi>=s.mondoMin,p=prossimoSblocco();
+  return `<div class="oc-salto"><canvas id="ocPort" width="64" height="40" aria-hidden="true"></canvas><h2>Salto Dimensionale</h2>
+<p>Ricominci dal Garage: Spore, vasi e mondi tornano a zero. In cambio porti a casa Cristalli e <b>+${Math.round(s.resa*100)}% di resa per sempre</b>.</p><p>Personaggi, skin, livello e Cristalli non si perdono mai.</p>
+<div class="oc-dati"><span><b>${S.salti}</b>salti fatti</span><span><b>+${Math.round(S.salti*s.resa*100)}%</b>resa attuale</span><span><b>${ok?'+'+criSalto():'—'} 🔮</b>al prossimo</span></div>
+<button type="button" class="wdg-btn block" ${ok?'':'aria-disabled="true"'} onclick="OrtoCosmico.salto()">${ok?'Salta adesso':'Si apre dal mondo '+s.mondoMin}</button></div>
+<h3 class="oc-h3">Bonus permanenti</h3>${BONUS.map(b=>{const l=B(b.id),pieno=l>=b.max,c=costoBonus(b);return `<div class="oc-riga"><div class="oc-rt"><b>${b.n}</b><span class="oc-rs">${b.d} · Liv ${l}/${b.max}</span></div><button type="button" class="oc-buy${!pieno&&S.cri>=c?' ok':''}" ${pieno?'disabled':''} onclick="OrtoCosmico.bonus('${b.id}')"><b>${pieno?'Pieno':'Prendi'}</b><span>${pieno?'✓':c+' 🔮'}</span></button></div>`}).join('')}
+${p?`<p class="oc-pross">Prossimo sblocco: <b>${p[0]==='pg'?'un nuovo personaggio':E(p[1].n)}</b> al livello ${p[1].r.liv}</p>`:''}`},
+ dopo(){const c=$('ocPort');if(!c)return;const x=c.getContext('2d');['#2c1659','#5a2ea8','#c9a2ff','#ff5aae','#ffe14a','#fffdf0'].forEach((k,i)=>disco(x,k,32,20,28-i*5,18-i*3.2));contorno(c,x)}
+};
+Object.assign(API,{
+ salto(){const c=criSalto();if(!c){suona('no');annuncia('<b>Portale chiuso</b><span>Si apre dal mondo '+OC_CONFIG.salto.mondoMin+'</span>');return}
+  finestra('ocSalta','Fai il Salto?',`<div class="oc-off-s">🌀</div><p>Spore, vasi e mondi ripartono da zero.</p><p>Ricevi <b>${c} 🔮</b> e la resa sale a <b>+${Math.round((S.salti+1)*OC_CONFIG.salto.resa*100)}%</b> per sempre.</p>`,[['Salta','OrtoCosmico.saltoSi()'],['Resto qui','OrtoCosmico.chiudi()',1]])},
+ saltoSi(){chiudiFin();const c=salta();if(!c)return;suona('salto');part.length=0;tab='vasi';disegnaTabs();disegnaMondi();pannello();barre();annuncia('<b>Salto riuscito!</b><span>+'+c+' 🔮 · resa +'+Math.round(S.salti*OC_CONFIG.salto.resa*100)+'%</span>');salva()},
+ chiudi:chiudiFin,
+ bonus(id){const b=BONUS.find(x=>x.id===id);if(!b||B(id)>=b.max)return;const c=costoBonus(b);if(S.cri<c){suona('no');annuncia('<b>Mancano '+(c-S.cri)+' 🔮</b><span>Missioni, livelli e Salti ne danno</span>');return}S.cri-=c;S.bonus[id]=B(id)+1;suona('liv');pannello();salva()}
+});
+// il finale
+orecchie.push((k,v)=>{if(k==='completo'&&v===5&&raf)setTimeout(()=>{if(inGioco())finestra('ocFine',"L'occhio si è aperto",`<div class="oc-off-s">${sprHtml(11,96,'felice')}</div><p>Hai completato la Casa del Mistero. L'occhio gigante ti guarda, ci pensa, e decide che sei a posto.</p><p><b>L'Occhio del Mistero</b> lavora con te: tutto ×2. Nel Camerino ti aspetta la skin <b>Mistero</b>.</p><p class="oc-min">Il mistero però continua: il Portale è sempre aperto.</p>`,[['Lo sapevo','OrtoCosmico.chiudi()']])},900)});
 // all'apertura dell'app: mascotte (e stile) scelti già al loro posto prima del primo disegno
 function avvioApp(){carica();applica()}
 try{avvioApp()}catch(e){console.warn('Orto Cosmico',e)}
