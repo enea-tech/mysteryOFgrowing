@@ -9,7 +9,13 @@ if n.startswith('fungo'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13
 if n.startswith('elettrico'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith(('golosa','regina')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dict(onda=1.2 if n.startswith(('tarantola','cu-')) else 3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
+if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n=='mensola':k=dict(onda=3,vol=.55,ao=.5,linea=.75)
 if n.startswith('bulbo'):k=dict(onda=3,vol=.62,ao=.5,giri=26,linea=.7,morbido=.12)
 if n.startswith('muffetta'):k=dict(onda=2.5,vol=.66,ao=.5,giri=40,linea=.7,morbido=.3)
-finitura(Image.open(f'strati/{n}.png'),**k).save(f'fin/{n}.png')
+r=finitura(Image.open(f'strati/{n}.png'),**k)
+if n.startswith('lumacosmo'):
+    import numpy as np;from finitura import sfoca,lum,S;from lumacosmo import maschera   # gia' scolpito: la finitura unisce, poi torna la grana fine; il cielo resta intatto
+    o=np.asarray(Image.open(f'strati/{n}.png').convert('RGBA'),np.float32)/255;q=np.asarray(r,np.float32)/255;L=lum(o[...,:3]);d=np.clip(L-sfoca(L,4),-.10,.10)*(1-S(.02,.25,sfoca((L<.16)*1.,2)))*(o[...,3]>.99);q[...,:3]=np.clip(q[...,:3]*(1+.85*d[...,None]/np.maximum(lum(q[...,:3]),.25)[...,None]),0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
+    r=Image.composite(Image.open(f'strati/{n}.png').convert('RGBA'),r,Image.fromarray((maschera()*255).astype('uint8')))
+r.save(f'fin/{n}.png')
