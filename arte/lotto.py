@@ -1,0 +1,8 @@
+import sys
+from PIL import Image
+from finitura import finitura
+n=sys.argv[1];k={}
+if n.startswith('garage_base'):k=dict(onda=3.2,vol=.5,ao=.55,linea=.7,seme=11)
+elif n.startswith(('pianta','fiore')):k=dict(onda=2.5,vol=.6,ao=.42,giri=60,linea=.75)
+elif n.startswith('brodo') or n in('seme','spora','goccia','vaso','foglia-secca'):k=dict(onda=6,vol=.8,ao=.4,giri=200)
+finitura(Image.open(f'strati/{n}.png'),**k).save(f'fin/{n}.png')

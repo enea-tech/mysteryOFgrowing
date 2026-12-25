@@ -10,7 +10,7 @@ def tr(P,c,s=''):return f'<path d="{path(cr(P,True))}" fill="{c}" {s}/>'
 def clip(i,P,c):return f'<clipPath id="{i}"><path d="{path(cr(P,True))}"/></clipPath><g clip-path="url(#{i})">{c}</g>'
 FACE=[(612,372),(704,388),(772,440),(800,520),(806,596),(796,664),(768,724),(752,778),(736,828),(700,872),(658,908),(612,920),(566,908),(524,872),(490,828),(474,778),(456,724),(428,664),(418,596),(424,520),(452,440),(520,388)]
 EL=[(440,552),(402,540),(378,584),(384,648),(404,704),(430,716),(450,660)];ER=[(786,552),(826,536),(850,582),(842,648),(822,706),(796,716),(778,660)]
-HAIR=[(600,62),(706,70),(806,112),(880,190),(908,290),(900,390),(872,476),(838,552),(806,560),(780,480),(712,418),(612,398),(512,418),(446,480),(420,560),(386,552),(350,476),(322,390),(318,290),(350,190),(420,112),(500,72)]
+HAIR=[(560,52),(636,70),(700,40),(772,62),(800,112),(870,150),(906,230),(896,296),(938,352),(936,430),(886,484),(850,556),(806,560),(780,480),(712,418),(612,398),(512,418),(446,480),(420,560),(372,556),(330,506),(322,440),(288,384),(296,300),(352,256),(372,170),(430,96),(496,60)]
 SCI=[(470,996),(350,1034),(226,1090),(146,1166),(110,1270),(1116,1270),(1084,1166),(1004,1088),(880,1032),(756,994)]
 NECK=[(526,840),(530,930),(514,1030),(612,1090),(716,1030),(696,930),(704,840)]
 # anello
@@ -39,29 +39,46 @@ o.append(tr(MES,'#8a5a34',f'stroke="{INK}" stroke-width="18"')+shape([(890,58),(
 # ── massa dei capelli
 c=tr(HAIR,CS)
 for x,y,rx,ry,k,q in[(470,170,150,120,CA,.9),(780,360,120,220,CD,.9),(620,120,150,70,'#8f7aa8',.7),(400,420,70,120,'#9a6f8e',.55),(720,200,80,80,'#a8674a',.35)]:c+=f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{k}" opacity="{q}" filter="url(#b)"/>'
-# ciocche dall'attaccatura verso l'alto
-for i in range(46):
-    t=i/45;a=math.pi*(1.02-1.04*t);x0,y0=612+math.cos(a)*196,560-math.sin(a)*166;x2,y2=612+math.cos(a)*(275+random.uniform(-14,14)),430-math.sin(a)*(215+random.uniform(-20,20));m=((x0+x2)/2+math.cos(a)*18,(y0+y2)/2+random.uniform(-10,10))
-    c+=brush([(x0,y0),m,(x2,y2)],[7,4,9,5][i%4],.25,.7,[INK,CL if t<.4 else '#9a93ae',INK,CA][i%4],[.95,.75,.9,.6][i%4])
-o.append(clip('ca',HAIR,c))
-def rotolo(cx,cy,r,rot,d=1,i=0,sc=0):
-    pt=lambda a,k:(cx+math.cos(a)*r*k*d,cy+math.sin(a)*r*k*.94)
-    P=[pt(k*math.pi/8,1+.03*math.sin(k*2.3+i)) for k in range(16)];g=math.radians(rot);s=clip(f'r{i}',P,tr(P,CA if not sc else CS)
-      +f'<ellipse cx="{cx+r*.45}" cy="{cy+r*.4}" rx="{r*.75}" ry="{r*.8}" fill="{CS if not sc else CD}" opacity=".95" filter="url(#b1)"/>'
-      +shape([(cx+r*.98,cy-r*.3),(cx+r*.72,cy+r*.3),(cx+r*.2,cy+r*.72),(cx-r*.4,cy+r*.9),(cx,cy+r*1.2),(cx+r*1.2,cy+r*.8)],CD)
-      +shape([(cx-r*.86,cy+r*.1),(cx-r*.72,cy-r*.44),(cx-r*.2,cy-r*.84),(cx+r*.2,cy-r*.86),(cx-r*.24,cy-r*.62),(cx-r*.56,cy-r*.26)],CL))
-    # spirali: linee che si avvitano verso il centro
-    L=''
-    for q in range(5):
-        a0=g+q*6.283/5;pts=[pt(a0+t*(3.9-q*.12),.97*(1-t)**.85+.1) for t in[j/9 for j in range(10)]];L+=brush(pts,[13,7,11,6,9][q]*r/120,.12,.3)
-        pts=[pt(a0+.22+t*3.3,.9*(1-t)**.9+.14) for t in[j/8 for j in range(9)]];L+=brush(pts,[5,8,4,6,5][q]*r/120,.3,.6,CL if q in(1,2,3) else '#b48ab0',.9)
-    for q in range(16):
-        a=g+q*6.283/16+random.uniform(-.1,.1);L+=brush([pt(a,.98),pt(a+.3,.8),pt(a+.62,.66)],random.uniform(3.5,6.5),.1,.8)
-    s=s.replace('</g>','',1) if 0 else s
-    return s+f'<g clip-path="url(#r{i})">{L}'+f'<ellipse cx="{cx}" cy="{cy}" rx="{r*.15}" ry="{r*.13}" fill="{INK}"/><circle cx="{cx-r*.03}" cy="{cy-r*.03}" r="{r*.05}" fill="#fff3c0"/>'+dots(cx+r*.35,cy+r*.45,r*.5,r*.4,9,1.6,3.6,'#fff6dc',.95)+'</g>'+brush(P,15,closed=True)
-o.append(rotolo(462,186,112,150,1,1)+rotolo(772,190,118,20,-1,2,1)+rotolo(616,166,126,230,1,3)+rotolo(392,330,98,120,1,4)+rotolo(836,336,102,40,-1,5,1))
-o.append(rotolo(384,470,70,100,1,6)+rotolo(840,476,72,60,-1,7,1))
-for cx,cy,q,a0,a1 in((772,190,109,-62,18),(836,336,93,-46,52),(840,476,63,-20,70)):o.append(brush([(cx+math.cos(math.radians(a0+(a1-a0)*k/6))*q,cy+math.sin(math.radians(a0+(a1-a0)*k/6))*q*.94) for k in range(7)],9,.4,.4,RIM,.92))
+# un'unica massa: ciocche che seguono un flusso con piu' vortici, come una nebulosa
+VO=[(545,205,165,1),(772,232,128,-1),(402,338,118,-1),(846,392,104,1),(388,486,74,1),(690,96,84,1)]
+def flusso(x,y):
+    fx,fy=(x-612)*.0011,-.28-(560-y)*.0004;top=1;near=9
+    for cx,cy,r,d in VO:
+        dx,dy=x-cx,y-cy;q=math.hypot(dx,dy)+1e-3;w=math.exp(-(q/r)**2*1.15)*2.2;near=min(near,q/r);fx+=w*(-dy*d-dx*.34)/q;fy+=w*(dx*d-dy*.34)/q
+    k=math.hypot(fx,fy)+1e-6;return fx/k,fy/k,near
+def ciocca(x,y,n,st=9):
+    P=[(x,y)];nn=[]
+    for _ in range(n):
+        a,b_,q=flusso(x,y);a2,b2,_q=flusso(x+a*st/2,y+b_*st/2);x+=a2*st;y+=b2*st;P.append((x,y));nn.append(q)
+    return P[::3]+[P[-1]] if len(P)%3!=1 else P[::3],sum(nn)/len(nn)
+def dentro(P,x,y):
+    c_=False
+    for (a,b_),(d_,e_) in zip(P,P[1:]+P[:1]):
+        if (b_>y)!=(e_>y) and x<(d_-a)*(y-b_)/(e_-b_)+a:c_=not c_
+    return c_
+def luce(x,y):   # alto a sinistra chiaro, solchi fra i vortici scuri
+    v=.62-(x-612)*.00085-(y-280)*.0011
+    b=min(VO,key=lambda o_:math.hypot(x-o_[0],y-o_[1])/o_[2]);q=math.hypot(x-b[0],y-b[1])/b[2];v+=.30*(-(x-b[0])*.6-(y-b[1])*.8)/b[2]-.34*max(0,q-.8);return v
+SC=['#2c2540','#443b5c','#5f5678','#7d7596','#9d97b0','#bcb8c8','#dad7e0','#f3efec']
+HP=cr(HAIR,True)[::6];random.seed(77)
+for ln,(N,wa,wb,la,lb,dv,op) in enumerate(((420,13,20,18,34,-.12,1),(620,7,12,18,40,.0,.95),(520,3.5,7,16,40,.13,.9))):
+    for _ in range(N):
+        while 1:
+            x,y=random.uniform(310,915),random.uniform(60,565)
+            if dentro(HP,x,y):break
+        P,q=ciocca(x,y,random.randint(la,lb));mx,my=P[len(P)//2];v=luce(mx,my)+dv+random.gauss(0,.07);k=max(0,min(7,int(v*8)));c+=brush(P,random.uniform(wa,wb),.35,.6,SC[k],op,j=.03)
+for _ in range(120):
+    x,y=random.uniform(320,905),random.uniform(70,560);P,q=ciocca(x,y,random.randint(14,34))
+    if dentro(HP,x,y):c+=brush(P,random.uniform(3.5,7.5),.4,.7,INK,.9)
+for cx,cy,r,d in VO:
+    for z in range(3):
+        a=z*2.1+cx;P,q=ciocca(cx+math.cos(a)*r*.98,cy+math.sin(a)*r*.98,46);c+=brush(P,[13,9,7][z],.3,.45)
+    c+=f'<circle cx="{cx}" cy="{cy}" r="{r*.055:.1f}" fill="#fff3c0"/>'
+for _ in range(110):
+    x,y=random.uniform(330,900),random.uniform(80,540)
+    if luce(x,y)<.45:c+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{random.choice([1.6,2.2,3.2,4.2])}" fill="#fff6dc"/>'
+o.append(clip('ca',HAIR,c)+brush(HAIR,17,closed=True))
+o.append(brush([(800,124),(858,160),(890,232),(882,300),(920,358),(918,424),(872,474)],8,.4,.4,RIM,.85))
 # ── velo che scende dai capelli
 VE=[(398,470),(372,600),(352,740),(366,880),(420,1010),(612,1060),(806,1010),(860,880),(874,740),(852,600),(826,470)]
 ve=tr(VE,'#33263f')+shape([(700,600),(720,900),(660,1060),(900,1060),(900,560)],'#1f1628')+shape([(392,560),(366,740),(384,880),(410,960),(404,820),(408,680)],'#5a4868')
@@ -131,7 +148,7 @@ for P,w in[([(500,470),(560,454),(640,454),(712,472)],7),([(520,492),(580,478),(
  ([(552,724),(520,750),(502,800),(510,836)],12),([(674,724),(706,748),(724,796),(716,834)],12),([(494,836),(516,862),(520,884)],8),([(732,832),(710,862),(706,882)],8),
  ([(436,626),(424,640),(422,660)],5),([(444,640),(436,662),(442,682)],5),([(786,622),(800,640),(800,664)],5),([(780,638),(788,662),(782,684)],5),([(434,610),(420,614),(416,626)],5),
  ([(456,672),(500,686),(548,680),(576,664)],6),([(770,670),(724,686),(676,680),(650,664)],6),([(466,700),(490,716),(500,740)],5),([(758,700),(734,716),(724,738)],5),([(580,872),(612,862),(642,870)],7)]:f+=brush(P,w,.35,.45)
-f+=brush([(762,424),(800,510),(808,596),(798,668),(766,736),(752,790),(730,840),(690,886)],13,.3,.3,RIM,.95).replace('<path','<path transform="translate(-8 0)"')
+f+=brush([(762,424),(800,510),(808,596),(798,668),(766,736),(752,790),(730,840),(690,886)],9,.4,.5,RIM,.8).replace('<path','<path transform="translate(-5 0)"')
 o.append(clip('ch',FACE,f))
 # ── occhi: uno vivo, uno velato con la galassia
 random.seed(12)
@@ -175,7 +192,7 @@ ov=lambda k:f'<path d="{path([an(i*6,k) for i in range(60)])}{path([an(-i*6,.86)
 def bs(a,rot,z):
     x,y=an(a,.95);return f'<rect x="-66" y="-31" width="140" height="62" rx="14" transform="translate({x:.0f} {y:.0f}) rotate({rot}) scale({z})"/>'
 TI='rotate(4 612 940)'
-sil=tr(SCI,'inherit').replace('fill="inherit"','')+f'<g transform="{TI}">'+''.join(tr(P,'inherit').replace('fill="inherit"','') for P in(FACE,HAIR,EL,ER,MES,VE))+ov(1.05)+bs(152,24,1)+bs(78,8,1.1)+bs(17,-14,1)+brush([(640,330),(800,170),(930,40)],30,.01,.01,mn=1).replace(f'fill="{INK}"','')+''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x,y,r in((414,772,40),(816,772,40),(462,186,112),(772,190,118),(616,166,126),(392,330,98),(836,336,102),(384,470,70),(840,476,72)))+'</g>'
+sil=tr(SCI,'inherit').replace('fill="inherit"','')+f'<g transform="{TI}">'+''.join(tr(P,'inherit').replace('fill="inherit"','') for P in(FACE,HAIR,EL,ER,MES,VE))+ov(1.05)+bs(152,24,1)+bs(78,8,1.1)+bs(17,-14,1)+brush([(640,330),(800,170),(930,40)],30,.01,.01,mn=1).replace(f'fill="{INK}"','')+''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x,y,r in((414,772,40),(816,772,40)))+'</g>'
 halo=f'<g fill="#e07a35" stroke="#e07a35" stroke-width="58" stroke-linejoin="round">{sil}</g><g fill="{INK}" stroke="{INK}" stroke-width="26" stroke-linejoin="round">{sil}</g>'
 Z=open('zorbo.py').read();fi=re.search(r'<filter id="b" .*?(?=\n<clipPath id="hl")',Z,re.S).group(0)
 corpo=''.join(o).replace('@TESTA',f'<g transform="{TI}">').replace('@COLLO','</g>').replace('@FINE','</g>')

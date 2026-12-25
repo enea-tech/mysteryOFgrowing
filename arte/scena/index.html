@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Orto Cosmico: la visita</title>
-<meta name="claude:search" content="Scena di prova giocabile di un gioco di coltivazione aliena a fumetti. Si curano piante inventate sul bancone di un garage, si apre la porta ai visitatori, si risponde, si tratta un baratto e si guadagna rispetto. Stile fumetto underground, scuro, viola, verde e arancio.">
+<meta name="claude:search" content="Scena di prova giocabile di un gioco di coltivazione aliena a fumetti. Si curano piante inventate sul bancone di un garage, si apre la porta a Zorbo e Nonna Nebula, si risponde, si tratta un baratto e si guadagna rispetto. Stile fumetto underground, scuro, viola, verde e arancio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Bangers;src:url(font/bangers-400-latin.woff2) format("woff2");font-display:swap}
@@ -73,7 +73,7 @@ main{height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-di
 .targa{display:flex;align-items:center;gap:6px;background:var(--ink);border:2px solid #4b3c52;border-radius:11px 14px 10px 15px;padding:3px 10px 3px 6px;height:44px;font-size:20px}
 .targa img{width:26px;height:26px}
 .targa small{display:block;font-size:14px;line-height:1.05;color:#cdbfa8}
-#risp{flex:1}#risp>span{flex:1}
+#risp{flex:1;text-align:left;color:var(--carta)}#risp>span{flex:1}
 #risp .ti{display:flex;height:9px;margin-top:3px;background:#3a2c40;border-radius:4px;overflow:hidden}
 #risp i{background:var(--lime);transition:width .6s}
 #suono{padding:0;width:44px;justify-content:center;flex:none}
@@ -96,7 +96,8 @@ main{height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-di
 .scambio>svg{align-self:center;width:30px}
 .scambio h3{margin:0 0 2px;font:400 15px/1.1 "Permanent Marker",cursive;color:#d9c7ee}
 .roba{display:flex;flex-wrap:wrap;gap:3px 7px}
-.roba span{display:flex;align-items:center;gap:4px;font-size:18px}.roba img{width:29px;height:29px}
+.roba span{display:flex;align-items:center;gap:4px;font-size:18px}.roba>span>img{width:29px;height:29px}
+.roba .cura{filter:drop-shadow(0 0 0 #ffd76a) drop-shadow(1.5px 0 0 #ffd76a) drop-shadow(-1.5px 0 0 #ffd76a)}.b.br img{width:46px;height:46px;margin:-2px 0 -4px}
 .roba .no{color:#ffab8f}
 #avviso{position:absolute;left:12px;right:12px;top:62px;z-index:7;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:var(--ink);border:3px solid var(--arancio);border-radius:13px 10px 15px 11px;padding:8px 14px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 #avviso.giu{top:auto;bottom:8px}#avviso.on{opacity:1;transform:none}
@@ -118,9 +119,9 @@ main{height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-di
   <button class="vaso" id="v0" data-a="vaso" data-i="0"></button><button class="vaso" id="v1" data-a="vaso" data-i="1"></button><button class="vaso" id="v2" data-a="vaso" data-i="2"></button>
  </div>
  <div id="su"><div class="targa"><img src="img/spora.webp" alt=""><span id="spore" aria-label="Spore">0</span></div>
-  <div class="targa" id="risp"><span><small id="grado"></small><span class="ti"><i id="ri"></i></span></span></div>
+  <button class="targa" id="risp" data-a="gente" aria-label="Rispetto dei visitatori: tocca per cambiare"><span><small id="grado"></small><span class="ti"><i id="ri"></i></span></span></button>
   <button class="targa" id="suono" data-a="suono" aria-label="Suoni" aria-pressed="false"></button></div>
- <div id="nube" aria-live="polite"><b>Zorbo</b><span id="detto"></span><svg viewBox="0 0 44 29"><path d="M3 0Q12 16 8 27Q26 18 40 0Z" fill="#efe6cf"/><path d="M3 2Q12 16 8 27Q26 18 40 2" fill="none" stroke="#120c14" stroke-width="4" stroke-linejoin="round"/></svg></div>
+ <div id="nube" aria-live="polite"><b id="nome">Zorbo</b><span id="detto"></span><svg viewBox="0 0 44 29"><path d="M3 0Q12 16 8 27Q26 18 40 0Z" fill="#efe6cf"/><path d="M3 2Q12 16 8 27Q26 18 40 2" fill="none" stroke="#120c14" stroke-width="4" stroke-linejoin="round"/></svg></div>
  <div id="avviso" role="status"></div>
 </div>
 <section id="fronte" aria-label="Azioni"></section>

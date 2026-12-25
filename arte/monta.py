@@ -1,0 +1,25 @@
+import numpy as np
+from PIL import Image,ImageDraw,ImageFilter
+import os;S=os.environ.get('USCITA','scena/img/');o=lambda n:Image.open(f'fin/{n}.png').convert('RGBA');LZ=Image.LANCZOS
+A=Image.open('fin/garage.png').convert('RGB');B=Image.open('fin/garage_neon.png').convert('RGB')
+A.crop((0,0,1080,1722)).save(S+'garage.webp',quality=86,method=6);A.crop((0,1546,1080,1722)).save(S+'banco.webp',quality=88,method=6)
+n=B.crop((620,290,1010,470)).convert('RGBA');m=Image.new('L',n.size,0);ImageDraw.Draw(m).rectangle((14,14,375,165),fill=255);n.putalpha(m.filter(ImageFilter.GaussianBlur(6)));n.save(S+'neon.webp',quality=90,method=6)
+for p in('zorbo','nebula'):
+    for e in('','-chiusi','-parla','-contento','-duro'):o(p+e).resize((900,900),LZ).save(S+p+e+'.webp',quality=84,method=6)
+def tinta(im,h,s=1.15,v=1.05):
+    a=np.asarray(im).astype(float)/255;r,g,b=a[...,0],a[...,1],a[...,2];mx=a[...,:3].max(-1);mn=a[...,:3].min(-1);d=mx-mn+1e-9
+    H=np.where(mx==r,((g-b)/d)%6,np.where(mx==g,(b-r)/d+2,(r-g)/d+4))/6;S_=d/(mx+1e-9);m=np.clip((H-.64)/.03,0,1)*np.clip((.95-H)/.03,0,1)*np.clip((S_-.1)/.06,0,1)*np.clip((mx-.1)/.08,0,1)
+    k=h*6;C=np.minimum(np.clip(mx*v,0,1)*np.clip(S_*s,0,1)*1.35,mx);X=C*(1-abs(k%2-1));z=mx-C;q=np.stack([C+z,X+z,z],-1);a[...,:3]=a[...,:3]*(1-m[...,None])+q*m[...,None];return Image.fromarray((np.clip(a,0,1)*255).astype('uint8'))
+for n in['vaso','pianta-foglie','pianta-comune','pianta-occhio']:o(n).resize((600,600),LZ).save(S+n+'.webp',quality=86,method=6)
+tinta(o('pianta-comune'),.055).resize((600,600),LZ).save(S+'pianta-brace.webp',quality=86,method=6)
+def quad(im,z):
+    im=im.crop(im.getbbox());w=max(im.size);q=Image.new('RGBA',(w,w),(0,0,0,0));q.alpha_composite(im,((w-im.width)//2,(w-im.height)//2));return q.resize((z,z),LZ)
+f=o('fiore');quad(f,256).save(S+'fiore-viola.webp',quality=88);quad(tinta(f,.055),256).save(S+'fiore-brace.webp',quality=88)
+P=[(800,30),(1240,190),(1540,560),(1550,1010),(1290,1400),(860,1560),(400,1450),(90,1090),(50,640),(280,240)];im=o('pianta-occhio').crop((400,250,800,650));bg=Image.new('RGBA',(400,400),(18,12,20,255));bg.alpha_composite(im)
+m=Image.new('L',(1600,1600),0);ImageDraw.Draw(m).polygon(P,fill=255);b=Image.new('L',(1600,1600),0);ImageDraw.Draw(b).line(P+P[:2],fill=255,width=64,joint='curve');q=Image.new('RGBA',(400,400),(0,0,0,0));q.paste(bg,(0,0),m.resize((400,400),LZ));q.paste((18,12,20,255),(0,0),b.resize((400,400),LZ));q.resize((256,256),LZ).save(S+'fiore-occhio.webp',quality=88)
+for n in['seme','spora','goccia','foglia-secca','brodo-cometa','brodo-rugiada','brodo-stella']:quad(o(n),192).save(S+n+'.webp',quality=90)
+# versioni con bordo arancio, da consegnare
+def bordo(n,out):
+    im=o(n);a=im.getchannel('A');d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))));q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
+R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');A.save(R+'garage.webp',quality=88,method=6)
+v=o('vaso');v.alpha_composite(o('pianta-occhio'));v.save('fin/pianta-intera.png');bordo('pianta-intera',R+'pianta-occhio.png')
