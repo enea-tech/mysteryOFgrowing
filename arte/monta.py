@@ -1,5 +1,5 @@
 import numpy as np
-from PIL import Image,ImageDraw,ImageFilter
+from PIL import Image,ImageChops,ImageDraw,ImageFilter
 import os;S=os.environ.get('USCITA','scena/img/');o=lambda n:Image.open(f'fin/{n}.png').convert('RGBA');LZ=Image.LANCZOS
 A=Image.open('fin/garage.png').convert('RGB');B=Image.open('fin/garage_neon.png').convert('RGB')
 A.crop((0,0,1080,1722)).save(S+'garage.webp',quality=86,method=6);A.crop((0,1546,1080,1722)).save(S+'banco.webp',quality=88,method=6)
@@ -29,9 +29,18 @@ im=o('kaktus');z=im.width/1200;cx,cy,g,k=(33+1046*.95)*z,(-2+1132*.95)*z,math.ra
 P=[(cx+k*(x*math.cos(g)-y*math.sin(g)),cy+k*(x*math.sin(g)+y*math.cos(g))) for x,y in((-58,-40),(4,-46),(58,-38),(62,6),(54,44),(-6,48),(-60,40),(-64,0))]
 m=Image.new('L',(im.width*2,im.height*2),0);ImageDraw.Draw(m).polygon([(x*2,y*2) for x,y in P],fill=255);t=Image.new('RGBA',im.size,(0,0,0,0));t.paste(im,(0,0),m.resize(im.size,LZ));quad(t,192).save(S+'guardia.webp',quality=90)
 # versioni con bordo arancio, da consegnare
-def bordo(n,out):
-    im=o(n);a=im.getchannel('A');d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))));q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
-R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('micelio',R+'micelio.png');bordo('sgrinfio',R+'sgrinfio.png');bordo('tarantola',R+'tarantola.png');bordo('muffetta',R+'muffetta.png');bordo('bulbo',R+'bulbo.png');bordo('fungo',R+'fungo.png');bordo('elettrico',R+'elettrico.png');bordo('golosa',R+'golosa.png');bordo('regina',R+'regina.png');[bordo(f'{n}-{i}',R+f'{n}-{i}.png') for n in('muffetta','bulbo','fungo','elettrico','golosa','regina') for i in range(4)];A.save(R+'garage.webp',quality=88,method=6)
+def bordo(n,out,pelo=False):
+    im=o(n);a=im.getchannel('A')
+    if pelo:   # sagome piene di peli: via le ombre rimaste nel vuoto, e i forellini tra un pelo e l'altro si chiudono
+        s=a.point(lambda v:255 if v>170 else 0).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2));a=ImageChops.multiply(a,s);im.putalpha(a)
+    d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))))
+    if pelo:
+        k=Image.new('L',(1320,1320));k.paste(d,(60,60));k.paste(d.crop((0,1190,1200,1200)).resize((1200,60)),(60,1260))
+        for f in(ImageFilter.MaxFilter,)*5+(ImageFilter.MinFilter,)*5:k=k.filter(f(7)).filter(ImageFilter.GaussianBlur(2)).point(lambda v:255 if v>127 else 0)
+        b=k.crop((0,1255,1320,1256)).getbbox();ImageDraw.Draw(k).rectangle((b[0],1262,b[2],1319),fill=255);ImageDraw.floodfill(k,(0,0),128);k=k.point(lambda v:0 if v==128 else 255)   # i vuoti chiusi tra le zampe diventano fondo arancio
+        d=k.filter(ImageFilter.GaussianBlur(4)).point(lambda v:max(0,min(255,int((v-110)*7)))).crop((60,60,1260,1260))
+    q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
+R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('micelio',R+'micelio.png');bordo('sgrinfio',R+'sgrinfio.png');bordo('tarantola',R+'tarantola.png',True);bordo('muffetta',R+'muffetta.png');bordo('bulbo',R+'bulbo.png');bordo('fungo',R+'fungo.png');bordo('elettrico',R+'elettrico.png');bordo('golosa',R+'golosa.png');bordo('regina',R+'regina.png');[bordo(f'{n}-{i}',R+f'{n}-{i}.png') for n in('muffetta','bulbo','fungo','elettrico','golosa','regina') for i in range(4)];A.save(R+'garage.webp',quality=88,method=6)
 v=o('vaso');v.alpha_composite(o('pianta-occhio'));v.save('fin/pianta-intera.png');bordo('pianta-intera',R+'pianta-occhio.png')
 G=os.environ.get('GIOCO','../assets/orto/scena/');os.makedirs(G,exist_ok=True)
 # la scena dell'orto: parete, mensola con la stessa luce viola, e le sei piante in strisce da cinque fasi (senza bordo arancio)
