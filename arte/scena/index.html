@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Orto Cosmico: la visita</title>
-<meta name="claude:search" content="Scena di prova giocabile di un gioco di coltivazione aliena a fumetti. Si curano piante inventate sul bancone di un garage, si apre la porta a Zorbo e Nonna Nebula, si risponde, si tratta un baratto e si guadagna rispetto. Stile fumetto underground, scuro, viola, verde e arancio.">
+<meta name="claude:search" content="Scena di prova giocabile di un gioco di coltivazione aliena a fumetti. Si curano piante inventate sul bancone di un garage, si apre la porta a Zorbo, Nonna Nebula e Kaktus Kowalski, si risponde, si tratta un baratto e si guadagna rispetto. Stile fumetto underground, scuro, viola, verde e arancio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Bangers;src:url(font/bangers-400-latin.woff2) format("woff2");font-display:swap}
@@ -73,7 +73,9 @@ main{height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-di
 .targa{display:flex;align-items:center;gap:6px;background:var(--ink);border:2px solid #4b3c52;border-radius:11px 14px 10px 15px;padding:3px 10px 3px 6px;height:44px;font-size:20px}
 .targa img{width:26px;height:26px}
 .targa small{display:block;font-size:14px;line-height:1.05;color:#cdbfa8}
-#risp{flex:1;text-align:left;color:var(--carta)}#risp>span{flex:1}
+#risp{flex:1;text-align:left;color:var(--carta)}#risp>span{flex:1}#risp #viso{width:34px;height:34px;border-radius:9px 11px 8px 12px;background:#33233c;flex:none}
+#stato{position:absolute;left:8px;top:58px;display:flex;gap:6px;z-index:3;pointer-events:none;transition:opacity .2s}.dentro~#stato{opacity:0}
+.bollo{display:flex;align-items:center;gap:6px;background:var(--ink);border:2px solid #4b3c52;border-radius:12px 10px 14px 9px;padding:2px 9px 2px 4px;font-size:18px;font-variant-numeric:tabular-nums}.bollo img{width:32px;height:32px}.tondo{border-radius:9px;background:#33233c}
 #risp .ti{display:flex;height:9px;margin-top:3px;background:#3a2c40;border-radius:4px;overflow:hidden}
 #risp i{background:var(--lime);transition:width .6s}
 #suono{padding:0;width:44px;justify-content:center;flex:none}
@@ -81,6 +83,7 @@ main{height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-di
 /* fronte del bancone */
 #fronte{position:relative;min-height:234px;flex:none;padding:12px 12px 10px;border-top:5px solid var(--ink);display:flex;flex-direction:column;gap:8px;background:repeating-linear-gradient(90deg,transparent 0 22%,#120c14 22% calc(22% + 4px),#7a4c30 calc(22% + 4px) calc(22% + 6px),transparent calc(22% + 6px) 25%),linear-gradient(var(--legno2),var(--legno) 40%,#2a1912);overflow-y:auto}
 #fronte p{margin:0;background:#170e18;border-radius:10px 13px 11px 9px;padding:8px 12px;line-height:1.2}
+#fronte .nota{padding:5px 12px;font-size:16px}
 #fronte p b{color:#ffc07a;font-weight:600}
 .file{display:grid;gap:8px;grid-auto-rows:minmax(48px,auto);margin-top:auto}
 .tre{grid-template-columns:repeat(3,minmax(0,1fr))}.due{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -119,8 +122,9 @@ main{height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-di
   <button class="vaso" id="v0" data-a="vaso" data-i="0"></button><button class="vaso" id="v1" data-a="vaso" data-i="1"></button><button class="vaso" id="v2" data-a="vaso" data-i="2"></button>
  </div>
  <div id="su"><div class="targa"><img src="img/spora.webp" alt=""><span id="spore" aria-label="Spore">0</span></div>
-  <button class="targa" id="risp" data-a="gente" aria-label="Rispetto dei visitatori: tocca per cambiare"><span><small id="grado"></small><span class="ti"><i id="ri"></i></span></span></button>
+  <button class="targa" id="risp" data-a="gente" aria-label="Rispetto dei visitatori: tocca per cambiare"><img id="viso" src="img/zorbo-mini.webp" alt=""><span><small id="grado"></small><span class="ti"><i id="ri"></i></span></span></button>
   <button class="targa" id="suono" data-a="suono" aria-label="Suoni" aria-pressed="false"></button></div>
+ <div id="stato"></div>
  <div id="nube" aria-live="polite"><b id="nome">Zorbo</b><span id="detto"></span><svg viewBox="0 0 44 29"><path d="M3 0Q12 16 8 27Q26 18 40 0Z" fill="#efe6cf"/><path d="M3 2Q12 16 8 27Q26 18 40 2" fill="none" stroke="#120c14" stroke-width="4" stroke-linejoin="round"/></svg></div>
  <div id="avviso" role="status"></div>
 </div>

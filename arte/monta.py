@@ -4,7 +4,7 @@ import os;S=os.environ.get('USCITA','scena/img/');o=lambda n:Image.open(f'fin/{n
 A=Image.open('fin/garage.png').convert('RGB');B=Image.open('fin/garage_neon.png').convert('RGB')
 A.crop((0,0,1080,1722)).save(S+'garage.webp',quality=86,method=6);A.crop((0,1546,1080,1722)).save(S+'banco.webp',quality=88,method=6)
 n=B.crop((620,290,1010,470)).convert('RGBA');m=Image.new('L',n.size,0);ImageDraw.Draw(m).rectangle((14,14,375,165),fill=255);n.putalpha(m.filter(ImageFilter.GaussianBlur(6)));n.save(S+'neon.webp',quality=90,method=6)
-for p in('zorbo','nebula'):
+for p in('zorbo','nebula','kaktus'):
     for e in('','-chiusi','-parla','-contento','-duro'):o(p+e).resize((900,900),LZ).save(S+p+e+'.webp',quality=84,method=6)
 def tinta(im,h,s=1.15,v=1.05):
     a=np.asarray(im).astype(float)/255;r,g,b=a[...,0],a[...,1],a[...,2];mx=a[...,:3].max(-1);mn=a[...,:3].min(-1);d=mx-mn+1e-9
@@ -18,6 +18,12 @@ f=o('fiore');quad(f,256).save(S+'fiore-viola.webp',quality=88);quad(tinta(f,.055
 P=[(800,30),(1240,190),(1540,560),(1550,1010),(1290,1400),(860,1560),(400,1450),(90,1090),(50,640),(280,240)];im=o('pianta-occhio').crop((400,250,800,650));bg=Image.new('RGBA',(400,400),(18,12,20,255));bg.alpha_composite(im)
 m=Image.new('L',(1600,1600),0);ImageDraw.Draw(m).polygon(P,fill=255);b=Image.new('L',(1600,1600),0);ImageDraw.Draw(b).line(P+P[:2],fill=255,width=64,joint='curve');q=Image.new('RGBA',(400,400),(0,0,0,0));q.paste(bg,(0,0),m.resize((400,400),LZ));q.paste((18,12,20,255),(0,0),b.resize((400,400),LZ));q.resize((256,256),LZ).save(S+'fiore-occhio.webp',quality=88)
 for n in['seme','spora','goccia','foglia-secca','brodo-cometa','brodo-rugiada','brodo-stella']:quad(o(n),192).save(S+n+'.webp',quality=90)
+# ritrattini per la testata e toppa K (turno di guardia), ritagliati dai disegni interi
+for n,q in(('zorbo',(310,380,890,960)),('nebula',(300,420,900,1020)),('kaktus',(250,150,950,850))):o(n).crop(q).resize((160,160),LZ).save(S+n+'-mini.webp',quality=88)
+import math
+im=o('kaktus');z=im.width/1200;cx,cy,g,k=(33+1046*.95)*z,(-2+1132*.95)*z,math.radians(9),.95*z*.98
+P=[(cx+k*(x*math.cos(g)-y*math.sin(g)),cy+k*(x*math.sin(g)+y*math.cos(g))) for x,y in((-58,-40),(4,-46),(58,-38),(62,6),(54,44),(-6,48),(-60,40),(-64,0))]
+m=Image.new('L',(im.width*2,im.height*2),0);ImageDraw.Draw(m).polygon([(x*2,y*2) for x,y in P],fill=255);t=Image.new('RGBA',im.size,(0,0,0,0));t.paste(im,(0,0),m.resize(im.size,LZ));quad(t,192).save(S+'guardia.webp',quality=90)
 # versioni con bordo arancio, da consegnare
 def bordo(n,out):
     im=o(n);a=im.getchannel('A');d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))));q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
