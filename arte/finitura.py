@@ -19,7 +19,7 @@ def sposta(im,dx,dy):
 S=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
 lum=lambda c:c@np.array([.3,.59,.11],np.float32)
 def filt(m,k,f):return np.asarray(Image.fromarray((np.clip(m,0,1)*255).astype('uint8')).filter(f(k)),np.float32)/255
-def finitura(im,onda=4.5,giri=130,vol=.62,ao=.5,linea=.8,seme=4,zone=None):
+def finitura(im,onda=4.5,giri=130,vol=.62,ao=.5,linea=.8,seme=4,zone=None,morbido=.085):
     a=np.asarray(im.convert('RGBA'),np.float32)/255;h,w=a.shape[:2]
     a[...,:3]*=a[...,3:];a=sposta(a,rumore((h,w),46,seme)*onda+rumore((h,w),5,seme+1)*.8,rumore((h,w),46,seme+2)*onda+rumore((h,w),5,seme+3)*.8)
     A=a[...,3];C=a[...,:3]/np.maximum(A,1e-3)[...,None];C=np.clip(C,0,1);L=lum(C)
@@ -37,7 +37,7 @@ def finitura(im,onda=4.5,giri=130,vol=.62,ao=.5,linea=.8,seme=4,zone=None):
         for _ in range(n):
             O=np.zeros_like(D)
             for a_,b_ in((np.s_[1:],np.s_[:-1]),(np.s_[:,1:],np.s_[:,:-1])):
-                N=D[a_]-D[b_];q_=(np.minimum(c[a_],c[b_])*np.exp(-(np.abs(N).max(-1)/.085)**2))[...,None]*N;O[b_]+=q_;O[a_]-=q_
+                N=D[a_]-D[b_];q_=(np.minimum(c[a_],c[b_])*np.exp(-(np.abs(N).max(-1)/morbido)**2))[...,None]*N;O[b_]+=q_;O[a_]-=q_
             D=D+.23*O
         return D
     h2,w2=h//2*2,w//2*2;m4=lambda x:(x[0:h2:2,0:w2:2]+x[1:h2:2,0:w2:2]+x[0:h2:2,1:w2:2]+x[1:h2:2,1:w2:2])/4
