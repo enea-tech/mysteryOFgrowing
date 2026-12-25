@@ -21,5 +21,5 @@ for n in['seme','spora','goccia','foglia-secca','brodo-cometa','brodo-rugiada','
 # versioni con bordo arancio, da consegnare
 def bordo(n,out):
     im=o(n);a=im.getchannel('A');d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))));q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
-R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');A.save(R+'garage.webp',quality=88,method=6)
+R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');A.save(R+'garage.webp',quality=88,method=6)
 v=o('vaso');v.alpha_composite(o('pianta-occhio'));v.save('fin/pianta-intera.png');bordo('pianta-intera',R+'pianta-occhio.png')

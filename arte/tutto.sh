@@ -5,7 +5,7 @@ set -e
 Q=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d); export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 export USCITA=${USCITA:-$Q/scena/img/} INTERI=${INTERI:-$Q/../assets/orto/}
 cp "$Q"/*.py "$Q"/*.js "$T"; cd "$T"; mkdir strati fin; cp zorbo.py z_src.py; cp zorbo.py zorbo_src.py; cp pianta.py p_src.py
-python3 strati.py & python3 espr.py & python3 brodo.py & python3 garage_fin.py 1 & python3 garage_fin.py 1 n & wait
+(python3 kaktus.py && mv kaktus.svg strati/) & python3 strati.py & python3 espr.py & python3 brodo.py & python3 garage_fin.py 1 & python3 garage_fin.py 1 n & wait
 node strati.js $(ls strati/*.svg | xargs -n1 basename -s .svg); node fondo.js garage_base.svg 1080 1920 strati/garage_base.png; node fondo.js garage_base_n.svg 1080 1920 strati/garage_base_n.png
 ls strati/*.png | xargs -n1 basename -s .png | xargs -P4 -I{} python3 lotto.py {}
 python3 garage_fin.py 2; python3 garage_fin.py 2 n; node fondo.js garage_f.svg 1080 1920 fin/garage.png; node fondo.js garage_fn.svg 1080 1920 fin/garage_neon.png
