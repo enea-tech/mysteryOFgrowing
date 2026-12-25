@@ -44,7 +44,7 @@ function apri(){
  if(scena)return;
  if(!bussa()){avviso(CHI.some(c=>S.p[c].a)?'Nessuno. Tornano quando hai quello che serve.':'Nessuno. Solo corridoio.');return}
  $('mondo').classList.remove('bussa');$('mondo').classList.add('dentro');
- S.ultimo=atteso;mira='';if(salta!=atteso)salta='';S.p[atteso].u=++S.turno;base=CHI.indexOf(atteso)*5;$('nome').textContent=GENTE[atteso].n;scena={c:atteso,g:GENTE[atteso],o:ordine(atteso),n:0,r:0,fase:'parla',passo:0,paz:grado(atteso)>=2?3:2,una:0,chiusa:0,fatto:0,dono:0};modo='visita';testata();posa('neutro');disegna();$('fronte').innerHTML='';
+ S.ultimo=atteso;mira='';if(salta!=atteso)salta='';S.p[atteso].u=++S.turno;base=CHI.indexOf(atteso)*5;$('nome').textContent=GENTE[atteso].n;scena={c:atteso,g:GENTE[atteso],o:ordine(atteso),n:0,r:0,fase:'parla',passo:0,paz:grado(atteso)>=2?3:2,una:0,chiusa:0,fatto:0,doni:[]};modo='visita';testata();posa('neutro');disegna();$('fronte').innerHTML='';
  setTimeout(()=>{const p=S.p[scena.c],g=scena.g;if(p.a){scena.fase='baratto';di(p.t>0?g.tenuta:p.t<0?g.tardi:g.torna,p.t>0?'contento':'neutro',fronte)}else battuta()},calmo?0:850);
 }
 function battuta(){const p=scena.o.parla[scena.n];if(!p){scena.fase='baratto';fronte();return}scena.fase='attendi';fronte();di(p.t,p.f,()=>{scena.fase='parla';if(!p.s&&scena.n==scena.o.parla.length-1){scena.n++;scena.fase='baratto'}fronte()})}
@@ -63,14 +63,14 @@ function affare(){
  const q=scena.o,v=q.vuole,o=offerta(),p=S.p[scena.c];if(manca(q).length)return;
  for(const k in v){S.inv[k]-=v[k];S.pre[k]=q.pregio?S.pre[k]-v[k]:Math.min(S.pre[k],S.inv[k])}
  dai(o);scena.r+=2;if(p.t>0){scena.r+=2;avviso('Parola mantenuta. Rispetto +2')}p.t=0;SU.ok();vola(1,Object.keys(o).map(ICO));
- const g0=grado();p.r=Math.max(0,p.r+scena.r);p.v++;p.a=0;const g1=grado();salva();testata();
- scena.fase='attendi';scena.dono=g1>g0?g1:0;scena.fatto=1;fronte();di(q.poi,'contento',()=>{scena.fase='premio';fronte()});
+ p.r=Math.max(0,p.r+scena.r);p.v++;p.a=0;const g1=grado();salva();testata();
+ scena.fase='attendi';for(;(p.d||0)<g1;)scena.doni.push(p.d=(p.d||0)+1);   /* d = regali già dati */scena.fatto=1;fronte();di(q.poi,'contento',()=>{scena.fase='premio';fronte()});
 }
 const dai=o=>{for(const k in o)if(k=='spore')S.spore+=o[k];else if(k=='guardia'){S.guardia=Math.min(240,S.guardia+o[k]*durata());S.vasi.forEach(v=>{if(v&&v.p)v.a=1})}else if(k[0]=='s')S.semi[k.slice(2)]+=o[k];else S.brodi[k.slice(2)]+=o[k]};
 const EFFETTI={zorbo:{2(){if(!S.vasi[2])S.vasi[2]={p:null}},3(){S.semi.occhio+=2}},nebula:{1(){S.brodi.stella++},2(){S.migl.nonna=1},3(){for(const k in S.brodi)S.brodi[k]+=2}},kaktus:{1(){S.migl.porta=1},2(){S.migl.turni=1},3(){S.migl.tubi=1}}};
 function premio(){
- if(!scena.dono){esce();return}
- const n=scena.dono,[t,a]=scena.g.doni[n],e=EFFETTI[scena.c][n];e&&e();scena.dono=0;scena.fase='attendi';fronte();salva();testata();disegna();
+ if(!scena.doni.length){esce();return}
+ const n=scena.doni.shift(),[t,a]=scena.g.doni[n],e=EFFETTI[scena.c][n];e&&e();scena.fase='attendi';fronte();salva();testata();disegna();
  if(scena.c=='zorbo'&&n==1)dopo=a;else avviso(a);SU.ok();di(t,'contento',()=>{scena.fase='premio';fronte()});
 }
 function promette(si){const p=S.p[scena.c];p.a=1;p.t=si?scena.o.tempo:0;if(scena.r)p.r=Math.max(0,p.r+scena.r);salva();testata();scena.fase='attendi';fronte();di(si?scena.g.promette:scena.g.onesto,si?'contento':'neutro',()=>{scena.fase='premio';fronte()})}
@@ -144,7 +144,7 @@ function fronte(){
   if(s.fase=='attendi')h=`<div class="file">${b('salta','Salta','','style="opacity:.75"')}</div>`;
   else if(s.fase=='parla')h=`<div class="file">${s.o.parla[s.n].s.map((c,i)=>b('scegli',c.t,'scelta',`data-i="${i}"`)).join('')}</div>`;
   else if(s.fase=='avanti')h=`<div class="file">${b('avanti',s.n<s.o.parla.length?'Continua':'Parliamo dello scambio','f')}</div>`;
-  else if(s.fase=='premio')h=`<div class="file">${b('premio',s.dono?s.g.tieni:s.g.ciao,'f')}</div>`;
+  else if(s.fase=='premio')h=`<div class="file">${b('premio',s.doni.length?s.g.tieni:s.g.ciao,'f')}</div>`;
   else if(s.fase=='baratto'){const m=manca(s.o),TT=s.g.tratta,kk=Object.keys(TT).filter(k=>!TT[k].una||!s.una),fin=s.chiusa||s.passo>=3;
    h=`<div class="scambio"><div><h3>${s.o.pregio?'Tu dai, curati':'Tu dai'}</h3>${roba(s.o.vuole,s.o)}</div><svg viewBox="0 0 30 40" fill="none" stroke="#f08a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13H25L18 6M26 27H5L12 34"/></svg><div><h3>${s.g.b||s.g.n} dà</h3>${roba(offerta())}</div></div>
    ${s.g.unica?`<p class="nota">${S.p[s.c].t>0?'Parola mantenuta: 12 Spore in più.':'Offerta unica.'} Un turno di guardia: ${durata()} secondi senza sete${S.guardia+(s.o.offre.guardia||0)*durata()>240?', fino a 4 minuti in tutto':''}.</p>`:fin?'':`<div class="file ${kk.length<3?'due':'tre'}" style="margin-top:0">${kk.map(k=>b('tratta',`${TT[k].t}<small>${TT[k].e}</small>`,'',`data-k="${k}"`)).join('')}</div>`}
@@ -166,7 +166,7 @@ function passo(dt){
 setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-ult)/1000);ult=n;if(document.hidden)return;passo(dt);disegna();if(modo=='casa'||modo=='versa'){fronte()}else if(scena&&scena.fase=='baratto')fronte();else $('porta').classList.toggle('vivo',bussa())},250);
 setInterval(()=>{if(!document.hidden)salva();if(bussa()&&!document.hidden)SU.toc()},5200);
 addEventListener('pagehide',salva);
-function avvia(d){try{const x=valido(d)?d:JSON.parse(localStorage.getItem(CH));if(valido(x)){const n=nuovo();if(!x.p)x.p={zorbo:{r:x.risp||0,v:x.visita||0,a:x.attesa?1:0},nebula:n.p.nebula};S={...n,...x,p:Object.fromEntries(CHI.map(c=>[c,{...n.p[c],...x.p[c]}])),pre:{...n.pre,...x.pre},brodi:{...n.brodi,...x.brodi},inv:{...n.inv,...x.inv},semi:{...n.semi,...x.semi},migl:{...n.migl,...x.migl}}}for(const [k,n] of [['brace',1],['occhio',3]])if(S.p.zorbo.v>=n&&!S.semi[k]&&!S.inv[k]&&!S.vasi.some(v=>v&&v.p==k))S.semi[k]=1}catch(e){}testata();disegna();fronte()}
+function avvia(d){try{const x=valido(d)?d:JSON.parse(localStorage.getItem(CH));if(valido(x)){const n=nuovo();if(!x.p)x.p={zorbo:{r:x.risp||0,v:x.visita||0,a:x.attesa?1:0},nebula:n.p.nebula};S={...n,...x,p:Object.fromEntries(CHI.map(c=>[c,{...n.p[c],...x.p[c]}])),pre:{...n.pre,...x.pre},brodi:{...n.brodi,...x.brodi},inv:{...n.inv,...x.inv},semi:{...n.semi,...x.semi},migl:{...n.migl,...x.migl}}}for(const [k,n] of [['brace',1],['occhio',3]])if(S.p.zorbo.v>=n&&!S.semi[k]&&!S.inv[k]&&!S.vasi.some(v=>v&&v.p==k))S.semi[k]=1;CHI.forEach(c=>{if(S.p[c].d==null)S.p[c].d=grado(c)})}catch(e){}testata();disegna();fronte()}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);hot&&hot.ready?hot.ready(avvia):avvia(hot&&hot.data);
 window.__orto={get S(){return S},get scena(){return scena},get modo(){return modo},passo:s=>{for(let i=0;i<s*4;i++)passo(.25);disegna();fronte()}};
 }
