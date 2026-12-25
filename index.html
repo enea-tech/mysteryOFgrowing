@@ -1276,12 +1276,106 @@ body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 
 @keyframes ragnoDondola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){#ragno{display:none}}
 </style>
+<style id="orto-cosmico">
+/* ===== ORTO COSMICO ===== */
+#app[data-page=orto]{--sec:var(--np);--secr:201,162,255}
+#app[data-page=camerino]{--sec:var(--nk);--secr:255,90,174}
+.oc{max-width:1080px;margin:0 auto}
+.oc button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.oc-tit{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.oc-tit h1{font-size:clamp(28px,8.4vw,40px)}
+.oc-tit p.t-tech{max-width:100%}
+.oc-col{display:grid;gap:16px}
+@media(min-width:900px){.oc-col{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.oc-sx{position:sticky;top:78px}}
+.oc-top{display:grid;grid-template-columns:1.35fr .8fr 1.1fr;gap:0;background:#19171f;border:3px solid var(--sec);border-bottom:none;box-shadow:0 0 0 2px #0d0c10}
+.oc-top>div{padding:9px 10px 7px;min-width:0;border-right:2px solid var(--line)}
+.oc-top>div:last-child{border:none}
+.oc-top b{display:block;font:400 25px/1 var(--f-disp);letter-spacing:.02em;color:var(--tx);white-space:nowrap}
+.oc-top small{display:block;font:600 12px/1.2 var(--f-lab);letter-spacing:.03em;color:var(--tx2);white-space:nowrap;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.oc-val b{color:var(--ny)}.oc-cri b{color:var(--np)}
+.oc-bar{height:8px;margin-top:4px;background:#121117;border:1.5px solid var(--line);overflow:hidden}
+.oc-bar i{display:block;height:100%;background:var(--ng);transform-origin:0 50%;transform:scaleX(0)}
+.oc-bar.sm{height:6px}
+.oc-mondi{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#121117;border:3px solid var(--sec);border-top:2px solid var(--line);border-bottom:none;box-shadow:0 0 0 2px #0d0c10;scrollbar-width:none}
+.oc-mondi::-webkit-scrollbar{display:none}
+.oc-m{flex:none;min-height:44px;padding:0 13px;border:2px solid var(--line);border-radius:4px;background:#19171f;color:var(--tx2);font:600 15px/1 var(--f-lab);letter-spacing:.03em;cursor:pointer}
+.oc-m.on{background:var(--mc);border-color:#141414;color:#141414}
+.oc-m.chiuso{border-style:dashed}
+.oc-m.chiuso.ok{background:var(--ny);color:#141414;border:2px solid #141414}
+.oc-scena{position:relative;width:100%;aspect-ratio:1/1.04;background:#141021;border:3px solid var(--sec);box-shadow:0 0 0 2px #0d0c10;overflow:hidden;user-select:none;-webkit-user-select:none}
+@media(min-width:600px){.oc-scena{aspect-ratio:1/.82}}
+.oc-scena>canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.oc-v{position:absolute;padding:0;border:0;background:none;cursor:pointer;min-width:44px;min-height:44px}
+.oc-v:focus-visible{outline-offset:-4px}
+.oc-lv{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:3px 6px 2px;background:#141414;color:#F3EDE0;font:600 13px/1 var(--f-lab);letter-spacing:.03em;white-space:nowrap;pointer-events:none}
+.oc-v.vuoto .oc-lv{top:36%;background:var(--ny);color:#141414}
+.oc-v.pronto .oc-lv{background:var(--ny);color:#141414}
+.oc-pr{position:absolute;left:18%;right:18%;bottom:-3px;height:7px;background:#141414;border:1.5px solid #141414;overflow:hidden;pointer-events:none}
+.oc-pr i{display:block;height:100%;background:var(--ng);transform-origin:0 50%}
+.oc-v.pronto .oc-pr i{background:var(--ny)}
+.oc-v.vuoto .oc-pr{display:none}
+.oc-pr.va i{background:repeating-linear-gradient(115deg,var(--ng) 0 6px,#d9ffc2 6px 9px);background-size:200% 100%}
+.oc-voli,.oc-ev{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.oc-volo{position:absolute;transform:translate(-50%,0);font:400 19px/1 var(--f-disp);letter-spacing:.03em;color:#FFFDF7;white-space:nowrap;text-shadow:-1.5px -1.5px 0 #141414,1.5px -1.5px 0 #141414,-1.5px 1.5px 0 #141414,1.5px 1.5px 0 #141414;animation:ocVolo .9s ease-out forwards}
+.oc-volo.no{font:600 14px/1 var(--f-lab);color:#FFE100}.oc-volo.oro{color:#FFE14A;font-size:23px}
+@keyframes ocVolo{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.06)}100%{opacity:0;transform:translate(-50%,-42px)}}
+.oc-ann{position:absolute;left:50%;top:8px;transform:translate(-50%,-90px);max-width:94%;display:flex;align-items:center;gap:9px;padding:8px 14px;background:#FFFDF7;border:3px solid #141414;color:#141414;transition:transform .26s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:4}
+.oc-ann.su{transform:translate(-50%,0)}
+.oc-ann b{font:400 20px/1.05 var(--f-disp);letter-spacing:.03em}.oc-ann span{font:600 14px/1.15 var(--f-lab)}
+.oc-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:-3px;position:relative;z-index:1}
+.oc-tabs::-webkit-scrollbar{display:none}
+.oc-tab{position:relative;flex:1 0 auto;min-height:46px;padding:0 12px;border:3px solid #0d0c10;border-bottom-color:var(--sec);background:#121117;color:var(--tx2);font:600 16px/1 var(--f-lab);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.oc-tab.on{background:#19171f;color:var(--tx);border-color:var(--sec);border-bottom-color:#19171f}
+.oc-pan{background:#19171f;border:3px solid var(--sec);box-shadow:0 0 0 2px #0d0c10;padding:12px}
+.oc-qta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.oc-q{min-height:44px;border:2px solid var(--line);border-radius:4px;background:transparent;color:var(--tx2);font:600 16px/1 var(--f-lab);cursor:pointer}
+.oc-q.on{background:var(--sec);color:#141414;border-color:#141414}
+.oc-riga{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px solid var(--line)}
+.oc-ri{flex:none;width:40px;height:48px;image-rendering:pixelated}
+.oc-riga.vuoto .oc-ri{filter:brightness(0) opacity(.55)}
+.oc-rt{flex:1;min-width:0}
+.oc-rt b{display:block;font:600 17px/1.15 var(--f-lab);color:var(--tx);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}
+.oc-rs{display:block;font:500 12.5px/1.35 Inter,sans-serif;color:var(--tx2)}
+.oc-buy{flex:none;min-width:92px;min-height:48px;padding:5px 9px;border:2px solid var(--line);border-radius:4px;background:#121117;color:var(--tx3);cursor:pointer}
+.oc-buy b{display:block;font:400 17px/1.1 var(--f-disp);letter-spacing:.04em}.oc-buy span{font:600 13.5px/1.1 var(--f-lab)}
+.oc-buy.ok{background:var(--ngf);color:#141414;border-color:#141414}
+.oc-buy:active{transform:translateY(2px)}
+.oc-buy.no{animation:ocNo .28s}
+@keyframes ocNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.oc-dot{position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:#FF4F5E;border:2.5px solid #141414;box-shadow:0 0 0 1.5px #F3EDE0;pointer-events:none}
+.mn-row .oc-dot,.nav-item .oc-dot{position:relative;top:auto;right:auto;flex:none;display:inline-block}
+.nav-item{position:relative}.nav-item .oc-dot{position:absolute;top:4px;right:18px;width:12px;height:12px}
+.oc-eta{max-width:440px;margin:24px auto;padding:24px 20px;text-align:center}
+.oc-eta-i{font-size:52px;line-height:1}
+.oc-eta h2,.oc-fin h2{font:400 27px/1.08 var(--f-disp);letter-spacing:.03em;color:var(--tx);margin:8px 0 10px}
+.oc-eta p{font-size:15px;line-height:1.5;color:var(--tx2);margin-bottom:12px}.oc-eta p b{color:var(--tx)}
+.oc-eta .wdg-btn{margin-top:10px}
+.oc-ov{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:18px;background:rgba(10,8,16,.86);overflow:auto}
+.oc-fin{--tx:#F3EDE0;--tx2:#D3CCBE;--line:rgba(243,237,224,.18);width:100%;max-width:390px;padding:22px 20px;text-align:center;background:#19171f;border:3px solid var(--np);box-shadow:0 0 0 2px #0d0c10}
+.oc-fin p{font-size:15px;line-height:1.5;color:var(--tx2);margin-bottom:10px}.oc-fin p b{color:var(--tx)}
+.oc-fin .oc-min{font-size:13px}
+.oc-off-n{font:400 42px/1 var(--f-disp);letter-spacing:.02em;color:var(--ny);margin:6px 0 10px}
+.oc-off-s{height:96px;display:grid;place-items:center;font-size:60px}
+.oc-fb{display:grid;gap:10px;margin-top:14px}
+/* ingresso in Home */
+.oc-hb-w{position:relative;margin:58px auto 78px;max-width:560px}
+.oc-hb{position:relative;z-index:1;display:block;width:100%;min-height:66px;padding:14px 12px 12px;background:#1d1230;color:#FFFDF7;border:3px solid var(--np);border-radius:4px;font:400 clamp(20px,6.1vw,30px)/1.1 var(--f-disp);letter-spacing:.04em;cursor:pointer;box-shadow:0 0 0 2px #0d0c10}
+.oc-hb::after{content:"";position:absolute;inset:-5px;border:3px solid var(--nk);border-radius:6px;box-shadow:0 0 18px var(--np);opacity:.25;pointer-events:none;animation:ocPulsa 3.6s ease-in-out infinite}
+@keyframes ocPulsa{50%{opacity:.95}}
+.oc-hb:active{transform:translateY(2px)}
+.oc-hb-m{position:absolute;left:18px;bottom:calc(100% - 14px);width:72px;height:72px;z-index:0;overflow:hidden;animation:ocSpunta 5s ease-in-out infinite}
+.oc-hb-m img{width:72px;height:72px;image-rendering:pixelated;display:block}
+@keyframes ocSpunta{0%,100%{transform:translateY(12px)}45%,60%{transform:translateY(0)}}
+html[data-oc-calm] :is(.oc-hb::after,.oc-hb-m){animation:none}
+@media(prefers-reduced-motion:reduce){.oc-hb::after,.oc-hb-m{animation:none}}
+/* ===== FINE ORTO COSMICO ===== */
+</style><!--oc-->
 </head>
 <script>if(window.CSS&&CSS.registerProperty)document.documentElement.classList.add("hue-ok")</script>
 <body>
 <div id="intro" aria-hidden="true"><img src="assets/mascotte/capo-chill.png" alt="" width="48" height="48"><b>GROW 420</b><small>Accendo il cervello… dammi un attimo.</small></div>
 <script>/* l'intro solo alla prima apertura della sessione */try{const i=document.getElementById('intro');if(sessionStorage.getItem('g420-intro'))i.remove();else{sessionStorage.setItem('g420-intro','1');i.addEventListener('animationend',e=>{if(e.animationName==='introOut')i.remove()})}}catch(e){}</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-journal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol><symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5V20h16.5"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></symbol><symbol id="i-profile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol><symbol id="i-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1.3 6.3-1 9.5 1 3.2-2 6.5-2.3 9.5-1v14c-3-1.3-6.3-1-9.5 1-3.2-2-6.5-2.3-9.5-1z"/><path d="M12 6.5v14"/></symbol><symbol id="i-diagnosis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></symbol><symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.5h4M18.5 6.5 20 5"/></symbol><symbol id="i-reminders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M3.5 5.5 6 3M20.5 5.5 18 3"/></symbol><symbol id="i-iot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol><symbol id="i-strains" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 6 10 6 10 12 0 3-1.5 4.5-2 6M17 3c0 6-10 6-10 12 0 3 1.5 4.5 2 6"/><path d="M8.5 7h7M8.5 17h7"/></symbol><symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m15.5 5.2 3.6-.9 3.4 15.2-3.6.9z"/></symbol><symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7.5 21h9M5 7h14"/><path d="M5 7 2.5 13a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/></symbol><symbol id="i-coa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3.5"/></symbol><symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h2.5l2.2 11h10.6L20 7.5H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H9.5L4 20.5z"/><path d="M8 9h8M8 12.5h5"/></symbol><symbol id="i-entities" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5l8-2.5v18M12 8.5h8V21M2 21h20"/><path d="M7.5 8.5h1M7.5 12.5h1M7.5 16.5h1M15.5 12.5h1M15.5 16.5h1"/></symbol><symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-water" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></symbol><symbol id="i-quick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></symbol><symbol id="i-vpd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v8"/></symbol><symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-weather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5V4M3.5 7.5H2M4.6 4.1l1 1M12.4 4.1l-1 1M5.3 10.5a3.5 3.5 0 0 1 6.4-2.5"/><path d="M7 20h10a4 4 0 0 0 .5-8 5 5 0 0 0-9.6 1.4A3.3 3.3 0 0 0 7 20z"/></symbol><symbol id="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1 1.4-1 2.5h-5c0-1.1-.2-1.9-1-2.5z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-phase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol><symbol id="i-energy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3a6 6 0 0 1-12 0zM12 16.5v5"/></symbol><symbol id="i-insights" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 1-7-7c0-3.4 2.4-5.4 3.6-8.6 1.5 1.4 2.4 2.9 2.4 4.4 1-1 1.6-2.5 1.6-4 3 2 5.4 5.4 5.4 8.2a7 7 0 0 1-6 7z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v3.5h16V17"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.5 1.6A3.8 3.8 0 0 0 7 19z"/></symbol><symbol id="i-backup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4h17v4.5h-17zM5 8.5V20h14V8.5M10 12.5h4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.5v5h5"/></symbol><symbol id="i-stoner" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 18a9 9 0 0 1 18 0" stroke="#E6007E"/><path d="M6.5 18a5.5 5.5 0 0 1 11 0" stroke="#FFE100"/><path d="M10 18a2 2 0 0 1 4 0" stroke="#00A0E3"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-orto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="10" ry="3.5"/><path d="M7 7.5a5 5 0 0 1 10 0"/><path d="M12 21v-5M12 18.5c-3 0-4-1.5-4-3 3 0 4 1.2 4 3zM12 17.5c3 0 4-1.5 4-3-3 0-4 1.2-4 3z"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-journal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol><symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5V20h16.5"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></symbol><symbol id="i-profile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol><symbol id="i-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1.3 6.3-1 9.5 1 3.2-2 6.5-2.3 9.5-1v14c-3-1.3-6.3-1-9.5 1-3.2-2-6.5-2.3-9.5-1z"/><path d="M12 6.5v14"/></symbol><symbol id="i-diagnosis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></symbol><symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.5h4M18.5 6.5 20 5"/></symbol><symbol id="i-reminders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M3.5 5.5 6 3M20.5 5.5 18 3"/></symbol><symbol id="i-iot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol><symbol id="i-strains" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 6 10 6 10 12 0 3-1.5 4.5-2 6M17 3c0 6-10 6-10 12 0 3 1.5 4.5 2 6"/><path d="M8.5 7h7M8.5 17h7"/></symbol><symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m15.5 5.2 3.6-.9 3.4 15.2-3.6.9z"/></symbol><symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7.5 21h9M5 7h14"/><path d="M5 7 2.5 13a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/></symbol><symbol id="i-coa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3.5"/></symbol><symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h2.5l2.2 11h10.6L20 7.5H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H9.5L4 20.5z"/><path d="M8 9h8M8 12.5h5"/></symbol><symbol id="i-entities" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5l8-2.5v18M12 8.5h8V21M2 21h20"/><path d="M7.5 8.5h1M7.5 12.5h1M7.5 16.5h1M15.5 12.5h1M15.5 16.5h1"/></symbol><symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-water" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></symbol><symbol id="i-quick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></symbol><symbol id="i-vpd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v8"/></symbol><symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-weather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5V4M3.5 7.5H2M4.6 4.1l1 1M12.4 4.1l-1 1M5.3 10.5a3.5 3.5 0 0 1 6.4-2.5"/><path d="M7 20h10a4 4 0 0 0 .5-8 5 5 0 0 0-9.6 1.4A3.3 3.3 0 0 0 7 20z"/></symbol><symbol id="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1 1.4-1 2.5h-5c0-1.1-.2-1.9-1-2.5z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-phase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol><symbol id="i-energy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3a6 6 0 0 1-12 0zM12 16.5v5"/></symbol><symbol id="i-insights" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 1-7-7c0-3.4 2.4-5.4 3.6-8.6 1.5 1.4 2.4 2.9 2.4 4.4 1-1 1.6-2.5 1.6-4 3 2 5.4 5.4 5.4 8.2a7 7 0 0 1-6 7z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v3.5h16V17"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.5 1.6A3.8 3.8 0 0 0 7 19z"/></symbol><symbol id="i-backup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4h17v4.5h-17zM5 8.5V20h14V8.5M10 12.5h4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.5v5h5"/></symbol><symbol id="i-stoner" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 18a9 9 0 0 1 18 0" stroke="#E6007E"/><path d="M6.5 18a5.5 5.5 0 0 1 11 0" stroke="#FFE100"/><path d="M10 18a2 2 0 0 1 4 0" stroke="#00A0E3"/></symbol></defs></svg>
 <noscript><div style="position:relative;z-index:5;max-width:560px;margin:80px auto;padding:24px;font-family:Inter,sans-serif;color:var(--tx);text-align:center"><h1 style="font-size:28px;color:#2E9E44;margin-bottom:12px">GROW 420</h1><p>Grow journal gratuito che funziona anche offline: diario delle piante, diagnosi dei problemi, calcolatori, guida alle fasi, schede strain e community.</p><p style="margin-top:12px;color:var(--tx2)">Per usare l'app attiva JavaScript nel browser.</p></div></noscript>
 <div class="grunge"></div>
 <div class="page-bg" id="pageBg" aria-hidden="true"></div>
@@ -1313,6 +1407,437 @@ body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 
 <main id="app" role="main" style="padding-top:calc(60px + env(safe-area-inset-top,0px))"></main>
 <div class="bottom-nav" id="bottomNav" role="navigation" aria-label="Navigazione principale"></div>
 
+<script id="orto-cosmico-js">
+/* ===== ORTO COSMICO ===== */
+// Gioco idle dentro GROW 420. Tutto vive nell'oggetto OrtoCosmico; i numeri da regolare sono in OC_CONFIG.
+// Salva solo in localStorage (oc_save_v1): non scrive mai piante, log, foto o impostazioni dell'app.
+const OrtoCosmico=window.OrtoCosmico=(()=>{'use strict';
+const OC_CONFIG={
+ versione:1,
+ // valori di un ciclo per ogni vaso del mondo 1 (il mondo N li moltiplica per scalaMondo^(N-1))
+ vasi:[
+  {costo:5,tempo:1,resa:1,xp:1},
+  {costo:60,tempo:3,resa:8,xp:3},
+  {costo:720,tempo:6,resa:60,xp:6},
+  {costo:8600,tempo:12,resa:500,xp:12},
+  {costo:100000,tempo:24,resa:4200,xp:24},
+  {costo:1200000,tempo:48,resa:36000,xp:48}
+ ],
+ crescitaCosto:1.12, raddoppi:[25,50,100,200], scalaMondo:1000,
+ costoMondi:[0,4e6,4e10,4e13,4e16,4e19],      // Spore per aprire ogni mondo
+ livCompleto:25,                               // un mondo è completo quando tutti i suoi vasi sono a questo livello
+ toccoSec:.15,                                 // quanto un tocco fa crescere la pianta (secondi)
+ xp:{base:60,esp:2.1,mondo:.25},               // XP totali per il livello L = base*(L-1)^esp; ogni mondo dà +25% XP
+ offline:{quota:.5,oreMax:8,oreKaktus:12,xp:.25,minSec:60},
+ salto:{mondoMin:3,cristalli:20,perMondo:15,resa:.10},
+ livCristalli:{ogni:1,quintoLivello:5},
+ autosalva:10,
+};
+const CHIAVE='oc_save_v1', NV=OC_CONFIG.vasi.length, NM=6;
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const oggi=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+// ── numeri abbreviati: K, M, B, T, poi aa, ab… ──
+function fmt(n){
+ if(!isFinite(n))return '∞';
+ if(n<0)n=0;
+ if(n<1000){const r=n<100&&n%1>.049?Math.floor(n*10)/10:Math.floor(n);return String(r).replace('.',',')}
+ let e=Math.floor(Math.log10(n)/3);if(n/Math.pow(1000,e)>=1000)e++;if(n/Math.pow(1000,e)<1)e--;
+ const m=n/Math.pow(1000,e),d=m>=100?0:m>=10?1:2,k=Math.pow(10,d);
+ const suf=e<5?['','K','M','B','T'][e]:String.fromCharCode(97+Math.floor((e-5)/26)%26)+String.fromCharCode(97+(e-5)%26);
+ return (Math.floor(m*k+1e-9)/k).toFixed(d).replace('.',',')+suf;
+}
+function durata(s){s=Math.max(0,Math.round(s));const o=Math.floor(s/3600),m=Math.floor(s%3600/60);return o?o+' h '+m+' min':m?m+' min':s+' s'}
+
+// ── salvataggio ──
+let S=null, sporco=false;
+const vuoto=()=>({
+ version:OC_CONFIG.versione,t:Date.now(),eta:false,
+ spore:0,totale:0,cri:0,xp:0,liv:1,
+ mondo:0,mondi:1,maxMondi:1,vasi:Array.from({length:NM},(_,w)=>Array.from({length:NV},(_,i)=>w===0&&i===0?1:0)),
+ completi:[],salti:0,bonus:{},
+ st:{},g:{d:'',m:[],c:{},ok:[]},ob:[],presi:[],visti:[],
+ look:{pg:0,sk:'street',co:'',fx:'',ti:'',img:''},
+ opt:{suoni:false,calmo:false,home:true},
+ nome:'',logo:0,pend:{s:0,xp:0,sec:0}
+});
+const num=(v,d=0,mx=Number.MAX_VALUE)=>typeof v==='number'&&isFinite(v)&&v>=0?Math.min(v,mx):d;
+const int=(v,d=0,mx=1e9)=>Math.floor(num(v,d,mx));
+const strs=(a,n=400)=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&/^[\w-]{1,24}$/.test(x)))].slice(0,n):[];
+const nums=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).slice(0,60).forEach(k=>{if(/^\w{1,16}$/.test(k))r[k]=num(o[k])});return r};
+// ogni campo letto dal disco passa da qui: un salvataggio rovinato non può fermare l'app
+function pulisci(j){
+ const d=vuoto();if(!j||typeof j!=='object'||Array.isArray(j)||int(j.version)<1)return null;
+ d.t=num(j.t,d.t);d.eta=j.eta===true;
+ ['spore','totale','xp'].forEach(k=>d[k]=num(j[k],0,1e300));d.cri=int(j.cri);
+ d.mondi=clamp(int(j.mondi,1),1,NM);d.maxMondi=clamp(int(j.maxMondi,1),d.mondi,NM);d.mondo=clamp(int(j.mondo),0,d.mondi-1);
+ if(Array.isArray(j.vasi))d.vasi=d.vasi.map((r,w)=>r.map((_,i)=>w<d.mondi&&Array.isArray(j.vasi[w])?int(j.vasi[w][i],0,5000):0));
+ d.vasi[0][0]=Math.max(1,d.vasi[0][0]);
+ d.completi=Array.isArray(j.completi)?[...new Set(j.completi.filter(x=>Number.isInteger(x)&&x>=1&&x<=NM))]:[];
+ d.salti=int(j.salti,0,1e5);d.bonus=nums(j.bonus);d.st=nums(j.st);
+ const g=j.g||{};d.g={d:typeof g.d==='string'?g.d.slice(0,10):'',m:strs(g.m,3),c:nums(g.c),ok:strs(g.ok,3)};
+ d.ob=strs(j.ob);d.presi=strs(j.presi);d.visti=strs(j.visti);
+ const l=j.look||{},id=(v,z)=>typeof v==='string'&&/^[a-z0-9]{0,16}$/.test(v)?v:z;
+ d.look={pg:clamp(int(l.pg),0,12),sk:id(l.sk,'street')||'street',co:id(l.co,''),fx:id(l.fx,''),ti:id(l.ti,''),img:typeof l.img==='string'&&/^data:image\/png;base64,[\w+/=]{0,6000}$/.test(l.img)?l.img:''};
+ const o=j.opt||{};d.opt={suoni:o.suoni===true,calmo:o.calmo===true,home:o.home!==false};
+ d.nome=typeof j.nome==='string'?j.nome.slice(0,20):'';d.logo=int(j.logo);
+ const p=j.pend||{};d.pend={s:num(p.s,0,1e300),xp:num(p.xp,0,1e12),sec:num(p.sec,0,1e8)};
+ d.liv=livDaXp(d.xp);
+ return d;
+}
+function carica(){
+ if(S)return S;
+ let j=null;try{j=JSON.parse(localStorage.getItem(CHIAVE)||'null')}catch(e){j=null}
+ try{S=pulisci(j)}catch(e){S=null}
+ if(!S)S=vuoto();
+ try{if(typeof dopoCarica==='function')dopoCarica()}catch(e){}
+ return S;
+}
+function salva(){
+ if(!S)return;sporco=false;S.t=Date.now();
+ try{localStorage.setItem(CHIAVE,JSON.stringify(S))}catch(e){}
+}
+
+// ── economia (senza disegno: la stessa usata dalla simulazione di bilanciamento) ──
+const xpPer=l=>l<=1?0:Math.round(OC_CONFIG.xp.base*Math.pow(l-1,OC_CONFIG.xp.esp));
+function livDaXp(x){let l=1;while(l<999&&x>=xpPer(l+1))l++;return l}
+const scala=w=>Math.pow(OC_CONFIG.scalaMondo,w);
+const raddoppio=l=>{let m=1;for(const r of OC_CONFIG.raddoppi)if(l>=r)m*=2;return m};
+const haPg=i=>typeof sbloccato==='function'&&sbloccato('pg',i);
+const auto=i=>haPg(i+1);
+const B=k=>S.bonus[k]||0;
+let evento420=false;
+function moltiplica(){return (1+OC_CONFIG.salto.resa*S.salti)*(1+.1*B('radici'))*(haPg(11)?2:1)*(evento420?4.2:1)}
+const resaVaso=(w,i,l)=>OC_CONFIG.vasi[i].resa*scala(w)*l*raddoppio(l);
+const sconto=()=>haPg(7)?.9:1;
+const costoLiv=(w,i,l)=>OC_CONFIG.vasi[i].costo*scala(w)*Math.pow(OC_CONFIG.crescitaCosto,l)*sconto();
+function costoN(w,i,n){const r=OC_CONFIG.crescitaCosto,l=S.vasi[w][i];return costoLiv(w,i,l)*(Math.pow(r,n)-1)/(r-1)}
+function maxN(w,i){const r=OC_CONFIG.crescitaCosto,c=costoLiv(w,i,S.vasi[w][i]);return Math.max(0,Math.floor(Math.log(S.spore*(r-1)/c+1)/Math.log(r)+1e-9))}
+const forzaTocco=()=>OC_CONFIG.toccoSec*(haPg(0)?2:1)*(1+.25*B('dita'));
+// Spore al secondo che entrano da sole
+function resaAuto(){let s=0;for(let w=0;w<S.mondi;w++)for(let i=0;i<NV;i++){const l=S.vasi[w][i];if(l&&auto(i))s+=resaVaso(w,i,l)/OC_CONFIG.vasi[i].tempo}return s*moltiplica()*(haPg(10)?1.45:1)}
+function xpAuto(){let s=0;for(let w=0;w<S.mondi;w++)for(let i=0;i<NV;i++)if(S.vasi[w][i]&&auto(i))s+=OC_CONFIG.vasi[i].xp/OC_CONFIG.vasi[i].tempo*(1+OC_CONFIG.xp.mondo*w);return s}
+
+const cresc=Array.from({length:NM},()=>new Float64Array(NV));    // secondi di crescita di ogni vaso (non salvati)
+const conta=(k,n=1)=>{S.st[k]=(S.st[k]||0)+n;if(S.g.d!==oggi()&&typeof nuovoGiorno==='function')nuovoGiorno();S.g.c[k]=(S.g.c[k]||0)+n};
+function guadagna(n){S.spore=Math.min(1e300,S.spore+n);S.totale=Math.min(1e300,S.totale+n)}
+function daiXp(n){
+ S.xp+=n;let su=0;
+ while(S.liv<999&&S.xp>=xpPer(S.liv+1)){S.liv++;su++;S.cri+=OC_CONFIG.livCristalli.ogni+(S.liv%5===0?OC_CONFIG.livCristalli.quintoLivello:0)}
+ if(su)avvisa('livello',S.liv);
+}
+function raccogli(w,i,n){
+ let k=n;
+ if(haPg(10)){if(n>20)k=n*1.45;else for(let q=0;q<n;q++)if(Math.random()<.05){k+=9;avvisa('x10',{w,i})}}
+ const g=resaVaso(w,i,S.vasi[w][i])*k*moltiplica();
+ guadagna(g);daiXp(n*OC_CONFIG.vasi[i].xp*(1+OC_CONFIG.xp.mondo*w));conta('racc',n);
+ return g;
+}
+function passo(dt,ev){
+ for(let w=0;w<S.mondi;w++)for(let i=0;i<NV;i++){
+  if(!S.vasi[w][i])continue;const T=OC_CONFIG.vasi[i].tempo;
+  if(auto(i)){cresc[w][i]+=dt;if(cresc[w][i]>=T){const n=Math.floor(cresc[w][i]/T);cresc[w][i]-=n*T;const g=raccogli(w,i,n);if(ev)ev(w,i,g,false)}}
+  else if(cresc[w][i]>0&&cresc[w][i]<T)cresc[w][i]=Math.min(T,cresc[w][i]+dt);
+ }
+}
+// un tocco: pianta / fa crescere / raccoglie. Restituisce che cosa è successo
+function tocco(w,i){
+ if(!S.vasi[w][i])return{t:'vuoto'};
+ const T=OC_CONFIG.vasi[i].tempo;conta('tap');
+ if(!auto(i)&&cresc[w][i]>=T){const g=raccogli(w,i,1);cresc[w][i]=1e-6;return{t:'raccolto',g}}
+ cresc[w][i]+=forzaTocco();
+ if(auto(i)){if(cresc[w][i]>=T){cresc[w][i]-=T;return{t:'raccolto',g:raccogli(w,i,1)}}}
+ else cresc[w][i]=Math.min(T,cresc[w][i]);
+ return{t:'cresce'};
+}
+function compra(w,i,n){
+ n=Math.min(n,5000-S.vasi[w][i]);if(n<1||w>=S.mondi)return 0;
+ const c=costoN(w,i,n);if(S.spore+1e-9<c)return 0;
+ const prima=raddoppio(S.vasi[w][i]);S.spore=Math.max(0,S.spore-c);S.vasi[w][i]+=n;conta('liv',n);
+ if(!S.completi.includes(w+1)&&S.vasi[w].every(l=>l>=OC_CONFIG.livCompleto)){S.completi.push(w+1);avvisa('completo',w)}
+ if(raddoppio(S.vasi[w][i])>prima)avvisa('raddoppio',{w,i});
+ return n;
+}
+// tempo passato fuori dal gioco → raccolto da ritirare. Orologio tornato indietro = zero
+function calcolaOffline(sec){
+ if(!(sec>0))return;
+ const o=OC_CONFIG.offline,mx=(haPg(9)?o.oreKaktus:o.oreMax)*3600,t=Math.min(sec,mx),q=o.quota*(1+.1*B('sonno'));
+ const s=resaAuto()/(evento420?4.2:1)*t*q,x=xpAuto()*t*o.xp;
+ if(s>0||x>0){S.pend.s=Math.min(1e300,S.pend.s+s);S.pend.xp+=x;S.pend.sec+=t}
+}
+function ritiraPend(){const p=S.pend;S.pend={s:0,xp:0,sec:0};guadagna(p.s);if(p.xp)daiXp(p.xp);return p}
+
+let orecchie=[];const avvisa=(k,v)=>orecchie.forEach(f=>{try{f(k,v)}catch(e){}});
+// ═══ disegno: tutto in pixel, a bassa risoluzione ═══
+const tela=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);const x=c.getContext('2d');x.imageSmoothingEnabled=false;return[c,x]};
+const R=(x,c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
+function disco(x,c,cx,cy,r,ry){ry=ry||r;x.fillStyle=c;for(let y=-Math.floor(ry);y<=ry;y++){const m=Math.round(r*Math.sqrt(Math.max(0,1-y*y/(ry*ry+.01))));x.fillRect(Math.round(cx)-m,Math.round(cy)+y,m*2+1,1)}}
+function linea(x,c,x0,y0,x1,y1,s=1){x.fillStyle=c;const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let i=0;i<=n;i++)x.fillRect(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),s,s)}
+const seme=n=>()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// contorno scuro di un pixel attorno alla figura
+function contorno(c,x,col=[16,12,24]){
+ const w=c.width,h=c.height,d=x.getImageData(0,0,w,h),a=d.data,o=new Uint8Array(w*h);
+ for(let i=0;i<w*h;i++)o[i]=a[i*4+3]>40?1:0;
+ for(let y=0;y<h;y++)for(let q=0;q<w;q++){const i=y*w+q;if(!o[i]&&((q&&o[i-1])||(q<w-1&&o[i+1])||(y&&o[i-w])||(y<h-1&&o[i+w]))){a[i*4]=col[0];a[i*4+1]=col[1];a[i*4+2]=col[2];a[i*4+3]=255}}
+ x.putImageData(d,0,0);return c;
+}
+// ── piante aliene: 6 forme × 5 stadi, colorate col mondo ──
+const PW=40,PH=48;
+function disegnaPianta(sp,st,p,fr){
+ const[c,x]=tela(PW,PH),cx=20,suolo=37,k=[.16,.4,.65,.88,1][st],matura=st===4;
+ const[s1,s2,s3,t1,t2,ac,v1,v2]=p;   // foglia scura/media/chiara, testa scura/chiara, accento, vaso scuro/chiaro
+ const foglia=(a,b,d,l)=>{for(let q=0;q<l;q++){const w=q<l*.3?1:q<l*.75?2:1;R(x,q<l*.5?s1:s2,a+d*q-(d<0?0:0),b-q*.55-w/2,1,w+1)}R(x,s3,a+d*Math.round(l*.5),b-l*.3-1,1,1)};
+ if(sp===0){ // ciuffo
+  const n=3+st*2;for(let q=0;q<n;q++){const a=(q-(n-1)/2)/(n/2||1),l=(8+22*k)*(1-.35*Math.abs(a));let px=cx,py=suolo;for(let z=0;z<l;z++){px=cx+a*(3+z*.42)+a*Math.abs(a)*z*z*.012;py=suolo-z+Math.abs(a)*z*z*.012;R(x,z>l*.7?s3:q%2?s1:s2,px,py,z<l*.6?2:1,1)}if(matura){disco(x,t1,px,py,2);R(x,t2,px-1,py-1,1,1)}}
+ }else if(sp===1){ // bulbo con l'occhio
+  const H=24*k;for(let z=0;z<H;z++)R(x,z%5?s2:s1,cx+Math.sin(z*.3)*1.4-1,suolo-z,2,1);
+  if(st>0)for(let q=1;q<=st;q++)foglia(cx+(q%2?1:-1),suolo-q*5,q%2?1:-1,4+st*1.4);
+  if(st>1){const r=3+st*1.5,y=suolo-H-1;disco(x,t1,cx,y,r);disco(x,t2,cx-1,y-1,r-2);if(matura){disco(x,'#fffdf0',cx,y,4,fr?1:4);disco(x,'#1a1024',cx+1,y,2,fr?0:2);if(!fr)R(x,'#fff',cx+2,y-1,1,1)}else R(x,ac,cx-2,y,5,1)}
+ }else if(sp===2){ // fungo
+  const H=17*k+2;for(let z=0;z<H;z++)R(x,z%4?t2:'#fff3da',cx-2,suolo-z,4,1);
+  const r=4+10*k,y=suolo-H;for(let z=0;z<r*.8;z++){const m=Math.round(r*Math.sqrt(1-Math.pow(z/(r*.8),2)));R(x,z<2?t1:s2,cx-m,y-z,m*2,1)}
+  R(x,s1,cx-r,y+1,r*2,1);if(st>1)[[-.5,.3],[.35,.45],[0,.62],[.62,.12],[-.75,.05]].slice(0,st+1).forEach(([a,b])=>disco(x,matura?ac:s3,cx+a*r,y-2-b*r*.8,matura?1.4:1));
+ }else if(sp===3){ // cactus di cristallo
+  const n=1+Math.min(3,st),y0=suolo;let y=y0;for(let q=0;q<n;q++){const r=(5.5-q)*(.55+.45*k);y-=r*(q?1.35:.8);disco(x,q%2?s2:s1,cx+(q%2?1:-1),y,r,r*1.1);disco(x,s3,cx-1+(q%2?0:-1),y-1,Math.max(1,r-3))}
+  if(st>1)for(let q=0;q<st*2;q++)R(x,'#fff',cx-6+(q*7)%13,suolo-4-(q*5)%18,1,2);
+  if(st>2){for(let z=0;z<6;z++)R(x,z%2?t1:t2,cx-(6-z)/2,y-5-z,Math.max(1,6-z),1)}
+  if(matura){linea(x,ac,cx-9,suolo-9,cx-9,suolo-15,2);linea(x,ac,cx+8,suolo-12,cx+8,suolo-19,2)}
+ }else if(sp===4){ // spirale
+  const H=20*k;for(let z=0;z<H;z++)R(x,z%3?s1:s2,cx-6+z*.35,suolo-z,2,1);
+  const a0=cx-6+H*.35,b0=suolo-H,g=1+st*.6;for(let q=0;q<g*20;q++){const a=q/20*Math.PI*2,r=(1-q/(g*20))*(2+7*k);R(x,q%4?s2:s3,a0+3+Math.cos(a+3)*r,b0-1+Math.sin(a+3)*r,2,2)}
+  if(st>0)for(let q=1;q<=st;q++)foglia(cx-5+q*1.4,suolo-q*4,q%2?1:-1,5+st);
+  if(matura){disco(x,t1,a0+3,b0-1,3);disco(x,t2,a0+2,b0-2,1);R(x,ac,cx+9,suolo-9,2,2);R(x,ac,cx-13,suolo-15,2,2)}
+ }else{ // regina: fiore grande con corona
+  const H=19*k+1;for(let z=0;z<H;z++)R(x,z%4?s2:s1,cx-1,suolo-z,3,1);
+  if(st>0)for(let q=1;q<=st+1;q++){foglia(cx-1,suolo-q*3,-1,5+st*1.8);foglia(cx+2,suolo-q*3-1,1,5+st*1.8)}
+  if(st>1){const r=st*1.5+1,y=suolo-H-2;for(let q=0;q<8;q++){const a=q/8*Math.PI*2+.2;disco(x,q%2?t1:t2,cx+Math.cos(a)*r,y+Math.sin(a)*r*.85,r*.55)}disco(x,ac,cx,y,r*.5);if(matura){R(x,'#1a1024',cx-2,y-1,1,2);R(x,'#1a1024',cx+2,y-1,1,2);R(x,'#1a1024',cx-1,y+2,3,1)}}
+ }
+ if(p.fr&&st>1){ // mondo frattale: piantine in cima alle piante
+  const[m]=tela(PW,PH);m.getContext('2d').drawImage(c,0,0);const n=st-1;for(let q=0;q<n;q++)x.drawImage(m,0,0,PW,suolo,[4,25,14][q],[16,13,2][q],12,12)}
+ contorno(c,x);
+ // vaso
+ R(x,'#100c18',10,35,21,12);R(x,v1,11,38,19,8);R(x,v2,11,38,5,8);R(x,v2,10,35,21,3);R(x,v1,24,35,6,3);R(x,'#100c18',11,45,1,1);R(x,'#100c18',29,45,1,1);R(x,ac,18,40,5,1);R(x,ac,19,42,3,1);
+ return c;
+}
+const vasoVuoto=()=>{const[c,x]=tela(PW,PH);R(x,'#100c18',10,35,21,12);R(x,'#2b2636',11,38,19,8);R(x,'#3b3548',10,35,21,3);R(x,'#100c18',13,36,15,1);R(x,'#5a5268',19,40,3,1);R(x,'#5a5268',21,41,1,1);R(x,'#5a5268',20,42,1,1);R(x,'#5a5268',20,44,1,1);return c};
+let piante={},pianteDi=-1,pVuoto=null;
+function piantaImg(w,sp,st,fr){if(pianteDi!==w){piante={};pianteDi=w}const k=sp*20+st*2+(fr?1:0);return piante[k]||(piante[k]=disegnaPianta(sp,st,MONDI[w].pal,fr))}
+
+// ── mondi: bg() disegna lo sfondo una volta sola, vivo() le parti che si muovono ──
+const muro=(x,W,H,c1,c2,r)=>{R(x,c1,0,0,W,H);x.fillStyle=c2;for(let y=0;y<H;y+=6){for(let q=(y/6%2)*6;q<W;q+=12)if(r()<.93){x.fillRect(q,y,11,5)}}};
+const MONDI=[
+{nome:'Il Garage di Sotto',sub:'Il frigorifero respira. Fai finta di niente.',col:'#7ACC5A',
+ piante:['Muffetta Timida','Bulbo Insonne','Fungo Ronzante','Cactus Elettrico','Spirale Golosa','Regina del Frigo'],
+ pal:['#1f6b3a','#3fae4d','#a6ec62','#a23bd0','#e58bff','#ffe14a','#8a3f22','#c8693a'],
+ bg(x,W,H,h1,h2){const r=seme(7);muro(x,W,h1,'#1d1830','#2a2342',r);
+  // graffiti
+  const s=(c,o)=>{[[0,8,0,-7],[0,-7,6,-5],[6,-5,1,0],[0,0,8,4],[8,4,0,8],[14,-7,21,-7],[14,8,21,8],[14,-7,14,8],[21,-7,21,8],[28,-7,28,8],[36,-7,36,8],[28,0,36,0]].forEach(([a,b,d,e])=>linea(x,c,W*.36+a+o,h1*.33+b+o,W*.36+d+o,h1*.33+e+o,3))};s('#141021',2);s('#E6007E',1);s('#45C4F5',0);
+  disco(x,'#4b2f7a',W*.12,h1*.3,9);disco(x,'#7ACC5A',W*.12,h1*.3,6);disco(x,'#141021',W*.12-2,h1*.3-1,1);disco(x,'#141021',W*.12+3,h1*.3-1,1);R(x,'#141021',W*.12-2,h1*.3+3,6,1);
+  for(let q=0;q<5;q++)R(x,'#7ACC5A',W*.12-6+q*3,h1*.3+7,1,2+r()*7);
+  R(x,'#0f0c1a',0,h1-3,W,3);
+  // tubo e pavimento
+  R(x,'#3b3455',0,4,W,3);R(x,'#564c78',0,4,W,1);for(let q=10;q<W;q+=34)R(x,'#221c36',q,3,3,5);
+  R(x,'#17131f',0,h1,W,H-h1);for(let y=h1+4,k=5;y<H;y+=k,k+=3)R(x,'#211b2d',0,y,W,1);for(let q=0;q<26;q++)R(x,'#262033',r()*W,h1+r()*(H-h1),2+r()*5,1);
+  disco(x,'#120e1a',W*.72,H*.82,20,4);R(x,'#3c6b7a',W*.72-8,H*.82-1,7,1)},
+ vivo(x,W,H,t,h1){
+  // frigorifero che respira
+  const b=Math.round((Math.sin(t*1.3)+1)*1.4),fx=W-30-b,fy=h1-44-b;R(x,'#0f0c1a',fx-1,fy-1,26+b*2,47+b);R(x,'#9fb8b6',fx,fy,24+b*2,45+b);R(x,'#c9dcd6',fx,fy,3,45+b);R(x,'#5d7a7c',fx,fy+15,24+b*2,1);R(x,'#3d5558',fx+18+b,fy+6,2,6);R(x,'#3d5558',fx+18+b,fy+20,2,10);
+  R(x,'#E6007E',fx+6,fy+5,4,3);R(x,'#FFE100',fx+8,fy+24,3,3);if(b>1){R(x,'#bff',fx+3,fy+46+b,2,1);R(x,'#bff',fx+12,fy+47+b,3,1)}
+  // neon rotto: due spegnimenti lenti, mai lampi
+  const n=(Math.sin(t*.7)+Math.sin(t*1.9)*.6),on=n>-.75;R(x,'#0f0c1a',W*.62-1,11,26,5);R(x,on?'#b7ff8a':'#33422d',W*.62,12,16,3);R(x,'#33422d',W*.62+18,12,6,3);if(on){x.globalAlpha=.07;x.fillStyle='#b7ff8a';for(let q=0;q<5;q++)x.fillRect(Math.round(W*.62-q*7),15+q*9,16+q*14,9);x.globalAlpha=1}}
+}];
+const mondoOk=w=>MONDI[w];
+
+// ── scena ──
+let cv=null,cx=null,W=0,H=0,h1=0,h2=0,sfondo=null,sfondoDi='',posti=[],part=[],salti=new Float32Array(NV),tm=0;
+function misura(){
+ const box=$('ocScena');if(!box||!cv)return;
+ const w=box.clientWidth,h=box.clientHeight;if(!w)return;
+ const u=clamp(Math.round(w/172),2,4);W=Math.round(w/u);H=Math.round(h/u);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx=cv.getContext('2d');cx.imageSmoothingEnabled=false}
+ h1=Math.round(H*.43);h2=Math.round(H*.96);
+ const r1=Math.round(H*.55),r2=Math.round(H*.93),l=W/3;
+ posti=Array.from({length:NV},(_,i)=>({x:Math.round(l*(i%3)+l/2),y:i<3?r1:r2}));
+ posti.forEach((p,i)=>{const b=box.querySelector('[data-v="'+i+'"]');if(!b)return;b.style.left=(p.x-l/2)/W*100+'%';b.style.width=l/W*100+'%';b.style.top=(p.y-PH-3)/H*100+'%';b.style.height=(PH+3)/H*100+'%'});
+ sfondoDi='';
+}
+function preparaSfondo(){const k=S.mondo+'|'+W+'|'+H;if(sfondoDi===k)return;const[c,x]=tela(W,H);MONDI[S.mondo].bg(x,W,H,h1,h2);sfondo=c;sfondoDi=k}
+function scintille(i,n,col){if(calmo())n=Math.min(n,2);const p=posti[i];if(!p)return;for(let q=0;q<n&&part.length<90;q++)part.push({x:p.x+rnd(-8,8),y:p.y-24+rnd(-8,8),vx:rnd(-22,22),vy:rnd(-46,-14),v:rnd(.4,.9),c:col||['#ffe14a','#fff6b0','#7ACC5A'][q%3]})}
+function disegna(dt){
+ if(!cx||!W)return;tm+=calmo()?dt*.35:dt;preparaSfondo();
+ cx.drawImage(sfondo,0,0);MONDI[S.mondo].vivo(cx,W,H,tm,h1,h2);
+ const w=S.mondo;
+ for(let i=0;i<NV;i++){
+  const p=posti[i],l=S.vasi[w][i];
+  cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(p.x-12,p.y-1,25,2);
+  if(!l){pVuoto=pVuoto||vasoVuoto();cx.globalAlpha=.8;cx.drawImage(pVuoto,p.x-20,p.y-PH);cx.globalAlpha=1;continue}
+  const T=OC_CONFIG.vasi[i].tempo,k=cresc[w][i]/T,st=auto(i)&&T<=1?4:k>=1?4:Math.min(3,Math.floor(k*4));
+  const im=piantaImg(w,i,st,st===4&&Math.floor(tm*1.3+i*.7)%5===0);
+  salti[i]=Math.max(0,salti[i]-dt*5);const sq=Math.round(Math.sin(salti[i]*Math.PI)*3),on=Math.round(Math.sin(tm*1.6+i*1.3));
+  // la chioma ondeggia di un pixel, il vaso resta fermo
+  cx.drawImage(im,0,0,PW,20,p.x-20+on,p.y-PH+sq,PW,20);cx.drawImage(im,0,20,PW,PH-20,p.x-20,p.y-PH+20+sq,PW,PH-20-sq);
+  if(k>=1&&!auto(i)){const y=p.y-PH-2+Math.round(Math.sin(tm*4)*1.4);R(cx,'#141414',p.x-2,y-1,5,8);R(cx,'#FFE100',p.x-1,y,3,4);R(cx,'#FFE100',p.x-1,y+5,3,1)}
+ }
+ if(typeof disegnaCompagni==='function')disegnaCompagni(cx,dt);
+ for(let q=part.length-1;q>=0;q--){const a=part[q];a.v-=dt;if(a.v<=0){part.splice(q,1);continue}a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=70*dt;R(cx,a.c,a.x,a.y,a.v>.4?2:1,a.v>.4?2:1)}
+}
+// ═══ pagina del gioco ═══
+let raf=0,ultimo=0,tUi=0,tSalva=0,qta=1,tab='vasi',ultimoMondo=-1;
+const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+const calmo=()=>mq.matches||!!(S&&S.opt.calmo);
+const inGioco=()=>typeof currentPage!=='undefined'&&currentPage==='orto';
+const ico2=n=>'<svg class="ico" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const TAB=[['vasi','Vasi']], PAN={};
+
+function htmlEta(){return `<div class="oc-eta card" role="dialog" aria-label="Conferma età"><div class="oc-eta-i">🛸</div><h2>Prima di salire a bordo</h2><p>L'Orto Cosmico è un gioco a tema 420 per adulti. Le piante sono inventate, il pianeta pure.</p><p><b>Hai compiuto 18 anni?</b></p><button type="button" class="wdg-btn block" onclick="OrtoCosmico.eta(true)">Sì, ho almeno 18 anni</button><button type="button" class="wdg-btn ghost block" onclick="OrtoCosmico.eta(false)">No, torno alla Home</button></div>`}
+function testata(t,sub,dx){return `<div class="oc-tit"><div><h1 class="t-graffiti" style="color:var(--sec)">${t}</h1><p class="t-tech">${sub}</p></div>${dx||''}</div>`}
+function html(){
+ carica();
+ if(!S.eta)return `<div class="oc">${testata('Orto Cosmico','Il gioco di GROW 420')}${htmlEta()}</div>`;
+ return `<div class="oc" id="ocRoot">${testata('Orto Cosmico','<span id="ocSub"></span>')}
+<div class="oc-col"><div class="oc-sx">
+<div class="oc-top" id="ocTop"><div class="oc-val"><b id="ocSp">0</b><small>✨ Spore · <span id="ocPs">0</span>/s</small></div><div class="oc-cri" title="Cristalli"><b id="ocCr">0</b><small>🔮 Cristalli</small></div><div class="oc-liv"><b>Liv <span id="ocLv">1</span></b><div class="oc-bar" role="progressbar" aria-label="Esperienza" aria-valuemin="0" aria-valuemax="100" id="ocXpB"><i id="ocXp"></i></div><small id="ocXt"></small></div></div>
+<div class="oc-mondi" id="ocMondi" role="group" aria-label="Mondi"></div>
+<div class="oc-scena" id="ocScena"><canvas id="ocCv" aria-hidden="true"></canvas>${S.vasi[0].map((_,i)=>`<button type="button" class="oc-v" data-v="${i}"><span class="oc-lv"></span><span class="oc-pr"><i></i></span></button>`).join('')}<div class="oc-voli" id="ocVoli" aria-hidden="true"></div><div class="oc-ev" id="ocEv"></div><div class="oc-ann" id="ocAnn" role="status"></div></div>
+</div><div class="oc-dx"><div class="oc-tabs" role="tablist" id="ocTabs"></div><div class="oc-pan" id="ocPan"></div></div></div></div>`;
+}
+function disegnaTabs(){const t=$('ocTabs');if(t)t.innerHTML=TAB.map(([k,n])=>`<button type="button" role="tab" aria-selected="${tab===k}" class="oc-tab${tab===k?' on':''}" onclick="OrtoCosmico.tab('${k}')">${n}${k==='missioni'&&typeof daRitirare==='function'&&daRitirare()?'<i class="oc-dot"></i>':''}</button>`).join('')}
+function pannello(){const p=$('ocPan');if(!p)return;p.innerHTML=(PAN[tab]||PAN.vasi).html();const f=(PAN[tab]||PAN.vasi).dopo;if(f)f(p);aggiorna(true)}
+PAN.vasi={
+ html(){const w=S.mondo;
+  return `<div class="oc-qta" role="group" aria-label="Quanti livelli comprare">${[1,10,25,0].map(n=>`<button type="button" class="oc-q${qta===n?' on':''}" aria-pressed="${qta===n}" onclick="OrtoCosmico.qta(${n})">${n?'×'+n:'MAX'}</button>`).join('')}</div>`+
+  S.vasi[w].map((l,i)=>`<div class="oc-riga${l?'':' vuoto'}" data-r="${i}"><canvas class="oc-ri" width="${PW}" height="${PH}" aria-hidden="true"></canvas><div class="oc-rt"><b>${E(MONDI[w].piante[i])}</b><span class="oc-rs"></span><div class="oc-bar sm"><i></i></div></div><button type="button" class="oc-buy" onclick="OrtoCosmico.compra(${i})"><b></b><span></span></button></div>`).join('')},
+ dopo(p){p.querySelectorAll('.oc-ri').forEach((c,i)=>{c.getContext('2d').drawImage(piantaImg(S.mondo,i,4),0,0)})},
+ agg(p){const w=S.mondo;
+  p.querySelectorAll('.oc-riga').forEach((r,i)=>{
+   const l=S.vasi[w][i],n=qta||Math.max(1,maxN(w,i)),c=costoN(w,i,n),ok=S.spore>=c,T=OC_CONFIG.vasi[i].tempo;
+   testo(r.querySelector('.oc-rs'),l?`Liv ${l} · ${fmt(resaVaso(w,i,l)*moltiplica()/T)}/s${auto(i)?' · 🤖':''}`:`${fmt(resaVaso(w,i,1)*moltiplica())} ✨ ogni ${T} s`);
+   const pr=[0,...OC_CONFIG.raddoppi].filter(x=>x<=l).pop(),ne=OC_CONFIG.raddoppi.find(x=>x>l);
+   r.querySelector('.oc-bar i').style.transform='scaleX('+(ne?(l-pr)/(ne-pr):1)+')';r.querySelector('.oc-bar').title=ne?'Raddoppia al livello '+ne:'Raddoppi finiti';
+   const b=r.querySelector('.oc-buy');testo(b.firstChild,l?'+'+n:'Pianta');testo(b.lastChild,fmt(c)+' ✨');b.classList.toggle('ok',ok);b.setAttribute('aria-disabled',!ok);b.setAttribute('aria-label',(l?'Potenzia di '+n+' ':'Pianta ')+MONDI[w].piante[i]+' per '+fmt(c)+' Spore');
+   r.classList.toggle('vuoto',!l)})}
+};
+const testo=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+function disegnaMondi(){
+ const m=$('ocMondi');if(!m)return;
+ m.innerHTML=MONDI.map((o,w)=>{const a=w<S.mondi;if(w>S.mondi)return'';
+  return a?`<button type="button" class="oc-m${w===S.mondo?' on':''}" aria-pressed="${w===S.mondo}" style="--mc:${o.col}" onclick="OrtoCosmico.mondo(${w})">${w+1}. ${E(o.nome)}${S.completi.includes(w+1)?' ★':''}</button>`
+  :`<button type="button" class="oc-m chiuso" data-apri="${w}" onclick="OrtoCosmico.apri(${w})">🔒 ${E(o.nome)} · ${fmt(OC_CONFIG.costoMondi[w])} ✨</button>`}).join('');
+ testo($('ocSub'),MONDI[S.mondo].sub);
+ const on=m.querySelector('.on');if(on)m.scrollLeft=Math.max(0,on.offsetLeft-12);
+}
+function aggiorna(tutto){
+ testo($('ocSp'),fmt(S.spore));testo($('ocPs'),fmt(resaAuto()));testo($('ocCr'),fmt(S.cri));testo($('ocLv'),String(S.liv));
+ const a=xpPer(S.liv),b=xpPer(S.liv+1),k=clamp((S.xp-a)/(b-a),0,1),x=$('ocXp');if(x)x.style.transform='scaleX('+k+')';const xb=$('ocXpB');if(xb)xb.setAttribute('aria-valuenow',Math.round(k*100));testo($('ocXt'),fmt(S.xp-a)+' / '+fmt(b-a)+' XP');
+ const ap=document.querySelector('#ocMondi [data-apri]');if(ap)ap.classList.toggle('ok',S.spore>=OC_CONFIG.costoMondi[+ap.dataset.apri]);
+ const p=$('ocPan'),f=(PAN[tab]||PAN.vasi).agg;if(p&&f&&p.firstChild)f(p);
+}
+function barre(){
+ const w=S.mondo;document.querySelectorAll('#ocScena .oc-v').forEach((b,i)=>{
+  const l=S.vasi[w][i],T=OC_CONFIG.vasi[i].tempo,k=clamp(cresc[w][i]/T,0,1),pr=b.lastChild,ba=pr.firstChild,veloce=l&&auto(i)&&T<=1;
+  b.classList.toggle('vuoto',!l);b.classList.toggle('pronto',!!l&&!auto(i)&&k>=1);pr.classList.toggle('va',!!veloce);
+  ba.style.transform='scaleX('+(veloce?1:k.toFixed(3))+')';
+  testo(b.firstChild,l?'Liv '+l:fmt(costoLiv(w,i,0))+' ✨');
+  const et=l?MONDI[w].piante[i]+', livello '+l+(k>=1&&!auto(i)?', pronta da raccogliere':''):'Vaso vuoto: pianta '+MONDI[w].piante[i];if(b.getAttribute('aria-label')!==et)b.setAttribute('aria-label',et)});
+}
+function vola(i,t,cl){const v=$('ocVoli'),p=posti[i];if(!v||!p||v.childElementCount>14)return;const e=document.createElement('b');e.className='oc-volo'+(cl?' '+cl:'');e.textContent=t;e.style.left=p.x/W*100+'%';e.style.top=(p.y-PH*.75)/H*100+'%';v.appendChild(e);setTimeout(()=>e.remove(),900)}
+let coda=[],annT=0;
+function annuncia(h){coda.push(h);if(!annT)prossimo()}
+function prossimo(){const a=$('ocAnn');const h=coda.shift();if(!h||!a){annT=0;coda=[];if(a)a.classList.remove('su');return}a.innerHTML=h;a.classList.add('su');annT=setTimeout(()=>{a.classList.remove('su');annT=setTimeout(prossimo,260)},2600)}
+let volT=new Float64Array(NV);
+function raccoltoVisto(w,i,g,mio){
+ if(w!==S.mondo||!inGioco())return;const n=performance.now();
+ if(mio||n-volT[i]>900){volT[i]=n;vola(i,'+'+fmt(g));scintille(i,mio?7:3)}
+ if(mio||OC_CONFIG.vasi[i].tempo>1)salti[i]=1;
+}
+function premi(i){
+ const w=S.mondo;
+ if(!S.vasi[w][i]){if(compra(w,i,1)){salti[i]=1;scintille(i,10);suona('compra');cresc[w][i]=1e-6;pannelloMorbido()}else{vola(i,'Servono '+fmt(costoLiv(w,i,0))+' ✨','no');suona('no')}return}
+ const r=tocco(w,i);
+ if(r.t==='raccolto'){raccoltoVisto(w,i,r.g,true);suona('racc');vibra(8)}else{salti[i]=Math.max(salti[i],.5);scintille(i,1);suona('tap')}
+}
+const vibra=n=>{try{if(!calmo()&&navigator.vibrate)navigator.vibrate(n)}catch(e){}};
+let suona=()=>{};
+function pannelloMorbido(){if(tab==='vasi')aggiorna()}
+
+// ── loop: vive solo mentre la pagina #orto è aperta e visibile ──
+function giro(ts){
+ raf=requestAnimationFrame(giro);
+ let dt=(ts-ultimo)/1000;ultimo=ts;if(dt<=0)return;
+ if(dt>4){calcolaOffline(dt);mostraPend();dt=0}
+ if(typeof ore420==='function')ore420();
+ passo(dt,raccoltoVisto);disegna(Math.min(dt,.1));
+ if(typeof eventi==='function')eventi(dt);
+ tUi+=dt;if(tUi>.12){tUi=0;barre();aggiorna()}
+ tSalva+=dt;if(tSalva>OC_CONFIG.autosalva){tSalva=0;salva()}
+}
+function avvia(){if(raf||document.hidden)return;ultimo=performance.now();tUi=1;raf=requestAnimationFrame(giro)}
+function ferma(){if(!raf)return;cancelAnimationFrame(raf);raf=0;clearTimeout(annT);annT=0;coda=[];part.length=0;if(typeof chiudiEvento==='function')chiudiEvento();salva();if(typeof zitto==='function')zitto()}
+function rientro(){const d=(Date.now()-S.t)/1000;S.t=Date.now();if(d>0)calcolaOffline(d);mostraPend();salva()}
+function mostraPend(){
+ const p=S.pend;if(!(p.s>0||p.xp>0))return;
+ if(p.sec<OC_CONFIG.offline.minSec){ritiraPend();return}
+ if($('ocOff'))$('ocOff').remove();
+ finestra('ocOff','Mentre eri nell\'altra dimensione…',`<div class="oc-off-s">${typeof sprHtml==='function'?sprHtml(S.look.pg,96,'felice'):'🛸'}</div><p>Sei mancato per un raccolto da <b>${durata(p.sec)}</b>. L'orto ha lavorato piano, senza guardarti male.</p><div class="oc-off-n">+${fmt(p.s)} ✨</div>${p.xp>=1?`<p class="oc-min">e +${fmt(p.xp)} XP</p>`:''}`,[['Ritira il raccolto','OrtoCosmico.ritira()']]);
+}
+function finestra(id,tit,corpo,bot){const d=document.createElement('div');d.className='oc-ov';d.id=id;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',tit);d.innerHTML=`<div class="oc-fin"><h2>${tit}</h2>${corpo}<div class="oc-fb">${bot.map(([t,f,g])=>`<button type="button" class="wdg-btn${g?' ghost':''} block" onclick="${f}">${t}</button>`).join('')}</div></div>`;document.body.appendChild(d);const b=d.querySelector('button');if(b)b.focus({preventScroll:true});return d}
+const chiudiFin=()=>document.querySelectorAll('.oc-ov').forEach(e=>e.remove());
+
+function entra(){
+ carica();cv=null;if(!S.eta)return;
+ cv=$('ocCv');if(!cv)return;cx=cv.getContext('2d');
+ disegnaTabs();disegnaMondi();misura();pannello();barre();
+ const sc=$('ocScena');
+ sc.addEventListener('pointerdown',e=>{const b=e.target.closest('.oc-v');if(b&&(e.button||0)===0)premi(+b.dataset.v)});
+ sc.addEventListener('click',e=>{const b=e.target.closest('.oc-v');if(b&&e.detail===0)premi(+b.dataset.v)});   // tastiera
+ if(!raf){rientro();avvia()}
+}
+// chiamata da renderPage() a ogni cambio pagina
+let paginaPrima='';
+function pagina(p){
+ if(p!=='orto'){ferma();cv=null}
+ if(p!==paginaPrima){chiudiFin();const da=paginaPrima;paginaPrima=p;if(typeof cambioPagina==='function')cambioPagina(p,da)}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)ferma();else if(sporco)salva()}else if(inGioco()&&S&&S.eta&&cv&&!raf){rientro();avvia()}});
+window.addEventListener('pagehide',()=>{if(raf)ferma();else if(sporco)salva()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&inGioco()&&cv&&!raf){rientro();avvia()}});
+window.addEventListener('resize',()=>{if(cv)misura()});
+// un'altra scheda ha salvato: questa rilegge, se non sta giocando
+window.addEventListener('storage',e=>{if(e.key===CHIAVE&&!raf){S=null;carica();if(typeof applica==='function')applica()}});
+
+orecchie.push((k,v)=>{
+ if(!raf)return;
+ if(k==='livello'){annuncia('<b>Livello '+v+'!</b><span>+'+(OC_CONFIG.livCristalli.ogni+(v%5===0?OC_CONFIG.livCristalli.quintoLivello:0))+' 🔮</span>');suona('liv')}
+ else if(k==='raddoppio'){vola(v.i,'RESA ×2!','oro');scintille(v.i,16);suona('liv')}
+ else if(k==='completo'){annuncia('<b>Mondo completato ★</b><span>'+E(MONDI[v].nome)+'</span>');disegnaMondi()}
+ else if(k==='x10'&&v.w===S.mondo){vola(v.i,'×10 forse','oro')}
+});
+
+// ── ingressi nel resto dell'app ──
+const offPronto=()=>{if(S.pend.s>0)return true;const d=(Date.now()-S.t)/1000;return !raf&&d>600&&resaAuto()>0};
+const novita=()=>{carica();return S.eta&&(offPronto()||(typeof nuovi==='function'&&nuovi().length>0))};
+const dot=()=>novita()?'<i class="oc-dot" title="Novità nell\'Orto"></i>':'';
+let homeMascotte=()=>'<span class="oc-hb-m" aria-hidden="true"><img src="assets/mascotte/capo-chill.png" alt="" width="48" height="48"></span>';
+const homeBottone=()=>`<div class="oc-hb-w">${homeMascotte()}<button type="button" class="oc-hb" onclick="go('orto')"><span>🛸 ENTRA NELL'ORTO COSMICO</span>${dot()}</button></div>`;
+
+const API={
+ OC_CONFIG,html,entra,pagina,homeBottone,dot,fmt,
+ eta(ok){carica();if(!ok){go('home');return}S.eta=true;S.t=Date.now();salva();renderPage()},
+ tab(k){tab=k;disegnaTabs();pannello()},
+ qta(n){qta=n;pannello()},
+ mondo(w){if(w>=S.mondi)return;S.mondo=w;part.length=0;disegnaMondi();pannello();barre()},
+ apri(w){if(w!==S.mondi||w>=NM)return;const c=OC_CONFIG.costoMondi[w];if(S.spore<c){suona('no');annuncia('<b>Ancora chiuso</b><span>Servono '+fmt(c)+' ✨</span>');return}
+  S.spore-=c;S.mondi=w+1;S.maxMondi=Math.max(S.maxMondi,S.mondi);S.vasi[w][0]=Math.max(1,S.vasi[w][0]);S.mondo=w;cresc[w].fill(0);cresc[w][0]=1e-6;suona('liv');annuncia('<b>Nuovo mondo!</b><span>'+E(MONDI[w].nome)+'</span>');avvisa('mondo',w);disegnaTabs();disegnaMondi();pannello();salva()},
+ compra(i){const w=S.mondo,n=qta||maxN(w,i),e=!S.vasi[w][i];if(compra(w,i,n)){if(e){cresc[w][i]=1e-6}salti[i]=1;scintille(i,6);suona('compra');aggiorna()}else{suona('no');const b=document.querySelector('[data-r="'+i+'"] .oc-buy');if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}}},
+ ritira(){const p=ritiraPend();const o=$('ocOff');if(o)o.remove();suona('liv');salva();if(inGioco()){annuncia('<b>+'+fmt(p.s)+' ✨</b><span>Bentornato in questa dimensione</span>');aggiorna()}},
+};
+return API;
+})();
+/* ===== FINE ORTO COSMICO ===== */
+</script><!--oc-->
 <script>
 // Icone disegnate (sprite in cima al body) e colori del tema letti dal CSS per i canvas di Chart.js
 const ICO_ALIAS={log:'quick',dash:'dashboard',diag:'diagnosis',strain:'strains',rem:'reminders'};
@@ -4020,6 +4545,7 @@ let currentPage='home',currentStageIndex=0,lastStageIndex=-1;
 const navItems=[
 {id:'home',label:'Home',icon:'🏠',color:'var(--ng)'},
 {id:'log',label:'Log',icon:'⚡',color:'var(--ny)',act:'quickLog()'},
+{id:'orto',label:'Orto',icon:'🛸',color:'var(--np)'},
 {id:'journal',label:'Journal',icon:'📓',color:'var(--np)'},
 {id:'gallery',label:'Galleria',icon:'🖼️',color:'var(--np)'},
 {id:'dashboard',label:'Dashboard',icon:'📊',color:'var(--nc)'},
@@ -4205,7 +4731,7 @@ function quickLog(){if(currentPage!=='home')go('home');setTimeout(()=>{const w=d
 function renderBottomNav(){
 const nav=document.getElementById('bottomNav');
 const prevScroll=nav.scrollLeft;
-nav.innerHTML=navItems.map(item=>`<button class="nav-item${item.grp?' grp':''}${item.act?' act':''} ${item.id===currentPage?'active':''}" onclick="${item.act||"go('"+item.id+"')"}" style="color:${item.id===currentPage?item.color:'#666'}"${item.id===currentPage?' aria-current="page"':''}>${ico(item.id)}<span>${item.label}</span></button>`).join('');
+nav.innerHTML=navItems.map(item=>`<button class="nav-item${item.grp?' grp':''}${item.act?' act':''} ${item.id===currentPage?'active':''}" onclick="${item.act||"go('"+item.id+"')"}" style="color:${item.id===currentPage?item.color:'#666'}"${item.id===currentPage?' aria-current="page"':''}>${ico(item.id)}<span>${item.label}</span>${item.id==='orto'&&window.OrtoCosmico?OrtoCosmico.dot():''}</button>`).join('');
 // mantiene lo scroll della barra e porta in vista la voce attiva (prima tornava sempre all'inizio)
 nav.scrollLeft=prevScroll;
 const act=nav.querySelector('.nav-item.active');
@@ -4261,6 +4787,7 @@ function morphInto(root,html){
 function renderPage(){
 const app=document.getElementById('app');
 let html='';
+if(window.OrtoCosmico)OrtoCosmico.pagina(currentPage);
 switch(currentPage){
 case'home':html=renderHome();break;
 case'dashboard':html=renderDashboard();break;
@@ -4280,6 +4807,7 @@ case'iot':html=renderIoT();break;
 case'shop':html=renderShop();break;
 case'gallery':html=renderGallery();break;
 case'profile':html=renderProfile();break;
+case'orto':html=OrtoCosmico.html();break;
 default:html=renderHome()
 }
 // stessa pagina (toggle step, filtri, stoner…): niente fade-in e scroll invariato → niente "sfarfallio"
@@ -4311,6 +4839,7 @@ case'iot':initIoT();break;
 case'shop':initShop();break;
 case'gallery':initGallery();break;
 case'profile':initProfile();break;
+case'orto':OrtoCosmico.entra();break;
 default:initHome()
 }
 Alerts.kick();
@@ -4378,6 +4907,7 @@ ${renderInstallCard()}
 <div class="plant-particles" id="plantParticles" data-morph-skip></div>
 <div class="plant-badge" style="color:${stageColor}">${phaseName}</div>
 </div>
+${window.OrtoCosmico?OrtoCosmico.homeBottone():''}
 <div class="hs-card">${Masc.btn('sceriffo')}
 ${active?`<div class="hs-top"><span class="hs-leaf">${Masc.btn(Masc.n()?'gemma-preoccupata':'gemma')}</span><div class="hs-id"><div class="hs-name">${esc(active.name)}</div><div class="hs-sub">${active.strain?esc(active.strain)+' • ':''}Giorno ${calcPlantDay(active)}</div></div><button type="button" class="al-chip" onclick="Alerts.open()" aria-label="Apri il centro avvisi">${Alerts.chipHtml()}</button></div>
 <div class="hs-badges"><span class="hs-bd ph">${phases[active.phase]?.name||'Setup'}</span><span class="hs-bd">${esc(active.type)}</span><span class="hs-bd">Attiva</span></div>`
@@ -9710,6 +10240,7 @@ ${mnIs420() ? '<div class="mn-banner" role="status">🕓 4:20 — È L\'ORA!</di
 <div class="mn-actions"><button type="button" class="mn-btn" onclick="Menu.puff()">Dai un tiro</button><button type="button" class="mn-btn ghost" onclick="Menu.roll()" aria-label="Rollane un altro">🔄</button></div>
 <div class="mn-badges" id="mnBadges">${mnBadgesHtml(s)}</div>
 </section>
+${window.OrtoCosmico ? `<section class="mn-card" aria-label="Orto Cosmico"><button type="button" class="mn-row" onclick="go('orto')"><span class="ic"><svg class="ico"><use href="#i-orto"/></svg></span><span>Orto Cosmico</span>${OrtoCosmico.dot()}<span class="st">Il gioco</span></button></section>` : ''}
 <section class="mn-card" aria-label="Impostazioni rapide">
 <div class="mn-h"><b style="color:var(--tx2)">Impostazioni rapide</b></div>
 <button type="button" class="mn-row" onclick="Menu.stoner()" role="switch" aria-checked="${stoner}"><span class="ic"><svg class="ico"><use href="#i-stoner"/></svg></span><span>Stoner Mode</span>${sw(stoner)}</button>
