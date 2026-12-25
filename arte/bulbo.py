@@ -1,6 +1,7 @@
 # Bulbo Insonne: bulbo alieno che non dorme da anni, un occhio solo e sbarrato, piantato in una tazza da caffe'
 from china import *
-random.seed(23)
+FASE=globals().get('FASE',4)   # 0 punta che spunta, 1 dorme, 2 occhio a fessura, 3 sbarrato col fiore in boccio, 4 maturo (vedi bulbo_fasi.py)
+random.seed(23+(4-FASE)*17)
 VI=('#b088b4','#80548c','#452a55');CA=('#e0b878','#b07e48','#64401f');RA=('#e6dbb4','#b9a57a','#75603f')
 G=[('#a9b955','#6d8538','#3c5029'),('#93a94c','#587332','#314526'),('#bcc06a','#84893f','#4e5228')]
 mix=lambda a,b,k:'#'+''.join(f'{int(int(a[i:i+2],16)*(1-k)+int(b[i:i+2],16)*k):02x}' for i in(1,3,5))
@@ -74,10 +75,11 @@ def nastro(x,y,L,rot,w,pal,bend=0,onda=0,secca=0,piega=None,ink=8):
 o=[]
 # foglie: nascono tutte dentro il collo, quelle esterne dietro e quelle centrali davanti
 FO=[(576,344,420,-122,50,G[1],-54,.16,1),(636,344,318,-60,48,G[1],58,.14,1),(594,344,330,-103,50,G[1],-14,.24,1),(622,344,300,-74,46,G[1],22,.24,0),(566,340,300,-138,42,G[1],-92,.12,1)]
+if FASE<4:FO=[[(590,350,250,-99,46,G[1],-14,.1,0)],[(584,344,300,-118,48,G[1],-44,.12,0),(630,344,270,-62,46,G[1],40,.12,0)],[(580,344,350,-122,48,G[1],-52,.14,1),(632,344,330,-60,46,G[1],54,.14,0),(612,344,320,-80,44,G[1],14,.2,0)],[(576,344,390,-123,50,G[1],-54,.16,1),(634,344,330,-58,48,G[1],60,.14,1),(596,344,340,-102,48,G[1],-14,.22,0)]][FASE]
 for a in FO:o.append(nastro(*a))
 # il fiore che dorme, appeso al suo gambo
-ST=[(618,410),(668,262),(800,150),(916,142),(972,214)]
-o.append(brush(ST,40,.01,.05,mn=.7)+brush(ST,25,.01,.05,'#6d8538',mn=.7)+brush([(x-5,y-5) for x,y in ST],8,.05,.2,'#b3c263')+brush([(x+6,y+5) for x,y in ST],7,.05,.2,'#3c5029')+hatch([(x+11,y+7) for x,y in ST],[(x-2,y) for x,y in ST],30,4,.1))
+ST=[None,None,[(616,410),(636,290),(664,196)],[(618,410),(660,264),(736,168),(824,132)],0][FASE] or [(618,410),(668,262),(800,150),(916,142),(972,214)]
+if FASE>1:o.append(brush(ST,40,.01,.05,mn=.7)+brush(ST,25,.01,.05,'#6d8538',mn=.7)+brush([(x-5,y-5) for x,y in ST],8,.05,.2,'#b3c263')+brush([(x+6,y+5) for x,y in ST],7,.05,.2,'#3c5029')+hatch([(x+11,y+7) for x,y in ST],[(x-2,y) for x,y in ST],30,4,.1))
 def petalo(P,c,l,s):
     nid[0]+=1;i=nid[0];Q=cr(P,True);d=f'<path d="{path(Q)}" fill="{c}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/><clipPath id="pe{i}"><path d="{path(Q)}"/></clipPath><g clip-path="url(#pe{i})">'
     x0,x1=min(p[0] for p in P),max(p[0] for p in P);y0,y1=min(p[1] for p in P),max(p[1] for p in P)
@@ -85,30 +87,47 @@ def petalo(P,c,l,s):
     for k in range(11):
         t=(k+.5)/11;xm=x0+(x1-x0)*t;d+=brush([((x0+x1)/2+(xm-(x0+x1)/2)*.35,y0+6),(xm,(y0+y1)/2),((x0+x1)/2+(xm-(x0+x1)/2)*.6,y1-random.uniform(4,40))],random.uniform(2.5,5),.2,.7,random.choice((l,s,s)),.8)
     return d+'</g>'
-fi='<g transform="translate(978 214) rotate(9)">'
-fi+=petalo([(-20,4),(-66,60),(-78,130),(-52,196),(-22,150),(-10,60)],'#7a4a86','#b088b4','#40264e')+petalo([(20,4),(66,58),(80,124),(60,190),(26,150),(12,60)],'#6a3f77','#96699d','#351f43')
-fi+=petalo([(0,-6),(-40,30),(-58,96),(-44,156),(-12,206),(4,214),(24,200),(48,150),(56,90),(38,28)],'#96649e','#cfa6cc','#553263')
-fi+=petalo([(-26,-20),(-44,16),(-34,44),(-16,30),(0,52),(16,30),(36,42),(44,14),(24,-20),(0,-28)],'#6d8538','#b3c263','#3c5029')
-fi+=shape([(-36,104),(0,86),(38,102),(30,130),(0,142),(-28,130)],'#7d4f88')+brush([(-40,108),(-20,126),(2,132),(24,125),(42,106)],11,.2,.2)+''.join(brush([(x,y),(x+a,y+b)],7,.02,.7) for x,y,a,b in((-30,118,-11,13),(-12,129,-5,17),(8,131,3,18),(28,121,10,14)))+brush([(-34,96),(0,80),(36,94)],5,.4,.4)+brush([(-14,168),(2,172),(16,165)],7,.3,.3)+'</g>'
-o.append(fi)
-for a in((572,346,390,-130,54,G[2],-98,.14,1),(642,346,262,-46,50,G[2],96,.14,1),(588,346,360,-112,58,G[0],-58,.2,0),(622,346,310,-76,56,G[0],30,.24,1)):o.append(nastro(*a))
-o.append(nastro(604,350,310,-92,52,G[0],-8,.12,1,(.52,112)))
+if FASE==4:
+    fi='<g transform="translate(978 214) rotate(9)">'
+    fi+=petalo([(-20,4),(-66,60),(-78,130),(-52,196),(-22,150),(-10,60)],'#7a4a86','#b088b4','#40264e')+petalo([(20,4),(66,58),(80,124),(60,190),(26,150),(12,60)],'#6a3f77','#96699d','#351f43')
+    fi+=petalo([(0,-6),(-40,30),(-58,96),(-44,156),(-12,206),(4,214),(24,200),(48,150),(56,90),(38,28)],'#96649e','#cfa6cc','#553263')
+    fi+=petalo([(-26,-20),(-44,16),(-34,44),(-16,30),(0,52),(16,30),(36,42),(44,14),(24,-20),(0,-28)],'#6d8538','#b3c263','#3c5029')
+    fi+=shape([(-36,104),(0,86),(38,102),(30,130),(0,142),(-28,130)],'#7d4f88')+brush([(-40,108),(-20,126),(2,132),(24,125),(42,106)],11,.2,.2)+''.join(brush([(x,y),(x+a,y+b)],7,.02,.7) for x,y,a,b in((-30,118,-11,13),(-12,129,-5,17),(8,131,3,18),(28,121,10,14)))+brush([(-34,96),(0,80),(36,94)],5,.4,.4)+brush([(-14,168),(2,172),(16,165)],7,.3,.3)+'</g>'
+    o.append(fi)
+    for a in((572,346,390,-130,54,G[2],-98,.14,1),(642,346,262,-46,50,G[2],96,.14,1),(588,346,360,-112,58,G[0],-58,.2,0),(622,346,310,-76,56,G[0],30,.24,1)):o.append(nastro(*a))
+    o.append(nastro(604,350,310,-92,52,G[0],-8,.12,1,(.52,112)))
+else:
+    # il boccio: prima tutto verde e stretto, poi il viola preme per uscire
+    if FASE>1:
+        x,y=ST[-1];g,z=((-160,.66),(-108,1.0))[FASE-2];o.append(f'<g transform="translate({x} {y}) rotate({g}) scale({z})">'+petalo([(-14,0),(-46,44),(-48,98),(-24,150),(-10,120),(-8,50)],'#7a4a86','#b088b4','#40264e')+petalo([(14,0),(44,44),(46,96),(26,152),(10,120),(8,50)],'#6a3f77','#96699d','#351f43')+petalo([(0,-6),(-30,40),(-36,92),(-16,152),(4,178),(20,150),(34,90),(28,38)],'#96649e','#cfa6cc','#553263')+(petalo([(-24,-20),(-46,18),(-44,74),(-20,132),(-9,88),(3,146),(14,86),(26,126),(45,70),(44,16),(24,-20),(0,-28)],'#6d8538','#b3c263','#3c5029') if FASE==3 else petalo([(-24,-20),(-48,22),(-50,90),(-30,150),(-12,128),(3,170),(16,126),(32,146),(50,86),(46,18),(24,-20),(0,-28)],'#7a9040','#bccb6c','#46592e'))+'</g>')
+    for a in[[(612,346,215,-76,44,G[0],18,.1,0)],[(602,346,340,-96,54,G[0],-12,.14,0),(616,346,220,-78,44,G[2],24,.12,0)],[(574,346,300,-132,48,G[2],-80,.12,0),(638,346,250,-48,46,G[2],84,.12,0),(596,346,350,-104,56,G[0],-26,.16,0)],[(572,346,380,-130,54,G[2],-94,.14,1),(642,346,270,-46,50,G[2],94,.14,1),(588,346,360,-111,58,G[0],-50,.2,0),(618,346,320,-80,56,G[0],22,.22,0)]][FASE]:o.append(nastro(*a))
 # ── bulbo ──
 S_=path(cr(SIL,True,4));o.append(f'<path d="{S_}" fill="{VI[1]}"/><clipPath id="bu"><path d="{S_}"/></clipPath><g clip-path="url(#bu)">')
 o.append('<ellipse cx="470" cy="560" rx="150" ry="230" fill="#b98fbc" opacity=".75" filter="url(#b3)"/><ellipse cx="850" cy="690" rx="150" ry="330" fill="#331d42" opacity=".9" filter="url(#b3)"/><ellipse cx="620" cy="930" rx="330" ry="90" fill="#2a1737" opacity=".85" filter="url(#b3)"/>')
 o.append(nervi(210,-1,1,0,1,VI,6,.85))
-for u in(-.5,-.36,-.2,.16,.34,.5):o.append(brush(mer(u,.6 if abs(u)<.4 else .2,.99,random.uniform(-.06,.06)),11,.5,.3,INK,.7)+brush([(x-7,y) for x,y in mer(u,.64 if abs(u)<.4 else .24,.96)],6,.5,.4,VI[0],.6))
+for u in(-.5,-.36,-.2,.16,.34,.5) if FASE!=1 else():o.append(brush(mer(u,.6 if abs(u)<.4 else .2,.99,random.uniform(-.06,.06)),11,.5,.3,INK,.7)+brush([(x-7,y) for x,y in mer(u,.64 if abs(u)<.4 else .24,.96)],6,.5,.4,VI[0],.6))
 o.append(hatch([M(.97,i/8) for i in range(2,9)],[M(.52,.02+i/8) for i in range(2,9)],30,5,.06,lo=.2,hi=.6)+hatch([M(-.98,i/8) for i in range(4,9)],[M(-.72,.02+i/8) for i in range(4,9)],22,5,-.06,lo=.3,hi=.8))
 # occhiaie: pelle livida attorno all'occhio
-o.append('<ellipse cx="596" cy="700" rx="196" ry="108" fill="#3d2347" opacity=".8" filter="url(#b3)"/><ellipse cx="596" cy="716" rx="150" ry="58" fill="#7a3a58" opacity=".55" filter="url(#b3)"/>')
+o.append(f'<ellipse cx="596" cy="700" rx="196" ry="108" fill="#3d2347" opacity="{(0,.2,.45,.7,.8)[FASE]}" filter="url(#b3)"/><ellipse cx="596" cy="716" rx="150" ry="58" fill="#7a3a58" opacity="{(0,.1,.3,.5,.55)[FASE]}" filter="url(#b3)"/>')
 o.append('</g>')
 # ── occhio ──
-def occhione(cx_,cy,a,h,ir):
+def occhione(cx_,cy,a,h,ir,ap=1,borse=4):
     f=lambda L:[(cx_+x*a,cy+y*h) for x,y in L]
-    top=f([(-1.02,.2),(-.72,-.34),(-.3,-.62),(.12,-.6),(.6,-.34),(1.0,.12)]);bot=f([(1.0,.08),(.72,.5),(.2,.76),(-.3,.74),(-.76,.52),(-1.02,.2)]);E=cr(top)+cr(bot);r=''
+    top=f([(x,c+(y-c)*ap) for x,y,c in((-1.02,.2,.2 if ap else .02),(-.72,-.34,.4 if ap else .42),(-.3,-.62,.52 if ap else .66),(.12,-.6,.54 if ap else .68),(.6,-.34,.42 if ap else .46),(1.0,.12,.12 if ap else -.02))]);bot=f([(1.0,.08),(.72,.5*(.8+.2*ap)),(.2,.76*(.8+.2*ap)),(-.3,.74*(.8+.2*ap)),(-.76,.52*(.8+.2*ap)),(-1.02,.2)]);E=cr(top)+cr(bot);r=''
     # palpebra gonfia sopra e borse sotto
-    lid=f([(-1.2,.18),(-1.02,-.44),(-.5,-.98),(.1,-1.02),(.74,-.72),(1.16,-.16),(1.22,.16)]);r+=f'<path d="{path(cr(lid)+cr(top)[::-1])}" fill="#96699d"/>'+hatch(top,lid,34,4,.06,lo=.25,hi=.62)
+    lid=f([(-1.2,.18),(-1.02,-.44),(-.5,-.98),(.1,-1.02),(.74,-.72),(1.16,-.16),(1.22,.16)]);r+=f'<path d="{path(cr(lid)+cr(top)[::-1])}" fill="#96699d"/>'+hatch(top,lid,34,4,.06,lo=.25 if ap>.5 else .1,hi=.62 if ap>.5 else .3)
     r+=brush(lid,11,.25,.25)+brush(f([(-.9,-.42),(-.44,-.82),(.1,-.84),(.66,-.56),(1.0,-.14)]),6,.4,.4)
+    if ap<.5:   # palpebra calata: pieghe e capillari
+        for d,w in((.0 if ap else .12,6),(-.26,5),(-.5,5)):r+=brush(f([(-.86+abs(d)*.2,.12+d*.5),(-.34,-.06+d),(.14,-.08+d),(.72-abs(d)*.2,.08+d*.6)]),w,.4,.45)
+        for _ in range(9):
+            x=random.uniform(-.7,.7);y=random.uniform(-.5,.1);p=[(x,y)]
+            for _ in range(4):x+=random.uniform(-.07,.07);y+=random.uniform(.04,.1);p.append((x,y))
+            r+=brush(f(p),4,.2,.6,'#7a2f4e',.7)
+    if ap==0:
+        r=f'<ellipse cx="{cx_}" cy="{cy+h*1.0:.0f}" rx="{a*.95:.0f}" ry="{h*.62:.0f}" fill="#a884b0" opacity=".9" filter="url(#b1)"/>'+r+brush(top,26,.12,.12)
+        for t,l in((.1,44),(.26,54),(.42,60),(.58,60),(.74,54),(.9,44)):p=at(cr(top),t);k=(p[0]-cx_)*.0052*l;r+=brush([p,(p[0]+k*.35,p[1]+l*.6),(p[0]+k,p[1]+l*.86)],15,.02,.85)
+        for q in(((-1.1,.2),(-1.32,.16),(-1.5,.02)),((-1.08,.32),(-1.3,.42),(-1.5,.42)),((1.08,.14),(1.28,.1),(1.44,-.02)),((1.06,.26),(1.28,.36),(1.46,.36))):r+=brush(f(q),7,.05,.7)
+        return r
     r+=f'<clipPath id="oc"><path d="{path(E)}"/></clipPath><g clip-path="url(#oc)"><path d="{path(E)}" fill="#e2d5a8"/><ellipse cx="{cx_+a*.8}" cy="{cy+h*.1}" rx="{a*.5}" ry="{h}" fill="#a8604e" opacity=".6" filter="url(#b1)"/><ellipse cx="{cx_-a*.92}" cy="{cy+h*.2}" rx="{a*.34}" ry="{h*.6}" fill="#b0664e" opacity=".6" filter="url(#b1)"/>'
     x,y=cx_+4,cy+2
     def vena(p,g,l,w,d=0):
@@ -126,7 +145,7 @@ def occhione(cx_,cy,a,h,ir):
     r+=f'<circle cx="{x}" cy="{y}" r="{ir*.27}" fill="#0b070d"/><path d="{path(cr(top)+[(cx_+a*1.1,cy+h*.1),(cx_+a*.5,cy-h*.26),(cx_,cy-h*.42),(cx_-a*.5,cy-h*.3),(cx_-a*1.1,cy+h*.3)])}" fill="#1a0f1e" opacity=".55" filter="url(#b0)"/>'
     r+=shape([(x-ir*.62,y-ir*.36),(x-ir*.4,y-ir*.62),(x-ir*.16,y-ir*.6),(x-ir*.24,y-ir*.34),(x-ir*.5,y-ir*.2)],'#fffbe6')+f'<circle cx="{x+ir*.46}" cy="{y+ir*.44}" r="{ir*.09}" fill="#fffbe6"/></g>'
     r+=brush(top,22,.15,.15)+brush(bot,12,.2,.2)
-    for k,(d,w) in enumerate(((.96,9),(1.16,8),(1.38,7),(1.6,5))):
+    for k,(d,w) in enumerate(((.96,9),(1.16,8),(1.38,7),(1.6,5))[:borse]):
         s=1-.08*k;r+=brush(f([(-1.0*s,.3+.1*k),(-.6*s,d-.1),(-.05,d+.04),(.52*s,d-.1),(.98*s,.24+.12*k)]),w,.35,.4)
     r+=hatch(f([(-.7,.62),(-.1,.86),(.6,.64)]),f([(-.72,.9),(-.1,1.14),(.62,.92)]),26,4,.05,lo=.4,hi=.95)
     # ciglia rade e rughe d'espressione
@@ -135,20 +154,27 @@ def occhione(cx_,cy,a,h,ir):
     for q in((-1,(-1.06,.16),(-1.3,.06),(-1.52,-.16)),(-1,(-1.06,.24),(-1.34,.3),(-1.6,.24)),(-1,(-1.0,.34),(-1.26,.54),(-1.5,.62)),(1,(1.06,.1),(1.28,.04),(1.46,-.14)),(1,(1.06,.18),(1.32,.26),(1.52,.22)),(1,(1.0,.3),(1.24,.52),(1.44,.62))):r+=brush(f(q[1:]),8,.05,.7)
     return r
 # tuniche: prima quelle dietro all'occhio
-o.append(pelle([(-.86,.7),(-.42,.72),(-.3,.8),(-.1,.83),(.12,.88),(.1,1),(-1,1)],('#a57bab','#74497f','#3c2249'),40,(4,-12),(0,1,2,3))+pelle([(-1,.17),(-.62,.15),(-.42,.2),(-.5,.3),(-.62,.42),(-.58,.56),(-.66,.68),(-.84,.8),(-1,.95)],CA,64,(10,7),(0,1,2,3,4,5,6)))
-o.append(pelle([(1,.14),(.66,.12),(.44,.17),(.52,.27),(.66,.4),(.62,.58),(.7,.7),(.54,.83),(.62,.95),(1,1)],('#cda06a','#966840','#553322'),64,(-8,9),(0,1,2,3,4,5,6,7)))
+BU=(0,.2,.1,.04,0)[FASE]
+if FASE==0:o.append(pelle([(-1,-.02),(-.2,-.03),(-.34,.06),(-.12,.17),(.02,.3),(.16,.15),(.3,.05),(.16,-.03),(1,-.02),(1,1),(-1,1)],CA,90,(4,8),(1,2,3,4,5,6)))
+if FASE:o.append(pelle([(-.86,.7),(-.42,.72),(-.3,.8),(-.1,.83),(.12,.88),(.1,1),(-1,1)],('#a57bab','#74497f','#3c2249'),40,(4,-12),(0,1,2,3))+pelle([(u+(BU if u>-1 else 0),v) for u,v in((-1,.17),(-.62,.15),(-.42,.2),(-.5,.3),(-.62,.42),(-.58,.56),(-.66,.68),(-.84,.8),(-1,.95))],CA,64,(10,7),(0,1,2,3,4,5,6)))
+if FASE:o.append(pelle([(u-(BU if u<1 else 0),v) for u,v in((1,.14),(.66,.12),(.44,.17),(.52,.27),(.66,.4),(.62,.58),(.7,.7),(.54,.83),(.62,.95),(1,1))],('#cda06a','#966840','#553322'),64,(-8,9),(0,1,2,3,4,5,6,7)))
 o.append(f'<g clip-path="url(#bu)"><ellipse cx="608" cy="296" rx="120" ry="62" fill="#a3ab62" opacity=".85" filter="url(#b3)"/>'+''.join(brush(mer(u,-.03,random.uniform(.2,.34),random.uniform(-.03,.03)),random.uniform(6,11),.1,.75,INK,.85)+brush([(x-7,y+4) for x,y in mer(u,-.02,.24)],6,.1,.8,'#cfc0a6' if u<.1 else VI[0],.6) for u in(-.78,-.52,-.3,-.06,.18,.42,.68))+hatch([M(.98,i/40-.02) for i in range(0,6)],[M(.3,i/40-.01) for i in range(0,6)],10,6,.06,lo=.4,hi=.9)+'</g>')
 o.append(brush(SIL[:17],20,.02,.02)+brush(SIL[17:34],24,.02,.02)+brush([SIL[33]]+LEMBI+[SIL[0]],15,.02,.02))
 # fronte corrugata
-for d in((.0,1),(-.034,.8),(-.066,.55)):o.append(brush([M(-.36*d[1],.292+d[0]),M(-.18*d[1],.268+d[0]),M(.0,.288+d[0]),M(.2*d[1],.262+d[0]),M(.4*d[1],.286+d[0])],8,.4,.4))
-o.append(occhione(592,618,166,132,62))
+for d in((.0,1),(-.034,.8),(-.066,.55))[:(0,1,2,3,3)[FASE]]:o.append(brush([M(-.36*d[1],.292+d[0]),M(-.18*d[1],.268+d[0]),M(.0,.288+d[0]),M(.2*d[1],.262+d[0]),M(.4*d[1],.286+d[0])],8,.4,.4))
+if FASE:o.append(occhione(592,618,166,132,62,(0,0,.4,1,1)[FASE],(0,1,2,3,4)[FASE]))
 # naso no; bocca: denti stretti dal nervoso
-bo=[(506,838),(540,812),(578,806),(616,812),(660,802),(704,826),(684,840),(650,846),(606,848),(560,846),(528,850)]
-o.append(shape([(520,862),(566,868),(616,872),(668,862),(690,846),(680,874),(620,890),(550,884)],'#9c6a94')+shape(bo,'#1a0c14'))
-o.append(f'<clipPath id="bc"><path d="{path(cr(bo,True))}"/></clipPath><g clip-path="url(#bc)">'+''.join(shape([(x,y),(x+w*.5,y-3),(x+w,y),(x+w-2,y+h*.7),(x+w*.6,y+h),(x+2,y+h*.75)],c,f'stroke="{INK}" stroke-width="5" stroke-linejoin="round"') for x,y,w,h,c in((536,812,25,24,'#cdbb82'),(562,808,30,30,'#d9ca94'),(593,810,24,22,'#c4ae74'),(622,808,31,27,'#d6c68e'),(655,808,22,20,'#b9a269')))+'</g>')
-o.append(brush([(520,860),(566,868),(612,871),(662,862),(696,844)],9,.35,.35)+brush(bo,11,closed=True)+brush([(478,800),(492,826),(484,858),(496,882)],10,.3,.6)+brush([(728,786),(716,814),(726,846),(714,868)],10,.3,.6)+brush([(556,880),(604,892),(656,880)],8,.4,.4)+hatch([(540,870),(604,880),(670,868)],[(548,890),(606,904),(664,888)],16,4,.05))
+if FASE>2:
+    bo=[(506,838),(540,812),(578,806),(616,812),(660,802),(704,826),(684,840),(650,846),(606,848),(560,846),(528,850)]
+    o.append(shape([(520,862),(566,868),(616,872),(668,862),(690,846),(680,874),(620,890),(550,884)],'#9c6a94')+shape(bo,'#1a0c14'))
+    o.append(f'<clipPath id="bc"><path d="{path(cr(bo,True))}"/></clipPath><g clip-path="url(#bc)">'+''.join(shape([(x,y),(x+w*.5,y-3),(x+w,y),(x+w-2,y+h*.7),(x+w*.6,y+h),(x+2,y+h*.75)],c,f'stroke="{INK}" stroke-width="5" stroke-linejoin="round"') for x,y,w,h,c in((536,812,25,24,'#cdbb82'),(562,808,30,30,'#d9ca94'),(593,810,24,22,'#c4ae74'),(622,808,31,27,'#d6c68e'),(655,808,22,20,'#b9a269')))+'</g>')
+    o.append(brush([(520,860),(566,868),(612,871),(662,862),(696,844)],9,.35,.35)+brush(bo,11,closed=True)+brush([(478,800),(492,826),(484,858),(496,882)],10,.3,.6)+brush([(728,786),(716,814),(726,846),(714,868)],10,.3,.6)+brush([(556,880),(604,892),(656,880)],8,.4,.4)+hatch([(540,870),(604,880),(670,868)],[(548,890),(606,904),(664,888)],16,4,.05))
+elif FASE:
+    o.append(shape([(528,838),(566,846),(610,848),(664,836),(690,826),(672,852),(616,868),(556,862)],'#9c6a94')+brush([(500,846),(520,830),(560,826),(604,832),(650,820),(696,818),(714,834)],13,.25,.25)+brush([(540,858),(604,870),(668,852)],7,.4,.4)+brush([(484,812),(494,834),(486,858)],9,.3,.6)+brush([(724,796),(716,820),(726,846)],9,.3,.6)+hatch([(550,868),(604,880),(660,862)],[(556,884),(606,898),(656,880)],13,4,.05))
 # foglie davanti: ciuffo spettinato dal collo
 # ── tazza ──
+if FASE<4:
+    random.seed(900);k,dy=((.6,200),(.6,48),(.76,6),(.9,2))[FASE];o=[f'<g transform="translate(604 {905+dy}) scale({k}) translate(-604 -905)">']+o+['</g>']
 V=[(378,892),(384,980),(396,1070),(420,1140),(470,1170),(600,1180),(732,1170),(780,1140),(804,1070),(816,980),(822,892)]
 el=lambda a0,a1,rx=222,ry=36,cy=896,n=26:[(600+math.cos(math.radians(a0+(a1-a0)*k/n))*rx,cy+math.sin(math.radians(a0+(a1-a0)*k/n))*ry) for k in range(n+1)]
 CE='#d9cfb2'
@@ -171,7 +197,8 @@ b+=brush([(612,1180),(626,1132),(606,1104),(640,1070),(630,1030),(660,1004)],9,.
 b+='</g>'+brush(V,21,.03,.03)+brush(el(180,0),26,.02,.02,mn=.8)+brush(el(180,0),13,.02,.02,CE,mn=.8)+brush([(x,y-3) for x,y in el(172,80)],5,.2,.3,'#fffbe6',.9)
 # il bulbo affonda nella terra mista a caffe': bordo smosso, briciole, tre chicchi
 OR=[(392,902),(430,892),(476,899),(520,886),(566,896),(612,889),(660,898),(704,885),(748,897),(784,891),(810,902)]
-suolo='<ellipse cx="604" cy="892" rx="196" ry="24" fill="#12080c" opacity=".75" filter="url(#b1)"/>'+shape(OR+el(0,180,212,36,900)[2:-2:3],'#3a2318',f'stroke="{INK}" stroke-width="6" stroke-linejoin="round"')
+if FASE<2:OR=[(x,y-(16,7)[FASE]*math.exp(-((x-604)/110)**2)) for x,y in OR]
+suolo=f'<ellipse cx="604" cy="892" rx="{(90,130,160,185,196)[FASE]}" ry="24" fill="#12080c" opacity=".75" filter="url(#b1)"/>'+shape(OR+el(0,180,212,36,900)[2:-2:3],'#3a2318',f'stroke="{INK}" stroke-width="6" stroke-linejoin="round"')
 suolo+=shape([(400,906),(476,906),(566,904),(640,900),(620,922),(500,924),(420,914)],'#5e3b28','opacity=".8"')
 for k in range(150):
     x=random.uniform(398,804);t=(x-600)/206;y=random.uniform(894,902+34*math.sqrt(max(0,1-t*t)));z=random.uniform(2.5,7.5);suolo+=shape([(x-z,y),(x-z*.3,y-z*.8),(x+z*.8,y-z*.4),(x+z,y+z*.4),(x-z*.2,y+z*.7)],random.choice(('#7a5034','#5e3b28','#8f6542','#24130f','#4a2c1e')))
@@ -180,4 +207,4 @@ for x,y,g in((462,912,-24),(486,921,30),(724,908,12)):
 tutto=manico+dietro+terra+''.join(o)+suolo+b
 # il bulbo sta dentro: il bordo davanti lo copre
 F='<filter id="{}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="{}"/></filter>'
-open('strati/bulbo.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>{F.format("b0",5)}{F.format("b1",9)}{F.format("b2",6)}{F.format("b3",34)}<filter id="al" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="a"/><feComponentTransfer in="a" result="i"><feFuncA type="linear" slope="16" intercept="-2.6"/></feComponentTransfer><feFlood flood-color="{INK}"/><feComposite in2="i" operator="in" result="ne"/><feMerge><feMergeNode in="ne"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(36 14) scale(.94)" filter="url(#al)">{tutto}</g></svg>')
+open('strati/bulbo'+('' if FASE==4 else f'-{FASE}')+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>{F.format("b0",5)}{F.format("b1",9)}{F.format("b2",6)}{F.format("b3",34)}<filter id="al" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="a"/><feComponentTransfer in="a" result="i"><feFuncA type="linear" slope="16" intercept="-2.6"/></feComponentTransfer><feFlood flood-color="{INK}"/><feComposite in2="i" operator="in" result="ne"/><feMerge><feMergeNode in="ne"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(36 14) scale(.94)" filter="url(#al)">{tutto}</g></svg>')
