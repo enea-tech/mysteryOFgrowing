@@ -1357,6 +1357,15 @@ body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 
 .oc-off-n{font:400 42px/1 var(--f-disp);letter-spacing:.02em;color:var(--ny);margin:6px 0 10px}
 .oc-off-s{height:96px;display:grid;place-items:center;font-size:60px}
 .oc-fb{display:grid;gap:10px;margin-top:14px}
+.oc-spr{display:block;width:var(--z);height:var(--z);background-size:200% 100%;background-repeat:no-repeat;image-rendering:pixelated;animation:ocSpr 1.5s steps(1) infinite}
+@keyframes ocSpr{0%,58%{background-position:0 0}59%,100%{background-position:100% 0}}
+.oc-spr.fermo{background-size:100% 100%;animation:none}
+.oc-spr.sagoma{animation:none;filter:brightness(0) drop-shadow(0 0 1px #8b84a6)}
+.oc-me{position:relative;flex:none;margin-top:-6px}
+.oc-me-b{display:block;padding:0;border:0;background:none;cursor:pointer;width:72px;height:72px}
+.oc-me-b:active{transform:translateY(2px)}
+.oc-bln{position:absolute;z-index:6;right:80px;top:2px;width:max-content;max-width:min(230px,56vw);padding:8px 12px;background:#FFFDF7;color:#141414;border:2.5px solid #141414;border-radius:16px 16px 2px 16px;font:600 14px/1.35 Inter,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:scale(.85);transform-origin:100% 60%;transition:opacity .16s,transform .26s cubic-bezier(.16,1,.3,1),visibility .2s}
+.oc-bln.su{opacity:1;visibility:visible;transform:none}
 /* ingresso in Home */
 .oc-hb-w{position:relative;margin:58px auto 78px;max-width:560px}
 .oc-hb{position:relative;z-index:1;display:block;width:100%;min-height:66px;padding:14px 12px 12px;background:#1d1230;color:#FFFDF7;border:3px solid var(--np);border-radius:4px;font:400 clamp(20px,6.1vw,30px)/1.1 var(--f-disp);letter-spacing:.04em;cursor:pointer;box-shadow:0 0 0 2px #0d0c10}
@@ -1366,8 +1375,8 @@ body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 
 .oc-hb-m{position:absolute;left:18px;bottom:calc(100% - 14px);width:72px;height:72px;z-index:0;overflow:hidden;animation:ocSpunta 5s ease-in-out infinite}
 .oc-hb-m img{width:72px;height:72px;image-rendering:pixelated;display:block}
 @keyframes ocSpunta{0%,100%{transform:translateY(12px)}45%,60%{transform:translateY(0)}}
-html[data-oc-calm] :is(.oc-hb::after,.oc-hb-m){animation:none}
-@media(prefers-reduced-motion:reduce){.oc-hb::after,.oc-hb-m{animation:none}}
+html[data-oc-calm] .oc-hb::after,html[data-oc-calm] .oc-hb-m,html[data-oc-calm] .oc-spr{animation:none}
+@media(prefers-reduced-motion:reduce){.oc-hb::after,.oc-hb-m,.oc-spr{animation:none}}
 /* ===== FINE ORTO COSMICO ===== */
 </style><!--oc-->
 </head>
@@ -1389,8 +1398,8 @@ html[data-oc-calm] :is(.oc-hb::after,.oc-hb-m){animation:none}
 
 <div class="header" role="banner">
   <div style="display:flex;align-items:center;gap:10px">
-    <button type="button" id="hdrCapo" class="masc capo-box hdr-capo" onclick="Masc.say(this,'capo')" aria-label="La mascotte di GROW 420: tocca per una battuta"><img src="assets/mascotte/capo-chill.png" data-s="capo-chill" alt="" width="48" height="48"></button><span class="masc-bln hdr-bln" role="status"></span>
-    <span id="header-title" class="t-graffiti" style="font-size:20px;letter-spacing:2px">GROW 420</span>
+    <button type="button" id="hdrCapo" class="masc capo-box hdr-capo" onclick="Masc.say(this,'capo');window.OrtoCosmico&&OrtoCosmico.logo()" aria-label="La mascotte di GROW 420: tocca per una battuta"><img src="assets/mascotte/capo-chill.png" data-s="capo-chill" alt="" width="48" height="48"></button><span class="masc-bln hdr-bln" role="status"></span>
+    <span id="header-title" class="t-graffiti" onclick="window.OrtoCosmico&&OrtoCosmico.logo()" style="font-size:20px;letter-spacing:2px">GROW 420</span>
   </div>
   <div class="hdr-right">
     <button id="alertBtn" class="hdr-ic al-btn" type="button" onclick="Alerts.open()" title="Centro avvisi" aria-label="Centro avvisi" aria-haspopup="dialog"><svg class="ico"><use href="#i-bell"/></svg><span class="al-badge" id="alertBadge" hidden></span></button>
@@ -1434,6 +1443,7 @@ const OC_CONFIG={
  autosalva:10,
 };
 const CHIAVE='oc_save_v1', NV=OC_CONFIG.vasi.length, NM=6;
+const API={};
 const $=id=>document.getElementById(id);
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -1571,6 +1581,75 @@ function calcolaOffline(sec){
 function ritiraPend(){const p=S.pend;S.pend={s:0,xp:0,sec:0};guadagna(p.s);if(p.xp)daiXp(p.xp);return p}
 
 let orecchie=[];const avvisa=(k,v)=>orecchie.forEach(f=>{try{f(k,v)}catch(e){}});
+// ── sprite 24×24: tavolozza + righe (una lettera = un colore, "." = vuoto). Fotogrammi: fermo, fermo, felice.
+// Nei fotogrammi 2 e 3 "=" vuol dire "riga uguale al primo".
+const SPR=[
+ // capo
+ {t:"1d142493784a4a39206d55327f5aa6a8dc5ad9dbe658377a5aae3c34204a2c6a2a3b23149c6a3c6b3f227a7a86e2a47cb8aa52fbfde0e9e8b016111cb9714ff7cba3f4f0e6c9c2b0ff5a363e3e487c8f3a5e3d62d99a003c254262626e56682affd93d8f8f9c8f8a3c140f1eb8b058fffdf0",f:[
+  ["...........aaaaa........",".........abcccbdcbba....","........bbbbbdddccdca...",".......bbbdbbdddccdcc...","......bdbbdbbcddcccca...",".....aefeeeeeeeefeaa....","..g..hhihhhiihhhijj.....",".....hhkhhhhhhhhkjj.....",".....lallllaallllam.....","...g.nanoaapnooanana....",".....maaqrqaaqqqaala....","..g..aaastqppqtsaaaa....","......naqqqpuqqqan......","...g.aavppppuppuuaa.....",".....a.aappppppua.a.....",".....wwwvaxvvpuu........","....y.xpupuuuuu.........",".....auuuappuuaz........",".....aaaaapppuaza.......","....aABAAAaaaaCaADa.....","...aAABAAaaEEazDADFFa...","aaaBBBBBBaGGGCazBDDDDDaa","AAABAABAHaGGCCazzDFFDFFF","AAABAABaHHaaaazzzDFFDFFF"],
+  ["=","=","=","=","=","=",".....hhihhhiihhhijj.....","...g.hhkhhhhhhhhkjj.....","=","..g..nanoaapnooanana....","=",".....aaaIIIppIIIaaaa....","...g..naqqqpuqqqan......",".....aavppppuppuuaa.....","..g..a.aappppppua.a.....","=","=","=","=","=","=","=","=","="],
+  ["=","=","=","=","=",".g...aefeeeeeeeefeaa....","....ghhihhhiihhhijj.....","..g..hhkhhhhhhhhkjj.....","=","=",".g...maaqrqaaqqqaala....",".....aaasJqppqJsaaaa....","..g...naJKJpuJKJan......",".....aavppppuppuuaa.....","...g.a.aappppppua.a.....","=","....y.xpupLLLLu.........","=","=","=","=","=","=","="]]},
+ // zorbo
+ {t:"140f1ee4ff4a9be81e4f9a17fffdf08a2fd0ff7a2f0a9bd62fb8a02452063a0f2aff6fae",f:[
+  ["........................","........................",".............aa.........","............abca........","...........aabca........","..........abccda........","........aaeeeeeda.......",".......abbefffeda.......","......abbbefafedda......",".....abbbcefffeddda.....","....aceeeeccccccddda....","...abeeeeeecccccdddda...","...abeegggeccceeeedda...","..abbeegageccchaeeddda..","..abbeegggeccchheeddda..","..abbeeeeeeccccccdiida..","..abbiiccccccccccdiida..","..abdbbccccccccjcdiida..","...adbbbcccjjjjcdddda...","..aabbbbccccccccdiddaa..",".acbbccccccccccccccccca.","adddddddddddddddddddddda",".aaaaaaaaaaaaaaaaaaaaaa.","........................"],
+  ["=","=","........................",".............aa.........","............abca........","...........aabca........","..........abccda........","........aaeeeeeda.......",".......abbefffeda.......","......abbbefafedda......",".....abbbcefffeddda.....","....abbbbcccccccddda....","...aabbbccccccccdddda...","...abaaaaaaccceeeedda...","..abbbbccccccchaeeddda..","..abbiiccccccchheeiida..","=","=","=","=","=","=","=","="],
+  ["=","=","=","=",".........aaaabca........","........aeeeeeea........","........aeefffeda.......",".......abeefafeda.......","......abbeefffedda......",".....abbbeeeeeeddda.....","=","=","=","..abbeegageccceahhddda..","..abbeegggeccceehhddda..","=","=","..abdbbccckkkkkkcdiida..","...adbbbcckllllkdddda...","=","=","=","=","="]]},
+ // nebula
+ {t:"140f1ec0f0ff5ad0ff6a35b8fff3b0ffd84affd0a0ff9f5affc0dcff6faed9a8ff9a5be0f6eaffffe14a5b2a9eff8fd07a3fd03a1466ffd6ffffffffffe9a0",f:[
+  ["........................","........................","........aaaaaaaa........",".......abccddeffaa......","......adcccddfffdda.....","....aaddcccddfffdddaa...","...aghhdddddddddddijja..","...ahhheddddddddddjjja..","..aehhhdddddddddddjjja..","...aaaakkkdddddlllaaa...",".....akmmmmllmmmmlla....",".....akmmamnnmammlla....",".....akmmamllmammlla....","......alllllllllloa.....","......aplllllllopoa.....",".....aqqllrrrrooosqa....","....aqsqqlllooooqqqqa...","...aqqqqqsqqqqqqsqqqqa..","...aqsqqqqqqsqqqqqqsqa..","...aqqqqsqqqqqqsqqqqqa..","....aqqqqqqsqqqqqqsqa...",".....aqsqqqqqqsqqqqa....",".....ajjtjjqqjjtjja.....",".....ajjjjjqqjjjjja....."],
+  ["=","=","........................","........aaaaaaaa........",".......abccddeffaa......","......adcccddfffdda.....","....aaddcccddfffdddaa...","...aghhdddddddddddijja..","...ahhheddddddddddjjja..","..aehhhdddddddddddjjja..","...aaaakkkdddddlllaaa...",".....akmmmmllmmmmlla....",".....akaaaannaaaalla....",".....almmmmllmmmmooa....","......alllllllloooa.....",".....aqplllllloopoqa....","....aqsqllrrrroooqqqa...","...aqqqqqloooooosqqqqa..","=","=","=","=","=","="],
+  ["=","=","=","=","=","....aaddcccddfffdddaaa..","...aghhdddddddddddijjua.","...ahhheddddddddddjjua..","..aehhhdddddddddddjuja..","...aaaakkkdddddllluaa...",".....akllllllllllula....",".....aklaalnnlaallla....",".....akallallallalla....","=","=","=","....aqsqqlrpprooqqqqa...","=","=","=","=","=","=","="]]},
+ // sgrinfio
+ {t:"140f1e6fae2c9be04ac65a18a8450f2a1208ffe14affc45af0812a7a1a1afffdf07acc5ad6ff9a",f:[
+  ["............aa..........","...........abca.........","..........aaba..........",".........adda...........","........aeeeea..........",".......aeeeeeea.........","......adddddddda........",".....aeeefffffffa.......","....aeeefffffffffa......","...adddggggffggggfa.....","..aeeeeggggffggggfea....","..aeeeegaagffaaggfeea...","..addddgaagffaaggfdda...","..aeeeefffffffffffeeaa..","..ahiaaifjjjjkkffiaahia.","..aiiaiiiffffkkfiiiaiia.","...aaiiiiheiikkieiihaa..","...aheiiiiieiiiiieiiia..","...aiieiiiiieiiiiieiia..","....aaieiiiiieiiiiiaa...","......aieiiiiieiiia.....",".......aieiiiiieia......","......aeeeeiiieeea......","......aeeeaaaaeeea......"],
+  ["........................","............aa..........","...........abca.........","..........aaba..........",".........adda...........","........aeeeea..........",".......aeeeeeea.........","......adddddddda........",".....aeeefffffffa.......","....aeeefffffffffa......","...adddffffffggggfa.....","..aeeeeffffffggggfea....","..aeeeeaaaaffaaggfeea...","..addddffffffaaggfdda...","..aeeeefffffffffffeeaa..","..ahiaiifjjjjkkffiiahia.","..aiiiiiiffffkkfeiihiia.","...aaeiiiiieikkiieiiaa..","...ahieiiiiieiiiiieiia..","...aiiieiiiiieiiiiiiia..","....aaaieiiiiieiiiaaa...","=","=","="],
+  ["=","=","=","=","=","=","=",".aaaaaeeefffffffa.......","alllleeefffffffffa......","almllddfffffffffffa.....","alllleeggggffggggfea....","alllleegaagffaaggfeeaa..",".aaidddgaagffaaggfddaia.","..aieeefffffffffffeeaia.","..ahiaaijjjjjkkjfiaaiia.","..aiiaiijjjjjkkjiiiaiia.","...aaiiiiheiikkieiihia..","...ahiiiiiieiiiiieiiia..","=","=","=","=","=","="]]},
+ // dj
+ {t:"140f1e3a31501d1828e6007eb9a8dcffffff5b4a78fff6e045c4f5f3e2c41c86b87acc5a5a2010c9a878",f:[
+  ["........................","..........aaaaa.........","......aaaabbbbbaaaa.....",".....abbccbdddbccbba....","....abceccdddddccbcba...","...acbecbdddfdddbcbbca..","..abbccbccdddddccbccbba.",".abcbcbccbbdddbbcebcbcba",".abcbcbccbbbbbbbccbcbcba",".abgggggggggggggggggggba","..aaaaaaaaahhhaaaaaaaaa.","....aiiaahhhhhhjaiia....","...akiialaaaalaajiika...","...akiiaaaahjaaajiika...","...akiihhhjjjjjjjiika...","...akiihhjjjjjjjjiika...","....aiijjjjjjjjjjiia....",".....aaajjmmmjjjjaa.....",".......ajjjjjjjnna......","........ajjjjjnna.......","........aaajnnaa........",".......annnaannna.......",".......annnaannna.......","........aaa..aaa........"],
+  ["=","........................","..........aaaaa.........","......aaaabbbbbaaaa.....",".....abbccbdddbccbba....","....abcbccdddddcebcba...","...acbbcbdddfdddbebbca..","..abbccbccdddddccbccbba.",".abcbcbccbbdddbbccbcbcba",".abcbcbecbbbbbbbccbcbcba",".abgggggggggggggggggggba","..aaaaaaaaahhhaaaaaaaaa.","....aiiaahhhhhjjaiia....","...akiialaaaalaajiika...","...akiiaaaajjaaajiika...","=","...akiijjjjjjjjjjiika...","....aiijjjjjjjjjjiia....",".....aaajjmmmjjnnaa.....",".......ajjjjjjnnna......","........ajjjnnnna.......",".......annnnnnnna.......","=","="],
+  ["=","=","=",".....abbcebdddbccbba....","....abcbccdddddccbcba...","...acbbcbdddfdddbcbbca..","..abbccbccdddddccbcebba.",".abcecbccbbdddbbccbcbcba","=","=","=","=","...akiiahahhhhajjiika...","...akiiaahahjajajiika...",".a.akiihhhjjjjjjjiika.a.","ajaakiihhjjjjjjjjiikaaja",".ajaaiijjjmmmmjjjiiaaja.",".aja.aaajjmmmmjjjaa.aja.","..aja..ajjjjjjjnna.aja..","..aja...ajjjjjnna..aja..","...aja..aaajnnaa..aja...","....a..annnaannna..a....","=","="]]},
+ // tara
+ {t:"140f1ed7301f7d8aa8a9b5d20e2a1c59637e5cffb07acc5aff8a3d3c4560e6007effe10045c4f5c9a2fffffdf0ff8a7a",f:[
+  ["...........a............","..........aba...........","..........aca...........",".....aaaaaacaaaaaaa.....","....adddddddddddddda....","....adeeeeeeeeeeeefa....","....adgegegggegegefa....","....adgegegegegegefa....","....adgggegegegggefa....","....adeegegegeeegefa....","...aadeegegggeeegefaa...","..accdeeeeeeeeeeeefcca..",".acaadeeeeeeeeeeeefaaca.",".acaadfffffffffffffaaca.","ahhaadfffffffffffffaaiia","ahhccaacjjjjjjjjcaacciia",".aacaacacaaaaaacacaacaa.",".acaacaaca....acaacaaca.",".acaacaaca....acaacaaca.",".acaacaaca....acaacaaca.","acaaca.aca.....acaacaaca","akkacaaca......acaacabba","akkallamma....annaooabba",".aaallamma....annaooaaa."],
+  ["........................","...........a............","..........apa...........","..........aca...........",".....aaaaaacaaaaaaa.....","....adddddddddddddda....","....adeeeeeeeeeeeefa....","....adeeeeeeeeeeeefa....","....adeeeeeeeeeeeefa....","....adeegggeegggeefa....","....adeeeeeeeeeeeefa....","...aadeeeeeeeeeeeefaaaa.","..accdeeeeggggeeeefcciia",".acaadeeeeeeeeeeeefaaiia",".acaadfffffffffffffa.aa.",".acaadfffffffffffffaa...","ahhccaacjjjjjjjjcaacca..","ahhcaacacaaaaaacacaaca..",".aacacaaca....acaacaca..",".acaacaaca....acaacaca..",".acaca.aca....aca.acaca.",".acallaaca....acaaooaca.",".akkllaamma..annaaoobba.",".akkaa.amma..anna.aabba."],
+  ["..........aba...........","..........aca...........",".....aaaaaacaaaaaaa.....","....adddddddddddddda....","....adeeeeeeeeeeeefa....","=",".aa.adeegeeeeeegeefa.aa.","ahhaadegegeeeegegefaaiia","ahhaadeeeeeeeeeeeefaaiia",".acaadeeeggggggeeefaaca.","..accdeeeeggggeeeefcca..","...aadeeeeeeeeeeeefaa...","....adfffffffffffffa....","...aadfffffffffffffaa...","..accaacjjjjjjjjcaacca..","..acaacacaaaaaacacaaca..",".acaacaaca....acaacaaca.","=","aca.acaaca....acaaca.aca","akkaca.aca....acaacaabba","akkaca.aca....aca.acabba",".aaaca.amma..anna.acaaa.","...allaamma..annaaooa...","...alla.aa....aa.aooa..."]]},
+ // luma
+ {t:"140f1efffdf08a5cff2a1c66ff8fe0e8b8a0ffe9fffff6d0ffd8c47a3a30ff5a5affb03dffe14a7acc5a45c4f5b87a68b98cff",f:[
+  ["........................","........................","........................","................aa...aa.",".......aaaaa...abba.abba",".....aacddceaa.abaa.abaa","....adddddbddea.afa..afa","...adcbeeeecddeaafa..afa","..adeecddccecddeaafa.afa",".adeeddggggcecdbcafaafa.",".aceddgccggbeeddeaffffa.",".aecddebehgceeddefffffa.",".aebdceehhheecddefffffa.",".aeddeecgheeeddcbfffffa.",".aeddeegggccbddecifjja..",".accdcecbgggddeedifffa..","..aebdceccddceedaifffa..","aaaaeddceeeeecdaaifffa..","kkkkaedddddddbaaaifffa..","lllliiiecbdciiiiiifffa..","mmmmffffffffffffffffa...","nnnnffffffffffffffffa...","oooopppppppppppppppppa..","qqqqqaaaaaaaaaaaaaaaa..."],
+  ["=","=","=","........................",".......aaaaa....aa...aa.",".....aaeeeeeaa.abba.abba","....acdddddcecaaaaa.aaaa","...adddcccdddeeaafa..afa","..addeeeeeebddecafa..afa",".addeedbgceecdcedafa.afa",".adbedggggceeddedafaafa.",".adeddgcghceeddebaffffa.",".adeddcehhhebddedfffffa.",".aceddeebhgcgddedfffffa.",".adebdeecggggdeedfffffa.",".adecdceecggdeeddifjja..","..aceddceeeeebddaifffa..","aaaaeedddbccdddaaifffa..","kkkkkbecdddddcaaaifffa..","lllliiieeeeeiiiiiifffa..","=","=","=","qqqqaaaaaaaaaaaaaaaaa..."],
+  ["=","=","=","........................",".......aaaaa.....a...a..",".....aaccccdaa..aaa.aaa.","....aeecccebcdaaafaaaaaa","...aeddbddddeedaafa.aafa","..abddceecdddeedaafa.afa",".aeddeeeeeecddedbafaafa.",".addeecggcecbdecdaffffa.",".adcedggbhecgdcedfffffa.",".adebdgghhhggdeedfffffa.",".adecdgcehgggdecdfffffa.",".adcedgcecggcbeddijjja..",".addeddcebeeeeddeijjja..","..adebdddceecddcaifffa..","aaaadeedddddddeaaifffa..","kkkkadceeccceeaaaifffa..","lllliiidccbciiiiiifffa..","=","=","=","="]]},
+ // resina
+ {t:"140f1eb06408ffe08afffffff2a51efffdf07a3a08f4f6ffaeb6d45a2f08e6007ed3d9ee",f:[
+  ["...........a............","..........abaaa.........","........aacccbcaa.......",".......adcccccccca......","......adcccccccccca.....",".....adcccccccccceea....","....acccccccccceeeeea...","....acfffffccfffffeea...","...accffaafaaffaafeeea..","...accffaafeeffaafeeea..","...accfffffeefffffeeba..","...accceeeeeeeeeeeebba..","...acceeeeeeeeeeebbbba..","....aeeeeeggggebbbbba...","....aeeeeeeeeeeeeeeba...","...ahhhhhiejjeihhhhha...","...ahhhhhiejjjihhhhha...","...ahhhhhijjjeihhkhha...","...ahhhhhiejjjihiiiha...","...ahhhhhiejjeihiiiha...","...ahhhhhibbbbihhhhha...","...alllllibbbbillllla...","...alllllibbbbillllla...","....aaaaaaaaaaaaaaaa...."],
+  ["........................","...........a............","..........abaa..........","........aaaaabaa........",".......adcccccccaa......","......adcccccccccea.....",".....adcccccccceeeea....","....accccccccceeeeeea...","....acfffffcefffffeea...","....acfaaffaafaaffeea...","...accfaaffeefaaffeeba..","...accfffffeefffffebba..","=","....aeeeeeeeeeebbbbba...","....aeeeeeggggeeeeeba...","...ahhhhhiejjjihhhhha...","...ahhhhhiejjeihhhhha...","=","=","=","=","=","=","="],
+  ["=","=","=","=","=","=","=","....accccccccceeeeeea...","...acccccccceeeeeeeeea..","...acccaaceeeeeaaeeeea..","...accaccaeeeeaeeaeeba..","=","...acceeeeggggeeebbbba..","=","=","...ahhhhhijjjjihhhhha...","...ahhhhhiejjeihhhhha...","=","=","=","=","=","=","="]]},
+ // gemelle
+ {t:"140f1eff6fb82ee6e0ffe6f40f8fa8c2227ae0fffbffffffffe100",f:[
+  ["........................","........................","........................","................aa......","...............abba.....","......aa........abba....",".....acca.......abba....","....acca........abba....","....acca.......abba.....","....accaaa.....aabba....","....aacccca...abddba....","..aaeccccea..afbddbfaa..",".aecggggcea..afbddddbfa.","aeccggggcceaafbbddddbbfa","ecchagghaea..afbbddddbbf","eccaaggaaea..aaabdaadbbf","aecaaggaaceaafbbddddbbfa","aeccggggcceaafbbddddbbfa","aeccgaagcceaafbbaaddbbfa",".aecggggcea..afbddddbfa.",".aecggggcea..afbddddbfa.","..aecggcea....afbddbfa..","...aaaaaa......aaaaaa...","........................"],
+  ["=","=","=",".....aa.................","....acca................","....acca.........aa.....","....acca........abba....",".....acca.......abba....","....acca........abba....","....accaa......abba.....","....acggca....abbbba....","..aaecggcea..afbbbbfaa..","=","=","eccggggccea..ahabdhadbbf","=","aeccggggcceaafaaddaabbfa","=","=","=","=","=","=","="],
+  ["=","=",".....aa..........aa.....","....acca........abba....","....acca........abba....",".....acca......abba.....","....acca........abba....","=","....acca........abba....","....accaa......aabba....","....acggca..a.abddba....","..aaecggceaaiafbddbfaa..",".aecggggceaihifbddddbfa.","aeccggggcceaifbbddddbbfa","eccggggccea.aafbbddddbbf","eccgaggcaea..afabddadbbf","aecagagacaeaafabadadabfa","=","=",".aecgaagcea..afbaaddbfa.","=","=","=","="]]},
+ // kaktus
+ {t:"140f1ee6e9f5ff6fb824465effe100ffffff3f9e4a8fe07a1f6432d6ffd0143a1eff8a3de6007e45c4f5b4bad28b92b0",f:[
+  ["........................","..........aaaaa.........","........aabbcbbaa.......",".......abbdcecdbba......","......abddddcdddfba.....",".....abddggggggddfba....","....abddhhggggiifdfba...","....abddhhgjggiidfdba...","...abdddiiiggiiiddddba..","...abdddhaaggaaiddddba..","...abdddhaaggaaiddddba..","....abddhhggggiidddba...","....abddhhggggiidddba...",".....abdhhkkkkiiddba....","......abhjggggiidba.....","...aaaaahhggggiibaaaa...","..abbbffffbbbbbfffbbba..","..abbbbbbllllllbbbbbba..","..abbbbbblflmnlbbbbbba..","..abbbbbbllllllbbbbbba..","...aaaooooooooooooaaa...",".....aooooooooooooa.....","......apppaaaapppa......","......apppa..apppa......"],
+  ["=","........................","..........aaaaa.........","........aabbcbbaa.......",".......abbdcecdbba......","......abddddcdddfba.....",".....abddggggggddfba....","....abddhhggggiifdfba...","....abddhhgjggiidfdba...","...abdddiiiggiiiddddba..","=","...abdddhhggggiiddddba..","=","....abddhhggggiidddba...",".....abdhhkkkkiiddba....","......abhjggggiidba.....","...aaaffbbdddddbbfaaa...","..abbbbbblbbbbbbbbbbba..","=","=","..abbboooooooooooobbba..","...aaaooooooooooooaaa...","=","="],
+  ["=","=","=","=","=","=","=","=","...abdddhhggggiiddddba..","...abdddhaggggaiddddba..","...abdddahaggaiaddddba..",".aa.abddhhggggiidddbaaa.","abbaabddhhkkkkiidddbabba",".abbaabdhhkkkkiiddbabba.",".abba.abhjggggiidbaabba.","..abbaaahhggggiibaabba..","..abbaffffbbbbbfffabba..","...abbbbbllllllbbbbba...","....aabbblflmnlbbbaa....",".....abbbllllllbbba.....",".....aooooooooooooa.....","=","=","="]]},
+ // gatto
+ {t:"140f1e5d5776ffe1007acc5a2a2440e6007e6f4a9eff9fc845c4f54a7f9e8f8aa8d6ff5acfc8e038334dff6fb87a1a4a",f:[
+  ["........................",".....a............a.....","....abaa.........aca....","....abbba.a.....ada.....","....abbbaada...aefga....","....abhbadaa.aaaaijja...","...akkbbdbdbagggcddaea..","...akkbbbbbbajecdadjia..","...akkllalbbagcaccgaa...","...akkllalbbjjcaccaa....","..aakkllalbbegcaccgga...",".ammkkbbbbbbajjafjejaa..","..aakkbbbbbhhacdficdgga.",".ammkkbbabbjaiajjjjaaa.a","..aakkbbbaaaaagiaggfgcag","....abbbbbbbjcjjafjaaaja","....akkbbbbgaagggia.aga.","....akkbbbbbjjjjdjjaaja.","....akkbbbbgggcgagaaga..","....akkbbbbbajajjacaja..","....akkbbbbgifagagaga...","....annnnbbbjjeejjja....","....annnnaaaaaagaga.....",".....aaaa......a.a......"],
+  ["=","........................",".....a.............a....","....abaa..........aja...","....abbba.a.....a.agga..","....abbbaada...ajajaa...","....abhbadaa.a.aiga.....","...akkbbdbdbajajfjja....","...akkbbbbbbgffggagga...","...akkllalbbfjccacejaa..","...akkbbbbbbaaccaccgdga.","..aakkbbbbbbjcccacjjaa..",".ammkkbbbbbbaagfggdgca..","..aakkbbbbbhhjajaefea...",".ammkkbbabbbaiggciagga..","..aakkbbbaaaaadjjajajja.","....akkbbbbbaagggagaga.a","....akkbbbbbaajjjjjjcaaj","....akkbbbbbegggiggaagaa","....akkbbbbbaadjjjdjdaja","....akkbbbbbaggagdggaga.","....annnnbbbadjjfjjjaa..","....annnnaaa.aaggdga....",".....aaaa......aaaa....."],
+  ["=",".....a..............a...","....abaa.......a...aga..","....abbba.a...aja.aaa...","....abbbaada...a.aggia..","....abhbadaa..aaajcjaa..","...akkbbdbdbaagggagegga.","...akkbbbbbbadaacjjjaa..","...akkbbbbbbagoaoogga...","...akkbaabbbacoaooejfa..","..aakkabbabgaeoaoogaa...",".ammkkbbbbbbaccajjcija..","..aakkbbbbbhhggggidaa...",".ammkkbbapppppjdejjaa.a.","..aakkbbbpppppgggggggaga","....abbbbbbfjjecjjaaa.aa","....akkbbbbbagggegaga.ac","....akkbbbbbaaadjjjjjaaj","....akkbbbbbfgdagaaaagaa","....akkbbbbjaajjjdajaa..","....akkbbbbgaggcggaga...","....annnnbbjajjiajaa....","....annnnaaa.aacgga.....",".....aaaa......aaa......"]]},
+ // occhio
+ {t:"140f1ee6ffc0b6f07a7acc5a3f9e4affe14ad69a1ee6007ee8c8dcfffdf68a2fd045c4f5ffe1002ee6a0ff8fa8ffffff6a3fb04a2788",f:[
+  ["........................","............a...........",".......a...aba..a.......","......aba.acccaaba......","....aadddaacccadddaa....","...abadddaacccadddaba...","..aeeedddaacccadddeeea..","...affffffffffffffffa...","...agggghgiiiiighggga...","....aaaiijjjjjjjiiaa....","....aiijjjjkhhjjjjiia...","...aijjjjkkkkkhljjjjia..","..aijjjjkmmmmkkhljjjjia.","..aijjjjmnnaaakkljjjjia.",".aijjojknlapaaaklnjjjjia",".aijojjlhkaaaaahlnjjojia",".aijjjjlhkaaaaahlmjojjia","..aijjjjhkmaaallnjjjjia.","..aijjjjhkkmnnnnmjjjjia.","...aijjjjhkkmmmkjjjjia..","....aiijjjjkkkjjjjiia...",".....aaiijjjjjjjiiaa....",".......aaaiiiiiaaa......","..........aaaaa........."],
+  ["=","=","=","=","=","=","=","=","=","....aaaqqqqqqqqqqqaa....","....aqqqqqqqqqqqqqqqa...","...aqqqqqqqrrrqqqqqqqa..","..aqqqqqqrrrrrrrqqqqqqa.","..arrrrrrrrrrrrrrrrrrra.",".aijjojkmnnnmkkhlmjjjjia",".aijojjnlhkaaahlnmjjojia",".aijjjjnhkapaaalnmjojjia","..aijjjjlhkaaannmjjjjia.","..aijjjjjhkkkmmkjjjjjia.","...aijjjjjjhkkjjjjjjia..","....aiijjjjjjjjjjjiia...","=","=","="],
+  ["=","=","=","=","=","=","=","=",".a.agggghgiiiiighggga.a.","afa.aaaiijjjjjjjiiaa.afa",".a..aiijjjjllnjjjjiia.a.","...aijjjjhhhhhlnjjjjia..","..aijjjjhkkkkhhlmjjjjia.","..aijjjjkkppaahlnjjjjia.",".aijjojkkmppaaalnkjjjjia",".aijojjmlhaaaaalnkjjojia",".aijjjjmlhaaaaanmkjojjia","..aijjjjlhkaaapmkjjjjia.","..aijjjjnhkkkkkkkjjjjia.","...aijjjjlhkkkkkjjjjia..","..a.aiijjjjlhhjjjjiiaa..",".afa.aaiijjjjjjjiiaaafa.","..a....aaaiiiiiaaa...a..","="]]},
+ // pixel
+ {t:"140f1efffdf07acc5a45c4f5ff5aae",f:[
+  ["........................","........................","........................","........................","........................","........................","........................","........................",".........aaaaaa.........","........abbbbbba........","........abccccca........","........abccccca........","........abccccca........","........abccccca........","........abccccca........",".........aaaaaa.........","........................","........................","........................","........................","........................","........................","........................","........................"],
+  ["=","=","=","=","=","=","=","=","........................",".........aaaaaa.........","........abbbbbba........","........abddddda........","........abddddda........","........abddddda........","........abddddda........","........abddddda........",".........aaaaaa.........","=","=","=","=","=","=","="],
+  ["=","=","=","=","=",".........aaaaaa.........","........abbbbbba........","........abeeeeea........","........abeeeeea........","........abeeeeea........","........abeeeeea........","........abeeeeea........",".........aaaaaa.........","........................","........................","........................","=","=","=","=","=","=","=","="]]},
+];
 // ═══ disegno: tutto in pixel, a bassa risoluzione ═══
 const tela=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);const x=c.getContext('2d');x.imageSmoothingEnabled=false;return[c,x]};
 const R=(x,c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
@@ -1685,7 +1764,7 @@ function disegna(dt){
  for(let q=part.length-1;q>=0;q--){const a=part[q];a.v-=dt;if(a.v<=0){part.splice(q,1);continue}a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=70*dt;R(cx,a.c,a.x,a.y,a.v>.4?2:1,a.v>.4?2:1)}
 }
 // ═══ pagina del gioco ═══
-let raf=0,ultimo=0,tUi=0,tSalva=0,qta=1,tab='vasi',ultimoMondo=-1;
+let tParla=6,raf=0,ultimo=0,tUi=0,tSalva=0,qta=1,tab='vasi',ultimoMondo=-1;
 const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 const calmo=()=>mq.matches||!!(S&&S.opt.calmo);
 const inGioco=()=>typeof currentPage!=='undefined'&&currentPage==='orto';
@@ -1697,7 +1776,7 @@ function testata(t,sub,dx){return `<div class="oc-tit"><div><h1 class="t-graffit
 function html(){
  carica();
  if(!S.eta)return `<div class="oc">${testata('Orto Cosmico','Il gioco di GROW 420')}${htmlEta()}</div>`;
- return `<div class="oc" id="ocRoot">${testata('Orto Cosmico','<span id="ocSub"></span>')}
+ return `<div class="oc" id="ocRoot">${testata('Orto Cosmico','<span id="ocSub"></span>',compagno())}
 <div class="oc-col"><div class="oc-sx">
 <div class="oc-top" id="ocTop"><div class="oc-val"><b id="ocSp">0</b><small>✨ Spore · <span id="ocPs">0</span>/s</small></div><div class="oc-cri" title="Cristalli"><b id="ocCr">0</b><small>🔮 Cristalli</small></div><div class="oc-liv"><b>Liv <span id="ocLv">1</span></b><div class="oc-bar" role="progressbar" aria-label="Esperienza" aria-valuemin="0" aria-valuemax="100" id="ocXpB"><i id="ocXp"></i></div><small id="ocXt"></small></div></div>
 <div class="oc-mondi" id="ocMondi" role="group" aria-label="Mondi"></div>
@@ -1772,6 +1851,7 @@ function giro(ts){
  passo(dt,raccoltoVisto);disegna(Math.min(dt,.1));
  if(typeof eventi==='function')eventi(dt);
  tUi+=dt;if(tUi>.12){tUi=0;barre();aggiorna()}
+ tParla-=dt;if(tParla<0){tParla=rnd(22,40);parla()}
  tSalva+=dt;if(tSalva>OC_CONFIG.autosalva){tSalva=0;salva()}
 }
 function avvia(){if(raf||document.hidden)return;ultimo=performance.now();tUi=1;raf=requestAnimationFrame(giro)}
@@ -1801,8 +1881,8 @@ function pagina(p){
  if(p!=='orto'){ferma();cv=null}
  if(p!==paginaPrima){chiudiFin();const da=paginaPrima;paginaPrima=p;if(typeof cambioPagina==='function')cambioPagina(p,da)}
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)ferma();else if(sporco)salva()}else if(inGioco()&&S&&S.eta&&cv&&!raf){rientro();avvia()}});
-window.addEventListener('pagehide',()=>{if(raf)ferma();else if(sporco)salva()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)ferma();else if(sporco)salvaFuori()}else if(inGioco()&&S&&S.eta&&cv&&!raf){rientro();avvia()}});
+window.addEventListener('pagehide',()=>{if(raf)ferma();else if(sporco)salvaFuori()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&inGioco()&&cv&&!raf){rientro();avvia()}});
 window.addEventListener('resize',()=>{if(cv)misura()});
 // un'altra scheda ha salvato: questa rilegge, se non sta giocando
@@ -1823,7 +1903,7 @@ const dot=()=>novita()?'<i class="oc-dot" title="Novità nell\'Orto"></i>':'';
 let homeMascotte=()=>'<span class="oc-hb-m" aria-hidden="true"><img src="assets/mascotte/capo-chill.png" alt="" width="48" height="48"></span>';
 const homeBottone=()=>`<div class="oc-hb-w">${homeMascotte()}<button type="button" class="oc-hb" onclick="go('orto')"><span>🛸 ENTRA NELL'ORTO COSMICO</span>${dot()}</button></div>`;
 
-const API={
+Object.assign(API,{
  OC_CONFIG,html,entra,pagina,homeBottone,dot,fmt,
  eta(ok){carica();if(!ok){go('home');return}S.eta=true;S.t=Date.now();salva();renderPage()},
  tab(k){tab=k;disegnaTabs();pannello()},
@@ -1833,7 +1913,87 @@ const API={
   S.spore-=c;S.mondi=w+1;S.maxMondi=Math.max(S.maxMondi,S.mondi);S.vasi[w][0]=Math.max(1,S.vasi[w][0]);S.mondo=w;cresc[w].fill(0);cresc[w][0]=1e-6;suona('liv');annuncia('<b>Nuovo mondo!</b><span>'+E(MONDI[w].nome)+'</span>');avvisa('mondo',w);disegnaTabs();disegnaMondi();pannello();salva()},
  compra(i){const w=S.mondo,n=qta||maxN(w,i),e=!S.vasi[w][i];if(compra(w,i,n)){if(e){cresc[w][i]=1e-6}salti[i]=1;scintille(i,6);suona('compra');aggiorna()}else{suona('no');const b=document.querySelector('[data-r="'+i+'"] .oc-buy');if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}}},
  ritira(){const p=ritiraPend();const o=$('ocOff');if(o)o.remove();suona('liv');salva();if(inGioco()){annuncia('<b>+'+fmt(p.s)+' ✨</b><span>Bentornato in questa dimensione</span>');aggiorna()}},
-};
+});
+// ── personaggi: r = come si sblocca, p = potere, f = frasi ──
+const PG=[
+{n:'Capo Chill',rar:'Di casa',p:'I tuoi tocchi valgono doppio',r:null,f:['Piano piano, che tanto cresce uguale.','Ho annaffiato i pensieri, oggi.','Il segreto? Non guardarla mentre cresce. Si emoziona.','Ho fatto un piano. Poi mi sono seduto sopra.','Fretta? Mai conosciuta. Che tipo è?','Ho contato fino a dieci. Mi sono fermato al quattro e venti.']},
+{n:'Zorbo Treocchi',rar:'Comune',p:'Lavora da solo al vaso 1, in tutti i mondi',r:{liv:2},f:['Con un occhio guardo te, con uno la pianta, col terzo non mi impiccio.','Sul mio pianeta il lunedì è illegale.','Sbatto gli occhi a turno, così non mi perdo niente.','Ho imparato la vostra lingua da un\'etichetta di terriccio.','Da noi le piante innaffiano le persone. Funziona.','Ho visto cose… e alcune erano piuttosto umide.']},
+{n:'Nonna Nebula',rar:'Comune',p:'Lavora da sola al vaso 2, in tutti i mondi',r:{liv:5},f:['Hai mangiato? Hai idratato? Hai orbitato?','Ai miei tempi il Big Bang si faceva in casa.','Mettiti la maglia, che nello spazio c\'è corrente.','Ho i bigodini in orbita da tre miliardi di anni.','Questa pianta è sciupata. Le preparo un brodino di comete.','Non correre che sudi, e poi ti si ghiaccia l\'atmosfera.']},
+{n:'Sgrinfio',rar:'Comune',p:'Lavora da solo al vaso 3, in tutti i mondi',r:{liv:8},f:['Non ho rubato niente. L\'ho spostato nella mia tasca.','Una foglia a me, una a me, una a me.','Ho un dente solo, ma è molto motivato.','Io? Ero qui per controllare la porta. Da dentro.','Condividere è bellissimo. Quando lo fanno gli altri.','Ho nascosto il raccolto benissimo. Ora mi aiuti a cercarlo?']},
+{n:'DJ Micelio',rar:'Raro',p:'Lavora da solo al vaso 4, in tutti i mondi',r:{liv:12},f:['Sotto terra c\'è la festa migliore.','Alza i bassi, che le radici ascoltano.','Il mio pubblico è molto radicato.','Questo pezzo l\'ho campionato da un lombrico.','Giro in tondo, ma a 33 giri: è professionismo.','Se la pianta fa sì con la testa, il set funziona.']},
+{n:'Tarantola 404',rar:'Raro',p:'Lavora da sola al vaso 5, in tutti i mondi',r:{liv:16},f:['Errore 404: voglia di lavorare non trovata.','Otto zampe e zero coordinazione.','Ho provato a spegnermi e riaccendermi. Sono ancora così.','Otto scarpe diverse. Lo sai quanto dura uscire di casa?','Aggiornamento in corso: 3%. Balliamo, nel frattempo.','Non è un bug. Sono io.']},
+{n:'Lumacosmo',rar:'Raro',p:'Lavora da solo al vaso 6, in tutti i mondi',r:{liv:20},f:['Arrivo. Tra tre o quattro ere.','Di fretta ci vanno le comete, e guarda che fine fanno.','Nel guscio ho una galassia e due calzini spaiati.','Ti ho mandato una cartolina. La consegno io.','Ho superato una pianta, oggi. Che adrenalina.','La scia arcobaleno? Perdo un po\' di entusiasmo.']},
+{n:'Professor Resina',rar:'Epico',p:'Tutti i potenziamenti costano il 10% in meno',r:{liv:25},f:['La scienza è appiccicosa.','Ipotesi confermata: boh.','L\'insetto qui dentro è il mio assistente. Lavora da 40 milioni di anni.','Ho misurato tutto due volte. Sono venuti tre risultati.','Eureka! No, aspetta, era il tostapane.','In teoria funziona. In pratica è teoria.']},
+{n:'Le Gemelle Terpene',rar:'Epico',p:'Gli eventi arrivano più spesso',r:{liv:30},f:['«Senti questo…» «…profumo di giovedì?»','«Noi due non litighiamo…» «…litighiamo meglio degli altri.»','«Io sono quella calma…» «…e io sono quella che lo dice.»','«Agrumi, pino…» «…e una punta di mah.»','«Se una si spegne…» «…l\'altra fa la scena.»','«Abbiamo un segreto…» «…ma l\'ho già detto a tutti.»']},
+{n:'Kaktus Kowalski',rar:'Epico',p:'Il raccolto offline arriva fino a 12 ore',r:{liv:36},f:['Abbracci? A tuo rischio.','Houston, abbiamo un vaso.','Nello spazio nessuno può sentirti innaffiare. Meglio così.','Il casco è crepato, ma dà carattere.','Bevo una volta al mese e mi sembra di esagerare.','Il fiore in testa è regolamentare. Ho il modulo.']},
+{n:'Gatto di Schröd-Erba',rar:'Leggendario',p:'5% di probabilità di raccolto ×10',r:{liv:42},f:['Ci sono e non ci sono. Soprattutto a cena.','Finché non apri l\'app, hai vinto.','Ho nove vite, ma quattro sono in un\'altra dimensione.','Ho buttato giù il vaso. Oppure no. Vai a vedere tu.','Metà di me ti ascolta. L\'altra è in pausa.','La scatola? Bellissima. Il resto è filosofia.']},
+{n:"L'Occhio del Mistero",rar:'Mistero',p:'Raddoppia tutto',r:{mondo:6},f:['Ti ho visto leggere questa frase.','Il mistero sei tu, ma con più vasi.','Non dormivo. Riposavo la palpebra.','So come finisce. Finisce che annaffi.','Guardami negli occhi. Va bene, nell\'occhio.','Hai lasciato la luce accesa. In un\'altra vita.']},
+{n:'Pixel Perduto',rar:'???',p:'Nessuno, e se ne vanta',r:{logo:420},f:['.','Sono ad altissima risoluzione. Da vicino.','Una volta ero un\'immagine intera. Poi mi sono semplificato.','Non ho un lato migliore: sono tutti uguali.','Lo schermo è pieno di miei parenti.','Occupo poco spazio e me ne vanto parecchio.']}
+];
+const sprCache={};
+const AB='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function sprCv(i,f){const k=i+'.'+f;if(sprCache[k])return sprCache[k];const s=SPR[i],[c,x]=tela(24,24);for(let y=0;y<24;y++){let r=s.f[f][y];if(r==='=')r=s.f[0][y];for(let q=0;q<24;q++){const n=AB.indexOf(r[q]);if(n<0||r[q]==='.')continue;x.fillStyle='#'+s.t.substr(n*6,6);x.fillRect(q,y,1,1)}}return sprCache[k]=c}
+const urlCache={};
+function sprUrl(i,f){const k=i+'.'+f;return urlCache[k]||(urlCache[k]=sprCv(i,f).toDataURL())}
+// striscia di 2 fotogrammi "fermo" affiancati, animata dal CSS
+function striscia(i){const k='s'+i;if(urlCache[k])return urlCache[k];const[c,x]=tela(48,24);x.drawImage(sprCv(i,0),0,0);x.drawImage(sprCv(i,1),24,0);return urlCache[k]=c.toDataURL()}
+const sprHtml=(i,px,stato)=>stato==='felice'?`<i class="oc-spr fermo" style="--z:${px}px;background-image:url(${sprUrl(i,2)})"></i>`:stato==='sagoma'?`<i class="oc-spr sagoma" style="--z:${px}px;background-image:url(${striscia(i)})"></i>`:`<i class="oc-spr" style="--z:${px}px;background-image:url(${striscia(i)})"></i>`;
+
+// ── che cosa serve per sbloccare un oggetto → [quanto hai, quanto serve, testo] ──
+function richiesta(r){
+ if(!r)return[1,1,'Tuo dall\'inizio'];
+ if(r.liv)return[S.liv,r.liv,'Arriva al livello '+r.liv];
+ if(r.mondo)return[S.completi.includes(r.mondo)?1:S.vasi[r.mondo-1].reduce((a,l)=>a+Math.min(l,OC_CONFIG.livCompleto),0)/(OC_CONFIG.livCompleto*NV)*.999,1,'Completa il mondo '+r.mondo+' (tutti i vasi al livello '+OC_CONFIG.livCompleto+')'];
+ if(r.logo)return[S.logo,r.logo,S.logo>=20?'Continua a toccare il logo…':'Segreto. Il logo di GROW 420 ne sa qualcosa'];
+ if(r.salti)return[S.salti,r.salti,'Fai '+r.salti+(r.salti===1?' Salto Dimensionale':' Salti Dimensionali')];
+ if(r.cri)return[S.presi.includes(r.id)?r.cri:Math.min(S.cri,r.cri-.01),r.cri,'Costa '+r.cri+' 🔮'];
+ if(r.st)return[S.st[r.st]||0,r.n,r.t];
+ if(r.ob)return[S.ob.length,r.ob,'Ritira '+r.ob+' obiettivi'];
+ return[0,1,''];
+}
+const CAT={pg:PG.map((p,i)=>({id:String(i),n:p.n,r:p.r}))};
+const voce=(c,id)=>(CAT[c]||[]).find(v=>v.id===String(id));
+function sbloccato(c,id){const v=c==='pg'?CAT.pg[id]:voce(c,id);if(!v||!S)return false;if(!v.r)return true;if(v.r.liv)return S.liv>=v.r.liv;const a=richiesta(v.r);return a[0]>=a[1]}
+const tutti=()=>Object.keys(CAT).flatMap(c=>CAT[c].map(v=>[c,v]));
+const aperti=()=>tutti().filter(([c,v])=>sbloccato(c,v.id)).map(([c,v])=>c+'-'+v.id);
+const nuovi=()=>aperti().filter(k=>!S.visti.includes(k)&&richiestaDi(k));
+const richiestaDi=k=>{const[c,id]=[k.slice(0,2),k.slice(3)],v=voce(c,id);return v&&v.r};
+let notiziati=null;
+// confronta ciò che è aperto adesso con prima: ogni sblocco nuovo ha il suo annuncio
+function controllaSblocchi(){
+ const a=aperti();if(!notiziati){notiziati=new Set(a);return}
+ a.forEach(k=>{if(notiziati.has(k))return;notiziati.add(k);const c=k.slice(0,2),v=voce(c,k.slice(3));sporco=true;
+  if(raf){annuncia((c==='pg'?sprHtml(+v.id,48,'felice'):'')+'<div><b>'+E(v.n)+'!</b><span>'+({pg:'Nuovo personaggio',sk:'Nuova skin',co:'Nuova cornice',fx:'Nuovo effetto',ti:'Nuovo titolo'}[c])+' · nel Camerino</span></div>');suona('sblocco')}
+  else if(c==='pg'&&+v.id===12&&typeof Toast!=='undefined')Toast.show('◼ Hai trovato il Pixel Perduto','success',4000);
+ });
+ if(raf)disegnaMondi();
+}
+orecchie.push(k=>{if(k!=='raddoppio'&&k!=='x10')controllaSblocchi()});
+const dopoCarica=()=>{notiziati=null;controllaSblocchi()};
+
+// ── i compagni che lavorano stanno accanto al loro vaso ──
+function disegnaCompagni(x,dt){
+ const w=S.mondo;
+ for(let i=0;i<NV;i++){if(!S.vasi[w][i]||!auto(i))continue;const p=posti[i],sx=i%3===2,ch=i+1,f=salti[i]>.35?2:Math.floor(tm*1.2+i*.5)%2,s=sprCv(ch,f),q=Math.round(sx?p.x-32:p.x+8),y=Math.round(p.y-22-(salti[i]>.35?2:0));
+  if(sx){x.save();x.translate(q+24,y);x.scale(-1,1);x.drawImage(s,0,0);x.restore()}else x.drawImage(s,q,y)}
+}
+
+// ── la mascotte attiva parla, nel gioco e in tutta l'app ──
+let iFrase=-1;
+const frase=()=>{const f=PG[S.look.pg].f;iFrase=(iFrase+1)%f.length;return f[iFrase]};
+function parla(id,extra){const b=$(id||'ocBln');if(!b)return;b.innerHTML=E(frase())+(extra||'');b.classList.add('su');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('su'),extra?5200:3800)}
+const compagno=()=>`<div class="oc-me"><button type="button" class="oc-me-b" id="ocMe" onclick="OrtoCosmico.parla()" aria-label="${E(PG[S.look.pg].n)}: tocca per una frase">${sprHtml(S.look.pg,72)}</button><span class="oc-bln" id="ocBln" role="status"></span></div>`;
+// immagine che sostituisce la mascotte del sito (null = resta quella originale)
+function mascotte(e,b){carica();const i=S.look.pg;if(!i||!sbloccato('pg',i))return null;return sprUrl(i,b?(e==='chill'||e==='boh'?1:0):e==='fumato'?2:e==='ansia'||e==='boh'?1:0)}
+Object.assign(API,{mascotte,parla:()=>{parla();suona('voce')},frasi(){carica();return S.look.pg?PG[S.look.pg].f:null},nomeMascotte(){carica();return PG[S.look.pg].n}});
+homeMascotte=()=>{carica();return`<span class="oc-hb-m" aria-hidden="true">${S.look.pg?sprHtml(S.look.pg,72):'<img src="assets/mascotte/capo-chill.png" alt="" width="48" height="48">'}</span>`};
+let logoT=0;
+API.logo=()=>{carica();S.logo++;controllaSblocchi();clearTimeout(logoT);logoT=setTimeout(()=>{if(!raf)salvaFuori()},500)};
+// salvataggio a gioco fermo: non sposta l'orologio del raccolto offline
+function salvaFuori(){if(!S)return;if(raf){salva();return}const t=S.t;salva();S.t=t;try{localStorage.setItem(CHIAVE,JSON.stringify(S))}catch(e){}}
+// all'apertura dell'app: mascotte (e stile) scelti già al loro posto prima del primo disegno
+function avvioApp(){carica();if(typeof applica==='function')applica();else{const im=document.querySelector('#hdrCapo img'),u=mascotte('chill');if(im&&u)im.src=u}}
+try{avvioApp()}catch(e){console.warn('Orto Cosmico',e)}
 return API;
 })();
 /* ===== FINE ORTO COSMICO ===== */
@@ -1872,27 +2032,29 @@ quick:['canna','La Canna',['Scrivi il log prima di accendermi. Dopo non te lo ri
 boombox:['boombox','Il Boombox',['Alza il volume: qui si parla di grow.','Domanda, risposta, beat. Così funziona la crew.']],
 lava:['lava','Lampada Lava',['Le foto della tua pianta, ma più psichedeliche.','Guarda le bolle. Ora guarda le tue cime.']],
 sceriffo:['sceriffo','Lo Sceriffo',["In questa tenda la legge sono io.","Qui comanda la Purple."]]};
+// la mascotte attiva dell'Orto Cosmico prende il posto del capo in tutta l'app (se non c'è, resta l'originale)
+function capoSrc(s,b){const u=window.OrtoCosmico&&s.indexOf('capo-')===0?OrtoCosmico.mascotte(s.slice(5),b):null;return u||'assets/mascotte/'+s+(b?'-b':'')+'.png'}
 const Masc={i:{},f:0,
  n(){return typeof Alerts!=='undefined'?Alerts.vis().length:0},
  btn(key){const m=MASC[key];if(!m)return'';return '<button type="button" class="masc masc-'+key+'" onclick="Masc.say(this,\''+key+'\')" aria-label="'+m[1]+': tocca per una battuta"><img src="assets/mascotte/'+m[0]+'.png" data-s="'+m[0]+'" alt="" width="32" height="32"></button><span class="masc-bln" role="status"></span>'},
- jokes(key){const j=MASC[key][2].slice();if(key==='sceriffo'){const n=Masc.n();j.unshift(n?'Ci sono '+n+(n===1?' avviso':' avvisi')+'. Sella il cavallo.':'Nessun avviso: la città è tranquilla.')}return j},
+ jokes(key){const j=((key==='capo'&&window.OrtoCosmico&&OrtoCosmico.frasi())||MASC[key][2]).slice();if(key==='sceriffo'){const n=Masc.n();j.unshift(n?'Ci sono '+n+(n===1?' avviso':' avvisi')+'. Sella il cavallo.':'Nessun avviso: la città è tranquilla.')}return j},
  say(b,key){const j=Masc.jokes(key);Masc.i[key]=((Masc.i[key]??-1)+1)%j.length;const bl=b.nextElementSibling;if(!bl)return;bl.textContent=j[Masc.i[key]];bl.classList.add('show');clearTimeout(bl._t);bl._t=setTimeout(()=>bl.classList.remove('show'),3400)},
  splash(id){const w=document.getElementById('wdg-'+id);if(!w)return;const im=document.createElement('img');im.src='assets/mascotte/splash.png';im.className='masc-sfx';im.alt='';w.appendChild(im);setTimeout(()=>im.remove(),1100)},
- tick(){if(!document.body.classList.contains('stoner-mode')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;Masc.f^=1;document.querySelectorAll('.masc img[data-s]').forEach((im,n)=>{if(im.dataset.s==='wanted')return;im.src='assets/mascotte/'+im.dataset.s+((Masc.f+n)%2?'-b':'')+'.png'})}};
+ tick(){if(!document.body.classList.contains('stoner-mode')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;Masc.f^=1;document.querySelectorAll('.masc img[data-s]').forEach((im,n)=>{if(im.dataset.s==='wanted')return;im.src=capoSrc(im.dataset.s,(Masc.f+n)%2)})}};
 setInterval(Masc.tick,320);
 // la mascotte nella testata: fuma qualche boccata quando completi qualcosa; in Stoner Mode è fumata e balla
 const HdrCapo={t:0,
  stoner(){return document.body.classList.contains('stoner-mode')},
- sync(){const im=document.querySelector('#hdrCapo img');if(!im)return;const f=HdrCapo.stoner()||HdrCapo.t?'capo-fumato':'capo-chill';if(im.dataset.s!==f){im.dataset.s=f;im.src='assets/mascotte/'+f+'.png'}},
- puff(n){const b=document.getElementById('hdrCapo');if(!b||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ sync(){const im=document.querySelector('#hdrCapo img');if(!im)return;const f=HdrCapo.stoner()||HdrCapo.t?'capo-fumato':'capo-chill';if(im.dataset.s!==f){im.dataset.s=f;im.src=capoSrc(f)}},
+ puff(n){const b=document.getElementById('hdrCapo');if(!b||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||(window.OrtoCosmico&&OrtoCosmico.frasi()))return;
   for(let i=0;i<n;i++){const p=document.createElement('i');p.className='capo-puff';p.style.setProperty('--dx',(Math.random()*22-4)+'px');p.style.animationDelay=(i*.22)+'s';b.appendChild(p);setTimeout(()=>p.remove(),1600+i*220+100)}},
  say(t){const bl=document.querySelector('#hdrCapo+.masc-bln');if(!bl)return;bl.textContent=t;bl.classList.add('show');clearTimeout(bl._t);bl._t=setTimeout(()=>bl.classList.remove('show'),3400)},
  J:["Fatto! Questa me la sono guadagnata.","Lavoro finito: si accende.","Grower produttivo, grower premiato.","Bel colpo. Faccio un tiro per te."],
- celebrate(t){clearTimeout(HdrCapo.t);HdrCapo.t=setTimeout(()=>{HdrCapo.t=0;HdrCapo.sync()},6000);HdrCapo.sync();HdrCapo.puff(4);HdrCapo.say(t||HdrCapo.J[Math.floor(Math.random()*HdrCapo.J.length)])}};
+ celebrate(t){clearTimeout(HdrCapo.t);HdrCapo.t=setTimeout(()=>{HdrCapo.t=0;HdrCapo.sync()},6000);HdrCapo.sync();HdrCapo.puff(4);const J=(window.OrtoCosmico&&OrtoCosmico.frasi())||HdrCapo.J;HdrCapo.say(t||J[Math.floor(Math.random()*J.length)])}};
 document.addEventListener('DOMContentLoaded',HdrCapo.sync,{once:true});   // Stoner Mode salvato: la faccia giusta già all'apertura
 // la mascotte di GROW 420: il grower col berretto a foglie (facce: chill, fumato, ansia, boh). In Stoner Mode balla come il cast.
 const Capo={on:false,t:0,
- img(e){return '<span class="masc capo-box"><img class="capo" src="assets/mascotte/capo-'+e+'.png" data-s="capo-'+e+'" alt="" width="48" height="48"></span>'},
+ img(e){return '<span class="masc capo-box"><img class="capo" src="'+capoSrc('capo-'+e)+'" data-s="capo-'+e+'" alt="" width="48" height="48"></span>'},
  // in ansia solo se il cloud ci mette un po': per i salvataggi lampo non si fa vedere
  sync(on){Capo.on=on;const el=document.getElementById('capoSync');
   if(!on){clearTimeout(Capo.t);Capo.t=0;if(el)el.remove();return}
@@ -3598,7 +3760,7 @@ window.addEventListener('appinstalled', () => {
 });
 try{ window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallUI); }catch(e){}
 // ── 5. OFFLINE BADGE ──────────────────────────────────────
-function updateOnlineStatus(){const b=document.getElementById('offlineBadge');if(b){b.classList.toggle('show',!navigator.onLine);let q=0;try{q=Sync.st.queue||0}catch(e){}b.innerHTML=navigator.onLine?'':('<img class="capo" src="assets/mascotte/capo-boh.png" alt="" width="48" height="48">Offline: le piante restano sul telefono'+(q?' · '+q+' in coda':''))}}
+function updateOnlineStatus(){const b=document.getElementById('offlineBadge');if(b){b.classList.toggle('show',!navigator.onLine);let q=0;try{q=Sync.st.queue||0}catch(e){}b.innerHTML=navigator.onLine?'':('<img class="capo" src="'+capoSrc('capo-boh')+'" alt="" width="48" height="48">Offline: le piante restano sul telefono'+(q?' · '+q+' in coda':''))}}
 window.addEventListener('online',updateOnlineStatus);window.addEventListener('offline',updateOnlineStatus);setTimeout(updateOnlineStatus,500);
 
 // ── 6. GLOSSARY DB ────────────────────────────────────────
@@ -4892,7 +5054,7 @@ return`<img src="assets/stage${i}.png" class="${cls}" alt="stadio ${i}">`;
 }).join('');
 let html=`<div style="position:relative">
 <div style="text-align:center;margin-bottom:32px">
-<h1 class="t-graffiti gn" style="font-size:42px;margin-bottom:8px">GROW 420</h1>
+<h1 class="t-graffiti gn" onclick="window.OrtoCosmico&&OrtoCosmico.logo()" style="font-size:42px;margin-bottom:8px">GROW 420</h1>
 <p class="t-tech" style="font-size:11px;text-transform:uppercase;letter-spacing:3px;opacity:.6">Street Cult Grow Journal</p>
 </div>
 ${renderInstallCard()}
@@ -10284,7 +10446,7 @@ ${window.OrtoCosmico ? `<section class="mn-card" aria-label="Orto Cosmico"><butt
         Menu.say(unlocked ? `${MN_BADGES[unlocked][0]} Sbloccato: ${MN_BADGES[unlocked][1]}!` : msg);
         // la mascotte accanto alla frase: saltella a ogni tiro e dopo qualche tiro è fumata
         const cb = document.querySelector('#menuPanel .mn-say .capo-box'), ci = cb && cb.querySelector('img');
-        if(ci){ const f = 'capo-' + mnFace(s); ci.dataset.s = f; ci.src = 'assets/mascotte/' + f + '.png'; cb.classList.remove('pop'); void cb.offsetWidth; cb.classList.add('pop'); }
+        if(ci){ const f = 'capo-' + mnFace(s); ci.dataset.s = f; ci.src = capoSrc(f); cb.classList.remove('pop'); void cb.offsetWidth; cb.classList.add('pop'); }
     },
     say(t){ const q = document.getElementById('mnQuote'); if(q) q.textContent = t; },
     roll(){
