@@ -10,6 +10,7 @@ LU=np.array((-.5,-.62,.6));LU=LU/np.linalg.norm(LU)
 # luce, colore, ombra
 VI=('#b79fdb','#5d4391','#20143c');CO_=('#efe9f2','#a994c4','#4a3a72');OR=('#c4dcd2','#5f8f92','#24344e');RO=('#cfd6d8','#8b8fb0','#3a3560')
 class Foglia:
+    zona=.72   # da qui in poi comincia il colore dell'orlo
     def __init__(s,costa,W,larga=.62,base=.22,punta=.8,cresp=18,pieghe=7,cima=5,coppa=.25,arco=0,seme=1,nu=74,nv=34,asim=1,bolle=5,piega=.42,ombra=.3,becco=.3,torce=0,pal=None):
         s.nu,s.nv=nu,nv;rng=np.random.default_rng(seme);s.rng=random.Random(seme);s.pal=pal or(VI,CO_,OR,RO)
         Q=np.array(cr(costa,False,24));d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))];L=d[-1];s.L=L;s.W=W
@@ -43,7 +44,7 @@ class Foglia:
         for i in range(nu):
             for j in range(nv):
                 u,v=(i+.5)/nu,(j+.5)/nv*2-1;n=Nc[i,j]*(1 if G[i,j] else -1);l=.44+.6*float(n@LU)-.05+luce-s.ombra*(1-u)**2.5+s.rng.gauss(0,.014);e=max(abs(v),(u-.55)/.45 if u>.55 else 0)
-                c=tra(pal,cuo,max(0,1-abs(v)/.42)*max(0,1-u*1.05)*1.1) if e<.72 else tra(pal,orl,(e-.72)/.28*.85)
+                c=tra(pal,cuo,max(0,1-abs(v)/.42)*max(0,1-u*1.05)*1.1) if e<s.zona else tra(pal,orl,(e-s.zona)/(1-s.zona)*.85)
                 if not G[i,j]:c=rov
                 q=[(i,j),(i+1.3,j),(i+1.3,j+1.3),(i,j+1.3)];z=float(s.Z[i,j]+s.Z[i+1,j+1])/2
                 L.append((z,f'<path d="{path([s.g(a,b) for a,b in q])}" fill="{tinta(c,max(0,min(1,l)))}"/>'))

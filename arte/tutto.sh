@@ -5,7 +5,7 @@ set -e
 Q=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d); export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 export USCITA=${USCITA:-$Q/scena/img/} INTERI=${INTERI:-$Q/../assets/orto/} GIOCO=${GIOCO:-$Q/../assets/orto/scena/}
 cp "$Q"/*.py "$Q"/*.js "$T"; cd "$T"; mkdir strati fin; cp zorbo.py z_src.py; cp zorbo.py zorbo_src.py; cp pianta.py p_src.py
-python3 espr_k.py & python3 muffetta.py & python3 muffetta_fasi.py & python3 bulbo.py & python3 bulbo_fasi.py & python3 fungo.py & python3 fungo_fasi.py & python3 elettrico.py & python3 elettrico_fasi.py & python3 golosa.py & python3 golosa_fasi.py & python3 regina.py & python3 strati.py & python3 espr.py & python3 brodo.py & python3 garage_fin.py 1 & python3 garage_fin.py 1 n & wait
+python3 espr_k.py & python3 muffetta.py & python3 muffetta_fasi.py & python3 bulbo.py & python3 bulbo_fasi.py & python3 fungo.py & python3 fungo_fasi.py & python3 elettrico.py & python3 elettrico_fasi.py & python3 golosa.py & python3 golosa_fasi.py & python3 regina.py & python3 regina_fasi.py & python3 strati.py & python3 espr.py & python3 brodo.py & python3 garage_fin.py 1 & python3 garage_fin.py 1 n & wait
 node fondo.js garage_base.svg 1080 1920 strati/garage_base.png & node fondo.js garage_base_n.svg 1080 1920 strati/garage_base_n.png &
 ls strati/*.svg | xargs -n1 basename -s .svg | xargs -P3 -n8 node strati.js; wait
 for f in strati/*.svg; do [ -s "${f%.svg}.png" ] || { echo "manca ${f%.svg}.png"; exit 1; }; done
