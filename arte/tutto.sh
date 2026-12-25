@@ -5,11 +5,11 @@ set -e
 Q=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d); export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 export USCITA=${USCITA:-$Q/scena/img/} INTERI=${INTERI:-$Q/../assets/orto/} GIOCO=${GIOCO:-$Q/../assets/orto/scena/}
 cp "$Q"/*.py "$Q"/*.js "$T"; cd "$T"; mkdir strati fin; cp zorbo.py z_src.py; cp zorbo.py zorbo_src.py; cp pianta.py p_src.py
-python3 espr_k.py & python3 muffetta.py & python3 muffetta_fasi.py & python3 bulbo.py & python3 bulbo_fasi.py & python3 fungo.py & python3 fungo_fasi.py & python3 elettrico.py & python3 elettrico_fasi.py & python3 golosa.py & python3 golosa_fasi.py & python3 regina.py & python3 regina_fasi.py & python3 strati.py & python3 espr.py & python3 brodo.py & python3 garage_fin.py 1 & python3 garage_fin.py 1 n & wait
-node fondo.js garage_base.svg 1080 1920 strati/garage_base.png & node fondo.js garage_base_n.svg 1080 1920 strati/garage_base_n.png &
+python3 espr_k.py & python3 muffetta.py & python3 muffetta_fasi.py & python3 bulbo.py & python3 bulbo_fasi.py & python3 fungo.py & python3 fungo_fasi.py & python3 elettrico.py & python3 elettrico_fasi.py & python3 golosa.py & python3 golosa_fasi.py & python3 regina.py & python3 regina_fasi.py & python3 strati.py & python3 espr.py & python3 brodo.py & python3 orto.py 1 & python3 garage_fin.py 1 & python3 garage_fin.py 1 n & wait
+node fondo.js garage_base.svg 1080 1920 strati/garage_base.png & node fondo.js garage_base_n.svg 1080 1920 strati/garage_base_n.png & node fondo.js muro_base.svg 1080 1240 strati/muro_base.png &
 ls strati/*.svg | xargs -n1 basename -s .svg | xargs -P3 -n8 node strati.js; wait
 for f in strati/*.svg; do [ -s "${f%.svg}.png" ] || { echo "manca ${f%.svg}.png"; exit 1; }; done
 ls strati/*.png | xargs -n1 basename -s .png | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 xargs -P4 -I{} python3 lotto.py {}
-(python3 garage_fin.py 2 && node fondo.js garage_f.svg 1080 1920 fin/garage.png) & (python3 garage_fin.py 2 n && node fondo.js garage_fn.svg 1080 1920 fin/garage_neon.png) & wait
-[ -s fin/garage.png ] && [ -s fin/garage_neon.png ]
+(python3 garage_fin.py 2 && node fondo.js garage_f.svg 1080 1920 fin/garage.png) & (python3 garage_fin.py 2 n && node fondo.js garage_fn.svg 1080 1920 fin/garage_neon.png) & (python3 orto.py 2 && node fondo.js muro_f.svg 1080 1240 fin/muro.png) & wait
+[ -s fin/garage.png ] && [ -s fin/garage_neon.png ] && [ -s fin/muro.png ]
 python3 monta.py; mkdir -p "$GIOCO"; cp "$USCITA"/*.webp "$GIOCO"; rm -rf "$T"

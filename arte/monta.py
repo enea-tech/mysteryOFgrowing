@@ -29,3 +29,11 @@ def bordo(n,out):
     im=o(n);a=im.getchannel('A');d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))));q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
 R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('muffetta',R+'muffetta.png');bordo('bulbo',R+'bulbo.png');bordo('fungo',R+'fungo.png');bordo('elettrico',R+'elettrico.png');bordo('golosa',R+'golosa.png');bordo('regina',R+'regina.png');[bordo(f'{n}-{i}',R+f'{n}-{i}.png') for n in('muffetta','bulbo','fungo','elettrico','golosa','regina') for i in range(4)];A.save(R+'garage.webp',quality=88,method=6)
 v=o('vaso');v.alpha_composite(o('pianta-occhio'));v.save('fin/pianta-intera.png');bordo('pianta-intera',R+'pianta-occhio.png')
+G=os.environ.get('GIOCO','../assets/orto/scena/');os.makedirs(G,exist_ok=True)
+# la scena dell'orto: parete, mensola con la stessa luce viola, e le sei piante in strisce da cinque fasi (senza bordo arancio)
+Image.open('fin/muro.png').convert('RGB').save(G+'orto-muro.webp',quality=84,method=6)
+m=o('mensola').crop((60,484,1140,720));a=np.asarray(m).astype(float);x=np.linspace(-1,1,a.shape[1])[None,:,None];a[...,:3]*=np.array([.86,.74,.92])*(1.04-.5*abs(x)**2.4);Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').save(G+'orto-mensola.webp',quality=86,method=6)
+for n in('muffetta','bulbo','fungo','elettrico','golosa','regina'):
+    q=Image.new('RGBA',(2400,480),(0,0,0,0))
+    for i in range(5):q.paste(o(n+(f'-{i}' if i<4 else '')).resize((480,480),LZ),(i*480,0))
+    q.save(G+f'orto-{n}.webp',quality=80,method=6)

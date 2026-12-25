@@ -1359,6 +1359,45 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-q.on{background:var(--sec);color:#141414;border-color:#141414}
 .oc-riga{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px solid var(--line)}
 .oc-ri{flex:none;width:40px;height:48px;image-rendering:pixelated}
+/* primo mondo dipinto */
+.oc-scena.dip{background:#1a1024}.oc-scena.dip>canvas{image-rendering:auto;pointer-events:none}
+.oc-dip{position:absolute;inset:0;overflow:hidden;background:#1a1024 url(assets/orto/scena/orto-muro.webp) 50% 0/cover no-repeat;pointer-events:none}
+.oc-dip i,.oc-dip img{position:absolute;display:block}
+.oc-me1,.oc-me2{left:0;width:100%;background:url(assets/orto/scena/orto-mensola.webp) 50% 0/100% 100% no-repeat}
+.oc-me2{transform:scaleX(-1)}
+.oc-me1::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:55%;height:95%;background:linear-gradient(rgba(12,6,18,.78),rgba(12,6,18,0))}
+.oc-pi{position:absolute;transform-origin:50% 98%}
+.oc-om{left:12%;right:12%;bottom:-2.5%;height:9%;background:radial-gradient(50% 50% at 50% 50%,rgba(10,5,14,.85),rgba(10,5,14,.55) 55%,rgba(10,5,14,0))}
+.oc-luce{inset:4% -4% 8%;opacity:0;background:radial-gradient(50% 50% at 50% 46%,rgba(246,196,255,.72),rgba(206,120,240,.34) 52%,rgba(190,100,230,0));transition:opacity .4s}
+.oc-pi.pronta .oc-luce{opacity:1}
+.oc-fa{position:absolute;inset:0;visibility:hidden}
+.oc-fa i{inset:0;background-size:500% 100%;background-position:var(--f,0%) 0;background-repeat:no-repeat}
+.oc-va{clip-path:inset(calc(var(--b) - .6%) 0 0 0)}
+.oc-ch{clip-path:inset(0 0 calc(100% - var(--b)) 0);transform-origin:50% var(--b)}
+.oc-fa.ferma,.oc-fa.su{visibility:visible;z-index:2}.oc-fa.giu{visibility:visible;z-index:1}
+.oc-fa.ferma .oc-ch{animation:ocDond 3.4s ease-in-out infinite alternate}
+.oc-fa.su .oc-ch{animation:ocDond 3.4s ease-in-out infinite alternate,ocCresce .5s cubic-bezier(.3,.9,.4,1) both}
+.oc-pi:nth-child(odd) .oc-ch{animation-duration:4.1s,.5s;animation-delay:-1.7s,0s}.oc-pi:nth-child(3n) .oc-ch{animation-duration:2.9s,.5s;animation-delay:-.9s,0s}
+.oc-fa.su .oc-va{animation:ocAppare .16s both}
+.oc-fa.giu i{animation:ocVia .1s .15s both!important}
+.oc-fa.colta{visibility:visible;z-index:3}.oc-fa.colta .oc-ch{animation:ocColta .34s ease-in both!important}.oc-fa.colta .oc-va{animation:ocVia .16s both}
+@keyframes ocDond{from{transform:skewX(-1.5deg)}to{transform:skewX(1.5deg) scaleY(1.014)}}
+@keyframes ocColta{from{opacity:1}35%{opacity:1;transform:translateY(-5%) rotate(-2deg)}to{opacity:0;transform:translateY(-20%) rotate(3deg) scale(.86)}}
+@keyframes ocCresce{from{opacity:0;scale:.88 .74}26%{opacity:1}65%{scale:1.03 1.05}to{opacity:1;scale:1 1}}
+@keyframes ocAppare{from{opacity:0}to{opacity:1}}@keyframes ocVia{from{opacity:1}to{opacity:0}}
+.oc-pi.sagoma .oc-fa{filter:brightness(0);opacity:.62}.oc-pi.sagoma .oc-ch{animation:none!important}
+.oc-sp{right:12.5%;top:0;width:21%;height:21%;z-index:3;opacity:0;scale:.4;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.oc-pi.pronta .oc-sp{opacity:1;scale:1;animation:ocBob 1.5s ease-in-out infinite alternate}
+@keyframes ocBob{from{transform:translateY(4%) rotate(-7deg)}to{transform:translateY(-10%) rotate(7deg)}}
+.oc-ai{z-index:4;border-radius:50%;object-fit:cover;background:#3a2a4e;border:2.5px solid #120c14;box-shadow:0 0 0 1.5px #d9a45a;opacity:0;scale:.3;transition:opacity .2s,scale .3s cubic-bezier(.3,1.5,.5,1)}
+.oc-ai.su{opacity:1;scale:1}.oc-ai.px{image-rendering:pixelated}
+.dip .oc-lv,.dip .oc-v.vuoto .oc-lv{top:auto;bottom:calc(var(--fr)/2 - 12px);left:18%;right:18%;transform:none;padding:4px 0 8px;text-align:center;box-shadow:0 0 0 1.5px #d9a45a}
+.dip .oc-v.vuoto .oc-lv{padding:6px 0}
+.dip .oc-pr{left:calc(18% + 4px);right:calc(18% + 4px);bottom:calc(var(--fr)/2 - 9px);height:5px;border:0;background:#3b3548}
+.dip .oc-v.pronto .oc-pr{background:#141414}.dip .oc-v.pronto .oc-pr i{background:#141414}
+html[data-oc-calm] .oc-dip .oc-ch,html[data-oc-calm] .oc-dip .oc-sp{animation-name:none}html[data-oc-calm] .oc-fa.su .oc-ch{animation:ocAppare .15s both!important}html[data-oc-calm] .oc-fa.colta .oc-ch{animation:ocVia .3s both!important}
+@media(prefers-reduced-motion:reduce){.oc-dip .oc-ch,.oc-dip .oc-sp{animation-name:none}.oc-fa.su .oc-ch{animation:ocAppare .15s both!important}.oc-fa.colta .oc-ch{animation:ocVia .3s both!important}}
+.oc-ri.dip{width:54px;height:54px;margin:-3px -2px -3px -6px;image-rendering:auto;background-size:500% 100%;background-position:100% 0}
 .oc-riga.vuoto .oc-ri{filter:brightness(0) opacity(.55)}
 .oc-rt{flex:1;min-width:0}
 .oc-rt b{display:block;font:600 17px/1.15 var(--f-lab);color:var(--tx);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}
@@ -1996,8 +2035,12 @@ let cv=null,cx=null,W=0,H=0,h1=0,h2=0,sfondo=null,sfondoDi='',posti=[],part=[],s
 function misura(){
  const box=$('ocScena');if(!box||!cv)return;
  const w=box.clientWidth,h=box.clientHeight;if(!w)return;
- const u=clamp(Math.round(w/172),2,4);W=Math.round(w/u);H=Math.round(h/u);
- if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx=cv.getContext('2d');cx.imageSmoothingEnabled=false}
+ const u=clamp(Math.round(w/172),2,4),d=dipinto(),z=d?u*Math.min(window.devicePixelRatio||1,2):1;W=Math.round(w/u);H=Math.round(h/u);
+ const cw=Math.round(W*z),ch=Math.round(H*z);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+ cx=cv.getContext('2d');cx.setTransform(z,0,0,z,0,0);cx.imageSmoothingEnabled=d;cx.clearRect(0,0,W,H);
+ box.classList.toggle('dip',d);dipEl=$('ocDip');
+ scenaOra=scenaDi();if(d){if(!dipEl&&dipOk)montaDip(box);misuraDip(box,w,h,u);sfondoDi='';return}
+ if(dipEl){dipEl.remove();dipEl=null}
  h1=Math.round(H*.43);h2=Math.round(H*.96);
  const r1=Math.round(H*.55),r2=Math.round(H*.93),l=W/3;
  posti=Array.from({length:NV},(_,i)=>({x:Math.round(l*(i%3)+l/2),y:i<3?r1:r2}));
@@ -2007,7 +2050,8 @@ function misura(){
 function preparaSfondo(){const k=S.mondo+'|'+W+'|'+H;if(sfondoDi===k)return;const[c,x]=tela(W,H);MONDI[S.mondo].bg(x,W,H,h1,h2);sfondo=c;sfondoDi=k}
 function scintille(i,n,col){if(calmo())n=Math.min(n,2);const p=posti[i];if(!p)return;for(let q=0;q<n&&part.length<90;q++)part.push({x:p.x+rnd(-8,8),y:p.y-24+rnd(-8,8),vx:rnd(-22,22),vy:rnd(-46,-14),v:rnd(.4,.9),c:col||['#ffe14a','#fff6b0','#7ACC5A'][q%3]})}
 function disegna(dt){
- if(!cx||!W)return;tm+=calmo()?dt*.35:dt;preparaSfondo();
+ if(!cx||!W)return;if(scenaDi()!==scenaOra)misura();if(dipEl){disegnaDip(dt);return}if(scenaOra!=='pixel')return;
+ tm+=calmo()?dt*.35:dt;preparaSfondo();
  cx.drawImage(sfondo,0,0);MONDI[S.mondo].vivo(cx,W,H,tm,h1,h2);
  const w=S.mondo;
  for(let i=0;i<NV;i++){
@@ -2023,6 +2067,60 @@ function disegna(dt){
  }
  if(typeof disegnaCompagni==='function')disegnaCompagni(cx,dt);
  for(let q=part.length-1;q>=0;q--){const a=part[q];a.v-=dt;if(a.v<=0){part.splice(q,1);continue}a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=70*dt;R(cx,a.c,a.x,a.y,a.v>.4?2:1,a.v>.4?2:1)}
+}
+// ═══ il primo mondo è dipinto: parete, due mensole e sei piante, ognuna in una striscia con le sue cinque fasi ═══
+const ORTO='assets/orto/scena/',PIA=['muffetta','bulbo','fungo','elettrico','golosa','regina'],
+ BORDO=[.74,.715,.7,.745,.735,.77],            // dove finisce il vaso: sopra la pianta si muove, sotto sta tutto fermo
+ VISI={1:'zorbo',2:'nebula'};                  // compagni già ridisegnati (gli altri restano a pixel finché non tocca a loro)
+let dipOk=0,dipEl=null,fasi=[],saltiP=[],sporaIm=null,sporche=false,scenaOra='';   // dipOk: 0 sto guardando se i disegni ci sono, 1 ci sono, -1 niente rete (scena a pixel)
+const dipinto=()=>S.mondo===0&&dipOk>=0,scenaDi=()=>dipinto()?(dipOk?'dip':'attesa'):'pixel';
+// prima solo la parete: se manca (primo avvio senza rete) non si chiede altro
+function preparaDip(){
+ if(dipOk>0||sporaIm)return;dipOk=0;sporaIm=new Image();
+ const poi=v=>{dipOk=v;if(v<0)sporaIm=null;if(cv){misura();if(tab==='vasi')pannello()}},no=()=>{if(dipOk>=0)poi(-1)},m=new Image();
+ m.onerror=no;m.onload=()=>{sporaIm.src=ORTO+'spora.webp';poi(1);['mensola',...PIA].forEach(n=>{const im=new Image();im.onerror=no;im.src=ORTO+'orto-'+n+'.webp'})};m.src=ORTO+'orto-muro.webp';
+}
+const stri=i=>dipOk>0?`background-image:url(${ORTO}orto-${PIA[i]}.webp)`:'';
+function montaDip(box){
+ dipEl=document.createElement('div');dipEl.id='ocDip';dipEl.className='oc-dip';dipEl.setAttribute('aria-hidden','true');
+ dipEl.innerHTML='<i class="oc-me1"></i><i class="oc-me2"></i>'+PIA.map((_,i)=>`<div class="oc-pi" style="--b:${BORDO[i]*100}%"><i class="oc-om"></i><i class="oc-luce"></i>${['a','b'].map(()=>`<span class="oc-fa"><i class="oc-va" style="${stri(i)}"></i><i class="oc-ch" style="${stri(i)}"></i></span>`).join('')}<img class="oc-sp" src="${ORTO}spora.webp" alt=""></div>`).join('')+PIA.map((_,i)=>{const c=i+1;return`<img class="oc-ai${VISI[c]?'':' px'}" src="${VISI[c]?ORTO+VISI[c]+'-mini.webp':sprUrl(c,0)}" alt="">`}).join('');
+ box.prepend(dipEl);fasi=Array(NV).fill(-2);saltiP=Array(NV).fill(0);
+}
+// misure in pixel veri: la mensola segue la larghezza, le piante riempiono lo spazio che resta
+function misuraDip(box,w,h,u){
+ const k=w/1080,l=w/3,s=Math.min(l*1.3,(h-188*k-4)/1.93),riga=.965*s+94*k,m2=h-131*k,m1=m2-riga-Math.max(0,h-2*riga)*.35;
+ const q=c=>dipEl?[...dipEl.querySelectorAll(c)]:[],p=q('.oc-pi'),a=q('.oc-ai');q('.oc-me1,.oc-me2').forEach((e,i)=>{e.style.top=((i?m2:m1)-16*k)+'px';e.style.height=236*k+'px'});
+ posti=Array.from({length:NV},(_,i)=>{const x=l*(i%3)+l/2,y=(i<3?m1:m2)+34*k,b=box.querySelector('[data-v="'+i+'"]'),alt=y+94*k-(y-.965*s);
+  if(p[i])p[i].style.cssText+=`;left:${x-s/2}px;top:${y-.982*s}px;width:${s}px;height:${s}px`;
+  const d=clamp(76*k*1.25,30,52);if(a[i])a[i].style.cssText=`left:${Math.max(i%3?0:3,x-l*.32-d*.62)}px;top:${Math.min(h-d-3,y+56*k-d/2)}px;width:${d}px;height:${d}px`;
+  if(b){b.style.left=(x-l/2)+'px';b.style.width=l+'px';b.style.top=(y-.965*s)+'px';b.style.height=alt+'px';b.style.setProperty('--fr',76*k+'px')}
+  return{x:x/u,y:y/u}});
+}
+function stadioDip(i){
+ const T=OC_CONFIG.vasi[i].tempo,k=cresc[0][i]/T;
+ if(!S.vasi[0][i])return -1;
+ if(auto(i))return T<=1?4:Math.min(4,Math.floor(k*5));
+ return k>=1?4:T<=1?(k<.5?0:2):Math.min(3,Math.floor(k*4));   // il primo vaso è rapidissimo: salta due fasi, così non sfarfalla
+}
+function disegnaDip(dt){
+ const P=dipEl.children;
+ for(let i=0;i<NV;i++){
+  const st=stadioDip(i),e=P[2+i];
+  e._t=(e._t||0)+dt;
+  if(st!==fasi[i]&&(fasi[i]===-2||e._t>=.36)){   // mai più di tre cambi al secondo, anche a toccare di continuo
+   e._t=0;
+   const f=e.querySelectorAll('.oc-fa'),n=e._n?0:1,mai=fasi[i]===-2,colta=st<fasi[i];e._n=n;f[n].style.setProperty('--f',(st<0?4:st)*25+'%');f[n].className='oc-fa '+(mai||colta?'ferma':'su');f[1-n].className='oc-fa'+(mai?'':colta?' colta':' giu');e.classList.toggle('sagoma',st<0);fasi[i]=st;
+  }
+  const pr=fasi[i]===4&&!auto(i);if(pr!==!!e._p){e._p=pr;e.classList.toggle('pronta',pr)}
+  const co=st>=0&&auto(i);if(co!==!!e._c){e._c=co;P[2+NV+i].classList.toggle('su',co)}
+  if(salti[i]>saltiP[i]+.01&&!calmo()&&e.animate){
+   e.animate([{transform:'none'},{transform:'scale(1.045,.94)'},{transform:'scale(.98,1.035)'},{transform:'none'}],{duration:300,easing:'ease-out'});
+   if(co)P[2+NV+i].animate([{transform:'none'},{transform:'translateY(-22%) rotate(-6deg)'},{transform:'none'}],{duration:320,easing:'ease-out'})}
+  salti[i]=Math.max(0,salti[i]-dt*5);saltiP[i]=salti[i];
+ }
+ if(!part.length&&!sporche)return;cx.clearRect(0,0,W,H);sporche=part.length>0;
+ for(let q=part.length-1;q>=0;q--){const a=part[q];a.v-=dt;if(a.v<=0){part.splice(q,1);continue}a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=70*dt;const z=a.v>.4?7:5;cx.globalAlpha=Math.min(1,a.v*3);if(sporaIm&&sporaIm.complete&&sporaIm.naturalWidth)cx.drawImage(sporaIm,a.x-z/2,a.y-z/2,z,z)}
+ cx.globalAlpha=1;
 }
 // ═══ mondi 2–6 ═══
 const terra=(x,W,H,h,c,c2,r,n=30)=>{R(x,c,0,h,W,H-h);for(let y=h+4,k=5;y<H;y+=k,k+=3)R(x,c2,0,y,W,1);for(let q=0;q<n;q++)R(x,c2,r()*W,h+r()*(H-h),2+r()*6,1)};
@@ -2148,8 +2246,8 @@ function pannello(){const p=$('ocPan');if(!p)return;p.innerHTML=(PAN[tab]||PAN.v
 PAN.vasi={
  html(){const w=S.mondo;
   return `<div class="oc-qta" role="group" aria-label="Quanti livelli comprare">${[1,10,25,0].map(n=>`<button type="button" class="oc-q${qta===n?' on':''}" aria-pressed="${qta===n}" onclick="OrtoCosmico.qta(${n})">${n?'×'+n:'MAX'}</button>`).join('')}</div>`+
-  S.vasi[w].map((l,i)=>`<div class="oc-riga${l?'':' vuoto'}" data-r="${i}"><canvas class="oc-ri" width="${PW}" height="${PH}" aria-hidden="true"></canvas><div class="oc-rt"><b>${E(MONDI[w].piante[i])}</b><span class="oc-rs"></span><div class="oc-bar sm"><i></i></div></div><button type="button" class="oc-buy" onclick="OrtoCosmico.compra(${i})"><b></b><span></span></button></div>`).join('')},
- dopo(p){p.querySelectorAll('.oc-ri').forEach((c,i)=>{c.getContext('2d').drawImage(piantaImg(S.mondo,i,4),0,0)})},
+  S.vasi[w].map((l,i)=>`<div class="oc-riga${l?'':' vuoto'}" data-r="${i}">${dipinto()?`<i class="oc-ri dip" style="${stri(i)}" aria-hidden="true"></i>`:`<canvas class="oc-ri" width="${PW}" height="${PH}" aria-hidden="true"></canvas>`}<div class="oc-rt"><b>${E(MONDI[w].piante[i])}</b><span class="oc-rs"></span><div class="oc-bar sm"><i></i></div></div><button type="button" class="oc-buy" onclick="OrtoCosmico.compra(${i})"><b></b><span></span></button></div>`).join('')},
+ dopo(p){p.querySelectorAll('canvas.oc-ri').forEach((c,i)=>{c.getContext('2d').drawImage(piantaImg(S.mondo,i,4),0,0)})},
  agg(p){const w=S.mondo;
   p.querySelectorAll('.oc-riga').forEach((r,i)=>{
    const l=S.vasi[w][i],n=qta||Math.max(1,maxN(w,i)),c=costoN(w,i,n),ok=S.spore>=c,T=OC_CONFIG.vasi[i].tempo;
@@ -2232,7 +2330,7 @@ const chiudiFin=()=>document.querySelectorAll('.oc-ov').forEach(e=>e.remove());
 function entra(){
  carica();cv=null;if(!S.eta)return;
  cv=$('ocCv');if(!cv)return;cx=cv.getContext('2d');
- disegnaTabs();disegnaMondi();misura();pannello();barre();
+ preparaDip();disegnaTabs();disegnaMondi();misura();pannello();barre();
  const sc=$('ocScena');
  sc.addEventListener('pointerdown',e=>{const b=e.target.closest('.oc-v');if(b&&(e.button||0)===0)premi(+b.dataset.v)});
  sc.addEventListener('click',e=>{const b=e.target.closest('.oc-v');if(b&&e.detail===0)premi(+b.dataset.v)});   // tastiera
@@ -2243,7 +2341,7 @@ let paginaPrima='';
 function pagina(p){
  if(S)tintaDati();
  if(p!=='tana')Tana.smonta();
- if(p!=='orto'){if(p!=='tana')ferma();else if(cv){chiudiEvento();part.length=0}cv=cx=null}
+ if(p!=='orto'){if(p!=='tana')ferma();else if(cv){chiudiEvento();part.length=0}cv=cx=dipEl=null}
  if(p!==paginaPrima){chiudiFin();const da=paginaPrima;paginaPrima=p;if(typeof cambioPagina==='function')cambioPagina(p,da)}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)ferma();else if(sporco)salvaFuori()}else if(inScena()&&S&&S.eta&&!raf){rientro();avvia()}});
@@ -2273,7 +2371,7 @@ Object.assign(API,{
  eta(ok){carica();if(!ok){go('home');return}S.eta=true;S.t=Date.now();salva();renderPage()},
  tab(k){tab=k;disegnaTabs();pannello()},
  qta(n){qta=n;pannello()},
- mondo(w){if(w>=S.mondi)return;S.mondo=w;part.length=0;disegnaMondi();pannello();barre()},
+ mondo(w){if(w>=S.mondi)return;S.mondo=w;part.length=0;disegnaMondi();misura();pannello();barre()},
  apri(w){if(w!==S.mondi||w>=NM)return;const c=OC_CONFIG.costoMondi[w];if(S.spore<c){suona('no');annuncia('<b>Ancora chiuso</b><span>Servono '+fmt(c)+' ✨</span>');return}
   S.spore-=c;S.mondi=w+1;S.maxMondi=Math.max(S.maxMondi,S.mondi);S.vasi[w][0]=Math.max(1,S.vasi[w][0]);S.mondo=w;cresc[w].fill(0);cresc[w][0]=1e-6;suona('liv');annuncia('<b>Nuovo mondo!</b><span>'+E(MONDI[w].nome)+'</span>');avvisa('mondo',w);disegnaTabs();disegnaMondi();pannello();salva()},
  compra(i){const w=S.mondo,n=qta||maxN(w,i),e=!S.vasi[w][i];if(compra(w,i,n)){if(e){cresc[w][i]=1e-6}salti[i]=1;scintille(i,6);suona('compra');aggiorna()}else{suona('no');const b=document.querySelector('[data-r="'+i+'"] .oc-buy');if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}}},
