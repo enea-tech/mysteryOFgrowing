@@ -1346,7 +1346,7 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-volo{position:absolute;transform:translate(-50%,0);font:400 19px/1 var(--f-disp);letter-spacing:.03em;color:#FFFDF7;white-space:nowrap;text-shadow:-1.5px -1.5px 0 #141414,1.5px -1.5px 0 #141414,-1.5px 1.5px 0 #141414,1.5px 1.5px 0 #141414;animation:ocVolo .9s ease-out forwards}
 .oc-volo.no{font:600 14px/1 var(--f-lab);color:#FFE100}.oc-volo.oro{color:#FFE14A;font-size:23px}
 @keyframes ocVolo{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.06)}100%{opacity:0;transform:translate(-50%,-42px)}}
-.oc-ann{position:absolute;left:50%;top:8px;transform:translate(-50%,-90px);max-width:94%;display:flex;align-items:center;gap:9px;padding:8px 14px;background:#FFFDF7;border:3px solid #141414;color:#141414;transition:transform .26s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:4}
+.oc-ann{position:absolute;left:50%;top:8px;transform:translate(-50%,-90px);width:max-content;max-width:94%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:8px 16px;background:#FFFDF7;border:3px solid #141414;color:#141414;transition:transform .26s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:4}
 .oc-ann.su{transform:translate(-50%,0)}
 .oc-ann b{font:400 20px/1.05 var(--f-disp);letter-spacing:.03em}.oc-ann span{font:600 14px/1.15 var(--f-lab)}
 .oc-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:-3px;position:relative;z-index:1}
@@ -1404,6 +1404,56 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-dati span{padding:9px 4px 7px;background:var(--c-pan2);border:2px solid var(--line);font:600 13px/1.2 var(--f-lab);color:var(--tx2)}
 .oc-dati b{display:block;font:400 21px/1.1 var(--f-disp);letter-spacing:.02em;color:var(--ny)}
 .wdg-btn[aria-disabled=true]{opacity:.62}
+/* mini-eventi */
+.oc-ev.gioca{pointer-events:auto;z-index:3}
+.oc-ev.scuro{background:rgba(10,8,16,.78)}
+.oc-invito{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:auto;min-height:52px;padding:7px 18px;background:#FFFDF7;color:#141414;border:3px solid #141414;box-shadow:0 0 0 2px var(--nk);cursor:pointer;white-space:nowrap}
+.oc-invito b{display:block;font:400 20px/1.05 var(--f-disp);letter-spacing:.03em}.oc-invito span{font:600 14px/1 var(--f-lab)}
+.oc-ufo{position:absolute;left:0;top:0;width:80px;height:64px;padding:7px 8px;border:0;background:none;pointer-events:auto;cursor:pointer;will-change:transform}
+.oc-ufo canvas{width:64px;height:40px;image-rendering:pixelated;display:block}
+.oc-conto{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 14px 4px;background:#141414;color:#FFFDF7;white-space:nowrap;pointer-events:none;z-index:2}
+.oc-conto b{font:400 26px/1 var(--f-disp);color:#FFE100}.oc-conto span{font:600 16px/1.2 var(--f-lab)}
+.oc-fog{position:absolute;top:-52px;width:48px;height:48px;background-size:36px 36px;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;cursor:pointer;animation:ocCade 3s linear forwards;touch-action:none}
+@keyframes ocCade{to{transform:translate(var(--dx,10px),560px) rotate(120deg)}}
+.oc-fog.presa{animation-play-state:paused;opacity:0;transition:opacity .16s}
+.oc-vo{position:absolute;bottom:16%;width:33.33%;height:150px;padding:0;border:0;background:none;cursor:pointer;transition:left .5s ease-in-out}
+.oc-vo canvas{position:absolute;left:50%;bottom:0;width:100px;height:120px;margin-left:-50px;image-rendering:pixelated}
+.oc-vo span{position:absolute;left:50%;bottom:66px;margin-left:-32px;transition:transform .45s ease-in}
+.oc-ev.giu .oc-vo span{transform:translateY(46px) scale(.3);opacity:0;transition:transform .45s ease-in,opacity .1s .4s}
+#oc420{position:absolute;right:6px;bottom:6px;padding:5px 9px 3px;background:#FFE100;color:#141414;border:2px solid #141414;font:600 15px/1 var(--f-lab);z-index:2;pointer-events:none}
+.oc-mis.fatta{opacity:.62}.oc-fatto{flex:none;width:44px;text-align:center;font-size:20px;color:var(--ng)}
+.oc-mis .oc-buy:not(.ok){color:var(--tx)}
+.oc-mis .oc-rt b{white-space:normal}
+/* Altro */
+.oc-inter{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-top:2px solid var(--line);background:none;color:var(--tx);text-align:left;cursor:pointer}
+.oc-inter span{flex:1}.oc-inter b,.oc-campo b{display:block;font:600 17px/1.2 var(--f-lab)}.oc-inter small,.oc-campo small{font:500 13px/1.35 Inter,sans-serif;color:var(--tx2)}
+.oc-inter i{flex:none;position:relative;width:50px;height:28px;background:var(--c-pan2);border:2px solid var(--line);border-radius:4px}
+.oc-inter i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:var(--tx3);transition:left .15s}
+.oc-inter i.on{background:var(--ng);border-color:#141414}.oc-inter i.on::after{left:25px;background:#141414}
+.oc-campo{display:block;padding:10px 0;border-top:2px solid var(--line)}.oc-campo .inp{display:block;width:100%;min-height:46px;margin-top:8px;padding:8px 12px;font-size:16px}
+.oc-testo{width:100%;height:120px;padding:10px;font:500 13px/1.4 monospace;word-break:break-all;resize:none}
+.oc-err{color:#FF8A3D!important;min-height:1.5em}
+.oc-peric{color:#FF8A7A!important;border-color:#FF8A7A!important}
+/* cornici: non cambiano le misure, si disegnano attorno a foto e schede del diario */
+html[data-oc-frame] #app :is(.photo-thumb,.timeline-photo,.dy-th,.ga-c,.gw-th,.timeline-card,.dy-ev){border-style:solid!important;border-image:var(--oc-co) 16/13px/7px round!important;image-rendering:auto}
+html[data-oc-frame] #app :is(.photo-thumb,.timeline-photo,.dy-th,.ga-c,.gw-th){border-width:2px!important;border-radius:0!important}
+.oc-fotina{display:block;width:60px;height:60px;border:2px solid #141414;background:linear-gradient(#5a3fc0,#ff8ce1);border-image:none 16/15px/8px round}
+.oc-fotina.no{filter:brightness(.28) saturate(0)}
+.oc-prov-foto{flex:none;width:76px!important;height:76px!important;object-fit:cover;margin:4px 6px;border:2px solid #141414;image-rendering:pixelated!important}
+.oc-efx{display:grid;grid-template-columns:repeat(2,28px);gap:6px}.oc-efx i{width:28px;height:28px;background-size:100% 100%;image-rendering:pixelated}
+.oc-efx em{grid-column:1/-1;padding:7px 12px;background:#FFFDF7;color:#141414;border:2px solid #141414;border-radius:14px 14px 14px 2px;font:400 20px/1 var(--f-disp)}
+.oc-efx.no,.oc-tito.no{filter:brightness(.4) saturate(0)}
+.oc-tito{padding:7px 9px 5px;background:var(--ny);color:#141414;border:2px solid #141414;font:400 16px/1.05 var(--f-disp);letter-spacing:.03em;transform:rotate(-3deg)}
+#ocTap{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+#ocTap i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);background-size:100% 100%;image-rendering:pixelated;animation:ocSchizza .7s cubic-bezier(.15,.7,.4,1) forwards}
+#ocTap i.boh{width:auto;height:auto;margin:0;padding:6px 11px 4px;background:#FFFDF7;color:#141414;border:2px solid #141414;border-radius:14px 14px 14px 2px;font:400 19px/1 var(--f-disp)}
+@keyframes ocSchizza{0%{transform:scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+/* nome e titolo */
+.oc-firma{display:table;margin:8px 0 0;padding:6px 12px 4px;background:var(--c-pan);border:2px solid var(--ny);color:var(--tx)}
+.oc-firma b{font:400 20px/1.1 var(--f-disp);letter-spacing:.03em;margin-right:9px}.oc-firma span{font:600 15px/1.2 var(--f-lab);color:var(--ny)}
+.oc-firma.c{margin:12px auto 0}
+#app .t-tech+.oc-firma{margin-top:12px}
+#app[data-page=home] .oc-firma{margin-left:auto;margin-right:auto}
 /* con una skin attiva, i testi appoggiati direttamente sull'illustrazione hanno sempre un fondo pieno */
 html[data-oc-skin] .pg-head .t-tech{display:table;background:var(--c-bar);padding:5px 12px 3px;color:var(--tx2)}
 html[data-oc-skin] #app .page div:not([class]):not(:has(:not(br,b,small,span))):not(:is(.card,.wdg,.hs-card,.dash-card,.strain-card,.tool-card,.timeline-card,.reminder-card,.install-card,.sy-box,.pf-t,.oc,.plant-stage,.wdg-grid,.hm,.masc) *){background-color:rgba(var(--c-panr),.95);padding-left:8px;padding-right:8px}
@@ -1459,6 +1509,7 @@ html[data-oc-skin] #app .page .wdg-chip:not(.on){background-color:var(--c-pan2)}
 .oc-hb-m img{width:72px;height:72px;image-rendering:pixelated;display:block}
 @keyframes ocSpunta{0%,100%{transform:translateY(12px)}45%,60%{transform:translateY(0)}}
 html[data-oc-calm] .oc-hb::after,html[data-oc-calm] .oc-hb-m,html[data-oc-calm] .oc-spr{animation:none}
+html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 @media(prefers-reduced-motion:reduce){.oc-hb::after,.oc-hb-m,.oc-spr{animation:none}}
 /* ===== FINE ORTO COSMICO ===== */
 </style><!--oc-->
@@ -1987,7 +2038,7 @@ function disegnaMondi(){
   return a?`<button type="button" class="oc-m${w===S.mondo?' on':''}" aria-pressed="${w===S.mondo}" style="--mc:${o.col}" onclick="OrtoCosmico.mondo(${w})">${w+1}. ${E(o.nome)}${S.completi.includes(w+1)?' ★':''}</button>`
   :`<button type="button" class="oc-m chiuso" data-apri="${w}" onclick="OrtoCosmico.apri(${w})">🔒 ${E(o.nome)} · ${fmt(OC_CONFIG.costoMondi[w])} ✨</button>`}).join('');
  testo($('ocSub'),MONDI[S.mondo].sub);
- const on=m.querySelector('.on');if(on)m.scrollLeft=Math.max(0,on.offsetLeft-12);
+ const on=m.querySelector('.on');if(on)m.scrollLeft=Math.max(0,on.offsetLeft-m.offsetLeft-12);
 }
 function aggiorna(tutto){
  testo($('ocSp'),fmt(S.spore));testo($('ocPs'),fmt(resaAuto()));testo($('ocCr'),fmt(S.cri));testo($('ocLv'),String(S.liv));
@@ -2331,6 +2382,83 @@ Object.assign(API,{
 API.angolo=()=>{carica();if(!S.eta||!S.opt.home)return'';return `<div class="oc-casa"><button type="button" class="oc-casa-b" onclick="OrtoCosmico.casaParla()" aria-label="${E(PG[indosso('pg')].n)}: tocca per una frase">${sprHtml(indosso('pg'),72)}</button><div class="oc-bln oc-bln-h" id="ocBlnH" role="status"></div></div>`};
 API.casaParla=()=>{parla('ocBlnH','<button type="button" class="oc-nasc" onclick="OrtoCosmico.casa(false)">Nascondi</button>');suona('voce')};
 API.casa=v=>{S.opt.home=!!v;salvaFuori();if(!v){const c=document.querySelector('.oc-casa');if(c)c.remove();Toast.show('Nascosta. La ritrovi nell\'Orto, scheda Altro.','info',3200)}};
+// ═══ cornici, effetti al tocco, titoli ═══
+CAT.co=[
+ {id:'foglie',n:'Foglie',r:{liv:4},d:'Rampicante educato'},
+ {id:'tentacoli',n:'Tentacoli',r:{liv:10},d:'Abbracciano le foto'},
+ {id:'circuito',n:'Circuito',r:{liv:18},d:'Salda e luccicante'},
+ {id:'graffiti',n:'Graffiti',r:{ob:5},d:'Vernice ancora fresca'},
+ {id:'saturno',n:'Anelli di Saturno',r:{salti:1},d:'Con la polvere originale'},
+ {id:'glitch',n:'Glitch',r:{ob:12},d:'Non è rotta: è così'}
+];
+CAT.fx=[
+ {id:'spore',n:'Spore',r:{liv:6},d:'Una nuvoletta a ogni tocco'},
+ {id:'bolle',n:'Bolle',r:{liv:13},d:'Salgono e fanno plop'},
+ {id:'stelline',n:'Stelline',r:{st:'ufo',n:5,t:'Prendi 5 dischi in transito'},d:'Rubate a un disco in transito'},
+ {id:'occhietti',n:'Occhietti',r:{st:'occhio',n:5,t:'Trova l\'occhio 5 volte'},d:'Ti guardano toccare'},
+ {id:'pixel',n:'Pixel',r:{st:'foglia',n:60,t:'Acchiappa 60 foglie nella pioggia di pixel'},d:'Parenti del Pixel Perduto'},
+ {id:'boh',n:'Fumetto «boh»',r:{ob:8},d:'Risponde a tutto'}
+];
+CAT.ti=[
+ {id:'germoglio',n:'Germoglio Smarrito',r:null,d:'Da qualche parte si comincia'},
+ {id:'pollice',n:'Pollice Viola',r:{st:'racc',n:500,t:'Fai 500 raccolti'},d:'Quello verde era banale'},
+ {id:'custode',n:'Custode del Vaso',r:{liv:9},d:'Il vaso è d\'accordo'},
+ {id:'botanico',n:'Botanico Orbitale',r:{st:'mondo',n:2,t:'Apri il mondo 3'},d:'Laurea in assenza di gravità'},
+ {id:'radici',n:'Sussurratore di Radici',r:{st:'nota',n:10,t:'Scrivi 10 note nel diario'},d:'Loro rispondono piano'},
+ {id:'dottore',n:'Dottore in Boh',r:{st:'art',n:5,t:'Leggi 5 articoli della Libreria'},d:'Tesi: «Mah»'},
+ {id:'viandante',n:'Viandante Frattale',r:{mondo:5},d:'Ogni passo ne contiene altri'},
+ {id:'vivente',n:'Mistero Vivente',r:{mondo:6},d:'Nessuno sa. Nemmeno tu'}
+];
+// ogni cornice: un angolo 8×8 e un lato 8×8, gli altri si ottengono ruotando
+const COR={
+ foglie:{p:{a:'#141414',g:'#2e9e44',G:'#7acc5a',l:'#c8ff9a',f:'#ff6fb8',y:'#ffe14a'},
+  c:['..aaaa..','.aGGGGa.','aGlGGgga','aGGfyfga','aGGyfyga','aGgfyfgg','.agggggg','..aaaggg'],l:['.....aa.','.aa.aGla','aGGaaGga','aGlgagga','.aggggaa','gggggggg','gggggggg','aaaaaaaa']},
+ tentacoli:{p:{a:'#141414',p:'#6b2bae',P:'#b98cff',s:'#ffb3da'},
+  c:['.aaaaaa.','aPPPPPpa','aPpppppp','aPpaaaap','aPpasaPp','aPpaaPpp','appppppp','.appaaaa'],l:['..aaaa..','aaPPPPaa','PPpppppP','pppppppp','psppsppp','pppppppp','aaaaaaaa','........']},
+ circuito:{p:{a:'#141414',g:'#0f5a3c',G:'#1c8a5c',y:'#ffd84d',c:'#4dffa6'},
+  c:['aaaaaaaa','aGGGGGGG','aGyyyygg','aGyccygg','aGyccyyy','aGyyyygg','aGggyggg','aGggyggg'],l:['aaaaaaaa','GGGGGGGG','gyyggggg','gyyygggc','yggyyyyy','gggggggg','ggcggygg','aaaaaaaa']},
+ graffiti:{p:{a:'#141414',m:'#e6007e',c:'#45c4f5',y:'#ffe100',w:'#fffdf7'},
+  c:['.aaaaaaa','ammmmmmm','ammwwmmm','amwyyccc','amwyyccc','ammccaaa','ammcca..','ammcca..'],l:['aaaaaaaa','mmmmmmmm','mwwmmmmm','cccccccc','cccccccc','aaccaaca','.acca.aa','..aa....']},
+ saturno:{p:{a:'#141414',o:'#ffb040',O:'#ffe07a',r:'#c9a2ff',R:'#8a5cc8',w:'#fff'},
+  c:['..aaaa..','.aOOooa.','aOOoooaa','aOoooarr','aooarrRR','arrrRRaa','.aRRaoa.','..aaaa..'],l:['........','.w....w.','rrrrrrrr','RRRRRRRR','aaaaaaaa','OoOoOoOo','aaaaaaaa','........']},
+ glitch:{p:{a:'#141414',c:'#00e5ff',m:'#ff2a8a',w:'#fffdf7',g:'#7cff4f'},
+  c:['cccccc..','cwwwwwmm','cwaaaaam','cwagg.mm','cwag.ccc','cwa.cwww','.wamcwaa','.mmmcwa.'],l:['..cccc..','mmmm....','wwwwwwcc','aawwwwww','ccaaaaww','..mmmaaa','ggg.....','....cc..']}
+};
+const corCache={};
+function corUrl(id){
+ if(corCache[id])return corCache[id];const d=COR[id],[c,x]=tela(24,24),un=r=>{const[q,y]=tela(8,8);r.forEach((s,j)=>{for(let i=0;i<8;i++)if(d.p[s[i]]){y.fillStyle=d.p[s[i]];y.fillRect(i,j,1,1)}});return q},a=un(d.c),l=un(d.l);
+ const gira=(im,X,Y,n)=>{x.save();x.translate(X+4,Y+4);x.rotate(n*Math.PI/2);x.drawImage(im,-4,-4);x.restore()};
+ [[0,0],[16,0],[16,16],[0,16]].forEach(([X,Y],n)=>gira(a,X,Y,n));[[8,0],[16,8],[8,16],[0,8]].forEach(([X,Y],n)=>gira(l,X,Y,n));
+ const[g,y]=tela(48,48);y.drawImage(c,0,0,48,48);return corCache[id]=g.toDataURL();
+}
+function applicaCornice(){const h=document.documentElement,id=indosso('co');if(id){h.style.setProperty('--oc-co','url('+corUrl(id)+')');h.setAttribute('data-oc-frame',id)}else{h.style.removeProperty('--oc-co');h.removeAttribute('data-oc-frame')}}
+
+// ── effetti al tocco, in tutta l'app ──
+const GLIFI={
+ spore:['..a..','.aba.','abcba','.aba.','..a..'],bolle:['.aaa.','a.c.a','a...a','a...a','.aaa.'],stelline:['..b..','..b..','bbcbb','..b..','..b..'],
+ occhietti:['.ddd.','dcccd','dcedd','dcccd','.ddd.'],pixel:['bbb..','bbb..','bbb..','.....','.....']};
+const glCache={};
+function glifo(id,k){const q=id+k+skAttiva;if(glCache[q])return glCache[q];const p=skDi(skAttiva).c,m={a:p[[0,2,3,4][k%4]],b:p[[5,0,4,3][k%4]],c:'#fffdf7',d:'#141414',e:p[[4,3,2,0][k%4]]},[c,x]=tela(5,5);GLIFI[id].forEach((r,j)=>{for(let i=0;i<5;i++)if(m[r[i]]){x.fillStyle=m[r[i]];x.fillRect(i,j,1,1)}});return glCache[q]=c.toDataURL()}
+let tapBox=null;
+function schizza(id,X,Y){
+ if(!tapBox){tapBox=document.createElement('div');tapBox.id='ocTap';tapBox.setAttribute('aria-hidden','true');document.body.appendChild(tapBox)}
+ if(tapBox.childElementCount>36)return;
+ const metti=(h,dx,dy,s)=>{const e=document.createElement('i');e.style.cssText=`left:${X}px;top:${Y}px;--dx:${dx|0}px;--dy:${dy|0}px;--z:${s}px`;if(h[0]==='d')e.style.backgroundImage='url('+h+')';else{e.className='boh';e.textContent=h}tapBox.appendChild(e);setTimeout(()=>e.remove(),760)};
+ if(id==='boh'){metti(['boh','boh?','mah','boh!'][Math.floor(Math.random()*4)],rnd(-14,14),-46,0);return}
+ const n=calmo()?3:7;for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.3,.3),r=rnd(26,50);metti(glifo(id,i),Math.cos(a)*r,Math.sin(a)*r-(id==='bolle'?34:8),[15,20,10,15][i%4])}
+}
+window.addEventListener('pointerdown',e=>{if(!S||(e.button||0)!==0)return;const id=indosso('fx');if(id)schizza(id,e.clientX,e.clientY)},{passive:true,capture:true});
+function provaVista(c,id){if(c==='fx'&&id){const m=document.querySelector('.oc-spec-m');if(m){const r=m.getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>schizza(id,r.left+r.width/2+rnd(-20,20),r.top+r.height/2+rnd(-16,16)),i*200)}}}
+
+// ── nome e titolo: nel Profilo, in Home e nel menu ──
+API.firma=()=>{carica();if(!S.eta)return'';const t=voce('ti',indosso('ti'));if(!S.nome&&!t)return'';return `<div class="oc-firma">${S.nome?`<b>${E(S.nome)}</b>`:''}${t?`<span>${E(t.n)}</span>`:''}</div>`};
+
+CAM.co={n:'Cornici',vuoto:'Nessuna cornice',art:(v,ok)=>`<span class="oc-fotina${ok?'':' no'}" style="border-image-source:url(${corUrl(v.id)})"></span>`,nome:v=>v.n,sotto:v=>v.d};
+CAM.fx={n:'Effetti',vuoto:'Nessun effetto',art:(v,ok)=>`<span class="oc-efx${ok?'':' no'}">${v.id==='boh'?'<em>boh</em>':[0,1,2,3].map(i=>`<i style="background-image:url(${glifo(v.id,i)})"></i>`).join('')}</span>`,nome:v=>v.n,sotto:v=>v.d};
+CAM.ti={n:'Titoli',vuoto:'Nessun titolo',art:(v,ok)=>`<span class="oc-tito${ok?'':' no'}">${E(v.n)}</span>`,nome:v=>v.n,sotto:v=>v.d};
+const FOTO=()=>{const[c,x]=tela(PW,PW);R(x,'#2a2342',0,0,PW,PW);disco(x,'#ffe14a',31,8,4);x.drawImage(piantaImg(0,5,4),0,-6);return c.toDataURL()};
+let fotoUrl='';
+htmlSpecchio=()=>{const p=indosso('pg'),t=voce('ti',indosso('ti'));fotoUrl=fotoUrl||FOTO();return `<button type="button" class="oc-spec-m" onclick="OrtoCosmico.parlaIn('ocBlnC')" aria-label="${E(PG[p].n)}: tocca per una frase">${sprHtml(p,96)}</button><div class="oc-spec-t"><b>${E(S.nome||PG[p].n)}</b>${t?`<span>${E(t.n)}</span>`:''}<span class="oc-spec-s">${E(skDi(indosso('sk')).n)}</span></div><img class="oc-prov-foto photo-thumb" src="${fotoUrl}" alt="Foto di prova con la cornice"><span class="oc-bln oc-bln-c" id="ocBlnC" role="status"></span>`};
 // ═══ Salto Dimensionale e bonus permanenti ═══
 const BONUS=[
  {id:'radici',n:'Radici profonde',d:'+10% di resa, per sempre',c:10,max:20},
@@ -2365,6 +2493,125 @@ Object.assign(API,{
 });
 // il finale
 orecchie.push((k,v)=>{if(k==='completo'&&v===5&&raf)setTimeout(()=>{if(inGioco())finestra('ocFine',"L'occhio si è aperto",`<div class="oc-off-s">${sprHtml(11,96,'felice')}</div><p>Hai completato la Casa del Mistero. L'occhio gigante ti guarda, ci pensa, e decide che sei a posto.</p><p><b>L'Occhio del Mistero</b> lavora con te: tutto ×2. Nel Camerino ti aspetta la skin <b>Mistero</b>.</p><p class="oc-min">Il mistero però continua: il Portale è sempre aperto.</p>`,[['Lo sapevo','OrtoCosmico.chiudi()']])},900)});
+// ═══ mini-eventi: sempre facoltativi, uno alla volta ═══
+let evFra=rnd(120,240),evTipo='',evT=0,evUltimo='',evD={};
+const attesa=()=>{evFra=rnd(120,240)*(haPg(8)?.55:1)};
+// un premio vale tot secondi della produzione di adesso
+function premio(sec){let s=0;for(let w=0;w<S.mondi;w++)for(let i=0;i<NV;i++){const l=S.vasi[w][i];if(l)s+=resaVaso(w,i,l)/OC_CONFIG.vasi[i].tempo*(auto(i)?1:.4)}return Math.max(5,s*moltiplica()*sec)}
+function chiudiEvento(){if(!evTipo)return;evTipo='';clearTimeout(evD.to);evD={};const e=$('ocEv');if(e){e.innerHTML='';e.className='oc-ev'}attesa()}
+function invito(tx,f){const e=$('ocEv');if(!e)return;e.innerHTML=`<button type="button" class="oc-invito"><b>${tx}</b><span>Tocca per giocare</span></button>`;e.firstChild.addEventListener('click',()=>{e.innerHTML='';evT=0;f()})}
+const EV={
+ disco:{inizia(){const e=$('ocEv');e.innerHTML='<button type="button" class="oc-ufo" aria-label="Disco in transito: toccalo"><canvas width="32" height="20"></canvas></button>';evD.b=e.firstChild;evD.y=rnd(.06,.24);evD.d=Math.random()<.5?1:-1;evD.dur=calmo()?15:10;
+   const x=evD.b.firstChild.getContext('2d');disco(x,'#8fe3ff',16,7,6,5);disco(x,'#eaffff',14,5,2);disco(x,'#6e66a8',16,12,14,4);disco(x,'#c9a2ff',16,11,12,2);['#ffe14a','#ff5aae','#7acc5a','#ffe14a'].forEach((c,i)=>R(x,c,6+i*6,12,2,2));contorno(evD.b.firstChild,x);
+   evD.b.addEventListener('pointerdown',ev=>{ev.stopPropagation();EV.disco.preso()});evD.b.addEventListener('click',ev=>{if(ev.detail===0)EV.disco.preso()});annuncia('<b>Disco in transito!</b><span>Toccalo prima che esca</span>')},
+  va(){const k=evT/evD.dur,b=evD.b;if(k>=1||!b){chiudiEvento();return}const q=evD.d>0?k:1-k,w=b.parentElement;b.style.transform=`translate(${(-80+q*(w.clientWidth+80)).toFixed(1)}px,${(w.clientHeight*evD.y+Math.sin(evT*1.8)*12).toFixed(1)}px)`},
+  preso(){if(evTipo!=='disco')return;const g=premio(150);guadagna(g);daiXp(15+S.liv*4);conta('ufo');conta('ev');chiudiEvento();annuncia('<b>+'+fmt(g)+' ✨</b><span>Il disco ha perso il carico</span>');suona('liv')}},
+ pioggia:{inizia(){invito('☔ Pioggia di pixel',()=>{evD.via=true;evD.n=0;evD.p=0;evD.g=0;$('ocEv').className='oc-ev gioca';$('ocEv').innerHTML='<div class="oc-conto"><b id="ocCo">15</b><span id="ocCn">0 foglie</span></div>';
+    $('ocEv').onpointerdown=ev=>{const f=ev.target.closest('.oc-fog');if(!f||f.dataset.p)return;f.dataset.p=1;f.classList.add('presa');evD.n++;const g=premio(5);evD.g+=g;guadagna(g);conta('foglia');testo($('ocCn'),evD.n+(evD.n===1?' foglia':' foglie'));suona('racc');setTimeout(()=>f.remove(),200)}})},
+  va(dt){if(!evD.via){if(evT>14)chiudiEvento();return}const e=$('ocEv');if(!e)return;testo($('ocCo'),String(Math.max(0,Math.ceil(15-evT))));
+   evD.p-=dt;if(evD.p<0&&evT<13.4){evD.p=calmo()?.85:.5;const f=document.createElement('i');f.className='oc-fog';f.style.left=rnd(2,86)+'%';f.style.animationDuration=(calmo()?4.4:rnd(2.6,3.6))+'s';f.style.backgroundImage='url('+fogliaUrl(Math.floor(Math.random()*4))+')';f.addEventListener('animationend',()=>f.remove());e.appendChild(f)}
+   if(evT>=15){const n=evD.n,g=evD.g;if(n){daiXp(n*(2+S.liv*.5));conta('ev')}chiudiEvento();annuncia(n?'<b>+'+fmt(g)+' ✨</b><span>'+n+(n===1?' foglia acchiappata':' foglie acchiappate')+'</span>':'<b>Neanche una</b><span>Le foglie ringraziano</span>')}}},
+ occhio:{inizia(){invito('👁 L\'occhio si nasconde',()=>{evD.via=true;evD.o=[0,1,2];evD.s=Math.floor(Math.random()*3);const e=$('ocEv');e.className='oc-ev gioca scuro';e.innerHTML='<div class="oc-conto"><span id="ocCn">Guarda bene dove va…</span></div>'+[0,1,2].map(i=>`<button type="button" class="oc-vo" data-i="${i}" disabled aria-label="Vaso ${i+1}"><span>${i===evD.s?sprHtml(11,64,'felice'):''}</span><canvas width="${PW}" height="${PH}"></canvas></button>`).join('');
+    evD.b=[...e.querySelectorAll('.oc-vo')];const im=vasoVuoto();evD.b.forEach(b=>b.lastChild.getContext('2d').drawImage(im,0,0));EV.occhio.posa();
+    const giri=calmo()?2:4;evD.to=setTimeout(()=>{e.classList.add('giu');let k=0;const mescola=()=>{if(evTipo!=='occhio')return;if(k++>=giri){testo($('ocCn'),'Dov\'è finito?');evD.b.forEach(b=>b.disabled=false);evD.pronto=true;evT=0;return}const a=Math.floor(Math.random()*3),b=(a+1+Math.floor(Math.random()*2))%3;[evD.o[a],evD.o[b]]=[evD.o[b],evD.o[a]];EV.occhio.posa();evD.to=setTimeout(mescola,620)};evD.to=setTimeout(mescola,600)},1500);
+    evD.b.forEach(b=>b.addEventListener('click',()=>{if(!evD.pronto)return;evD.pronto=false;evD.b.forEach(z=>z.disabled=true);const ok=+b.dataset.i===evD.s;$('ocEv').classList.remove('giu');evD.fine=true;evT=0;
+     if(ok){const g=premio(180);guadagna(g);daiXp(20+S.liv*4);S.cri++;conta('occhio');annuncia('<b>Trovato! +'+fmt(g)+' ✨</b><span>e +1 🔮</span>');suona('liv')}else{annuncia('<b>Non era lì</b><span>L\'occhio ti ha visto sbagliare</span>');suona('no')}conta('ev')}))})},
+  posa(){evD.b.forEach((b,i)=>{b.style.left=(evD.o.indexOf(i)*33.33)+'%'})},
+  va(){if(!evD.via){if(evT>14)chiudiEvento()}else if(evD.fine){if(evT>1.8)chiudiEvento()}else if(evD.pronto&&evT>15)chiudiEvento()}}
+};
+const fogCache=[];
+function fogliaUrl(k){if(fogCache[k])return fogCache[k];const[c,x]=tela(12,12),p=[['#2e9e44','#7acc5a'],['#8e3ccb','#c9a2ff'],['#c8501c','#ff9a5c'],['#0a7ea8','#45c4f5']][k];
+ for(let y=0;y<9;y++){const m=[1,2,3,4,4,4,3,2,1][y];R(x,p[1],6-m,1+y,m,1);R(x,p[0],6,1+y,m,1)}linea(x,'#fffdf0',6,2,6,8);R(x,p[0],6,10,1,2);contorno(c,x);return fogCache[k]=c.toDataURL()}
+function eventi(dt){
+ if(document.querySelector('.oc-ov'))return;
+ if(evTipo){evT+=dt;EV[evTipo].va(dt);return}
+ evFra-=dt;if(evFra>0||S.liv<2)return;
+ const l=['disco','pioggia','occhio'].filter(k=>k!==evUltimo);evTipo=evUltimo=l[Math.floor(Math.random()*l.length)];evT=0;evD={};EV[evTipo].inizia();
+}
+// ── Ore 4:20: per 4 minuti e 20 secondi tutto rende ×4,20 ──
+let t420=0;
+const e420=d=>d.getHours()%12===4&&(d.getMinutes()-20)*60+d.getSeconds()>=0&&(d.getMinutes()-20)*60+d.getSeconds()<260;
+function ore420(){
+ const n=performance.now();if(n-t420<500)return;t420=n;const d=new Date(),v=e420(d),sc=$('ocScena');
+ if(v!==evento420){evento420=v;if(v){annuncia('<b>Sono le 4:20!</b><span>Resa ×4,20 per 4 minuti e 20</span>');if(S.st.q420t!==d.getTime()-d.getTime()%3e6){S.st.q420t=d.getTime()-d.getTime()%3e6;conta('q420')}suona('sblocco')}}
+ if(sc){let b=$('oc420');if(v&&!b){b=document.createElement('div');b.id='oc420';sc.appendChild(b)}if(b){if(v){const r=260-((d.getMinutes()-20)*60+d.getSeconds());testo(b,'4:20 · ×4,20 · '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0'))}else b.remove()}}
+}
+// ═══ missioni: leggono solo segnali "è successo", non toccano mai i dati del diario ═══
+const PASSI={nota:"go('journal')",art:"go('library')",strain:"go('strains')",calc:"go('tools')"};
+const GIORNO=[
+ {id:'g-racc',k:'racc',n:120,t:'Raccogli 120 volte',c:3},{id:'g-tap',k:'tap',n:200,t:'Tocca i vasi 200 volte',c:3},{id:'g-liv',k:'liv',n:25,t:'Compra 25 livelli di vaso',c:3},
+ {id:'g-ev',k:'ev',n:2,t:'Gioca 2 mini-eventi',c:4},{id:'g-fog',k:'foglia',n:12,t:'Acchiappa 12 foglie nella pioggia di pixel',c:4},{id:'g-ufo',k:'ufo',n:1,t:'Prendi un disco in transito',c:3}
+],GIORNO_APP=[
+ {id:'g-nota',k:'nota',n:1,t:'Aggiungi una nota al diario',c:6},{id:'g-art',k:'art',n:1,t:'Leggi un articolo della Libreria',c:5},{id:'g-str',k:'strain',n:1,t:'Metti una scheda strain a confronto',c:5},{id:'g-calc',k:'calc',n:1,t:'Fai un conto con un calcolatore',c:5}
+];
+const OB=[
+ {id:'o1',k:'racc',n:50,t:'Primi raccolti: 50',c:3},{id:'o2',k:'nota',n:1,t:'Scrivi la prima nota nel diario',c:8},{id:'o3',k:'art',n:1,t:'Leggi un articolo della Libreria',c:6},
+ {id:'o4',k:'strain',n:1,t:'Metti una scheda strain a confronto',c:6},{id:'o5',k:'calc',n:1,t:'Usa un calcolatore',c:6},{id:'o6',k:'tap',n:420,t:'420 tocchi ai vasi',c:4},
+ {id:'o7',k:'ufo',n:3,t:'Prendi 3 dischi in transito',c:5},{id:'o8',k:'foglia',n:42,t:'Acchiappa 42 foglie',c:5},{id:'o9',k:'occhio',n:3,t:"Trova l'occhio 3 volte",c:6},
+ {id:'o10',k:'liv',n:200,t:'Compra 200 livelli di vaso',c:5},{id:'o11',k:'mondo',n:1,t:'Apri il secondo mondo',c:10},{id:'o12',k:'@pg',n:5,t:'Metti insieme 5 personaggi',c:8},
+ {id:'o13',k:'nota',n:7,t:'Scrivi 7 note nel diario',c:15},{id:'o14',k:'art',n:4,t:'Leggi 4 articoli diversi',c:12},{id:'o15',k:'racc',n:10000,t:'10.000 raccolti',c:10},
+ {id:'o16',k:'q420',n:1,t:'Trovati nell\'orto alle 4:20',c:12},{id:'o17',k:'@salti',n:1,t:'Fai un Salto Dimensionale',c:15},{id:'o18',k:'g',n:15,t:'Ritira 15 missioni del giorno',c:15},
+ {id:'o19',k:'liv',n:2500,t:'Compra 2.500 livelli di vaso',c:20},{id:'o20',k:'@col',n:35,t:'Raccogli 35 pezzi della collezione',c:30}
+];
+const quanto=(m,g)=>g?(S.g.c[m.k]||0):m.k==='@pg'?CAT.pg.filter(v=>sbloccato('pg',v.id)).length:m.k==='@salti'?S.salti:m.k==='@col'?aperti().length:(S.st[m.k]||0);
+function nuovoGiorno(){
+ const d=oggi();if(S.g.d===d&&S.g.m.length===3)return;const s=seme([...d].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)),p=[...GIORNO],a=p.splice(Math.floor(s()*p.length),1)[0],b=p.splice(Math.floor(s()*p.length),1)[0],z=GIORNO_APP[Math.floor(s()*GIORNO_APP.length)];
+ S.g={d,m:[a.id,b.id,z.id],c:{},ok:[]};
+}
+const miss=id=>GIORNO.concat(GIORNO_APP).find(m=>m.id===id);
+const pronta=(m,g)=>quanto(m,g)>=m.n&&!(g?S.g.ok:S.ob).includes(m.id);
+function daRitirare(){nuovoGiorno();return S.g.m.some(i=>pronta(miss(i),1))||OB.some(m=>pronta(m))}
+const xpMiss=m=>Math.round(m.c*6+(xpPer(S.liv+1)-xpPer(S.liv))*.06);
+function rigaM(m,g){
+ const fatta=(g?S.g.ok:S.ob).includes(m.id),q=Math.min(m.n,quanto(m,g)),ok=q>=m.n&&!fatta,vai=PASSI[m.k];
+ return `<div class="oc-riga oc-mis${fatta?' fatta':''}"><div class="oc-rt"><b>${E(m.t)}</b><span class="oc-rs">${fatta?'Ritirata':fmt(q)+' / '+fmt(m.n)} · ${m.c} 🔮 · ${fmt(xpMiss(m))} XP</span><div class="oc-bar sm"><i style="transform:scaleX(${(q/m.n).toFixed(3)})"></i></div></div>${fatta?'<span class="oc-fatto">✓</span>':ok?`<button type="button" class="oc-buy ok" onclick="OrtoCosmico.missione('${m.id}')"><b>Ritira</b><span>${m.c} 🔮</span></button>`:vai?`<button type="button" class="oc-buy" onclick="${vai}"><b>Vai</b><span>nell'app</span></button>`:''}</div>`;
+}
+let misK='';
+TAB.splice(1,0,['missioni','Missioni']);
+PAN.missioni={
+ html(){nuovoGiorno();misK=misStato();const p=m=>S.ob.includes(m.id)?2:pronta(m)?0:1;
+  return `<h3 class="oc-h3">Oggi</h3>${S.g.m.map(i=>rigaM(miss(i),1)).join('')}<h3 class="oc-h3">Obiettivi · ${S.ob.length}/${OB.length}</h3>${[...OB].sort((a,b)=>p(a)-p(b)).map(m=>rigaM(m)).join('')}`},
+ agg(p){const k=misStato();if(k!==misK){misK=k;p.innerHTML=PAN.missioni.html()}}
+};
+const misStato=()=>S.g.d+S.g.m.map(i=>Math.floor(Math.min(1,quanto(miss(i),1)/miss(i).n)*40)).join()+S.g.ok.length+'|'+OB.map(m=>S.ob.includes(m.id)?'':Math.floor(Math.min(1,quanto(m)/m.n)*40)).join();
+API.missione=id=>{const g=id[0]==='g',m=g?miss(id):OB.find(o=>o.id===id);if(!m||(g&&!S.g.m.includes(id))||!pronta(m,g))return;(g?S.g.ok:S.ob).push(id);S.cri+=m.c;if(g)conta('g');daiXp(xpMiss(m));controllaSblocchi();suona('liv');annuncia('<b>+'+m.c+' 🔮</b><span>'+E(m.t)+'</span>');disegnaTabs();pannello();aggiorna();salva()};
+let tabD=null;orecchie.push(k=>{if(k==='mondo')conta('mondo')});
+// segnali dall'app: contano solo che cosa è successo
+const giaVisti=new Set();
+API.ev=(k,id)=>{carica();if(!S.eta||!PASSI[k])return;if(id!==undefined){if(k==='art'){const q='art'+id;if(S.presi.includes(q)&&giaVisti.has(q))return;giaVisti.add(q);S.g.d===oggi()||nuovoGiorno();S.g.c.art=(S.g.c.art||0)+1;if(!S.presi.includes(q)){S.presi.push(q);S.st.art=(S.st.art||0)+1}controllaSblocchi();salvaFuori();avvisoMiss();return}const q=k+id;if(giaVisti.has(q))return;giaVisti.add(q)}conta(k);controllaSblocchi();salvaFuori();avvisoMiss()};
+let nAvv='',tAvv=0;
+function avvisoMiss(){const n=S.g.m.map(miss).concat(OB).filter(m=>pronta(m,m.id[0]==='g')).map(m=>m.id).join();if(n&&n!==nAvv&&n.length>nAvv.length&&!inGioco()&&(!tAvv||Date.now()-tAvv>6e5)){tAvv=Date.now();Toast.show('🛸 Missione compiuta: il premio ti aspetta nell\'Orto','success',3200)}nAvv=n}
+// calcolatori: un segnale per riquadro a visita, quando compare un risultato vero
+document.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('#app[data-page=tools] .tool-card');if(!c)return;setTimeout(()=>{const r=c.querySelector('[id$="R"]');if(r&&/\d/.test(r.textContent)&&!/^\s*Inserisci/.test(r.textContent))API.ev('calc',[...c.parentElement.children].indexOf(c)+'.'+oggi())},60)},{passive:true});
+// ═══ suoni (Web Audio, spenti all'inizio) e scheda "Altro" ═══
+let ac=null,acT={};
+const NOTE={tap:[[330,.05,'square',.03]],racc:[[523,.06,'square',.05],[784,.09,'square',.05,.05]],compra:[[392,.07,'triangle',.12],[587,.1,'triangle',.12,.06]],liv:[[523,.09,'square',.06],[659,.09,'square',.06,.09],[784,.09,'square',.06,.18],[1047,.2,'square',.06,.27]],sblocco:[[440,.1,'triangle',.14],[554,.1,'triangle',.14,.1],[659,.1,'triangle',.14,.2],[880,.3,'triangle',.14,.3]],no:[[165,.12,'sawtooth',.05]],voce:[[300,.05,'square',.04],[420,.05,'square',.04,.07],[350,.06,'square',.04,.14]],salto:[[220,.9,'sine',.16,0,1760],[110,.9,'triangle',.12,.1,880]]};
+suona=k=>{
+ if(!S||!S.opt.suoni||!NOTE[k])return;const n=performance.now();if(n-(acT[k]||0)<55)return;acT[k]=n;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.005;
+  NOTE[k].forEach(([f,d,tp,v,q=0,f2])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f,t+q);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+q+d);g.gain.setValueAtTime(0,t+q);g.gain.linearRampToValueAtTime(v,t+q+.008);g.gain.exponentialRampToValueAtTime(.0005,t+q+d);o.connect(g).connect(ac.destination);o.start(t+q);o.stop(t+q+d+.02)})}catch(e){}
+};
+function zitto(){if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}
+const codifica=()=>'OC1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function decodifica(t){try{t=String(t).replace(/\s+/g,'');if(!t.startsWith('OC1.'))return null;return pulisci(JSON.parse(decodeURIComponent(escape(atob(t.slice(4))))))}catch(e){return null}}
+const inter=(k,n,d,v)=>`<button type="button" class="oc-inter" role="switch" aria-checked="${v}" onclick="OrtoCosmico.opz('${k}')"><span><b>${n}</b><small>${d}</small></span><i class="${v?'on':''}"></i></button>`;
+TAB.push(['altro','Altro']);
+PAN.altro={html(){return `<h3 class="oc-h3">Impostazioni</h3>${inter('suoni','Suoni','Bip fatti in casa',S.opt.suoni)}${inter('calmo','Effetti calmi','Meno movimento, stesso orto',S.opt.calmo)}${inter('home','Mascotte in Home','Quella nell\'angolo, che parla',S.opt.home)}
+<label class="oc-campo"><b>Il tuo nome</b><small>Facoltativo. Resta su questo telefono, vicino al titolo.</small><input class="inp" id="ocNome" maxlength="20" autocomplete="off" value="${E(S.nome)}" placeholder="Come ti chiamano nell'orto?" onchange="OrtoCosmico.nome(this.value)"></label>
+<h3 class="oc-h3">Come si gioca</h3><p class="oc-pross">Tocca un vaso per far crescere la pianta, poi toccala per raccogliere ✨. Con le Spore potenzi i vasi e apri mondi. Salendo di livello arrivano personaggi che lavorano da soli, anche quando non ci sei. Cristalli 🔮: missioni, livelli e Salti.</p>
+<h3 class="oc-h3">Partita</h3><div class="oc-fb"><button type="button" class="wdg-btn ghost block" onclick="OrtoCosmico.esporta()">Esporta come testo</button><button type="button" class="wdg-btn ghost block" onclick="OrtoCosmico.importa()">Importa una partita</button><button type="button" class="wdg-btn ghost block oc-peric" onclick="OrtoCosmico.cancella(1)">Cancella la partita</button></div>`}};
+Object.assign(API,{
+ opz(k){if(!(k in S.opt))return;S.opt[k]=!S.opt[k];applica();if(k==='suoni'&&S.opt.suoni)suona('liv');pannello();salvaFuori()},
+ nome(v){S.nome=String(v).replace(/[<>]/g,'').trim().slice(0,20);salvaFuori();suona('compra')},
+ esporta(){salva();const f=finestra('ocEsp','La tua partita',`<p>Copia questo testo e tienilo da parte. Per riaverla, incollalo in «Importa».</p><textarea class="inp oc-testo" id="ocTxt" readonly aria-label="Testo della partita"></textarea>`,[['Copia','OrtoCosmico.copia()'],['Chiudi','OrtoCosmico.chiudi()',1]]);f.querySelector('textarea').value=codifica()},
+ async copia(){const t=$('ocTxt');if(!t)return;let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand('copy')}catch(_){}}Toast.show(ok?'Copiata!':'Tieni premuto sul testo per copiarlo',ok?'success':'warn')},
+ importa(){finestra('ocImp','Importa una partita',`<p>Incolla qui il testo esportato. <b>Prende il posto della partita di adesso.</b></p><textarea class="inp oc-testo" id="ocTxt" aria-label="Testo da importare" placeholder="OC1.…"></textarea><p class="oc-err" id="ocErr" role="alert"></p>`,[['Importa','OrtoCosmico.importaSi()'],['Annulla','OrtoCosmico.chiudi()',1]])},
+ importaSi(){const n=decodifica($('ocTxt').value);if(!n){testo($('ocErr'),'Questo testo non è una partita valida. La tua non è stata toccata.');suona('no');return}n.eta=true;n.t=Date.now();S=n;notiziati=null;controllaSblocchi();riparti('Partita importata')},
+ cancella(n){chiudiFin();if(n===1)finestra('ocCan','Cancellare la partita?','<p>Perdi Spore, mondi, livello, personaggi e skin. Diario, foto e resto dell\'app non vengono toccati.</p>',[['Sì, vai avanti','OrtoCosmico.cancella(2)'],['No, tienila','OrtoCosmico.chiudi()',1]]);
+  else if(n===2)finestra('ocCan','Ultima domanda','<div class="oc-off-s">🥀</div><p><b>Non si torna indietro.</b> Cancello davvero tutto l\'orto?</p>',[['No, ho cambiato idea','OrtoCosmico.chiudi()'],['Cancella tutto','OrtoCosmico.cancella(3)',1]]);
+  else if(n===3){try{localStorage.removeItem(CHIAVE)}catch(e){}S=vuoto();S.eta=true;notiziati=null;controllaSblocchi();riparti('Orto nuovo di zecca')}}
+});
+function riparti(t){chiudiFin();chiudiEvento();prova=null;cresc.forEach(r=>r.fill(0));part.length=0;coda=[];pianteDi=-1;sfondoDi='';tab='vasi';applica();salva();renderPage();Toast.show(t,'success')}
 // all'apertura dell'app: mascotte (e stile) scelti già al loro posto prima del primo disegno
 function avvioApp(){carica();applica()}
 try{avvioApp()}catch(e){console.warn('Orto Cosmico',e)}
@@ -5436,6 +5683,7 @@ let html=`<div style="position:relative">
 <div style="text-align:center;margin-bottom:32px">
 <h1 class="t-graffiti gn" onclick="window.OrtoCosmico&&OrtoCosmico.logo()" style="font-size:42px;margin-bottom:8px">GROW 420</h1>
 <p class="t-tech" style="font-size:11px;text-transform:uppercase;letter-spacing:3px;opacity:.6">Street Cult Grow Journal</p>
+${window.OrtoCosmico?OrtoCosmico.firma():''}
 </div>
 ${renderInstallCard()}
 <div class="plant-stage">
@@ -5926,6 +6174,7 @@ if(tagMatches) logEntry.tags = tagMatches.map(t => t.slice(1));
 if(Object.keys(metrics).length) logEntry.metrics = metrics;
 plants[journalEditId].logs.push(logEntry);
 lsSet('grow-plants',plants);
+window.OrtoCosmico&&OrtoCosmico.ev('nota');
 // v10: il log è già nel Data Layer (lsSet → DL, ID stabile + coda di sync); il vecchio doppione in db.logs non si scrive più
 input.value='';
 document.getElementById('logPH').value='';
@@ -6655,6 +6904,7 @@ function openStrainCompare(idx){
     } else {
         if(compareSelection.length>=3){notify('Massimo 3 strain confrontabili');return;}
         compareSelection.push(idx);
+        window.OrtoCosmico&&OrtoCosmico.ev('strain');
     }
     if(compareSelection.length>=2){go('compare');}
     else{renderPage();}
@@ -8105,6 +8355,7 @@ function setLibrarySearch(s) { librarySearch = s.toLowerCase(); renderPage(); }
 function openLibraryItem(id) {
     libraryOpenId = id;
     libraryView = 'detail';
+    window.OrtoCosmico&&OrtoCosmico.ev('art',id);
     if (currentPage !== 'library') {
         currentPage = 'library';
         updateHeader();
@@ -9001,6 +9252,7 @@ async function wdgAddLog(text, metrics, isProblem){
     if(metrics && Object.keys(metrics).length) entry.metrics = metrics;
     pl.logs.push(entry);
     lsSet('grow-plants', plants);
+    window.OrtoCosmico&&OrtoCosmico.ev('nota');
     return true;
 }
 
@@ -10721,7 +10973,7 @@ const Profile = {
     }
 };
 function renderProfile(){
-    return `<div><div style="margin-bottom:18px"><h1 class="t-graffiti gn" style="font-size:30px;margin-bottom:4px">Profilo</h1><p class="t-tech" style="font-size:11px;text-transform:uppercase;letter-spacing:3px;opacity:.6">La tua attività su Grow 420</p></div><div id="pfRoot">${Profile.html()}</div></div>`;
+    return `<div><div style="margin-bottom:18px"><h1 class="t-graffiti gn" style="font-size:30px;margin-bottom:4px">Profilo</h1><p class="t-tech" style="font-size:11px;text-transform:uppercase;letter-spacing:3px;opacity:.6">La tua attività su Grow 420</p>${window.OrtoCosmico?OrtoCosmico.firma():''}</div><div id="pfRoot">${Profile.html()}</div></div>`;
 }
 function initProfile(){ Profile.fillPhotos(); }
 
@@ -10780,6 +11032,7 @@ const Menu = {
 ${mnIs420() ? '<div class="mn-banner" role="status">🕓 4:20 — È L\'ORA!</div>' : ''}
 <div class="mn-stage" role="button" tabindex="0" aria-label="Dai un tiro" onclick="Menu.puff()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();Menu.puff()}">${mnJointHtml(s)}</div>
 <div class="mn-say">${Capo.img(mnFace(s))}<div class="mn-quote" id="mnQuote" aria-live="polite">${fin ? 'Cicca finita! 🚬 Rollane un altro.' : 'Tocca il joint per dare un tiro.'}</div></div>
+${window.OrtoCosmico?OrtoCosmico.firma():''}
 <div class="mn-actions"><button type="button" class="mn-btn" onclick="Menu.puff()">Dai un tiro</button><button type="button" class="mn-btn ghost" onclick="Menu.roll()" aria-label="Rollane un altro">🔄</button></div>
 <div class="mn-badges" id="mnBadges">${mnBadgesHtml(s)}</div>
 </section>
