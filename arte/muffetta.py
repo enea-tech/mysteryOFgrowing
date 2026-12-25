@@ -1,7 +1,9 @@
 # Muffetta Timida: muffa aliena adulta che si tira il cappello sugli occhi, dentro un barattolo di latta
 from china import *
 from china import occhio
-random.seed(17)
+FASE=globals().get('FASE',4)   # 0 barattolo appena aperto, 1 ciuffo, 2 occhi, 3 mezza fuori, 4 matura (vedi muffetta_fasi.py)
+SEG={}
+random.seed(17+(4-FASE)*31)
 VI=[('#a487bd','#76558c','#432b55'),('#8f70ab','#62447a','#382348')]
 VE=[('#b3bd6a','#7d8c42','#414f2c'),('#9aa957','#67793a','#354426'),('#c3c98c','#8d9a58','#4c5a35')]
 def ciocca(x,y,L,rot,w,pal,bend=0,ink=7,fili=3,nero=None):
@@ -41,7 +43,7 @@ def manto(P,passo,L,w,dire,pal,orl=1.0):
         y+=passo*.72
     return C
 # ── gambi con le teste di spore ──
-def gambo(P,r,w=17,tono=0,giu=0):
+def gambo(P,r,w=17,tono=0,acerba=0):
     p=VE[tono];Q=cr(P);x,y=P[-1];o=brush(P,w+13,.01,.05,mn=.7)+brush(P,w,.01,.05,p[1],mn=.7)+brush([(a-w*.2,b-w*.1) for a,b in P],w*.3,.05,.2,p[0])+brush([(a+w*.26,b+w*.1) for a,b in P],w*.26,.05,.2,p[2])
     for k in range(9):
         t=random.uniform(.12,.9);a,b=at(Q,t);s=random.choice((-1,1));o+=brush([(a+s*w*.4,b),(a+s*(w*.4+random.uniform(9,20)),b+random.uniform(-10,8))],5,.02,.8)
@@ -51,19 +53,21 @@ def gambo(P,r,w=17,tono=0,giu=0):
     o+=f'<g transform="translate({x:.0f} {y:.0f}) rotate({rot:.0f})">'
     for i in range(16):
         g=i/16*6.283+random.uniform(-.15,.15);o+=brush([(math.cos(g)*r*.95,math.sin(g)*r*1.05-r*.75),(math.cos(g)*r*random.uniform(1.15,1.34),math.sin(g)*r*random.uniform(1.18,1.4)-r*.75)],r*.13,.02,.8)
-    o+=shape(T,'#b7a06a')+f'<clipPath id="t{id(P)}"><path d="{path(cr(T,True))}"/></clipPath><g clip-path="url(#t{id(P)})" >'
+    A1,A2,A3,A4,A5=('#8d9a4c','#46562c','#c9d488','#c3cf86','#65763a') if acerba else ('#b7a06a','#6d4b2c','#e6d8a0','#efe3b0','#a27c48')
+    o+=shape(T,A1)+f'<clipPath id="t{id(P)}"><path d="{path(cr(T,True))}"/></clipPath><g clip-path="url(#t{id(P)})" >'
     ar=math.radians(-rot);lx,ly=math.cos(ar)*-.35-math.sin(ar)*-.4,math.sin(ar)*-.35+math.cos(ar)*-.4
-    o+=f'<ellipse cx="{-lx*r*1.1:.0f}" cy="{-ly*r*1.1-r*.75:.0f}" rx="{r*.95:.0f}" ry="{r:.0f}" fill="#6d4b2c" opacity=".85"/><ellipse cx="{lx*r:.0f}" cy="{ly*r-r*.75:.0f}" rx="{r*.55:.0f}" ry="{r*.5:.0f}" fill="#e6d8a0" opacity=".8"/>'
+    o+=f'<ellipse cx="{-lx*r*1.1:.0f}" cy="{-ly*r*1.1-r*.75:.0f}" rx="{r*.95:.0f}" ry="{r:.0f}" fill="{A2}" opacity=".85"/><ellipse cx="{lx*r:.0f}" cy="{ly*r-r*.75:.0f}" rx="{r*.55:.0f}" ry="{r*.5:.0f}" fill="{A3}" opacity=".8"/>'
     G=[(random.uniform(-1,1),random.uniform(-1.05,1.05)) for _ in range(int(r*1.5))]
     for u,v in G:
         if u*u+v*v<1.05:
-            z=r*random.uniform(.07,.14);lum=(u*lx+v*ly)>.12;o+=f'<ellipse cx="{u*r:.1f}" cy="{v*r-r*.75:.1f}" rx="{z+2:.1f}" ry="{z+1.4:.1f}" fill="{INK}" opacity=".7"/><ellipse cx="{u*r:.1f}" cy="{v*r-r*.75:.1f}" rx="{z:.1f}" ry="{z*.85:.1f}" fill="{"#efe3b0" if lum else "#a27c48"}"/>'
+            z=r*random.uniform(.07,.14);lum=(u*lx+v*ly)>.12;o+=f'<ellipse cx="{u*r:.1f}" cy="{v*r-r*.75:.1f}" rx="{z+2:.1f}" ry="{z+1.4:.1f}" fill="{INK}" opacity=".7"/><ellipse cx="{u*r:.1f}" cy="{v*r-r*.75:.1f}" rx="{z:.1f}" ry="{z*.85:.1f}" fill="{A4 if lum else A5}"/>'
     o+='</g>'+brush(T,r*.16+4,closed=True)+shape([(-r*.42,r*.2),(0,r*.34),(r*.42,r*.2),(r*.2,r*.5),(0,r*.42),(-r*.24,r*.52)],p[1])+brush([(-r*.42,r*.2),(-r*.24,r*.52),(0,r*.42),(r*.2,r*.5),(r*.42,r*.2)],7,.1,.1)+'</g>'
     return o
 o=[]
 G1=[([(440,800),(300,640),(170,520),(120,400)],52,20,1),([(430,700),(300,470),(232,330),(250,232)],36,16,1),([(430,820),(290,760),(190,730),(142,800)],28,14,1),([(480,420),(420,260),(350,170),(330,120)],24,12,0),([(780,700),(930,470),(1020,330),(1010,226)],56,21,0),([(800,820),(950,650),(1040,580),(1100,610)],33,15,1)]
 for p,r,w,t in G1:o.append(gambo(p,r,w,t))
 # ── corpo ──
+SEG['corpo']=len(o)
 COR=[(420,560),(372,680),(338,790),(326,880),(352,936),(430,930),(600,944),(770,930),(852,940),(880,880),(862,790),(826,680),(780,560),(600,520)]
 o.append(shape(COR,'#262b1e'))
 def dirc(x,y):return 90+(600-x)*(.12 if y<800 else .03)+random.uniform(-9,9)
@@ -72,6 +76,7 @@ onda=lambda x,y:16*math.sin(x*.021+y*.013)+11*math.sin(x*.047-y*.02+1.3)
 C.sort(key=lambda c:-c[1]+random.uniform(-30,30))
 for x,y in C:
     t=(x-300)/600;p=VE[2] if t<.34 and random.random()<.7 else VE[1] if t>.62 else VE[0];L=random.choice((62,80,96,122))*random.uniform(.85,1.15);o.append(ciocca(x,y-22,L,dirc(x,y)+onda(x,y),random.uniform(13,25),p,onda(x+40,y)*1.6,5,2))
+SEG['faccia']=len(o)
 # ── faccia nell'ombra del cappello ──
 FA=[(436,596),(420,680),(446,756),(520,800),(604,812),(690,800),(762,752),(786,676),(768,590),(600,560)]
 o.append(shape(FA,'#4a5531')+shape([(660,600),(700,700),(660,808),(770,770),(800,680),(780,590)],'#333d27','opacity=".9"')+shape([(450,700),(470,760),(540,792),(560,770),(500,744)],'#8d9a52','opacity=".85"'))
@@ -90,6 +95,7 @@ o.append(brush([(452,744),(498,760),(548,746)],6,.4,.5)+brush([(650,748),(702,76
 o.append('<ellipse cx="476" cy="772" rx="34" ry="15" fill="#a2505a" opacity=".5" filter="url(#b1)"/><ellipse cx="722" cy="772" rx="34" ry="15" fill="#8a3f50" opacity=".5" filter="url(#b1)"/>')
 o.append(brush([(556,790),(578,781),(600,789),(624,780),(650,788)],12,.25,.3)+brush([(588,728),(582,742),(592,750)],7,.3,.5)+brush([(618,726),(626,740),(616,749)],7,.3,.5))
 # ── cappello ──
+SEG['cappello']=len(o)
 CAP=[(250,656),(248,566),(300,452),(376,352),(452,262),(560,196),(690,176),(800,214),(872,306),(908,420),(956,530),(944,604),(860,618),(760,606),(690,590),(600,588),(500,610),(400,656),(310,690)]
 o.append('<path d="%s" fill="#0d0812" opacity=".6" transform="translate(6 44)" filter="url(#b1)"/>'%path(cr(CAP,True)));o.append(shape(CAP,'#2b1a38'))
 apx=(700,150)
@@ -107,7 +113,7 @@ for x,y,b in C:
 ciuffo=[]
 for g,L in((168,150),(150,128),(128,118),(108,96),(186,104),(70,84),(46,112),(28,92),(205,120),(222,84),(92,120)):ciuffo.append(ciocca(700+random.uniform(-26,22),200+random.uniform(-12,14),L,g+random.uniform(-10,10),random.uniform(17,25),VI[0] if g>100 else VI[1],random.uniform(-40,40),5,2))
 random.shuffle(ciuffo);o.append(''.join(ciuffo))
-for cx,cy,r,lob in((396,470,50,((0,0,1),(46,-34,.7),(-30,38,.6),(70,10,.42))),(560,306,40,((0,0,1),(-42,22,.62),(30,30,.5))),(690,452,40,((0,0,1),(34,40,.66),(-36,-20,.45))),(850,470,32,((0,0,1),(-16,-44,.6))),(566,520,20,((0,0,1),(26,-8,.6))),(800,300,22,((0,0,1),(18,26,.6)))):
+for cx,cy,r,lob in[(396,470,50,((0,0,1),(46,-34,.7),(-30,38,.6),(70,10,.42))),(560,306,40,((0,0,1),(-42,22,.62),(30,30,.5))),(690,452,40,((0,0,1),(34,40,.66),(-36,-20,.45))),(850,470,32,((0,0,1),(-16,-44,.6))),(566,520,20,((0,0,1),(26,-8,.6))),(800,300,22,((0,0,1),(18,26,.6)))][:(0,0,2,4,6)[FASE]]:
     p=('#d3d8a0','#a3b071','#5f6d44') if cx<650 else ('#b3bd84','#7f8e56','#4a5836');m='';k=''
     for dx,dy,f in lob:
         R=r*f
@@ -117,6 +123,7 @@ for cx,cy,r,lob in((396,470,50,((0,0,1),(46,-34,.7),(-30,38,.6),(70,10,.42))),(5
         k+=shape([(cx+dx+math.cos(i/8*6.283)*R*random.uniform(.55,.95),cy+dy+math.sin(i/8*6.283)*R*random.uniform(.5,.85)) for i in range(8)],p[0])
         k+=dots(cx+dx,cy+dy,R*.8,R*.7,int(R*.5)+3,1.6,5,p[2],.75)+dots(cx+dx-R*.2,cy+dy-R*.2,R*.6,R*.5,int(R*.4)+2,1.5,3.6,'#f6f4d8',.95)
     o.append(m+k)
+SEG['dita']=len(o)
 # ── dita che tirano giù la tesa ──
 def dito(P,w,p):
     Q=cr(P);x,y=P[-1];g=math.degrees(math.atan2(Q[-1][1]-Q[-6][1],Q[-1][0]-Q[-6][0]))
@@ -157,7 +164,35 @@ colate=gambo([(448,900),(436,990),(396,1050)],25,13,0)
 # spore che volano via
 sp=''
 for x,y,r in((86,470,9),(120,520,6),(1006,300,8),(1040,250,5),(470,120,7),(1130,560,7),(96,770,6),(760,96,6)):sp+=f'<circle cx="{x}" cy="{y}" r="{r+5}" fill="{INK}"/><circle cx="{x}" cy="{y}" r="{r}" fill="#dccb8e"/>'
-corpo=''.join(o)
-i=len(G1);tutto=''.join(o[:i])+cop+b+''.join(o[i:i+1])+''
-gr=''.join(o[i:]);tutto=''.join(o[:i])+cop+b+gr.replace('XX','')
-open('strati/muffetta.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs><filter id="b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="al" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="a"/><feComponentTransfer in="a" result="i"><feFuncA type="linear" slope="16" intercept="-2.6"/></feComponentTransfer><feFlood flood-color="{INK}"/><feComposite in2="i" operator="in" result="ne"/><feMerge><feMergeNode in="ne"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(36 14) scale(.94)" filter="url(#al)">{tutto}</g></svg>')
+corpo=''.join(o);SEG['fine']=len(o);i=len(G1)
+if FASE==4:tutto=''.join(o[:i])+cop+b+''.join(o[i:])
+else:
+    # stesso barattolo, stessa creatura che sale: il contenuto sta tra il bordo di dietro e quello davanti
+    random.seed(70+FASE);el=lambda a0,a1,rx=214,ry=33,cy=898,n=24:[(600+math.cos(math.radians(a0+(a1-a0)*k/n))*rx,cy+math.sin(math.radians(a0+(a1-a0)*k/n))*ry) for k in range(n+1)]
+    arco=lambda P,w:brush(P,w+13,.02,.02,mn=.8)+brush(P,w,.02,.02,'#a9ab9c',mn=.8)+brush([(x-2,y-w*.2) for x,y in P[len(P)//3:]],w*.35,.2,.3,'#eceadb',.9)
+    dietro=f'<path d="{path(el(0,360))}" fill="#17101a"/>'+shape(el(200,340,200,24,904)[::4]+[(600,930)],'#33303a')+arco(el(180,360),11)
+    front=f'<clipPath id="fr"><path d="{path(el(180,0)+[(860,898),(860,1240),(340,1240),(340,898)])}"/></clipPath><g clip-path="url(#fr)">{b}</g>'+arco(el(180,0),13)
+    def parte(a,z,k,x0,y0,x,y):return f'<g transform="translate({x} {y}) scale({k}) translate({-x0} {-y0})">'+''.join(o[SEG[a]:SEG[z]])+'</g>'
+    def coperchio(rot,ry,hx=806,hy=884):
+        rx=214;q=lambda f,n,z=0:[(-rx+math.cos(i/n*6.283)*rx*f*(1+z*(i%2)),math.sin(i/n*6.283)*ry*f*(1+z*(i%2))) for i in range(n)]
+        z=f'<g transform="translate({hx} {hy}) rotate({rot})"><path d="{path([(-26,-16),(20,-10),(22,16),(-26,18)])}" fill="#5d5f60" stroke="{INK}" stroke-width="9"/><path d="{path([(x+3,y+13) for x,y in q(1.03,56,.03)])}" fill="#38363f" stroke="{INK}" stroke-width="13" stroke-linejoin="round"/><path d="{path(q(1.0,56,.035))}" fill="#8c8f86" stroke="{INK}" stroke-width="13" stroke-linejoin="round"/>'
+        z+=shape(q(.86,18),'#a9ab9c')+f'<path d="{path(cr([(-rx*.7,-ry*.8),(-rx*.2,-ry*.55),(-rx*.2,ry*.5),(-rx*.75,ry*.82),(-rx*.55,0)],True))}" fill="#5d5f60" opacity=".8"/>'+brush(q(.86,18),7,closed=True)+brush(q(.56,14),6,closed=True)
+        z+=brush([(-rx*1.72,-ry*.1),(-rx*1.55,-ry*.48),(-rx*1.2,-ry*.7)],8,.4,.4,'#eceadb')+hatch([(-rx*.26,-ry*.6),(-rx*.08,0),(-rx*.26,ry*.6)],[(-rx*.5,-ry*.5),(-rx*.36,0),(-rx*.5,ry*.5)],12,4)
+        return z+dots(-rx*1.3,ry*.4,40,ry*.25,14,2,5,'#8a4a26',.8)+'</g>'
+    def peluria(x0,x1,y,n,l0,l1,tinte):
+        K=sorted([(random.uniform(x0,x1),y+random.uniform(-7,9)) for _ in range(n)],key=lambda c:-c[1]);return ''.join(ciocca(x,yy,random.uniform(l0,l1),90+(600-x)*.08+random.uniform(-16,16),random.uniform(12,20),random.choice(tinte),random.uniform(-30,30),5,2) for x,yy in K)
+    su=lambda x0,x1,y,n,l0,l1,tinte:''.join(ciocca(x,y+random.uniform(-6,6),random.uniform(l0,l1),-90+(x-(x0+x1)/2)*.22+random.uniform(-14,14),random.uniform(12,20),random.choice(tinte),random.uniform(-34,34),5,2) for x in sorted([random.uniform(x0,x1) for _ in range(n)],key=lambda x:-abs(x-(x0+x1)/2)))
+    if FASE==0:
+        # il coperchio si e' appena sollevato: dal buio esce solo un po' di peluria
+        tutto=dietro+su(410,640,900,30,40,74,VE)+front+peluria(402,500,880,30,60,112,VE[:1]+VE[2:])+peluria(490,566,892,14,34,66,VE)+peluria(410,520,872,14,34,58,VI)+coperchio(11,40)
+    elif FASE==1:
+        tutto=coperchio(52,96)+dietro+front+peluria(408,560,886,34,60,124,VE[:1]+VE[2:])+peluria(550,790,898,34,40,86,VE[:2])+parte('cappello','dita',.54,600,640,592,904)
+    elif FASE==2:
+        gem=gambo([(470,900),(400,760),(330,690),(300,640)],22,13,1,1)
+        tutto=gem+coperchio(74,112)+dietro+su(400,800,902,40,40,80,VE)+parte('corpo','dita',.63,600,700,600,858)+front
+        for P,w in(([(440,880),(430,896),(430,930),(438,968)],32),([(482,888),(474,904),(474,944),(480,986)],35),([(524,896),(518,914),(518,948),(522,984)],32)):tutto+=dito(P,w,VE[0])
+        for P,w in(([(684,896),(690,914),(690,948),(686,984)],32),([(726,888),(734,904),(734,944),(728,984)],34),([(766,880),(776,896),(776,928),(768,964)],31)):tutto+=dito(P,w,VE[1])
+    else:
+        gem=gambo([(480,860),(360,660),(256,560),(222,470)],30,16,1,1)+gambo([(470,880),(330,800),(262,770),(226,806)],20,12,1,1)+gambo([(740,840),(860,640),(930,540),(938,440)],33,17,0,1)
+        tutto=gem+coperchio(82,118,812,890)+dietro+front+peluria(398,802,884,80,70,128,VE)+parte('corpo','fine',.78,600,900,600,884)
+open('strati/muffetta'+('' if FASE==4 else f'-{FASE}')+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs><filter id="b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="al" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="a"/><feComponentTransfer in="a" result="i"><feFuncA type="linear" slope="16" intercept="-2.6"/></feComponentTransfer><feFlood flood-color="{INK}"/><feComposite in2="i" operator="in" result="ne"/><feMerge><feMergeNode in="ne"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(36 14) scale(.94)" filter="url(#al)">{tutto}</g></svg>')

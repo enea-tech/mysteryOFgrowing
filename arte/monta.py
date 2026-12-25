@@ -27,5 +27,5 @@ m=Image.new('L',(im.width*2,im.height*2),0);ImageDraw.Draw(m).polygon([(x*2,y*2)
 # versioni con bordo arancio, da consegnare
 def bordo(n,out):
     im=o(n);a=im.getchannel('A');d=a.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-14)*12))));q=Image.new('RGBA',im.size,(224,122,53,255));q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
-R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('muffetta',R+'muffetta.png');A.save(R+'garage.webp',quality=88,method=6)
+R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('muffetta',R+'muffetta.png');[bordo(f'muffetta-{i}',R+f'muffetta-{i}.png') for i in range(4)];A.save(R+'garage.webp',quality=88,method=6)
 v=o('vaso');v.alpha_composite(o('pianta-occhio'));v.save('fin/pianta-intera.png');bordo('pianta-intera',R+'pianta-occhio.png')
