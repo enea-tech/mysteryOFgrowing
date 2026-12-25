@@ -294,7 +294,8 @@ def zerbino():
     return o
 # ═══ LA MANO: dita lunghe che stringono lo zerbino
 def dito(h,a0,a1,w,seme,sale=0,da=None):
-    random.seed(seme);P=[cil(RZ+w*.42,h-sale*(q/9)+6*math.sin(q/9*3.1),a0+(a1-a0)*q/9)[0] for q in range(10)];P=da+P
+    random.seed(seme);P=[cil(RZ+w*.42,h-sale*(q/9)+6*math.sin(q/9*3.1),a0+(a1-a0)*q/9)[0] for q in range(10)];return ditoP(da+P,w)
+def ditoP(P,w):
     W=lambda t:w*(1+.20*math.exp(-((t-.27)/.08)**2)+.11*math.exp(-((t-.58)/.05)**2)+.08*math.exp(-((t-.79)/.04)**2)-.10*math.exp(-((t-.06)/.1)**2))*(1-.16*t)*(1 if t<.93 else math.sqrt(max(.02,1-((t-.93)/.07)**2)))
     s,q,N=tubo(P,W,lambda t:tra(PE,('#d4a0d0','#6e4080','#22102e'),.55*float(sm(.72,1,t))),lambda t:.09*math.exp(-((t-.26)/.06)**2)-.07*max(0,1-t/.2),13,1,9,18)
     k=lambda t,m:q(max(0,min(N-1,int(t*(N-1)))),m)
@@ -306,9 +307,9 @@ def dito(h,a0,a1,w,seme,sale=0,da=None):
 def mano():
     s=''
     # dal polso alle nocche alle punte: quattro dita lunghe, dal mignolo in su
-    for f in((330,2.90,1.40,46,4,-4,[(20,1236),(70,1238)]),(284,2.93,1.16,50,3,0,[(16,1200),(64,1196)]),(237,2.93,1.12,51,2,4,[(12,1164),(58,1152)]),(190,2.90,1.28,48,1,10,[(10,1130),(54,1108)])):s+=dito(*f)
+    for f in((330,2.90,1.40,46,4,-4,[(60,1236),(88,1238)]),(284,2.93,1.16,50,3,0,[(58,1202),(84,1196)]),(237,2.93,1.12,51,2,4,[(56,1166),(80,1152)]),(190,2.90,1.28,48,1,10,[(54,1134),(72,1110)])):s+=dito(*f)
     # polsino e manica
-    M_=cr([(-60,1090),(0,1060),(40,1078),(72,1130),(86,1190),(80,1260),(-60,1280)],True);s+=f'<path d="{path([(x+16,y+4) for x,y in M_])}" fill="#0a0614" opacity=".7" filter="url(#b0)"/><path d="{path(M_)}" fill="{INK}" stroke="{INK}" stroke-width="17"/>'+clip(M_,f'<path d="{path(M_)}" fill="{LA[1]}"/>'+sf(14,1096,40,24,'#7f93b4',.9,1)+sf(60,1200,26,70,'#120d22',.9,1)+lana(M_,220,-.2,5)+brush([(24,1084),(52,1134),(64,1196),(60,1250)],6,.2,.3)+cuci(cr([(14,1090),(42,1140),(52,1200)],False,8)))
+    M_=cr([(14,1300),(13,1210),(15,1140),(26,1084),(50,1062),(76,1078),(95,1128),(104,1190),(102,1300)],True);s+=f'<path d="{path([(x+16,y+4) for x,y in M_])}" fill="#0a0614" opacity=".7" filter="url(#b0)"/><path d="{path(M_)}" fill="{INK}" stroke="{INK}" stroke-width="17"/>'+clip(M_,f'<path d="{path(M_)}" fill="{LA[1]}"/>'+sf(46,1108,24,34,'#8fa3c4',.9,1)+sf(22,1190,9,80,'#1c1836',.8,1)+sf(86,1200,22,70,'#120d22',.9,1)+lana(M_,220,-.2,5)+cuci(cr([(58,1078),(78,1130),(86,1200)],False,8))+brush([(24,1140),(40,1160),(48,1192)],5,.3,.5)+brush([(20,1178),(32,1190),(38,1208)],4,.3,.5))
     return s
 # ═══ LA TASCA: quello che ha "spostato"
 def tasca():
