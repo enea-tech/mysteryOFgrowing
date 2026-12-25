@@ -194,7 +194,8 @@ def vernice(H,m,seme,D,opaco=.90,scuro=None,bolle=(),largo=6,brace=.62,ombre=1):
     a=m*np.clip(opaco+(1-opaco)*(o*1.2+(1-fi)*.7),0,1);k=sfoca(m,largo*.8);k=k+.35*(np.pad(k,((2,0),(2,0)),mode='edge')[:N,:N]-k);v=np.clip(.16+.05*rm_(26,seme),.05,.3)
     f=(1-sm(.60,.95,sfoca(m,1.6)))[...,None]*.85;C=C*(1-f)+esa('#2a0b12')*f
     return (ombra(m,9,16,10,.62)+ombra(m,3,5,3,.4) if ombre else '')+tinta_('#240a12',(k-v)*8)+immagine(C,a)+''.join(bolla(*b) for b in bolle)+lucido(sp,m)
-COR=[[(486,800),(474,850),(478,900),(520,956),(588,972)],[(730,800),(740,850),(734,900),(692,956),(618,972)]]   # il cordino: scende da dietro il collo e la resina lo ha coperto
+CX,CY,CZ=600,1104,.60   # il ciondolo: dove sta e quanto e' grande
+COR=[[(486,800),(474,850),(476,900),(500,962),(546,1010),(CX+1,CY-73)],[(730,800),(740,850),(736,900),(706,960),(650,1008),(CX+4,CY-73)]]   # il cordino: scende da dietro il collo, la resina lo ha coperto, poi torna libero sul petto
 def cordone(k):return filo_(COR[k],11,CU,21+k)
 def scialle():
     A=[(480,700),(484,770),(480,826),(462,866),(430,890),(390,906),(342,922),(284,946),(226,978),(196,1020),(222,1034),(276,1012),(318,1000),(364,998),(400,1012),(438,992),(476,972),(520,984),(556,966),(596,972),(640,968),(676,982),(716,964),(756,974),(786,990),(818,980),(850,950),(890,944),(940,958),(990,990),(1030,1010),(1040,1000),(1002,966),(940,936),(872,908),(806,896),(764,880),(738,850),(730,800),(730,700)]
@@ -238,21 +239,21 @@ def punteruolo():   # di profilo, guarda a sinistra; tutto volume, niente tratti
         z([A,((A[0]+B[0])/2,(A[1]+B[1])/2-2),B],w,su);z([B,((B[0]+C_[0])/2+1,(B[1]+C_[1])/2),C_],w*.55,su);q=[(C_[0]+(D_[0]-C_[0])*k/3,C_[1]+(D_[1]-C_[1])*k/3) for k in range(4)]
         for a,b in zip(q,q[1:]):z([a,b],w*.42,su)
         z([D_,(D_[0]-4,D_[1]+5)],2.6,su);z([D_,(D_[0]+3,D_[1]+6)],2.4,su)
-    zampa((664,1104),(694,1110),(704,1136),(716,1140),11);zampa((612,1104),(626,1126),(618,1150),(628,1158),10);zampa((576,1090),(556,1116),(562,1142),(550,1150),9);zampa((638,1108),(664,1128),(670,1158),(684,1163),12.5,2);zampa((588,1096),(590,1124),(580,1152),(566,1160),12,2)
+    zampa((664,1044),(694,1050),(704,1076),(716,1080),11);zampa((612,1044),(626,1066),(618,1090),(628,1098),10);zampa((576,1030),(556,1056),(562,1082),(550,1090),9);zampa((638,1048),(664,1068),(670,1098),(684,1103),12.5,2);zampa((588,1036),(590,1064),(580,1092),(566,1100),12,2)
     KS=np.full((N,N),-1e3,np.float32);KM=np.zeros((N,N),np.float32)
     def el(x,y,a,b,r,h,su=0):
         nonlocal KS,KM
         X,Y=loc(x,y,r);d=(X/a)**2+(Y/b)**2;KS=np.maximum(KS,np.where(d<1,np.sqrt(np.clip(1-d,0,1))*h+su,-1e3));KM=np.maximum(KM,np.clip((1-np.sqrt(d))*min(a,b)+.5,0,1));return X,Y,d
-    h,t_,T,u=tubo_h([(560,1084),(538,1090),(522,1108),(514,1136)],lambda t:17-8.5*t+3.5*float(sm(.84,1,t)),.9);h=np.where(t_>0,h-1.0*np.exp(-((u+.1)/.18)**2),h);KS=np.maximum(KS,h);KM=np.maximum(KM,t_)
-    el(560,1078,20,17.5,12,17);X0,Y0,d0=el(586,1077,26,27,8,24);X,Y,d=el(640,1080,58,39,9,38)
+    h,t_,T,u=tubo_h([(560,1024),(538,1030),(522,1048),(514,1076)],lambda t:17-8.5*t+3.5*float(sm(.84,1,t)),.9);h=np.where(t_>0,h-1.0*np.exp(-((u+.1)/.18)**2),h);KS=np.maximum(KS,h);KM=np.maximum(KM,t_)
+    el(560,1018,20,17.5,12,17);X0,Y0,d0=el(586,1017,26,27,8,24);X,Y,d=el(640,1020,58,39,9,38)
     e=(d<1)*1.;Yc=Y/np.sqrt(np.clip(1-(X/62)**2,.08,1));rg=((Yc/6.4)%1-.5);KS-=e*1.9*np.exp(-(rg/.16)**2)+e*1.5*np.exp(-(rg/.2)**2)*np.clip(np.sin(X*.9),0,1);KS-=2.2*np.exp(-((Y+9-X*.05)/1.4)**2)*e;KS-=((d0<1)&(d>=1))*1.1*np.clip(np.sin(X0*1.15)*np.sin(Y0*1.05)*2.4,0,1)
     H=np.where(KM>.02,np.maximum(H,KS+6),H);M=np.maximum(M,KM);KZ=KZ*(1-KM)
-    bz=KZ.copy();KZ*=0;z([(536,1098),(516,1092),(500,1078)],4,10);z([(500,1078),(494,1088)],4.4,10);z([(494,1088),(489,1098),(486,1108)],8,10)
-    KZ=np.maximum(KZ,bz);H=riempi(np.where(M>.02,np.maximum(H,0),0),M,3);p=fondi(PI,PV_,np.clip(.5+.55*np.sin((XX-YY*1.2)*.04+1)+.25*rm_(12,5),0,1));p=fondi(p,CH,KZ*.92);p=fondi(p,('#f3c477','#8a4a1c','#2a0e12'),.12+YY*0)   # l'ambra tinge tutto
+    bz=KZ.copy();KZ*=0;z([(536,1038),(516,1032),(500,1018)],4,10);z([(500,1018),(494,1028)],4.4,10);z([(494,1028),(489,1038),(486,1048)],8,10)
+    KZ=np.maximum(KZ,bz);H=riempi(np.where(M>.02,np.maximum(H,0),0),M,3);p=fondi(PI,PV_,np.clip(.5+.55*np.sin((XX-YY*1.2)*.04-1.88)+.25*rm_(12,5),0,1));p=fondi(p,CH,KZ*.92);p=fondi(p,('#f3c477','#8a4a1c','#2a0e12'),.12+YY*0)   # l'ambra tinge tutto
     C=luci(leviga(H,0),p,base=.32,forza=.78,cavo=.08,bagno=.75,luc=38,seme=4);f=(1-sm(.45,.88,sfoca(M,1.2)))[...,None];C=C*(1-f)+esa('#1c0a0c')*f;k=sfoca(M,2.6);s=tinta_('#5a1f08',sfoca(M,9)*.55)+tinta_('#1c0a0c',(k-.22)*3.2)+immagine(C,M)
     # occhio composto: nero, lucido, a cellette
-    X,Y=loc(555,1074,20);d=(X/8.6)**2+(Y/10.4)**2;m=np.clip((1-np.sqrt(d))*8.6+.5,0,1);h=np.sqrt(np.clip(1-d,0,1))*9;h-=.55*(np.sin(X*2.3)*np.sin(Y*2.1+X*1.1)>0);return s+tinta_('#1c0a0c',(sfoca(m,1.8)-.16)*3)+immagine(luci(h,('#d8a4b8','#3a1430','#08040c'),base=.34,forza=.75,bagno=1.,luc=26,seme=6),m)
-BX,BY,BR=602,1088,-5.
+    X,Y=loc(555,1014,20);d=(X/8.6)**2+(Y/10.4)**2;m=np.clip((1-np.sqrt(d))*8.6+.5,0,1);h=np.sqrt(np.clip(1-d,0,1))*9;h-=.55*(np.sin(X*2.3)*np.sin(Y*2.1+X*1.1)>0);return s+tinta_('#1c0a0c',(sfoca(m,1.8)-.16)*3)+immagine(luci(h,('#d8a4b8','#3a1430','#08040c'),base=.34,forza=.75,bagno=1.,luc=26,seme=6),m)
+BX,BY,BR=602,1028,-5.
 def loc(x,y,r):c,s=math.cos(math.radians(r)),math.sin(math.radians(r));return (XX-x)*c+(YY-y)*s,-(XX-x)*s+(YY-y)*c
 def filo_(P_,w,pal=OTT,seme=1,tacche=1,filo=6):
     H,m,T,u=tubo_h(P_,lambda t:w,.9);H=np.where(m>0,H-(1.0*np.abs(np.sin(T*len(P_)*26+u*1.4)) if tacche else 0),0);return ombra(m,5,8,4,.6)+contorno(m,filo,seme)+immagine(luci(riempi(H,m,3),pal,base=.40,forza=.64,cavo=.06,bagno=.6,luc=30,seme=seme),m,1)
@@ -260,18 +261,19 @@ PIE=[(-98,-84),(-52,-98),(10,-101),(66,-98),(104,-78),(116,-34),(113,20),(118,62
 P_B=lambda L:[(BX+x*math.cos(math.radians(BR))-y*math.sin(math.radians(BR)),BY+x*math.sin(math.radians(BR))+y*math.cos(math.radians(BR))) for x,y in L]
 def blocco():
     Q=cr(P_B(PIE),True,6);D=dist_(Q);m=np.clip(.5-D,0,1);X,Y=loc(BX,BY,BR);c=np.clip(-D,0,200);R_=22.;H=np.where(c<R_,np.sqrt(np.clip(c*(2*R_-c),0,None)),R_)*1.05+rm_(44,4)*2.6+rm_(14,9)*.35
-    for x,y,rx,ry,h,r in((694,1004,34,14,-11,28),(498,1158,18,30,-10,30),(690,1178,30,13,-9,-24),(508,1012,20,12,-7,-40)):bozza(H,x,y,rx,ry,h,r,3)
+    for x,y,rx,ry,h,r in((694,944,34,14,-11,28),(498,1098,18,30,-10,30),(690,1118,30,13,-9,-24),(508,952,20,12,-7,-40)):bozza(H,x,y,rx,ry,h,r,3)
     H=riempi(np.where(m>.02,sfoca(H,1.4),0),m);v=np.clip(.45+.4*rm_(34,6)+.15*np.sin(Y*.06+rm_(20,7)*1.4),0,1);bo=np.clip(1-c/26,0,1)*m;p=fondi(('#ffeb9c','#eaa22a','#7e3410'),('#ffbd4c','#b8641a','#4a1a14'),np.clip(v*.55+bo*.6,0,1));C,sp=ambra(H,p,luce=.48,brace=.60,seme=17,viola=.2)
     lu=qq(BX+30,BY+40,100,70);C=C+(1-C)*(lu*.40*(1-bo))[...,None]*esa('#ffdc6a')
-    s=ombra(m,10,18,11,.75)+contorno(m,7,9)+immagine(C,m,1)+tinta_('#7a3208',.40*qq(628,1132,88,34)*m)+scaglia(672,1030,34,12,-14,.7)+scaglia(536,1160,26,8,14,.6)+punteruolo()
+    s=ombra(m,10,18,11,.75)+contorno(m,9,9)+immagine(C,m,1)+tinta_('#7a3208',.40*qq(628,1072,88,34)*m)+scaglia(672,970,34,12,-14,.7)+scaglia(536,1100,26,8,14,.6)+punteruolo()
     # davanti all'insetto c'e' ancora ambra
-    s+=tinta_('#ffb43c',(.08+.14*np.clip(rm_(26,31),0,1)+.26*qq(704,1090,26,60))*m*(1-bo*.5))+''.join(bolla(*q) for q in((534,1040,7),(548,1028,4),(524,1056,3),(690,1058,6),(698,1046,3),(642,1168,5),(528,1172,4),(612,1016,4),(664,1176,4),(580,1030,3)))
+    s+=tinta_('#ffb43c',(.08+.14*np.clip(rm_(26,31),0,1)+.26*qq(704,1030,26,60))*m*(1-bo*.5))+''.join(bolla(*q) for q in((534,980,7),(548,968,4),(524,996,3),(690,998,6),(698,986,3),(642,1108,5),(528,1112,4),(612,956,4),(664,1116,4),(580,970,3)))
     ri=np.clip(1-np.abs(X*.86+Y*.5+70)/8,0,1)*sm(-96,-50,Y)*(1-sm(0,56,Y))*.42+np.clip(1-np.abs(X*.86+Y*.5+51)/3,0,1)*sm(-92,-50,Y)*(1-sm(-20,30,Y))*.30;s+=lucido(np.clip(sp+ri*(1-bo),0,1),m);return s
-def ciondolo():
-    g=[(x*1.045,y*1.05) for x,y in PIE];O=P_B(g);s=blocco();s+=filo_(O+O[:1],9,OTT,30)   # castone d'ottone che segue la pietra
+def ciondolo():   # disegnato in grande e poi rimpicciolito: i dettagli restano fini
+    g=[(x*1.045,y*1.05) for x,y in PIE];O=P_B(g);s=blocco();s+=filo_(O+O[:1],12,OTT,30,1,9)   # castone d'ottone che segue la pietra
     for a,b,c in(((-122,-20),(-106,-17),(-93,-19)),((121,30),(106,28),(92,33)),((-34,106),(-32,92),(-28,80)),((52,106),(51,92),(47,80)),((-70,-103),(-65,-89),(-60,-78)),((78,-104),(73,-90),(68,-80))):   # griffe
         H,m,T_,u=tubo_h(P_B([a,b,c]),lambda t:14-5*t,.8);s+=ombra(m,4,7,3,.6)+tinta_('#1c0a10',(sfoca(m,2.4)-.14)*4)+immagine(luci(riempi(H,m,3),OTT,base=.44,forza=.6,bagno=.8,luc=30,seme=34),m,1)
-    return s+filo_([(582,966),(586,946),(600,940),(612,950),(612,968),(602,980),(588,978),(582,966)],8,OTT,33)
+    s=s+filo_([(576,904),(581,880),(598,870),(615,880),(617,904),(605,920),(586,918),(576,904)],9,OTT,33,1,5)
+    return f'<g transform="translate({CX} {CY}) rotate(3) scale({CZ}) translate({-BX} {-BY})">{s}</g>'
 PEZZI=[camice,gilet,baveri,taschino,corpo_,ciondolo,testa]
 def fai(k):random.seed(707+k);_n[0]=k*1000+500;return PEZZI[k]()
 if __name__=='__main__':
