@@ -8,7 +8,7 @@ elif n.startswith('brodo') or n in('seme','spora','goccia','vaso','foglia-secca'
 if n.startswith('fungo'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith('elettrico'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith(('golosa','regina')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
-if n.startswith('micelio'):k=dict(onda=3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
+if n=='sgrinfio' or n.startswith('micelio'):k=dict(onda=3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
 if n=='mensola':k=dict(onda=3,vol=.55,ao=.5,linea=.75)
 if n.startswith('bulbo'):k=dict(onda=3,vol=.62,ao=.5,giri=26,linea=.7,morbido=.12)
 if n.startswith('muffetta'):k=dict(onda=2.5,vol=.66,ao=.5,giri=40,linea=.7,morbido=.3)
