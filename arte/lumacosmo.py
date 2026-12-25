@@ -1,5 +1,6 @@
 # Lumacosmo: il postino piu' vecchio del palazzo. Consegna sempre, prima o poi. Il guscio e' consumato, e dove si e' rotto si vede che dentro c'e' il cielo
 from rilievo import *
+import sys
 T_=open('micelio.py').read();DEF=T_[T_.index("DEF='")+5:];DEF=DEF[:DEF.index("<linearGradient")];random.seed(909)
 _n=[0]
 def clip(D,c):_n[0]+=1;i=f'k{_n[0]}';return f'<clipPath id="{i}"><path d="{path(D)}"/></clipPath><g clip-path="url(#{i})">{c}</g>'
@@ -108,23 +109,32 @@ OCC=[(408,580,53,-4,-1),(566,578,52,5,1)]   # centro, mezza larghezza, inclinazi
 FRONTE=[([(350,414),(388,440),(428,432),(470,447),(520,434),(552,441)],8,15,9),([(338,462),(376,484),(430,468),(480,486),(534,464),(592,481),(638,452)],9,18,11),([(352,512),(396,510),(446,498)],7,13,7),([(474,516),(520,499),(580,511),(640,494)],8,16,8),([(562,420),(592,437),(618,414)],7,12,6),([(436,396),(486,405),(528,392)],6,9,6)]
 VOLTO=[([(382,858),(370,874),(368,892)],8,9,-6),([(592,856),(604,870),(604,888)],8,9,6),([(466,520),(475,548),(462,582)],8,16,5),([(507,526),(499,550),(506,574)],7,13,-5),([(420,722),(394,752),(378,796),(377,840)],9,22,14),([(553,724),(580,752),(596,794),(594,836)],9,22,-14),([(318,640),(346,690),(350,750),(336,812)],9,20,-13),([(656,652),(630,694),(620,742),(634,800)],9,20,13),([(352,632),(376,676),(384,724)],6,9,-6),([(618,622),(600,668),(596,706)],6,9,6),([(330,668),(356,708),(362,760)],5,7,-4)]
 def occhio_q(o,L):x,y,a,r,e=o;c,s=math.cos(math.radians(r)),math.sin(math.radians(r));return [(x+u*e*a*c-v*a*s,y+u*e*a*s+v*a*c) for u,v in L]   # u=+1 verso l'esterno
-def aperto(o,k=1.):   # l'apertura: la palpebra di sopra pesa, l'angolo esterno cade
-    su=[(-1.04,.12),(-.62,-.13*k+.05),(-.05,-.22*k+.08),(.55,-.10*k+.10),(1.08,.30)];gi=[(1.08,.30),(.6,.50),(0,.52),(-.62,.38),(-1.04,.12)];return occhio_q(o,su),occhio_q(o,gi)
-def carne(ap=1.,bocca=0):
-    m=masc(cr(TESTA,True));H=gonfia(m,136);b=lambda *a,**k:bozza(H,*a,**k)
+def aperto(o,k=1.,g=0,ira=0):   # l'apertura: la palpebra di sopra pesa, l'angolo esterno cade. g = quella di sotto che sale, ira = il sopracciglio che la schiaccia verso il naso
+    su=[(-1.04,.12),(-.62,-.13*k+.05+.13*ira),(-.05,-.22*k+.08+.05*ira),(.55,-.10*k+.10-.03*ira),(1.08,.30)];gi=[(1.08,.30),(.6,.50-.10*g),(0,.52-.18*g),(-.62,.38-.12*g),(-1.04,.12)];return occhio_q(o,su),occhio_q(o,gi)
+LAB=[(397,846),(424,830),(455,820),(486,824),(521,820),(550,830),(578,847)]   # la bocca chiusa
+GIU_=[(550,830),(536,842),(512,851),(486,854),(461,851),(438,842),(424,830)]   # labbro di sotto a bocca aperta, da destra a sinistra
+def muso(P,riso=0,giu=0):return [(x,y-riso*27*min(1.15,abs(x-486)/92)**1.7+riso*5+giu*max(0,1-((x-486)/86)**2)) for x,y in P]   # riso alza gli angoli, giu abbassa il labbro di sotto
+def carne(ap=1.,bocca=0,g=0,riso=0,ira=0,chiusi=0,an=None):
+    A_,B_=an or (AN1,AN2);m=masc(cr(TESTA,True));H=gonfia(m,136);b=lambda *a,**k:bozza(H,*a,**k)
     # ossa: arcata, zigomi, naso lungo, mento; poi il grasso che cade
     b(404,536,84,26,26,-8);b(570,534,84,26,26,8);b(486,480,40,60,8)
     for x,y,a,r,e in OCC:b(x,y+4,70,44,-38,r)
-    b(360,652,56,34,30,28);b(612,650,56,34,30,-28);b(384,734,34,40,-20);b(590,732,34,40,-20);b(322,786,46,58,30,14);b(652,784,46,58,30,-14);b(486,628,25,100,40);b(486,576,17,46,8);b(486,662,30,26,8);b(484,722,46,42,52,e=2.6);b(438,738,25,24,32);b(532,737,25,24,32);b(486,790,92,28,16);b(486,884,58,30,26);b(404,838,34,26,-8);b(566,838,34,26,-8)
+    b(360,652,56,34,30,28);b(612,650,56,34,30,-28);b(384,734,34,40,-20);b(590,732,34,40,-20);b(322,786,46,58,30,14);b(652,784,46,58,30,-14);b(486,628,25,100,40);b(486,576,17,46,8);b(486,662,30,26,8);b(484,722,46,42,52,e=2.6);b(438,738,25,24,32);b(532,737,25,24,32);b(486,790,92,28,16);b(486,884+bocca*10,58,30,26);b(404,838,34,26,-8);b(566,838,34,26,-8)
     for x,y,a,r,e in OCC:b(x,y,a,33,40,r,e=2.8)   # il globo sotto le palpebre
     for q in FRONTE+VOLTO:solco(H,*q,a=.25,b=.3)
+    if riso>0:b(352,664,52,26,20*riso,24);b(620,662,52,26,20*riso,-24)   # le guance salgono
+    if ira:b(438,548,44,15,22*ira,22);b(534,546,44,15,22*ira,-22);solco(H,[(456,506),(470,540),(466,580)],7,14*ira,6);solco(H,[(516,506),(504,540),(508,578)],7,14*ira,-6)
     for o in OCC:
         l=o[4];solco(H,occhio_q(o,[(-1.18,.20),(-.7,.70),(.05,.92),(.8,.80),(1.26,.40)]),7,14,-10*l);solco(H,occhio_q(o,[(-1.06,.66),(-.5,1.16),(.2,1.32),(.9,1.12),(1.24,.74)]),7,13,-10*l);solco(H,occhio_q(o,[(-.7,1.34),(0,1.62),(.8,1.46)]),6,8,-6*l);solco(H,occhio_q(o,[(-1.22,-.04),(-.8,-.48),(-.05,-.64),(.7,-.46),(1.36,.20)]),7,18,7*l)
-        su,gi=aperto(o,ap*(1 if l<0 else .62));e=masc(cr(su)+cr(gi));H-=sfoca(e,2)*15
+        su,gi=aperto(o,ap*(1 if l<0 else .62),g,ira)
+        if chiusi:solco(H,gi,5,15,-6*l,.15,.15)
+        else:e=masc(cr(su)+cr(gi));H-=sfoca(e,2)*15
         for f in(.34,.56):solco(H,occhio_q(o,[(1.16,.34),(1.42,f),(1.66,f*1.5+.1)]),4,7,0,.1,.7)
-    b(486,824,72,9,-14);solco(H,[(400,843),(426,829),(455,819),(486,823),(521,819),(549,829),(575,844)],6,20,0,.18,.18);b(486,842,54,12,22);b(486,806,60,10,9);solco(H,[(444,868),(482,876),(526,869)],7,12,7)
+    b(486,824,72,9,-14);solco(H,muso([(400,843),(426,829),(455,819),(486,823),(521,819),(549,829),(575,844)],riso),6,20,0,.18,.18);b(486,842+bocca*25,54,12,22);b(486,806,60,10,9);solco(H,muso([(444,868),(482,876),(526,869)],0,bocca*22),7,12,7)
+    if riso:solco(H,[(388,800),(380,822),(386,846)],6,9*abs(riso),5);solco(H,[(586,800),(594,822),(588,846)],6,9*abs(riso),-5)
+    if bocca:H-=sfoca(masc(cr(LAB[1:-1])+cr(GIU_)),2)*26
     for x in(452,470,488,506,524):solco(H,[(x-(486-x)*.05,770),(x,790),(x+(486-x)*.1,808)],4,5,0,.4,.3)   # labbro di vecchio
-    A1,m1,t1,_=tubo_h(AN1,w_an(112,42,16));A2,m2,t2,_=tubo_h(AN2,w_an(112,40,16))
+    A1,m1,t1,_=tubo_h(A_,w_an(112,42,16));A2,m2,t2,_=tubo_h(B_,w_an(112,40,16))
     for A,T,L in((A1,t1,370),(A2,t2,330)):   # grinze ad anello, sempre piu' fitte verso la punta
         A-=np.where(A>0,2.6*np.clip(np.sin(T**.8*L/4.1+rumore((N,N),12,17)*1.1),0,1)**2*sm(.12,.3,T)*(1-sm(.74,.86,T)),0)
     H=somma(H,np.where(m1>0,A1*.95+64-30*t1,-1e3),30);H=somma(H,np.where(m2>0,A2*.95+64-30*t2,-1e3),30)
@@ -136,8 +146,8 @@ def carne(ap=1.,bocca=0):
     H=H+(g-1)*3.1*z*(.6+.7*idg)+rumore((N,N),3,5)*.25+rumore((N,N),9,6)*.9;an=np.maximum(m1*sm(.35,.95,t1),m2*sm(.35,.95,t2))
     return riempi(H,M),riempi(H0,M),M,g,idg,z,an
 PC=('#e0d2a2','#857a52','#2b1f34');PR=('#ecc0a4','#a4675a','#401b36');PV=('#b6a2c8','#66507c','#21143a');PO=('#c6cb7c','#6a7236','#1f1f36')
-def iride(o,k,look,i):   # il cielo ce l'ha anche negli occhi
-    x,y,a,r,e=o;su,gi=aperto(o,k);E=cr(su)+cr(gi);cx,cy=x+look[0],y+look[1];ir=22.;R=random.Random(i);s=f'<path d="{path(E)}" fill="#d6c79c"/>'+sf(x+e*a*.8,y+10,20,22,'#8a5a5c',.75,0)+sf(x-e*a*.85,y+4,14,16,'#a8605c',.7,0)
+def iride(o,k,look,i,g=0,ira=0):   # il cielo ce l'ha anche negli occhi
+    x,y,a,r,e=o;su,gi=aperto(o,k,g,ira);E=cr(su)+cr(gi);cx,cy=x+look[0],y+look[1];ir=22.;R=random.Random(i);s=f'<path d="{path(E)}" fill="#d6c79c"/>'+sf(x+e*a*.8,y+10,20,22,'#8a5a5c',.75,0)+sf(x-e*a*.85,y+4,14,16,'#a8605c',.7,0)
     for _ in range(9):
         q=R.choice((-1,1));v=R.uniform(-.05,.42)*a;s+=brush([(x+q*a*1.02,y+v*.7+4),(x+q*a*.82,y+v),(x+q*a*.62,y+v+R.uniform(-5,5))],2.6,.1,.8,'#a83a32',.75)
     s+=f'<circle cx="{cx}" cy="{cy}" r="{ir+5}" fill="{INK}"/><circle cx="{cx}" cy="{cy}" r="{ir}" fill="#2c2076"/>'+sf(cx,cy+9,17,11,'#8f6cf2',.95,0)+sf(cx-2,cy+14,9,5,'#d9b8ff',.8,5)
@@ -146,8 +156,8 @@ def iride(o,k,look,i):   # il cielo ce l'ha anche negli occhi
     s+=f'<ellipse cx="{cx}" cy="{cy}" rx="8.4" ry="9.6" fill="#07040e"/>';T=cr(su);s+=f'<path d="{path(T+[(p[0],p[1]+13) for p in T[::-1]])}" fill="#140a1c" opacity=".62" filter="url(#b5)"/><ellipse cx="{cx-8}" cy="{cy-1}" rx="4" ry="3.2" fill="#fffdf0"/><circle cx="{cx+8}" cy="{cy+8}" r="1.7" fill="#fff"/>'
     f=clip(E,s)+brush([(p[0],p[1]+1.5) for p in gi],5,.2,.2,'#d98f80',.8)+brush(gi,4.5,.25,.25)+brush([(p[0],p[1]-1) for p in su],11,.14,.14)
     return f
-def testa(ap=.55,look=((3,8),(1,8))):
-    H,H0,M,g,idg,z,an=carne(ap);q=lambda x,y,rx,ry,e=1:np.exp(-(((XX-x)/rx)**2+((YY-y)/ry)**2)**e)
+def testa(ap=.55,look=((3,8),(1,8)),bocca=0,gi_=0,riso=0,ira=0,chiusi=0,ante=None):
+    A_,B_=ante or (AN1,AN2);H,H0,M,g,idg,z,an=carne(ap,bocca,gi_,riso,ira,chiusi,ante);q=lambda x,y,rx,ry,e=1:np.exp(-(((XX-x)/rx)**2+((YY-y)/ry)**2)**e)
     pal=fondi(PC,PO,np.clip(.42+.45*rumore((N,N),36,3)+.7*(idg-.5)*z,0,1)*.85)
     pal=fondi(pal,PR,np.clip(.85*q(484,724,62,44)+.62*q(352,680,54,46)+.62*q(620,678,54,46)+.6*q(408,618,62,26)+.6*q(566,616,62,26)+.9*q(486,834,74,20)+.35*q(486,440,110,50),0,.9))
     pal=fondi(pal,PV,np.clip(.80*q(408,560,76,36)+.80*q(566,558,76,36)+.9*an+.5*q(670,800,50,90)+.45*q(290,810,46,70)+.3*(1-g)*z,0,.92))
@@ -156,14 +166,20 @@ def testa(ap=.55,look=((3,8),(1,8))):
     C=luci(H,pal,base=.41,forza=.62,cavo=.036,bagno=.66,luc=38,viola=.5,scuro=.15*sm(560,700,XX)*sm(480,800,YY)+.10*sm(850,930,YY)+cav*.012)
     k=np.clip((sfoca(H0,4)-H0-2.6)/2.0,0,1)[...,None]*M[...,None];C=C*(1-k*.9)+esa(INK)*k*.9   # dove la piega e' profonda c'e' gia' la china
     s=ombra(M,10,18,12,.66)+contorno(M,8,3)+immagine(C,M,1)
-    s+=''.join(iride(o,ap*(1 if o[4]<0 else .62),l,i) for i,(o,l) in enumerate(zip(OCC,look)))
+    if chiusi:   # palpebre abbassate: una riga pesante, ciglia rade e una grinza sotto
+        for o in OCC:q_=aperto(o)[1];s+=brush([(x,y+3) for x,y in q_],5,.2,.2,'#e8c0a8',.6)+brush(q_,10,.16,.16)+''.join(brush(occhio_q(o,[(u,v),(u*1.03,v+.12),(u*1.10,v+.20)]),3.4,.05,.8) for u,v in((-.72,.36),(-.42,.44),(.36,.51),(.68,.47)))
+    else:s+=''.join(iride(o,ap*(1 if o[4]<0 else .62),l,i,gi_,ira) for i,(o,l) in enumerate(zip(OCC,look)))
+    if bocca:   # la bocca aperta: buio, due denti superstiti, la lingua
+        Q=cr(LAB[1:-1])+cr(GIU_);yb=822+bocca*30;s+=clip(Q,f'<path d="{path(Q)}" fill="#160610"/>'+shape([(450,806),(472,806),(471,834),(466,841),(457,840),(452,832)],'#d9c890')+sf(465,834,5,7,'#8a6a3c',.6,0)+shape([(507,806),(525,806),(523,829),(517,834),(509,831)],'#c4ae78')+brush([(460,824),(459,836)],2,.2,.5,'#5a3a24',.6)+sf(486,yb+5,40,10,'#8a3a4c',.9,0)+sf(480,yb+1,20,4,'#c87880',.7,0))+brush(GIU_,5.5,.25,.25)
+    if ira:s+=brush([(456,508),(470,540),(466,578)],7,.3,.4)+brush([(516,508),(504,540),(508,576)],7,.3,.4)
+    if riso>0:s+=brush([(388,802),(380,822),(387,846)],5,.4,.4)+brush([(586,802),(594,822),(587,846)],5,.4,.4)+''.join(brush(occhio_q(o,[(1.22,.40),(1.5,v),(1.72,v*1.7)]),3.6,.1,.7) for o in OCC for v in(.10,.78))
     # china a mano sulle pieghe maestre
     for (P,*_x),w in zip(FRONTE+VOLTO,(6,8,5,6,5,4,3.6,3.2,8,6,9,9,8,7,5,5,3.5)):s+=brush(P,w,.35,.45,j=.12)
     for o in OCC:s+=brush(occhio_q(o,[(-1.22,-.04),(-.8,-.48),(-.05,-.64),(.7,-.46),(1.36,.20)]),8,.3,.35)+brush(occhio_q(o,[(-1.18,.20),(-.7,.70),(.05,.92),(.8,.80),(1.26,.40)]),6,.35,.4)+brush(occhio_q(o,[(-1.06,.66),(-.5,1.16),(.2,1.32),(.9,1.12),(1.24,.74)]),5,.4,.4)+''.join(brush(occhio_q(o,[(1.16,.34),(1.42,f),(1.66,f*1.5+.1)]),4,.1,.7) for f in(.34,.56))
-    s+=brush([(397,846),(424,830),(455,820),(486,824),(521,820),(550,830),(578,847)],10,.22,.22)+brush([(446,868),(480,876),(522,870)],5,.45,.5)
+    s+=brush(muso(LAB,riso),10,.22,.22)+brush(muso([(446,868),(480,876),(522,870)],0,bocca*22),5,.45,.5)
     s+=brush([(431,722),(425,741),(431,758),(446,763)],8,.4,.3)+brush([(542,720),(548,739),(542,758),(526,763)],8,.4,.3)+shape([(436,752),(452,744),(468,754),(454,764)],INK)+shape([(504,754),(518,744),(534,752),(520,764)],INK)+brush([(462,760),(474,770),(486,773),(498,770),(510,760)],6,.3,.3)
     s+=hatch([(644,440),(648,500),(656,548)],[(612,456),(616,506),(628,548)],13,4.2,.06,lo=.4,hi=.95)+hatch([(676,636),(674,690)],[(650,640),(650,690)],8,4,.06,lo=.4,hi=.9)+hatch([(690,740),(692,800),(640,850)],[(652,744),(650,790),(610,822)],20,4.4,.06,lo=.4,hi=.95)+hatch([(534,628),(540,664),(546,700)],[(502,622),(508,660),(512,694)],10,3.4,.10,lo=.35,hi=1)
-    s+=perla(AN1[-1][0]-3,AN1[-1][1]-2,13.5,-20)+perla(AN2[-1][0]+4,AN2[-1][1]+5,13.5,60)
+    s+=perla(A_[-1][0]-3,A_[-1][1]-2,13.5,-20)+perla(B_[-1][0]+4,B_[-1][1]+5,13.5,60)
     return s
 def perla(x,y,r,rt):   # l'occhio in punta all'antenna: una goccia nera sotto la pelle tesa
     L=lambda P:[(x+a*r*math.cos(math.radians(rt))-b*r*math.sin(math.radians(rt)),y+a*r*math.sin(math.radians(rt))+b*r*math.cos(math.radians(rt))) for a,b in P]
@@ -245,13 +261,28 @@ def tasca():
     s+=panno(m,34,[([(800,1130),(816,1180),(812,1240)],10,7,5),([(960,1124),(950,1180),(962,1240)],10,7,-5)],31,scuro=.06*sm(1100,1200,YY))+cordino([(781,1108),(830,1116),(886,1118),(942,1112),(989,1100)],9,CO,3)
     s+=''.join(brush([(x,y),(x+a,y+b)],3.4,.2,.2,'#d2b070',.85) for x,y,a,b in[(790,1134+k*17,0,9) for k in range(5)]+[(984,1126+k*17,0,9) for k in range(5)]);return s
 def tr_():s,q=tracolla();return s[:s.rindex('<g transform')]+placca(*q)
+GIRO=([(440,820),(330,824),(262,880),(312,962),(410,1010),(510,1018),(616,984),(702,908),(706,846),(620,800),(520,800)],lambda t:92+30*math.sin(t*math.pi)**2,42,((.16,.20),(.27,.30),(.40,.44),(.53,.57),(.69,.73)),(([(330,944),(420,985),(520,992)],9,9,6),([(660,910),(600,960),(520,984)],9,9,-6)))
 PEZZI=[lambda:guscio()[0],lambda:buco()[0],colata,lambda:cappotto()+bavero(),lambda:bottone(716,1108)+tasca(),tr_,
  lambda:sciarpa_giro([(420,1000),(404,1060),(410,1130),(398,1200),(404,1290)],lambda t:104+16*t,43,((.40,.52),(.60,.66))),
  lambda:sciarpa_giro([(430,800),(330,812),(286,850),(330,900),(486,934),(630,900),(704,836),(660,790),(560,790)],lambda t:96,41,((.32,.37),(.47,.52),(.60,.65)),scuro=.12),
- lambda:sciarpa_giro([(440,820),(330,824),(262,880),(312,962),(410,1010),(510,1018),(616,984),(702,908),(706,846),(620,800),(520,800)],lambda t:92+30*math.sin(t*math.pi)**2,42,((.16,.20),(.27,.30),(.40,.44),(.53,.57),(.69,.73)),(([(330,944),(420,985),(520,992)],9,9,6),([(660,910),(600,960),(520,984)],9,9,-6))),
+ lambda:sciarpa_giro(*GIRO),
  testa]
 def fai(k):   # ogni pezzo ha il suo seme: si possono fare insieme, e vengono sempre uguali
     random.seed(909+k);_n[0]=k*1000;return PEZZI[k]()
+# ═══ LE ESPRESSIONI: cambia solo la testa. "guscio" = ha sentito fretta e si ritira nella sciarpa
+VOLTI={'':{},'-chiusi':dict(chiusi=1),'-parla':dict(bocca=1),'-contento':dict(ap=.62,gi_=.85,riso=1.7,look=((2,3),(0,4))),'-duro':dict(ap=.40,ira=1,riso=-.55,look=((9,7),(8,8)))}
+def ritirata():   # la testa scende dietro il giro davanti della sciarpa: restano fuori il cranio, gli occhi e le antenne corte
+    D=296;A=([(400,452),(388,380),(374,322),(356,280),(344,252)],[(566,452),(588,384),(610,330),(636,296),(660,282)]);t=testa(ap=.34,look=((8,6),(7,7)),ira=.35,ante=A)
+    P,W,sd,rg,ex=GIRO;H,m,pal,st=maglia(P,W,sd,rg)
+    for q in ex:solco(H,*q)
+    T=tubo_h(P,W,.62,20)[2];sel=sm(.155,.19,T)*(1-sm(.735,.77,T))*m;C=luci(H,pal,base=.40,forza=.60,cavo=.038,grana=.03,seme=sd)
+    tm=np.pad(np.max([masc(cr(TESTA,True)),tubo_h(A[0],w_an(112,42,16))[1],tubo_h(A[1],w_an(112,40,16))[1]],0),((D,0),(0,0)),mode='constant')[:N,:N];TG=[(180,300),(860,300),(860,870),(700,900),(620,975),(512,1000),(400,990),(300,945),(180,870)];tm=tm*masc(TG)*(1-sel)
+    nero=lambda c,k:immagine(np.zeros((N,N,3),np.float32)+esa(c),np.clip(k,0,1))
+    return clip(TG,f'<g transform="translate(0 {D})">{t}</g>')+nero('#0c0514',np.pad(sfoca(sel,16),((0,18),(0,0)),mode='edge')[18:,:]*1.6*tm)+nero(INK,np.clip(sfoca(sel,7)*7-.9,0,1)*tm)+immagine(C,sel)   # l'ombra e la china della sciarpa cadono solo sulla testa
+def volto(n):random.seed(909+9);_n[0]=9000;return ritirata() if n=='-guscio' else testa(**VOLTI[n])
+def lavoro(j):return fai(j) if isinstance(j,int) else volto(j)
 if __name__=='__main__':
     from multiprocessing import Pool
-    with Pool(4) as p:scrivi('lumacosmo',''.join(p.map(fai,range(len(PEZZI)),1)))
+    F=sys.argv[1:] or [*VOLTI,'-guscio'];F=['' if f=='.' else f for f in F]
+    with Pool(4) as p:r=p.map(lavoro,[*range(len(PEZZI)-1),*F],1)
+    for f,t in zip(F,r[len(PEZZI)-1:]):scrivi('lumacosmo'+f,''.join(r[:len(PEZZI)-1])+t)
