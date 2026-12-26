@@ -41,32 +41,41 @@ def alghe():   # nastri che salgono dal fondo della bolla, dietro la testa
     for i,(x,h,d) in enumerate(((410,200,-34),(440,300,-70),(462,170,-10),(496,120,8),(796,210,40),(764,320,78),(742,180,16),(706,120,-6),(428,130,-62),(786,140,64))):
         P=[(x+d*(k/5)**1.6+13*math.sin(k*1.5+i*2.1)*(k/5)**.6,752-h*k/5) for k in range(6)];C.metti(Riga(P,[9,17,19,16,11,1.5],.34),lambda t,i=i:(i%4)*3,700+i,luce=((R.uniform(.3,.6),.16,.8),),cupo=.10+.05*(i%3),fg=(1.6,5.))
     return C.dipingi(702,4.6,scuro=.10)
-# ═══ I CAPELLI: trent'anni senza barbiere. Salgono, e quando toccano il pelo dell'acqua si allargano
-def cade(P):   # restano sotto il pelo dell'acqua e dentro il vetro
-    o=[]
-    for x,y in P:
-        if y<196:x+=(1 if x>600 else -1)*(196-y)*.95;y=196+(196-y)*.10
-        r=math.hypot(x-CX,y-CY)/RD
-        if r>.94:x,y=CX+(x-CX)*.94/r,CY+(y-CY)*.94/r
-        o.append((x,y))
-    return o
-def cioc(R,a,L_,fase,am=17,ap=50,x0=600,rx=146):
-    k=abs(a);y=float(np.interp(k,[0,.3,.6,.85,1],[312,315,332,372,440]));x=x0+a*rx;g=math.radians(-90+a*ap);P=[]
-    for i in range(7):q=i/6;w=math.sin(q*5.2+fase)*am*q**.7;P.append((x+math.cos(g)*L_*q-math.sin(g)*w+10*q*q,y+math.sin(g)*L_*q+math.cos(g)*w))
-    return cade(P)
-def capelli_d():
-    C=Crine(CAP);R=random.Random(31)
-    for i in range(22):a=-1.08+2.16*i/21;C.metti(Riga(cioc(R,a,R.uniform(170,300),R.uniform(0,6.3),24,72,600,150),[20,34,38,32,24,14,2],.42),lambda t,i=i:(i*7%5)*3-6*t,720+i,luce=((R.uniform(.3,.6),.10,.7),),cupo=.20+R.uniform(-.06,.12),fg=(1.6,5.2))
-    return C.dipingi(741,5.,scuro=.12)
+# ═══ I CAPELLI: fini, radi, mossi tutti dalla stessa corrente. Ogni ciocca e' fatta di capelli veri, dalla radice alla punta
+LIN_=lambda a:float(np.interp(abs(a),[0,.25,.5,.75,.9,1.],[306,309,322,352,392,428]))   # l'attaccatura
+def cade(x,y):   # restano sotto il pelo dell'acqua e dentro il vetro
+    if y<240:y=240-40*(1-math.exp(-(240-y)/60))
+    r_=math.hypot(x-CX,y-CY)/RD
+    if r_>.86:k=(.86+.09*(1-math.exp(-(r_-.86)/.09)))/r_;x,y=CX+(x-CX)*k,CY+(y-CY)*k
+    return x,y
+def guida(a,L_,su=0.,fase=0.):   # il cammino della ciocca: sale, si apre, ondeggia
+    x,y=600+a*150,LIN_(a)-su;P=[(x,y)];v=math.tanh((a+.06)*5);n=14
+    for i in range(1,n+1):q=i/n;g=math.radians(-90+a*50+v*(10+34*(1-abs(a)))*q**1.3+(15+15*q)*math.sin(4.6*q+a*2.4+.9+fase));x+=math.cos(g)*L_/n;y+=math.sin(g)*L_/n;P.append((x,y))
+    return P
+def ciocca(R,a,L_,su,W,n,toni,fase=0.,corpo=.8,capo_=0.,lw=1.45):   # corpo scuro, capelli in luce da un lato, filo d'inchiostro dall'altro, qualche capello che scappa
+    G=guida(a,L_,su,fase);Q=np.array(cr(G,False,5),np.float32);T=np.gradient(Q,axis=0);T/=np.maximum(np.hypot(*T.T),1e-6)[:,None];NO=np.stack([-T[:,1],T[:,0]],1);t=np.linspace(0,1,len(Q));B=W*np.interp(t,[0,.12,.40,.70,.90,1.],[.80,1.,.92,.60,.24,.05]);pt=lambda o,l,dv=0.,on=0.,f=0.:[cade(*(Q[k]+NO[k]*(o*B[k]+dv*t[k]**2.4+on*math.sin(t[k]*7+f)*t[k]))) for k in np.unique(np.linspace(0,(len(Q)-1)*l,11).astype(int))]
+    s='';sx=pt(-1,1.);dx=pt(1,1.);d_='M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in sx+dx[::-1])+'Z';s+=f'<path d="{d_}" fill="#070c12" opacity="{corpo*.55:.2f}" transform="translate(3.5 5)" filter="url(#q1)"/><path d="{d_}" fill="{toni[0]}" opacity="{corpo}"/>'
+    O=sorted((R.uniform(-1.04,1.04) for _ in range(n)),key=lambda o:R.random());lato=-1 if a<.55 else -.4
+    for o in O:
+        l=1-.5*(o*(-lato)+1)*.5-.16+R.uniform(-.20,.20);k=min(len(toni)-1,max(1,int(1+l*(len(toni)-1))));s+=brush(pt(o,R.uniform(.62,1.),R.uniform(-5,5)*W/12,R.uniform(-1.4,1.4),R.uniform(0,6.3)),lw*R.uniform(.7,1.25),R.uniform(.05,.25),.75,toni[k],R.uniform(.70,.95),j=.03,mn=.12)
+    for _ in range(max(3,n//6)):   # la luce, a meta' ciocca
+        o=lato*R.uniform(.05,.85);k0,k1=R.uniform(.12,.30),R.uniform(.46,.66);P=[cade(*(Q[k]+NO[k]*o*B[k])) for k in np.unique(np.linspace((len(Q)-1)*k0,(len(Q)-1)*k1,7).astype(int))];s+=brush(P,lw*1.15,.5,.5,'#eef6d2',R.uniform(.45,.8),j=.03,mn=.05)
+    s+=brush(pt(-lato*1.02,1.),2.5,.35,.6,'#070b10',.85,j=.10,mn=.04)
+    if capo_:s+=''.join(brush(pt(R.uniform(-1.2,1.2),R.uniform(.9,1.),R.choice((-1,1))*R.uniform(8,30),R.uniform(1,4),R.uniform(0,6.3)),1.15,.2,.8,R.choice(toni[2:]),.75,j=.03,mn=.1) for _ in range(int(capo_)))
+    return s
+TOD=('#0c1518','#18262a','#26383a','#36494a','#4a5e5a');TOA=('#15201f','#34443f','#5a6c60','#83967f','#a9b999','#cbd6b4');TOB=('#101a1b','#263531','#3f5049','#5f7164','#82937e','#a3b294')
+def capelli_d():   # dietro la testa: lunghi e quasi spenti
+    R=random.Random(31);return f'<g opacity=".96">'+''.join(ciocca(R,a+R.uniform(-.02,.02),R.uniform(.75,1.15)*(110+120*abs(a)),44*(1-a*a),R.uniform(11,17),26,TOD,.35,.72) for a in sorted((-1.02+2.04*i/20 for i in range(21)),key=lambda a:-abs(a)))+'</g>'
 def capelli_a():
-    C=Crine(CAP,1-.94*np.clip(sum(np.exp(-(((XX-600-a*150)/34)**2+((YY-float(np.interp(abs(a),[0,.3,.6,.85,1],[318,320,336,376,440])))/22)**2)**2) for a in np.linspace(-1,1,17)),0,1));R=random.Random(32);O=sorted(range(19),key=lambda i:-abs(i-9))
-    for n,i in enumerate(O):a=-1+2*i/18;C.metti(Riga(cioc(R,a+R.uniform(-.03,.03),R.uniform(120,200),i*.5+R.uniform(-.7,.7)),[3,22,30,28,20,11,1.5],.50),lambda t,n=n:-10+16*float(sm(0,.25,t))+n*1.3,750+i,luce=((R.uniform(.28,.42),.09,1.),(R.uniform(.6,.75),.06,.5)),cupo=R.uniform(-.06,.12),fg=(1.6,5.2))
-    for i in range(34):a=R.uniform(-1,1);C.metti(Riga(cioc(R,a,R.uniform(110,230),R.uniform(0,6.3),20),[2,7,11,10,8,5,1],.6),lambda t,i=i:16+10*float(sm(0,.25,t))+(i%7)*2,780+i,luce=((R.uniform(.3,.5),.08,1.),),cupo=R.uniform(-.05,.10),fg=(1.5,4.4))
-    w=''
-    for _ in range(330):   # l'attaccatura, rada
-        a=R.uniform(-1,1);k=abs(a);x=600+a*147;y=float(np.interp(k,[0,.3,.6,.85,1],[318,320,338,380,446]))+R.uniform(-8,12);g=-math.pi/2+a*.7+R.uniform(-.25,.25);l=R.uniform(18,58);c=R.uniform(-.4,.4);w+=brush([(x,y),(x+math.cos(g)*l*.5,y+math.sin(g)*l*.5),(x+math.cos(g+c)*l,y+math.sin(g+c)*l)],R.uniform(1.,1.9),.6,.4,R.choice(('#c8ceb4','#7c8878','#3c483f','#1a2222')),.85,mn=.03)
-    for _ in range(46):P=cioc(R,R.uniform(-1,1),R.uniform(150,270),R.uniform(0,6.3),26);w+=brush([(x+1,y+1.5) for x,y in P],2.2,.1,.8,'#0a1014',.45)+brush(P,1.4,.1,.8,R.choice(('#d8dec4','#8a967f','#4a564c')),.8,mn=.05)
-    C.fini+=w;return dentro(C.dipingi(790,4.8),INC)
+    R=random.Random(32);sk=masc(cr([(600+a*(150+3*abs(a)),LIN_(a)-9+5*math.sin(a*19)+3*math.sin(a*41+1)) for a in np.linspace(-1,1,41)]+[(752,350),(724,296),(670,262),(600,252),(530,262),(476,296),(448,350)],True,6));f=sfoca(sk,12)*np.clip(.80+.14*rm_(3,741),0,1);s=immagine(rampa(('#56685c','#22302f','#0a1216'),np.clip(.34+.10*rm_(3,742)+.12*rm_(14,743)-.0016*(YY-300),0,1)),np.clip(f*1.15-.16,0,.92))   # la cute, sotto
+    for g,(su,n0,W0) in enumerate(((40,11,15),(22,14,14),(5,16,12.5))):   # tre file, dalla nuca alla fronte
+        A=[-1.+2.*(i+.5*(g%2))/(n0-1+.5*(g%2)) for i in range(n0)]
+        for a in sorted(A,key=lambda a:-abs(a+.08)):s+=ciocca(R,a+R.uniform(-.035,.035),R.uniform(.62,1.28)*(88+112*abs(a)+4*g),su*(1-.55*a*a)+R.uniform(-9,9),W0*R.uniform(.62,1.15),34,TOA if R.random()<.62 else TOB,R.uniform(-.34,.34),.80,4)
+    for _ in range(330):   # l'attaccatura: capelli lunghi e radi che nascono dalla pelle, uno a uno
+        a=R.uniform(-1.02,1.02);G=guida(a,R.uniform(.5,1.2)*(100+70*abs(a)),R.uniform(-17,10),R.uniform(-.4,.4));P=[cade(*p) for p in G];c=R.choice(TOA[2:]);s+=brush([(x+1.1,y+1.6) for x,y in P[:9]],1.5,.3,.7,'#0a1216',.38,j=.03,mn=.05)+brush(P,R.uniform(.9,1.5),.30,.8,c,R.uniform(.6,.95),j=.03,mn=.05)
+    for _ in range(34):   # qualcuno se ne va per conto suo, fino al pelo dell'acqua
+        a=R.uniform(-1,1);P=[cade(*p) for p in guida(a,R.uniform(.9,1.3)*(130+120*abs(a)),20,R.uniform(-.9,.9))];s+=brush(P,1.05,.2,.8,R.choice(TOA[3:]),.6,j=.03,mn=.08)
+    return dentro(s,INC)
 # ═══ LA TESTA: larga, gonfia d'acqua. Le branchie gli sono nate dove c'erano le orecchie, e sono pelle sua
 TESTA=[(600,262),(672,270),(726,302),(752,360),(757,428),(750,482),(761,536),(751,594),(722,638),(682,666),(640,678),(600,682),(560,678),(518,666),(478,638),(449,594),(439,536),(450,482),(443,428),(448,360),(474,302),(528,270)]
 OC=[(528,474,55,5,-1),(672,474,55,-5,1)];AP=(.62,.50)
@@ -126,8 +135,11 @@ def testa_p():
     for k in range(22):x=546+k*5.2;y=float(np.interp(x,[q[0] for q in BOC],[q[1] for q in BOC]));s+=brush([(x,y+3),(x+(x-600)*.02,y+R.uniform(10,20))],1.2,.2,.8,'#1c1026',.55,mn=.03)+(brush([(x,y-3),(x+(x-600)*.03,y-R.uniform(5,9))],1.1,.2,.8,'#1c1026',.5,mn=.03) if k%2 else '')
     for l in(-1,1):s+=shape([(600+l*x,y) for x,y in((8,583),(12,577),(20,575),(27,579),(24,585),(15,587))],'#0a0810')+brush([(600+l*x,y) for x,y in((46,550),(54,564),(50,580),(38,586))],3.8,.4,.4,mn=.02)+brush([(600+l*x,y) for x,y in((14,574),(21,572),(29,576))],1.6,.4,.4,'#c8bca0',.5)
     s+=brush([(588,590),(600,594),(612,590)],2.4,.5,.5,mn=.02)
-    for l,x0 in((-1,528),(1,672)):   # sopracciglia rade che galleggiano
-        for k in range(46):a=R.uniform(-1,1);x=x0+a*58;y=424+5*a*l+9*a*a+R.uniform(-5,6);g=-math.pi/2+l*(.35+.5*a*l)+R.uniform(-.3,.3);q=R.uniform(14,34);c=R.uniform(-.6,.6);F=[(x,y),(x+math.cos(g)*q*.5,y+math.sin(g)*q*.5),(x+math.cos(g+c)*q,y+math.sin(g+c)*q)];s+=brush([(u+.8,v+1.2) for u,v in F],2.6,.05,.85,'#0a0c12',.55,mn=.04)+brush(F,1.7,.05,.85,R.choice(('#c4cab0','#7c8674','#2c3430','#1a2020')),.95,mn=.04)
+    for l,x0 in((-1,528),(1,672)):   # sopracciglia: nascono sull'arcata, vanno in fuori e la corrente le alza
+        for k in range(116):
+            a=R.uniform(-1,1);b=a*l;x=x0+a*60;y=425+7*b+10*a*a+R.gauss(0,4.2);u_=.30*math.sin(a*11+l);g=math.radians(-90+l*(24+46*(b+1)/2))+u_+R.uniform(-.22,.22);q=R.choice((R.uniform(9,18),R.uniform(16,30),R.uniform(24,40)))*(1-.25*abs(a));c=-l*(.60+.35*math.sin(a*5))-u_+R.uniform(-.25,.25);F=[(x,y)]
+            for h in range(5):F.append((F[-1][0]+math.cos(g+c*h/4)*q/5,F[-1][1]+math.sin(g+c*h/4)*q/5))
+            s+=brush([(u+.9,v+1.4) for u,v in F],1.9,.15,.8,'#0a0f12',.42,j=.03,mn=.05)+brush(F,R.uniform(1.1,1.75),.18,.8,R.choice(('#1a2424','#2c3a36','#54655a','#8c9c84','#c2ceae')),.95,j=.03,mn=.06)
     # una sanguisuga: ormai e' di casa
     h,m,t,u=tubo_h([(462,540),(455,556),(459,574),(472,586),(481,600),(478,617)],lambda t:float(np.interp(t,[0,.05,.12,.30,.55,.80,.93,1.],[7,10,8,13,17.5,14,10,12])),.95,14);s+=ombra(m,4,6,4,.7)+contorno(m,2.6,891)+immagine(rendi(h*(m>0)+.8*np.cos(t*88),m,fondi(('#7a6a4c','#2e2620','#0a0610'),('#c8703c','#6a2c1c','#1c0a10'),np.exp(-((np.abs(u)-.52)/.13)**2)*.8),base=.36,forza=.62,bagno=1.,luc=16,seme=892),m,1)
     return dentro(s,INC)
