@@ -12,5 +12,5 @@ for f in strati/*.svg; do [ -s "${f%.svg}.png" ] || { echo "manca ${f%.svg}.png"
 ls strati/*.png | xargs -n1 basename -s .png | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 xargs -P4 -I{} python3 lotto.py {}
 (python3 garage_fin.py 2 && node fondo.js garage_f.svg 1080 1920 fin/garage.png) & (python3 garage_fin.py 2 n && node fondo.js garage_fn.svg 1080 1920 fin/garage_neon.png) & (python3 orto.py 2 && node fondo.js muro_f.svg 1080 1240 fin/muro.png) & wait
 [ -s fin/garage.png ] && [ -s fin/garage_neon.png ] && [ -s fin/muro.png ]
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 palude.py; [ -s fin/palude.png ]   # il paesaggio del secondo mondo
+(export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; python3 palude.py & python3 ninfea.py & wait); [ -s fin/palude.png ] && [ -s fin/ninfea.png ]   # il secondo mondo: paesaggio e piante
 python3 monta.py; mkdir -p "$GIOCO"; cp "$USCITA"/*.webp "$GIOCO"; rm -rf "$T"
