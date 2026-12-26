@@ -111,4 +111,10 @@ def legatura_dente():   # la stessa, per chi ha un collo solo: due giri attorno 
     for q in(-13,13):o+=giro([(396,902+q),(470,934+q),(604,950+q),(736,934+q),(806,900+q)],12,R,44)   # il vaso
     o+=spillo(492,934,-2.0,54,SP[0])+spillo(608,952,-1.45,58,SP[1])+spillo(722,932,-1.1,54,SP[2])
     salva('legatura-dente',o)
-for n in(sys.argv[1:] or('pezza','ago','calata','rocchetto','nodo','ragna','legatura','legatura-dente')):{'ago':ago_,'legatura-dente':legatura_dente}.get(n,globals().get(n))()
+def legatura_capel():   # la treccia e' una sola: tre giri alla base, come un elastico, poi giu' ai lati della fronte fino al coccio
+    random.seed(23);R=random.Random(23);SP=((('#ff9a4a','#c4481c')),('#fff4d0','#c49a4c'),('#d8f0e4','#3f8a7c'));o=seta([(528,704),(494,752),(462,806),(456,860),(490,930)],10,R)+seta([(676,704),(710,752),(742,806),(752,860),(722,928)],10,R)
+    for q in(-22,0,22):o+=giro([(504,682+q),(546,699+q),(602,707+q),(658,699+q),(700,681+q)],11,R,20)
+    for q in(-13,13):o+=giro([(396,902+q),(470,934+q),(604,950+q),(736,934+q),(806,900+q)],12,R,44)
+    o+=spillo(602,708,-1.35,50,SP[1])+spillo(492,934,-2.0,54,SP[0])+spillo(722,932,-1.1,54,SP[2])
+    salva('legatura-capel',o)
+for n in(sys.argv[1:] or('pezza','ago','calata','rocchetto','nodo','ragna','legatura','legatura-dente','legatura-capel')):{'ago':ago_,'legatura-dente':legatura_dente,'legatura-capel':legatura_capel}.get(n,globals().get(n))()
