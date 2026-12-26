@@ -11,7 +11,7 @@ ETA={1:(600,760,60,.0,0,.44),2:(590,592,100,.34,0,.74),3:(574,446,138,.66,.60,.9
 def eta(n):
     global FASE,CX,CY,RG,CRE,APE,KF,GAMBO,LG
     FASE=n;CX,CY,RG,CRE,APE,KF=ETA[n];LG={1:.6,2:.74,3:.88}.get(n,1);GAMBO=[(CX+2,CY+int(.6*RG))]+{2:[(588,700),(602,790)],3:[(570,570),(592,690),(606,790)]}.get(n,[(562,500),(574,600),(600,700),(606,790)])+[(600,874)]
-eta(5)
+eta(5);SOLO=False   # SOLO: il fiore raccolto, senza foglie e senza terra
 nor=lambda v:np.array(v,float)/np.linalg.norm(v)
 smin=lambda a,b,k:(lambda h:b*(1-h)+a*h-k*h*(1-h))(np.clip(.5+.5*(b-a)/k,0,1))
 smax=lambda a,b,k:-smin(-a,-b,k)
@@ -72,7 +72,7 @@ def semina(n=74,seme=8):
         d=P[:,None]-P[None];r=np.linalg.norm(d,axis=2)+np.eye(n);P=P+(d/r[...,None]**4).sum(1)*.0011;P/=np.linalg.norm(P,axis=1,keepdims=True)
     return P
 def assegna():
-    P=semina();vic=lambda d:int(np.argmax(P@nor(d)));oro=vic((.46,-.42,.78));buchi={vic((.70,.34,.62)),vic((-.66,-.30,.68))} if FASE==5 else ();R=random.Random(21);T=[];x0,y0,a,b,c,q=GOLA()[2]
+    P=semina();vic=lambda d:int(np.argmax(P@nor(d)));oro=-1 if SOLO else vic((.46,-.42,.78));buchi={vic((.70,.34,.62)),vic((-.66,-.30,.68))} if FASE==5 else ();R=random.Random(21);T=[];x0,y0,a,b,c,q=GOLA()[2]
     for i,p in enumerate(P):
         k,g,h,e=R.random(),R.uniform(-.5,.5),R.uniform(0,1),R.random()
         if p[1]>.86 or i==oro and FASE<4 or e>{2:.62,3:.86}.get(FASE,2):continue   # sotto nasce il gambo; da giovane ne mancano
@@ -177,9 +177,15 @@ def zolla(F):   # la terra: gambo e foglie ci affondano dentro
 def _un(q):fuori,(t,B,p,g,sz,che,sd,buio)=q;a,m=dente(t,B,p,g,sz,che,sd,_H if fuori else None,buio=buio,carne=_C if fuori else None,w_=(3.4 if FASE>3 else 2.6) if 700<=sd<1000 else 4.6);return a,m.astype(np.float32)
 def fg(P,W,l,*a):   # la stessa foglia, piu' giovane
     return [(600+(x-600)*KF,862+(y-862)*KF) for x,y in P],W*KF**.8,l if KF>.8 else l-1,*a
+def colate():   # la saliva che scende dal labbro di sotto
+    x0,y0,a_,b_,_,_=GOLA()[2];k=RG/168;return bava([(x0+.20*a_,y0+.90*b_),(x0+.23*a_,y0+b_+20*k),(x0+.20*a_,y0+b_+52*k),(x0+.22*a_,y0+b_+88*k)],goc(30*k,7*k,10*k,.40))+(bava([(x0-.30*a_,y0+.92*b_),(x0-.29*a_,y0+b_+16*k),(x0-.31*a_,y0+b_+44*k)],goc(22*k,5*k,7*k,.40)) if FASE>3 else '')
+TAGLIO=lambda:CY+2.02*RG-.24*(XX-CX-33)   # dove passa il coltello: di sbieco, e non e' dritto
+def reciso(ms):   # la bocca del gambo tagliato: orlo di carne, buco scuro, una goccia
+    x,y=CX+33,CY+2.02*RG-1;c,q=math.cos(-.236),math.sin(-.236);X,Y=(XX-x)*c+(YY-y)*q,-(XX-x)*q+(YY-y)*c;d=np.hypot(X/(ms[int(y)-6].sum()*.52),Y/13)+rm_(9,77)*.04;m=np.clip((1-d)*14+.5,0,1);H=8*np.exp(-((d-.80)/.16)**2)-20*sm(.66,.30,d);p=fondi(('#ff9c98','#b8404e','#480a1c'),('#5c1020','#24050e','#080204'),sm(.70,.46,d))
+    return pezzo(H,m,p,78,6,None,q=2,base=.44,forza=.55,bagno=.9,luc=22)+bava([(x-11,y+7),(x-11,y+30),(x-13,y+62)],goc(15,5,10,.35),.97,0,('#ff8a80','#a81c30','#38040f'))
 def intera():
     T=assegna();Hs,ms,ts,An=gambo_h();Hg,Mg,Bu,Co=gengiva(T);prof=lambda p,k=1.:(CX+p[0]*RG*k,CY+p[1]*RG*k,p[2]*RG*k);M=np.zeros((N,N),np.float32);Md=M*0;dietro=fauci='';davanti=[];LL=nor(LU)
-    ms=ms*np.clip(860-YY,0,1);Hs=np.where(ms>0,Hs,-1e3);mg=np.maximum(Mg,ms);H=np.where(Hg<-500,Hs,np.where(Hs<-500,Hg,somma(Hg,Hs,30*LG)));H=np.where(mg>.5,sfoca(riempi(H,mg,3),3),-1e3)
+    ms=ms*(np.clip(TAGLIO()-YY,0,1) if SOLO else np.clip(860-YY,0,1));Hs=np.where(ms>0,Hs,-1e3);mg=np.maximum(Mg,ms);H=np.where(Hg<-500,Hs,np.where(Hs<-500,Hg,somma(Hg,Hs,30*LG)));H=np.where(mg>.5,sfoca(riempi(H,mg,3),3),-1e3)
     H,go,lab=scava(H,mg) if APE else (H,np.full((N,N),9.,np.float32),np.zeros((N,N),np.float32));cu=0
     if not APE:   # labbra serrate, angoli in giu'
         BO=[(CX+x*RG,CY+y*RG) for x,y in((-.60,.40),(-.40,.22),(-.12,.15),(.16,.20),(.40,.27),(.56,.46))];q,d,t,z=lin(BO,RG*.5);D_=np.full((N,N),99.,np.float32);D_[q]=d/RG;pu_=np.zeros((N,N),np.float32);pu_[q]=punta(t,.12,.12);cu=np.exp(-(D_/.030)**2)*pu_;lab=np.exp(-((D_-.105)/.06)**2)*pu_;H=np.where(mg>.5,H+.055*RG*lab-.15*RG*cu,-1e3)
@@ -210,6 +216,7 @@ def intera():
     tt=ts*(Mg<.5);H=np.where(mg>.5,H+ven*7+rm_(7,31)*1.1+rm_(3,35)*.75*sm(1.,1.2,go)+rm_(22,32)*2.2,-1e3);p=fondi(GEN,('#b4788c','#5c2a4a','#1c0820'),np.clip(rm_(34,33)*.55+.30,0,1));p=fondi(p,SANG,Co*.62*(1-sm(1.3,1.,go)));p=fondi(p,('#f6c8b0','#b05e66','#3c0e28'),An*.80);p=fondi(p,('#a43446','#560f24','#1a0412'),np.clip(1-An*2.2,0,1)*sm(.04,.12,tt)*sm(.66,.46,tt)*.72)
     p=fondi(p,('#74406e','#34123a','#12051a'),ven*.85);p=fondi(p,('#6a1830','#2a0618','#0c0208'),np.exp(-((An-.10)/.09)**2)*sm(.05,.12,tt)*sm(.62,.46,tt)*.75);p=fondi(p,('#ff9a90','#b43048','#40081e'),lab*.75);p=fondi(p,('#c03c48','#560c20','#0e0208'),sm(1.06,.88,go));p=fondi(p,('#4c0814','#18030c','#040103'),np.maximum(sm(.60,.20,go),np.clip(cu*1.3,0,1)));p=fondi(p,('#5a1026','#2a0614','#0a0208'),np.clip(Bu*1.25,0,1));p=fondi(p,VERDE,np.clip(sm(.48,.74,tt+rm_(20,34)*.05),0,1))
     sc=.12*sm(CY+.24*RG,CY+1.04*RG,YY)*sm(CY+1.55*RG,CY+1.2*RG,YY);buio_=np.clip(Bu*2.2,0,1);Md=np.clip(sfoca(Md,2)*2.2-.6,0,1)*(YY<CY+RG);gg=tinta_('#3c0820',contorno_k(mg,2.2,43)*Md)+pezzo(H,mg,p,41,9,None,1-.95*Md,q=3,base=.38,forza=.64,bagno=.85*(1-buio_)*(1-sm(.62,.25,go)),luc=30,viola=.20,cavo=.045,scuro=sc+.30*Bu+.46*sm(.86,.12,go)+.2*cu);M=np.maximum(M,mg)
+    if SOLO:s=reciso(ms)+fauci+''.join(a for _,a in sorted(davanti,key=lambda q:q[0]))+fili()+colate();M=np.maximum(M,sm(.34,.46,sfoca(M,11))*(np.hypot(XX-CX,YY-CY)<RG*1.44));return tinta_(INK,contorno_k(M,17,61))+dietro+gg+s
     # foglie: dietro, ai lati, davanti; cadono sull'orlo del vaso
     F1=[([(580,850),(524,770),(430,700),(330,672)],78,5,51,.16),([(624,850),(690,762),(790,696),(884,684)],80,5,52,.18)];F2=[([(566,862),(480,806),(356,794),(236,852),(168,952)],86,6,53,.02),([(640,862),(726,804),(852,794),(968,860),(1032,964)],88,6,54,.06)];F3=[([(506,862),(464,856),(428,892),(402,966),(398,1050)],58,5,55,.02),([(698,862),(740,856),(776,892),(802,968),(804,1046)],58,5,56,.07)];L_=[]
     for G in([fg(*q) for q in F1] if FASE>2 else [],[fg(*q) for q in F2],F3 if FASE>2 else []):
@@ -218,7 +225,7 @@ def intera():
         L_.append(a)
     s=fauci+''.join(a for _,a in sorted(davanti,key=lambda q:q[0]))
     if APE:
-        x0,y0,a_,b_,_,_=GOLA()[2];k=RG/168;s+=fili()+bava([(x0+.20*a_,y0+.90*b_),(x0+.23*a_,y0+b_+20*k),(x0+.20*a_,y0+b_+52*k),(x0+.22*a_,y0+b_+88*k)],goc(30*k,7*k,10*k,.40))+(bava([(x0-.30*a_,y0+.92*b_),(x0-.29*a_,y0+b_+16*k),(x0-.31*a_,y0+b_+44*k)],goc(22*k,5*k,7*k,.40)) if FASE>3 else '')
+        s+=fili()+colate()
     if FASE==5:px,py=CX+oro_[0]*RG*1.62,CY+oro_[1]*RG*1.62;s+=scintilla(px-6,py+14,30)
     if FASE==4:px,py=CX+oro_[0]*RG*.98,CY+oro_[1]*RG*.98;s+=scintilla(px+8,py-10,19)
     M=np.maximum(M,sm(.34,.46,sfoca(M,11))*(np.hypot(XX-CX,YY-CY)<RG*(1.02+.42*CRE)))   # niente schegge di luce tra un dente e l'altro
@@ -234,5 +241,34 @@ def germoglio():   # la prima zanna buca la terra; la gengiva la segue, due fogl
     for t_,B,D,g,z,che,sd,bu in den[::-1]:h,k=dente(t_,B,D,g,z,che,sd,H,buio=bu,carne=m*.9);s+=h;M=np.maximum(M,k)
     return cornice(M,a+s,np.zeros((N,N),np.float32))
 def cornice(M,s,m3):zo,_=zolla(m3);terra=np.clip(YY-riga(-8),0,1)*np.clip(riga(60)-YY,0,1)*sm(196,180,np.abs(XX-600))*(1-sfoca(m3,7));return tinta_(INK,contorno_k(M,12,61)*(1-terra))+s+zo
-def una(n):random.seed(1717);k=n[-1];eta(int(k) if k.isdigit() else 5);_n[0]=170000+FASE*2000;scrivi(n,germoglio() if FASE==1 else intera())
+# ═══ IL SEME: un molare caduto che ha messo il germoglio. IL DENTE D'ORO: quello che vola via quando lo raccogli
+def nudo(tipo,B,D,giro,s,rad,ap):   # un dente grande, con le sue radici
+    RAD_[:]=[rad,ap];H,m,P=scolpisci(tipo,B,D,giro,s);RAD_[:]=[1.5,0.];m=np.clip((sfoca(m,3)-.5)*3+.5,0,1);return sfoca(riempi(np.where(m>.3,H,-1e3),np.clip(m*2,0,1),3),4),m,P
+def seme():
+    B=(588,640,0);s=420;H,m,(u,v,w)=nudo('m',B,(.10,-.90,.42),.42,s,1.02,.80);n1,n2,n3=rm_(60,811),rm_(16,812),rm_(5,813)
+    CR=[([(606,236),(600,300),(616,362),(586,430),(606,500),(580,566),(592,612)],44),([(616,362),(676,396),(706,452),(748,474)],13),([(586,430),(534,460),(512,518),(474,540)],12),([(606,506),(640,540),(646,584)],7)];ck=np.zeros((N,N),np.float32);lab=np.zeros((N,N),np.float32)
+    for P,g in CR:   # la crepa: larga dove spinge il germoglio, poi si perde
+        q,d,t,z=lin(P,60);r=g*np.clip(1-t,0,1)**(1.15 if g>40 else .62)*(1+.26*rm_(8,int(g)+820)[q])+.8;ck[q]=np.maximum(ck[q],np.clip(r-d+.5,0,1)*sm(1,.93,t));lab[q]=np.maximum(lab[q],np.exp(-((d-r-7)/7)**2)*sm(.97,.62,t)*sm(0,.12,t))
+    lab=sfoca(lab,1.6)*(1-ck);H=H+n2*2.2+n3*.8-44*sfoca(ck,4)+9*lab-3*np.exp(-((np.sin(w*34+n1*.8))/.20)**2)*sm(.62,.40,w)*sm(.02,.12,w)*.5
+    p=fondi(AV,('#f6e2ae','#c4a468','#4c2f3a'),np.clip(.24+n1*.22,0,1));p=fondi(p,GIA,np.clip(sm(.50,.0,w+n2*.05)*.86,0,1));p=fondi(p,RAD,sm(.07,-.16,w+n2*.04));p=fondi(p,('#9a6238','#54301e','#1c0c12'),sm(-.28,-1.0,w+n1*.10)*.55)
+    so=np.exp(-((u+.03*np.sin(v*14))/.030)**2)+np.exp(-((v+.03*np.sin(u*13))/.030)**2);p=fondi(p,('#8a5a36','#4a2a20','#160a10'),np.clip(so*.80*sm(.58,.74,w)*sm(.40,.28,np.maximum(abs(u),abs(v))),0,1));ro=np.exp(-((w-.03+n2*.05)/.085)**2);p=fondi(p,SANG,np.clip(ro*(.62+n1*.4),0,1));co=sfoca(sm(.0,.9,np.sin(u*24+n1*2.2+n2*.5+1))*sm(-.98,-.02,w+n1*.16)*sm(.08,-.10,w),3);p=fondi(p,('#d2404a','#7a1020','#22040e'),np.clip(co*.85,0,1))   # il sangue scende lungo le radici
+    p=fondi(p,('#ffd9b0','#c87a5e','#54202a'),np.clip(lab*.55*(ck<.5),0,1));p=fondi(p,('#c03c50','#48081a','#0c0206'),sfoca(ck,.8))
+    C=luci(riempi(H,m,4),p,base=.38,forza=.64,cavo=.040,bagno=.62,luc=28,viola=.26);lx=np.clip((np.roll(1-m,-30,1)+np.roll(1-m,-30,0))*.5,0,1);lx=sfoca(lx,14);ta=sm(.10,.30,lx)*sm(.55,.95,np.sin(w*62+u*3+n1*.8))*sm(-1.0,-.7,w);C=C*(1-ta[...,None]*.42)
+    k=(1-sm(.58,.97,sfoca(m,4)))[...,None];C=C*(1-k)+esa(INK)*k;D=immagine(C,np.clip(sfoca(m,1)*1.25-.12,0,1));M=m;a=''
+    for q in([(606,296),(566,214),(486,150),(384,140),(296,206)],92,4,831,.0),([(614,296),(664,204),(744,136),(840,126),(926,186)],96,4,832,.0):h,k=foglia(*q,pw=13);a+=h;M=np.maximum(M,k)
+    # il germoglio: carne in basso, verde appena vede la luce
+    Hg,g,t,S=tubo_h([(596,470),(600,410),(612,350),(604,296),(612,240)],lambda t:(50-8*t)*(1+.05*math.sin(t*20)),1.);g=netta(g);den_=sfoca(np.clip(ck*1.0,0,1),1.2)*(YY>250)+(YY<=250);sp_=np.clip(np.maximum(den_,sm(292,262,YY)),0,1);g=g*sp_;an=(.5+.5*np.cos(t*46+.4*np.sin(t*9)))*sm(.75,.35,t);bo,z=[],0
+    Hb,b,tb,_=tubo_h([(612,262),(616,226),(612,186)],lambda t:66*math.sin(math.pi*min(1,.30+.62*t))**.8+4,1.);b=netta(b)
+    p=fondi(GEN,VERDE,sm(.30,.72,t+n2*.06));p=fondi(p,('#f6c8b0','#b05e66','#3c0e28'),an*.6);ger=pezzo(Hg+an*5,g,p,833,12,(8,12,9,.6),dove=sm(300,270,YY),q=3,base=.42,forza=.62,bagno=.9,luc=26,scuro=.62*sm(330,440,YY))
+    pb=fondi(VERDE,GEN,sm(.35,.80,tb+n2*.05));pb=fondi(pb,('#fff4d4','#d2b984','#523440'),sm(.86,.96,tb));boc=pezzo(Hb+3*np.sin(np.arctan2(XX-612,60)*9),b,pb,834,12,(6,10,8,.6),q=3,base=.42,forza=.62,bagno=.8,luc=26);M=np.maximum(M,np.maximum(g*(YY<330),b))
+    y0=int(np.where(m[:,300:560].max(1)>.5)[0].max());x0=300+int(np.argmax(m[y0-4,300:560]));gc=bava([(x0+2,y0-26),(x0+1,y0+10),(x0+1,y0+52)],goc(16,9,23,.30),.97,1,('#ff8a80','#a81c30','#38040f'))
+    return tinta_(INK,contorno_k(M,17,835))+a+D+ger+boc+gc
+def dorato():
+    B=(540,640,0);s=310;H,m,(u,v,w)=nudo('z',B,(.40,-.86,.32),.3,s,1.30,.30);n1,n2=rm_(60,841),rm_(16,842);H=H+n1*3+n2*.5+rm_(5,844)*2.0*sm(.05,-.1,w);p=fondi(OROP,('#ffe07a','#b8701a','#3c1808'),np.clip(n1*.3+.25+.4*sm(.3,0,w),0,1));p=fondi(p,('#fff2b0','#8a4c10','#2a1006'),np.exp(-((u+.10+.05*np.sin(w*3))/.05)**2)*sm(.1,.4,w)*sm(1.6,1.2,w)*.75);p=fondi(p,('#ecd0a4','#9c6a44','#32161e'),sm(.03,-.09,w+n2*.05));vi=sfoca(sm(.1,.95,np.sin(u*26+n1*2+n2*.6)),2.5);p=fondi(p,SANG,np.clip(sm(.02,-.10,w+n2*.04)*(.30+.62*vi)*sm(-1.3,-.4,w+n1*.2)+np.exp(-((w+.07+n2*.05)/.09)**2)*.7,0,1));p=fondi(p,('#8a4a10','#4a2008','#160804'),np.exp(-((w-.03+n2*.02)/.022)**2)*.7)
+    C=luci(riempi(H,m,4),p,base=.29,forza=.86,bagno=1.,luc=13,viola=.28,cavo=.055);k=(1-sm(.58,.97,sfoca(m,4)))[...,None];C=C*(1-k)+esa(INK)*k
+    return tinta_(INK,contorno_k(m,20,843))+immagine(C,np.clip(sfoca(m,1)*1.25-.12,0,1))+(lambda y0:(lambda x0:bava([(x0+6,y0-30),(x0+1,y0+10),(x0+1,y0+60)],goc(18,10,25,.30),.97,1,('#ff8a80','#a81c30','#38040f')))(int(np.argmax(m[y0-4]>.5))))(int(np.where(m.max(1)>.5)[0].max()))+scintilla(690,330,100)
+SOLI={'fiore-dente':intera,'seme-dente':seme,'dente-oro':dorato}
+def una(n):
+    global SOLO
+    random.seed(1717);k=n[-1];SOLO=n=='fiore-dente';eta(4 if SOLO else int(k) if k.isdigit() else 5);_n[0]=(150000+list(SOLI).index(n)*4000) if n in SOLI else 170000+FASE*2000;scrivi(n,SOLI[n]() if n in SOLI else germoglio() if FASE==1 else intera())
 if __name__=='__main__':una(sys.argv[1] if len(sys.argv)>1 else 'pianta-dente')

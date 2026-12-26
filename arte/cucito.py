@@ -102,4 +102,13 @@ def legatura():   # stessa inquadratura del vaso: ogni ramo e' preso da due giri
     for q in(-13,13):o+=giro([(396,902+q),(470,934+q),(604,950+q),(736,934+q),(806,900+q)],12,R,44)   # collo del vaso
     o+=spillo(492,934,-2.0,54,SP[0])+spillo(608,952,-1.45,58,SP[1])+spillo(722,932,-1.1,54,SP[2])
     salva('legatura',o)
-for n in(sys.argv[1:] or('pezza','ago','calata','rocchetto','nodo','ragna','legatura')):{'ago':ago_}.get(n,globals().get(n))()
+def legatura_dente():   # la stessa, per chi ha un collo solo: due giri attorno alla trachea, uno per foglia, poi giu' fino al coccio
+    random.seed(19);R=random.Random(19);o='';SP=((('#ff9a4a','#c4481c')),('#fff4d0','#c49a4c'),('#d8f0e4','#3f8a7c'))
+    o+=seta([(404,812),(424,856),(456,896),(490,930)],10,R)+seta([(802,812),(784,858),(754,896),(722,928)],10,R)+seta([(604,748),(618,806),(600,872),(608,942)],10,R)
+    for x,y,i in((402,797,-9),(806,797,9)):   # le foglie grandi, prese a meta' della costa
+        for q in(-13,13):o+=giro([(x+q-i,y-62),(x+q+i*.6,y-32),(x+q+i*1.4,y),(x+q+i*.8,y+32),(x+q-i*.6,y+60)],10,R,32)
+    for q in(-13,13):o+=giro([(552,726+q),(574,739+q),(602,744+q),(630,739+q),(652,725+q)],10,R,17)   # il collo
+    for q in(-13,13):o+=giro([(396,902+q),(470,934+q),(604,950+q),(736,934+q),(806,900+q)],12,R,44)   # il vaso
+    o+=spillo(492,934,-2.0,54,SP[0])+spillo(608,952,-1.45,58,SP[1])+spillo(722,932,-1.1,54,SP[2])
+    salva('legatura-dente',o)
+for n in(sys.argv[1:] or('pezza','ago','calata','rocchetto','nodo','ragna','legatura','legatura-dente')):{'ago':ago_,'legatura-dente':legatura_dente}.get(n,globals().get(n))()
