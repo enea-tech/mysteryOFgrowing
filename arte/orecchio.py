@@ -108,7 +108,7 @@ def china_o(q,seme):   # la china: pieghe che partono dalla conca, ombra sotto l
         t=.06+.76*i/23+R.uniform(-.01,.01);v=R.choice((-1,1));a=v*.96;b=v*R.uniform(-.1,.5);s+=brush([G.p(t,a),G.p(t+.010,(a+b)/2),G.p(t+.006,b)],3.,.05,.8,'#1a0a1c',.75)
     return s
 # ═══ LE ZANNE
-def zanna_e(P,W,seme,rotta=0,xc=0,colta=0):   # xc: da li' in poi e' ancora dietro l'orlo del vaso; colta: staccata, con la radice tagliata
+def zanna_e(P,W,seme,rotta=0,xc=0,colta=0,acerba=0):   # acerba: ancora scura e sporca di terra; xc: da li' in poi e' ancora dietro l'orlo del vaso; colta: staccata, con la radice tagliata
     A=Riga(P,W,.96,16);h,m,t,u=A.h();v=1 if P[-1][0]<P[0][0] else -1;m=netta(m,1.9)*(np.where((XX-xc)*v>0,np.clip(riga(1)-YY+.5,0,1),1) if not colta else np.clip((XX-P[0][0])*A.dir(.02)[0]+(YY-P[0][1])*A.dir(.02)[1]+.5,0,1));n1,n2,n3=rm_(26,seme),rm_(7,seme+1),rm_(2.5,seme+2);s_=t*A.L;v=1 if P[-1][0]<P[0][0] else -1
     if rotta:m=np.clip(sfoca(m*(t<.950+.012*np.sin(u*5+1)+.006*n2),.7)*1.6-.3,0,1)
     ve=np.zeros((N,N),np.float32);R=random.Random(seme)
@@ -116,7 +116,7 @@ def zanna_e(P,W,seme,rotta=0,xc=0,colta=0):   # xc: da li' in poi e' ancora diet
         a=R.uniform(.08,.7);b=min(.97,a+R.uniform(.18,.4));c=R.uniform(-.75,.75);q=[A.p(a+(b-a)*k/6,c+.10*math.sin(k*1.9+i)) for k in range(7)];g,d,tt,_=lin(q,8);ve[g]=np.maximum(ve[g],np.exp(-(d/R.uniform(.9,1.9))**2)*punta(tt,.3,.5)*R.uniform(.5,1.))
     an=np.exp(-(np.abs(np.sin(s_/9+n1*.8))/.25)**2)*sm(.45,.05,t);H=h-3.*ve-1.0*an+n2*.7+n3*.25
     fb=camp(TF,u*np.interp(t,A.ti,A.Wi)/4.2+seme,s_/40.)*np.sqrt(np.clip(1-u*u,0,1));an2=np.exp(-(np.abs(np.sin(s_/26+n1*.5+u*u*.9))/.16)**2)*sm(.80,.30,t);H=H+fb*.75-1.5*an2
-    p=fondi(AVO,AVV,np.clip(sm(.60,.0,t+.10*n1)*.95+.22*n1+.30*sm(.2,1,-u*v),0,1));p=fondi(p,('#b07a44','#5e3420','#20100e'),np.clip(sm(.7,1.9,-fb)*.42+an2*.30,0,1));p=fondi(p,('#fffbe6','#ecd29a','#7a5238'),sm(.62,1.,t)*.75);p=fondi(p,('#5a2c1e','#280e12','#10060a'),np.clip(ve*.95,0,1));p=fondi(p,('#6a4230','#301a1a','#120a0c'),np.clip(sm(.20,.02,t+.05*n2)*.9+an*.25,0,1))
+    p=fondi(AVO,AVV,np.clip(sm(.60,.0,t+.10*n1)*.95+.22*n1+.30*sm(.2,1,-u*v),0,1));p=fondi(p,('#b07a44','#5e3420','#20100e'),np.clip(sm(.7,1.9,-fb)*.42+an2*.30,0,1));p=fondi(p,('#fffbe6','#ecd29a','#7a5238'),sm(.62,1.,t)*.75);p=fondi(p,('#5a2c1e','#280e12','#10060a'),np.clip(ve*.95,0,1));p=fondi(p,('#6a4230','#301a1a','#120a0c'),np.clip(sm(.20,.02,t+.05*n2)*.9+an*.25,0,1));p=fondi(p,('#b08650','#62432a','#22121a'),acerba*np.clip(.62+.30*n1+.22*n2-.35*sm(.75,1.,t),0,1)) if acerba else p
     s=pezzo(H,m,p,seme+3,7,(7,13,8,.70),q=2,fino=1.4,base=.38,forza=.72,bagno=.10+.75*sm(.25,.65,t),luc=30,viola=.22,cavo=.045)
     for i in range(26):   # tratteggio sul lato in ombra
         t_=.16+.74*i/25+R.uniform(-.008,.008)
@@ -260,7 +260,7 @@ def proboscide():
         c=(b[i]+b[i+1])/2/L;q=(b[i+1]-b[i])/L
         if .03<c<.80:
             for g,k_ in((-.40,1),(.40,-1)):s+=brush([A.p(c+q*g+.0045*(1-(v_/.6)**2),v_) for v_ in(-.60,-.35,0,.35,.60)],3.4,.12,.12,'#1a0a10',.85)
-            for v_ in(-1,1):s+=brush([A.p(c-q*.02,v_*.56),A.p(c+q*.02,v_*.74),A.p(c+q*.03,v_*.90)],2.4,.05,.8,'#2a1016',.7)
+            for v_ in(-1,1):s+=tratto(m,[A.p(c-q*.02,v_*.56),A.p(c+q*.02,v_*.74),A.p(c+q*.03,v_*.90)],2.4,.05,.8,'#2a1016',.7)
         if .10<c<.79:
             for d in(-.18,.05,.24):k=c+d*(b[i+1]-b[i])/L;s+=brush([A.p(k,-.50),A.p(k+.002,-.36),A.p(k,-R.uniform(.12,.25))],2.8,.05,.85,'#2a1016',.7)
     for i in range(12):k=.835+.14*i/11;v=R.choice((-1,1));s+=brush([A.p(k,v*.95),A.p(k+.006,v*.4),A.p(k+.004,v*R.uniform(-.3,.2))],3.2,.05,.75,'#170720',.75)
