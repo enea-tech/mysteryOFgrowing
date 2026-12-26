@@ -7,7 +7,7 @@ elif n.startswith(('pianta','fiore')):k=dict(onda=2.5,vol=.6,ao=.42,giri=60,line
 elif n.startswith('brodo') or n in('seme','spora','goccia','vaso','foglia-secca'):k=dict(onda=6,vol=.8,ao=.4,giri=200)
 if n.startswith('fungo'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith('elettrico'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
-if n.startswith(('golosa','regina','ninfea','canna','alga','bollicina','palombaro')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
+if n.startswith(('golosa','regina','ninfea','canna','alga','bollicina','palombaro','loto')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dict(onda=1.2 if n.startswith(('tarantola','cu-')) else 3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
@@ -60,6 +60,13 @@ if n.startswith('palombaro'):   # luna calda sul rame, luce d'acqua marcia dagli
     q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;X=(X-34)/.965;Y=(Y-32)/.965;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);su=(.05+.95*S(.10,.34,lum(q[...,:3])))[...,None]
     c=q[...,:3]*(1-.22*(1-np.clip(G(540,600,330,330)*1.4+G(774,130,130,150)+G(120,520,130,140)+G(930,560,150,170)*.8,0,1)))[...,None]
     LL=(((1.,.84,.52),.16*G(470,330,120,90)+.12*G(330,960,190,70)+.10*G(470,520,120,120)),((.72,1.,.36),.22*G(140,560,110,80)+.20*G(556,300,80,50)+.14*G(860,600,50,90)+.10*G(400,790,60,90)),((.72,.56,1.),.16*G(860,760,120,110)+.12*G(700,640,60,140)+.12*G(980,1040,120,70)))
+    for col,k in LL:c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
+    q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
+if n.startswith('loto'):   # la luna dal buco, le candele a sinistra, il lume degli occhi; ombra viola a destra
+    import numpy as np;from finitura import lum,S
+    q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;X=(X-34)/.965;Y=(Y-32)/.965;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);su=(.05+.95*S(.10,.34,lum(q[...,:3])))[...,None]
+    c=q[...,:3]*(1-.20*(1-np.clip(G(590,560,300,330)*1.4+G(604,300,220,170)+G(540,960,330,110)+G(300,960,120,130),0,1)))[...,None]
+    LL=(((.80,1.,.36),.26*G(604,360,250,80)+.10*G(520,560,90,70)+.10*G(690,560,90,70)+.10*G(604,960,150,50)),((1.,.66,.30),.22*G(300,950,70,60)+.30*G(350,890,170,130)),((.66,.54,1.),.16*G(860,860,130,180)+.12*G(750,720,60,150)+.10*G(980,820,60,260)))
     for col,k in LL:c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
     q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
 r.save(f'fin/{n}.png')
