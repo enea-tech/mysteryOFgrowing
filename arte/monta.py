@@ -17,7 +17,7 @@ def quad(im,z):
 f=o('fiore');quad(f,256).save(S+'fiore-viola.webp',quality=88);quad(tinta(f,.055),256).save(S+'fiore-brace.webp',quality=88)
 P=[(800,30),(1240,190),(1540,560),(1550,1010),(1290,1400),(860,1560),(400,1450),(90,1090),(50,640),(280,240)];im=o('pianta-occhio').crop((400,250,800,650));bg=Image.new('RGBA',(400,400),(18,12,20,255));bg.alpha_composite(im)
 m=Image.new('L',(1600,1600),0);ImageDraw.Draw(m).polygon(P,fill=255);b=Image.new('L',(1600,1600),0);ImageDraw.Draw(b).line(P+P[:2],fill=255,width=64,joint='curve');q=Image.new('RGBA',(400,400),(0,0,0,0));q.paste(bg,(0,0),m.resize((400,400),LZ));q.paste((18,12,20,255),(0,0),b.resize((400,400),LZ));q.resize((256,256),LZ).save(S+'fiore-occhio.webp',quality=88)
-for n in['seme','spora','goccia','foglia-secca','brodo-cometa','brodo-rugiada','brodo-stella','disco']:quad(o(n),192).save(S+n+'.webp',quality=90)
+for n in['cristallo','seme','spora','goccia','foglia-secca','brodo-cometa','brodo-rugiada','brodo-stella','disco']:quad(o(n),192).save(S+n+'.webp',quality=90)
 # ritrattini per la testata e toppa K (turno di guardia), ritagliati dai disegni interi
 for n,q in(('zorbo',(310,380,890,960)),('nebula',(300,420,900,1020)),('kaktus',(250,150,950,850)),('micelio',(280,330,920,970)),('sgrinfio',(275,290,885,900)),('tarantola',(300,300,890,890)),('lumacosmo',(215,360,765,910)),('resina',(330,330,890,890))):o(n).crop(q).resize((160,160),LZ).save(S+n+'-mini.webp',quality=88)
 # la mano di Sgrinfio (aperta e chiusa, stesso ritaglio), la mano svelta da baratto e lo zerbino steso
