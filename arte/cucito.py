@@ -117,4 +117,10 @@ def legatura_capel():   # la treccia e' una sola: tre giri alla base, come un el
     for q in(-13,13):o+=giro([(396,902+q),(470,934+q),(604,950+q),(736,934+q),(806,900+q)],12,R,44)
     o+=spillo(602,708,-1.35,50,SP[1])+spillo(492,934,-2.0,54,SP[0])+spillo(722,932,-1.1,54,SP[2])
     salva('legatura-capel',o)
-for n in(sys.argv[1:] or('pezza','ago','calata','rocchetto','nodo','ragna','legatura','legatura-dente','legatura-capel')):{'ago':ago_,'legatura-dente':legatura_dente,'legatura-capel':legatura_capel}.get(n,globals().get(n))()
+def legatura_orecchio():   # al teschio fa da museruola: tre giri attorno alle mascelle e alla proboscide, poi giu' fino al coccio
+    random.seed(29);R=random.Random(29);SP=((('#ff9a4a','#c4481c')),('#fff4d0','#c49a4c'),('#d8f0e4','#3f8a7c'));o=seta([(500,736),(482,790),(466,850),(470,898),(490,930)],10,R)+seta([(694,738),(716,790),(738,850),(738,898),(722,928)],10,R)
+    for q in(-23,0,23):o+=giro([(476,704+q),(530,727+q),(596,738+q),(662,731+q),(712,710+q)],11,R,26)
+    for q in(-13,13):o+=giro([(396,902+q),(470,934+q),(604,950+q),(736,934+q),(806,900+q)],12,R,44)
+    o+=spillo(596,741,-1.75,50,SP[1])+spillo(492,934,-2.0,54,SP[0])+spillo(722,932,-1.1,54,SP[2])
+    salva('legatura-orecchio',o)
+for n in(sys.argv[1:] or('pezza','ago','calata','rocchetto','nodo','ragna','legatura','legatura-dente','legatura-capel','legatura-orecchio')):{'ago':ago_,'legatura-dente':legatura_dente,'legatura-capel':legatura_capel,'legatura-orecchio':legatura_orecchio}.get(n,globals().get(n))()
