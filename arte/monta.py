@@ -38,6 +38,9 @@ for v in('becher','beuta','pallone'):
     for n in('retro','pieno','fronte','colato'):c(f'{v}-{n}',(180,190,1060,1170),(440,490),84)
 c('pelo',(40,516,1160,684),(480,72));c('riccio',(385,560,815,740),(172,72));c('getto',(530,0,670,1200),(60,514),86);c('mestolo',(0,220,1130,660),(565,220),86)
 c('registro',(74,390,1110,760),(300,107),88,(.80,.70,.86));c('laurea',(120,70,1090,980),(260,244),86,(.82,.74,.88))
+# la cassa di Micelio: dorme e sveglia, con la luce della Tana e un filo di verde dalla porta
+for n in('cassa','cassa-sveglia'):
+    a=np.asarray(penombra(o(n).crop((96,6,1096,1156)),(.86,.76,.90))).astype(float);x=np.arange(a.shape[1])[None,:,None];k=.30*np.exp(-np.clip(x-14,0,None)/70)*(a[...,:3].max(-1,keepdims=True)>60);a[...,:3]=a[...,:3]+(255-a[...,:3])*k*np.array([.62,.86,.22]);Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').resize((340,391),LZ).save(S+n+'.webp',quality=88,method=6)
 q=o('re-sasso-sotto');f=o('fiore');f=f.crop(f.getbbox());f=f.resize((int(f.width*600/f.height),600),LZ).rotate(-14,Image.BICUBIC,expand=True);a=np.asarray(f).astype(float);a[...,:3]=a[...,:3]*np.array([1.0,.80,.58])*.92+np.array([40,18,0]);a[...,3]*=.94;f=Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA')
 q.alpha_composite(f,(604-f.width//2,590-f.height//2));q.alpha_composite(o('re-sasso-sopra'));q.save('fin/fiore-ambra.png');quad(q,256).save(S+'fiore-ambra.webp',quality=90)
 import math
