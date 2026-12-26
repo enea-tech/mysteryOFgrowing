@@ -11,7 +11,7 @@ if n.startswith(('golosa','regina','ninfea','canna','alga','bollicina','palombar
 if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dict(onda=1.2 if n.startswith(('tarantola','cu-')) else 3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
-if n.startswith(('remo','ottavio')):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
+if n.startswith(('remo','ottavio','zanzara')):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
 if n.startswith('po-'):k=dict(onda=1.2,vol=.3,ao=.35,giri=20,linea=.7,morbido=.13)
 if n.startswith('re-'):k=dict(onda=0,vol=.3,ao=.35,giri=20,linea=.8,morbido=.10)
 if n.startswith(('palude_base','molo','palafitta_base')):k=dict(onda=2.4,vol=.5,ao=.5,giri=26,linea=.62,morbido=.12,seme=7)
@@ -20,7 +20,7 @@ if n=='mensola':k=dict(onda=3,vol=.55,ao=.5,linea=.75)
 if n.startswith('bulbo'):k=dict(onda=3,vol=.62,ao=.5,giri=26,linea=.7,morbido=.12)
 if n.startswith('muffetta'):k=dict(onda=2.5,vol=.66,ao=.5,giri=40,linea=.7,morbido=.3)
 r=Image.open(f'strati/{n}.png').convert('RGBA') if n in('po-scia','po-lunga','po-traccia','po-ok','po-no') or n.startswith('re-') and n not in('re-mestolo','re-registro','re-laurea') else finitura(Image.open(f'strati/{n}.png'),**k)   # cielo, inchiostro e vetro restano come sono
-if n.startswith(('resina','remo','ottavio','cassa','valvola','pentolino','cristallo','seme-','bustina','pianta-dente','fiore-dente','dente-oro','pianta-capel','fiore-capel','doppie-punte','pianta-orecchio','fiore-orecchio')):   # la luce e' gia' una sola: la finitura entra a meta', cosi' ciocche, filo ritorto e insetto restano nitidi
+if n.startswith(('resina','remo','ottavio','zanzara','cassa','valvola','pentolino','cristallo','seme-','bustina','pianta-dente','fiore-dente','dente-oro','pianta-capel','fiore-capel','doppie-punte','pianta-orecchio','fiore-orecchio')):   # la luce e' gia' una sola: la finitura entra a meta', cosi' ciocche, filo ritorto e insetto restano nitidi
     import numpy as np;o=np.asarray(Image.open(f'strati/{n}.png').convert('RGBA'),np.float32);q=np.asarray(r,np.float32).copy();q[...,:3]=q[...,:3]*.36+o[...,:3]*.64;r=Image.fromarray(q.round().astype('uint8'),'RGBA')
 if n.startswith('lumacosmo'):
     import numpy as np;from finitura import sfoca,lum,S;from lumacosmo import maschera   # gia' scolpito: la finitura unisce, poi torna la grana fine; il cielo resta intatto
@@ -77,6 +77,12 @@ if n.startswith('ottavio'):   # una luce sola, dalla coda: piu' buio dove non ar
     c=q[...,:3]*(1-.26*(1-np.clip(G(930,574,420,380)*1.6+G(520,520,250,280)*1.1,0,1)))[...,None];g=lum(c)[...,None];c=c*.90+g*np.array([1.08,1.,.84],np.float32)*.10
     for col,k in (((1.,.86,.30),.12*G(930,574,420,330)*(1-.8*G(930,574,130,170))),((.50,.42,1.),.06*G(200,900,220,330))):c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
     c=c*w+q[...,:3]*(1-w);q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
+if n.startswith('zanzara'):   # luce di candela da sinistra, viola di palude da destra: volto, ali e velluto stanno nella stessa stanza
+    import numpy as np;from finitura import lum,S
+    q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);o=np.asarray(Image.open(f'strati/{n}.png').convert('RGBA'),np.float32)/255;w=S(.90,1.,o[...,3])[...,None];q=q.copy();q[...,:3]=q[...,:3]*w+o[...,:3]*(1-w);su=(.04+.96*S(.10,.34,lum(q[...,:3])))[...,None]
+    c=q[...,:3]*(1-.24*(1-np.clip(G(590,500,300,360)*1.5+G(350,870,170,170),0,1)))[...,None];g=lum(c)[...,None];c=c*.90+g*np.array([1.10,1.,.82],np.float32)*.10
+    for col,k in (((1.,.74,.36),.17*G(400,430,300,420)+.10*G(330,900,200,200)),((.52,.40,1.),.07*G(1000,700,200,420)),((.62,.86,.30),.05*G(600,1220,620,160))):c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
+    q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
 if n.startswith('loto'):   # la luna dal buco, le candele a sinistra, il lume degli occhi; ombra viola a destra
     import numpy as np;from finitura import lum,S
     q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;X=(X-34)/.965;Y=(Y-32)/.965;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);su=(.05+.95*S(.10,.34,lum(q[...,:3])))[...,None]
