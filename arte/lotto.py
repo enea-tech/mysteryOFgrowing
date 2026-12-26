@@ -64,6 +64,12 @@ if n.startswith('palombaro'):   # luna calda sul rame, luce d'acqua marcia dagli
     LL=(((1.,.84,.52),.16*G(470,330,120,90)+.12*G(330,960,190,70)+.10*G(470,520,120,120)),((.72,1.,.36),.22*G(140,560,110,80)+.20*G(556,300,80,50)+.14*G(860,600,50,90)+.10*G(400,790,60,90)),((.72,.56,1.),.16*G(860,760,120,110)+.12*G(700,640,60,140)+.12*G(980,1040,120,70)))
     for col,k in LL:c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
     q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
+if n.startswith('remo'):   # la fiamma in gola tiene insieme tutto: calda vicino, piu' buio lontano
+    import numpy as np;from finitura import lum,S
+    q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);su=(.04+.96*S(.10,.34,lum(q[...,:3])))[...,None]
+    c=q[...,:3]*(1-.24*(1-np.clip(G(560,820,360,330)*1.5+G(590,420,300,240)*1.2,0,1)))[...,None];g=lum(c)[...,None];c=c*.88+g*np.array([1.08,1.,.84],np.float32)*.12
+    for col,k in (((1.,.60,.22),.16*G(520,880,330,300)*(1-.6*G(520,880,150,150))+.07*G(560,560,300,200)),((.62,.50,1.),.07*G(980,980,150,260))):c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
+    q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
 if n.startswith('loto'):   # la luna dal buco, le candele a sinistra, il lume degli occhi; ombra viola a destra
     import numpy as np;from finitura import lum,S
     q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;X=(X-34)/.965;Y=(Y-32)/.965;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);su=(.05+.95*S(.10,.34,lum(q[...,:3])))[...,None]
