@@ -9,14 +9,14 @@ CXT=640   # asse del tubo
 A_=(655,262);B_=(436,1030)   # i due poli delle coste: attacco e punta
 def contorno_k(m,w,seme):k=sfoca(m,w*.8);k=k+.35*(np.pad(k,((2,0),(2,0)),mode='edge')[:N,:N]-k);return np.clip((k-np.clip(.13+.04*rumore((N,N),26,seme),.05,.25))*9,0,1)
 vivo=lambda k:tinta_(INK,k)
-def orlo(C,m,dove=1):k=((1-sm(.62,.97,sfoca(m,2)))*dove)[...,None];return C*(1-k)+esa(INK)*k
-def pezzo(H,m,pal,seme,w=6,omb=None,dove=1,q=3,**k):   # ombra, contorno, volume
+def orlo(C,m,dove=1,fino=2):k=((1-sm(.62,.97,sfoca(m,fino)))*dove)[...,None];return C*(1-k)+esa(INK)*k
+def pezzo(H,m,pal,seme,w=6,omb=None,dove=1,q=3,fino=2,**k):   # ombra, contorno, volume. fino: quanto l'inchiostro del bordo entra nel colore (i capelli ne vogliono poco)
     # si lavora solo sulla finestra del pezzo: stesso disegno, molto piu' veloce
     ys,xs=np.where(m>.003);g=70;a,b_,c,d=max(0,ys.min()-g),min(N,ys.max()+g),max(0,xs.min()-g),min(N,xs.max()+g);f=(slice(a,b_),slice(c,d));t=lambda v:v[f] if isinstance(v,np.ndarray) and v.shape[:2]==(N,N) else v
     m,H,dove,pal=t(m),t(H),t(dove),[t(v) for v in pal];b=dict(base=.37,forza=.64,cavo=.04,bagno=.6,luc=30);b.update({k_:t(v) for k_,v in k.items()});nera=np.zeros(m.shape+(3,),np.float32)+esa(INK);s=''
     if omb:dx,dy,sf_,op=omb;o=np.pad(sfoca(m,sf_),((dy,0),(dx,0)),mode='edge')[:m.shape[0],:m.shape[1]]*op;s+=immagine(nera*0+esa('#0c0514'),o)
     z=sfoca(m,w*.8);z=z+.35*(np.pad(z,((2,0),(2,0)),mode='edge')[:m.shape[0],:m.shape[1]]-z);z=np.clip((z-np.clip(.13+.04*rumore(m.shape,26,seme),.05,.25))*9,0,1)
-    s+=immagine(nera,z*(dove if isinstance(dove,np.ndarray) else 1))+immagine(orlo(luci(riempi(H,m,q),pal,**b),m,dove),np.clip(sfoca(m,1)*1.25-.12,0,1));return f'<g transform="translate({c} {a})">{s}</g>'
+    s+=immagine(nera,z*(dove if isinstance(dove,np.ndarray) else 1))+immagine(orlo(luci(riempi(H,m,q),pal,**b),m,dove,fino),np.clip(sfoca(m,1)*1.25-.12,0,1));return f'<g transform="translate({c} {a})">{s}</g>'
 # ═══ IL TUBO: due flange e il corpo d'ottone che si vede dietro al cuore
 def fascia(y0,y1,r,seme,curva=-16,dadi=(),pal=OTT):   # anello attorno al tubo: visto un filo dal basso
     x=(XX-CXT)/r;c=np.sqrt(np.clip(1-x*x,0,1));yb=curva*c;a=(YY-y0-yb)/(y1-y0);m=np.clip((r-np.abs(XX-CXT))+.5,0,1)*np.clip((YY-y0-yb)+.5,0,1)*np.clip((y1+yb-YY)+.5,0,1)
