@@ -1,0 +1,317 @@
+# Remo Nebbia: il traghettatore della Palude. Una notte ha ingoiato la sua lanterna perche' il vento non la spegnesse: gli brucia ancora in gola. Dentro, con la luce, c'e' anche l'ultimo passeggero
+import sys
+from resina import *
+from resina import _n
+from valvola import pezzo,liscio,orlo
+import lumacosmo
+random.seed(616)
+PE_=('#c2bd74','#666a35','#1c1826');SC=('#77734a','#3a3640','#120d1c');PL=('#ecd9a6','#a78f5c','#3c2436');VR=('#d99a5c','#7c4630','#2a1220');LI=('#b49cc4','#5e4672','#1e1234')   # pelle, macchie scure, pelle chiara di sotto, punte delle verruche, livido
+CE,FL=(598,868),(494,872)   # centro della gola, fiamma
+# ═══ LA TESTA: larga, da rospo vecchio; la gola e' la stessa pelle, tirata fino a diventare trasparente
+TESTA=[(595,150),(722,164),(822,214),(872,284),(900,336),(916,392),(908,446),(902,494),(920,544),(936,604),(930,662),(902,714),(842,752),(740,772),(595,780),(452,772),(350,754),(288,716),(258,662),(252,602),(270,542),(290,490),(280,440),(274,386),(292,334),(320,284),(368,214),(470,164)]
+GOLA=[(272,640),(258,700),(246,772),(246,858),(272,932),(326,992),(408,1036),(506,1058),(606,1062),(706,1054),(798,1028),(872,982),(924,918),(946,842),(944,768),(934,700),(922,640),(760,620),(596,620),(430,620)]
+MAN=[(300,694),(340,714),(406,731),(496,743),(596,748),(700,743),(796,729),(858,708),(896,684)]   # la mandibola: sotto comincia la gola
+OCR=[(404,402,75,8,-1),(784,398,75,-7,1)]   # centro, mezza larghezza, inclinazione, da che parte sta l'angolo esterno
+BOC=[(284,676),(312,640),(368,611),(444,598),(522,597),(594,588),(668,592),(742,590),(820,598),(876,620),(906,652)]
+def oqr(o,L):return occhio_q(o,L)
+def palp(o,k=1.,g=0):   # palpebre pesanti: quella di sopra e' un sipario mezzo calato
+    return oqr(o,[(-1.05,.16),(-.66,-.12*k+.06),(-.08,-.20*k+.06),(.52,-.13*k+.10),(1.08,.30)]),oqr(o,[(1.08,.30),(.62,.56-.12*g),(0,.62-.2*g),(-.62,.46-.14*g),(-1.05,.16)])
+RUGH=[([(452,352),(520,338),(596,346),(672,336),(742,348)],8,14,8),([(500,382),(552,372),(596,378),(642,370),(692,380)],7,12,7),([(528,400),(546,430),(540,470)],7,13,6),([(664,398),(646,430),(654,470)],7,13,-6),
+ ([(520,520),(470,540),(420,578),(372,592)],8,15,-9),([(674,520),(724,538),(776,574),(824,590)],8,15,9),([(306,546),(288,584),(280,632)],8,13,-10),([(890,544),(906,586),(910,626)],8,13,10),
+ ([(318,500),(352,524),(400,532)],6,9,7),([(876,498),(840,522),(792,530)],6,9,-7)]
+VER=[(352,536,17),(384,556,9),(330,566,11),(362,574,6),(846,532,15),(820,556,8),(868,558,11),(840,572,6),(508,360,9),(566,398,6),(690,356,10),(652,404,6),(632,452,9),(470,470,8),(716,468,9),(300,614,10),(908,626,9),(476,640,8),(724,646,11),(612,648,6),(546,654,5),(392,628,7),(806,632,8),(448,506,6),(738,508,6),(560,556,5),(640,560,6)]
+def zv():   # dove la pelle resta liscia: palpebre, labbra, narici
+    z=np.ones((N,N),np.float32)
+    for x,y,rx,ry in((404,400,104,74),(784,396,104,74),(596,600,330,24),(596,500,70,34)):z*=1-.95*np.exp(-(((XX-x)/rx)**2+((YY-y)/ry)**2)**2)
+    return z
+def teli():return masc(cr(TESTA,True)),masc(cr(GOLA,True))
+def yj():return np.interp(XX,*zip(*cr(MAN,False,10)))
+def tenda():   # dove la pelle e' tirata e la luce passa
+    g=masc(cr(GOLA,True));return sm(.42,.95,sfoca(g,13))*sm(2,46,YY-yj()-74*np.clip(np.abs(XX-596)/345,0,1)**5+rm_(16,301)*7)
+FIAMMA=lambda:np.hypot((XX-FL[0])/1.12,YY-FL[1])
+# la mano da dentro: polso in basso a destra, dita aperte che cercano l'uscita
+MANO=dict(palmo=[(716,916),(714,872),(748,850),(796,860),(826,892),(826,938),(800,976),(756,984),(728,962)],dita=[([(724,896),(690,858),(664,826),(650,796)],(34,29,27)),([(742,862),(722,808),(712,768),(716,736)],(34,29,26)),([(776,858),(778,804),(784,762),(800,732)],(35,30,27)),([(808,878),(828,830),(848,796),(872,776)],(33,28,25)),([(730,944),(688,944),(652,930),(628,906)],(39,33,30))],polso=[(780,966),(802,1012),(836,1056)])
+def dita_m():
+    H=np.zeros((N,N),np.float32);M=H.copy();K=H.copy();pt=[]
+    for P_,(a,b,c) in MANO['dita']:   # nocche grosse, falangi secche, polpastrello che si schiaccia contro la pelle
+        w=lambda t,a=a,b=b,c=c:(a+(c-a)*t)*(.80+.22*math.exp(-((t-.36)/.10)**2)+.20*math.exp(-((t-.70)/.09)**2)+.30*math.exp(-((t-.97)/.12)**2)+.16*math.exp(-(t/.12)**2))
+        h,m,t,u=tubo_h(P_,w,.9);H=np.maximum(H,np.where(m>0,h*(.55+.6*t),0));M=np.maximum(M,m);K=np.maximum(K,m*sm(.80,.97,t));pt.append(P_[-1])
+    p=masc(cr(MANO['palmo'],True));h=gonfia(p,17,300);H=np.maximum(H,h);M=np.maximum(M,p);h,m,t,u=tubo_h(MANO['polso'],lambda t:58-6*t,.3);M=np.maximum(M,m*(1-.8*sm(.2,1,t)));return H,np.maximum(sfoca(M,1),0),K,pt
+def ossa_m():   # falangi, metacarpi, polso: ognuno col suo spazio, le teste piu' larghe del mezzo
+    o=np.zeros((N,N),np.float32);seg=[]
+    for P_,(a,b,c) in MANO['dita']:
+        Q=cr(P_,False,24);T_=((-.30,.0),(.11,.37),(.455,.68),(.765,.95))
+        for (t0,t1),w in zip(T_,(15,14.5,12.5,11)):
+            if t0<0:x,y=at(Q,0);A=((x*.42+772*.58),(y*.42+962*.58));B=(x,y);P=[A,((A[0]+B[0])/2,(A[1]+B[1])/2),B]
+            else:P=[at(Q,t0),at(Q,(t0+t1)/2),at(Q,t1)]
+            seg.append((P,w))
+    seg+=[([(768,984),(784,1016),(806,1050)],19),([(796,976),(818,1010),(846,1040)],15)]
+    for P,w in seg:
+        h,m,t,u=tubo_h(P,lambda t,w=w:w*(.52+.62*math.exp(-(t/.16)**2)+.56*math.exp(-((1-t)/.15)**2)),1.);o=np.maximum(o,m)
+    for x,y,q in((752,966,9),(770,974,10),(788,966,9),(764,956,7),(780,955,7)):o=np.maximum(o,np.clip(q-np.hypot(XX-x,(YY-y)*1.15)+.5,0,1))
+    return o
+def lanterna():   # sagoma nera: anello, camino, gabbia, serbatoio. torna (ferro, vetro)
+    a=math.radians(-19);X=(XX-FL[0])*math.cos(a)+(YY-FL[1])*math.sin(a);Y=-(XX-FL[0])*math.sin(a)+(YY-FL[1])*math.cos(a);b=lambda x0,x1,y0,y1:np.clip(np.minimum(np.minimum(X-x0,x1-X),np.minimum(Y-y0,y1-Y))+.5,0,1)
+    ft=np.zeros((N,N),np.float32);ov=(X/52)**2+((Y+2)/66)**2;ft=np.maximum(ft,b(-40,40,54,70));ft=np.maximum(ft,np.clip(58-np.abs(X)-(Y-70)*.10+.5,0,1)*b(-90,90,66,104));ft=np.maximum(ft,b(-50,50,104,112))
+    tr=np.clip(46-(-(Y+62))*1.05-np.abs(X)+.5,0,1)*b(-90,90,-92,-60);ft=np.maximum(ft,tr);ft=np.maximum(ft,b(-15,15,-108,-88));ft=np.maximum(ft,b(-20,20,-114,-106));ft=np.maximum(ft,b(-46,46,-64,-56))
+    r=np.hypot(X,Y+134);ft=np.maximum(ft,np.clip(4-np.abs(r-22)+.5,0,1));gb=np.zeros_like(ft)
+    for k in(-1.,-.36,.36,1.):x=k*54*np.sqrt(np.clip(1-((Y+2)/84)**2,0,1));gb=np.maximum(gb,np.clip(2.7-np.abs(X-x)+.5,0,1)*b(-90,90,-62,58))
+    for y in(-22,20):gb=np.maximum(gb,np.clip(2.4-np.abs(Y-y-6*(1-(X/54)**2))+.5,0,1)*b(-52,52,-70,70))
+    return np.maximum(ft,gb),np.clip((1-ov)*9,0,1),X,Y
+def vene_g(R):   # la rete di vasi: entrano dal bordo e si dividono cercando la luce
+    s='';o=[]
+    def ramo(x,y,g,w,l,n):
+        P_=[(x,y)]
+        for k in range(5):
+            an=math.atan2(CE[1]-y,CE[0]-x);d=(an-g+math.pi)%(2*math.pi)-math.pi;g+=d*.10+R.gauss(0,.30);x+=math.cos(g)*l/5;y+=math.sin(g)*l/5;P_.append((x,y))
+        o.append((P_,w))
+        if n and w>2.4 and math.hypot(x-CE[0],y-CE[1])>90:
+            for q in(-1,1):ramo(x,y,g+q*R.uniform(.3,.75),w*R.uniform(.55,.75),l*R.uniform(.6,.85),n-1)
+            if R.random()<.35:i=R.randrange(2,5);ramo(*P_[i],g+R.choice((-1,1))*R.uniform(.6,1.1),w*.45,l*.55,n-2 if n>1 else 0)
+    Q=cr(GOLA,True,8)
+    for t in(.13,.20,.27,.34,.42,.49):x,y=Q[int(t*len(Q))];ramo(x,y,math.atan2(CE[1]-y,CE[0]-x)+R.uniform(-.5,.5),R.uniform(5,8.5),R.uniform(80,120),2)
+    return o
+def scolpita(k=1.,g=0):
+    mt,mg=teli();T=tenda();YJ=yj();Ht=gonfia(mt,170);Hg=gonfia(mg,205);b=lambda *a,**q:bozza(Ht,*a,**q)
+    # cranio, arcate, occhi che sporgono, muso largo, guance che cadono
+    b(596,322,250,54,24);b(404,338,120,36,40,8);b(784,334,120,36,40,-8)
+    for x,y,a,r,e in OCR:b(x,y+2,118,92,-46,r);b(x,y+2,88,70,96,r,e=2.8)
+    b(596,430,66,96,44);b(596,496,96,40,46,e=2.6);b(546,502,28,24,20);b(648,500,28,24,20);b(596,512,24,20,14);b(596,560,230,36,26);b(326,566,64,60,34);b(868,560,64,60,34);b(292,682,58,56,40);b(902,676,58,56,40);b(448,512,50,34,-30);b(748,508,50,34,-30);b(440,556,60,26,16,-18);b(756,552,60,26,16,18)
+    solco(Ht,[(474,384),(512,432),(546,476)],14,-20,0,.2,.2);solco(Ht,[(718,382),(682,430),(648,474)],14,-20,0,.2,.2)   # creste dall'occhio alla narice
+    for q in RUGH:solco(Ht,*q,a=.25,b=.3)
+    for o in OCR:
+        l=o[4];solco(Ht,oqr(o,[(-1.24,.02),(-.8,-.50),(-.05,-.68),(.72,-.52),(1.30,.10)]),7,24,10*l);solco(Ht,oqr(o,[(-1.0,-.34),(-.5,-.82),(.1,-.94),(.8,-.74)]),6,13,7*l)
+        solco(Ht,oqr(o,[(-1.18,.30),(-.7,.84),(.05,1.02),(.8,.86),(1.24,.40)]),7,20,-12*l);solco(Ht,oqr(o,[(-1.02,.92),(-.4,1.30),(.3,1.40),(.95,1.12)]),7,16,-11*l);solco(Ht,oqr(o,[(-.7,1.52),(0,1.72),(.7,1.56)]),6,10,-7*l)
+        su,gi=palp(o,k*(1. if l<0 else .82),g);Ht-=sfoca(masc(cr(su)+cr(gi)),2)*16
+    b(596,574,260,12,18);b(596,622,270,14,32);solco(Ht,BOC,6,28,0,.10,.10);b(596,672,250,34,30);b(596,700,90,26,16);solco(Ht,[(360,668),(440,664),(520,668),(600,671),(690,666),(770,658),(838,652)],8,14,9,.2,.2)
+    for q,w in LABR:solco(Ht,q,3.4,w,0,.5,.2)
+    Ht+=(rm_(17,341)*3.2+rm_(40,342)*4.5)*zv()   # la pelle vecchia non e' mai liscia
+    solco(Ht,[(x,y+3) for x,y in MAN],9,26,0,.24,.24)
+    # la gola: un otre che pende dalla mandibola; vicino all'osso fa le pieghe della fisarmonica
+    Hg+=38*np.exp(-(((XX-604)/250)**2+((YY-890)/120)**2)**1.5)
+    for P_,w,h,l in(([(300,716),(286,790),(296,872),(330,950)],10,20,-13),([(894,712),(912,790),(904,868),(872,946)],9,10,7),([(350,742),(326,808),(330,884)],8,13,-9),([(852,738),(878,800),(880,860)],8,7,5),([(372,762),(470,790),(596,800),(724,790),(826,758)],11,8,6),([(420,1010),(520,1034),(640,1038),(760,1012)],9,12,9)):solco(Hg,P_,w,h,l,.3,.35)
+    for i,(x,x1) in enumerate(((352,338),(396,378),(446,430),(502,492),(556,552),(612,612),(668,676),(722,736),(776,794),(826,846))):solco(Hg,[(x,yjp(x)-30),((x+x1)/2+3*(-1)**i,yjp(x)+20),(x1,yjp(x)+(62,96,54,82,44,58,90,50,84,60)[i])],(6,8,5,7,5,6,8,5,7,6)[i],(9,13,7,11,6,7,12,7,11,9)[i],(6 if x>600 else -6),.45,.6)
+    Hg+=rm_(24,311)*2.6*T+rm_(7,312)*.5*T
+    hm,mm,km,pt=dita_m();Hm=sfoca(hm,1.8);Hg=Hg+Hm*1.45*T;tf=sfoca(mm,12);Hg=Hg+tf*13*T   # la pelle si tende sulle dita
+    R=random.Random(9)
+    for x,y in pt:
+        bozza(Hg,x,y,15,16,13);bozza(Hg,x,y,40,40,9);g0=math.atan2(y-930,x-776)
+        for d_ in(-1.5,-.95,-.4,.25,.8,1.4) if x<840 else(-1.3,-.5):a_=g0+d_+R.uniform(-.12,.12);l_=R.uniform(26,58)*(1.15-.25*abs(d_));solco(Hg,[(x+math.cos(a_)*16,y+math.sin(a_)*16),(x+math.cos(a_+.08)*(16+l_*.5),y+math.sin(a_+.08)*(16+l_*.5)),(x+math.cos(a_)*(16+l_),y+math.sin(a_)*(16+l_))],3.6,-5.5,0,.05,.9)
+    M=np.maximum(mt,mg);lat=sm(325,235,np.abs(XX-596));sotto=sm(-3,9,YY-YJ)*lat;A=np.where(mt>.02,Ht,-1e3);B=np.where(mg>.02,Hg-52,-1e3);U=somma(A,B,46);H=np.where(M>.02,np.maximum(U*(1-sotto)+np.where(mg>.02,B,A)*sotto,-4),0);H=np.where((M>.02)&(np.abs(YY-YJ)<60)&(mt>.02),sfoca(H,1.6),H);H0=H.copy()
+    z=zv()*(1-T);g1,i1=squame(9,407,1,1,.5);g2,i2=squame(17,408,1,1,.5);q=sm(-.3,.5,rm_(30,409));gr=sfoca(g1*(1-q)+g2*q,1);idg=i1*(1-q)+i2*q;H=H+(gr-1)*1.9*z*(.4+.9*idg)+rm_(3,5)*.3+rm_(9,6)*.9
+    R=random.Random(12);V=np.zeros((N,N),np.float32);L=list(VER)   # verruche: grosse a grappoli, piccole ovunque
+    dens=np.clip(.55+.5*rm_(44,345),.06,1)
+    for _ in range(1500):
+        x,y=R.uniform(250,944),R.uniform(296,1050);r=R.choice((2.2,2.6,3.2,4,4.8,6.2,7.5))
+        if z[int(y),int(x)]>.55 and M[int(y),int(x)]>.9 and R.random()<dens[int(y),int(x)] and all((x-a)**2+(y-c)**2>(r+d+3)**2 for a,c,d in L):L.append((x,y,r))
+    for x,y,r in L:
+        e=int(r*2.6)+4;q=np.s_[max(0,int(y)-e):int(y)+e,max(0,int(x)-e):int(x)+e];a_=np.arctan2(YY[q]-y,XX[q]-x);d=np.hypot(XX[q]-x,(YY[q]-y)*1.10)/(r*(1+.05*np.sin(a_*2+x)+.045*np.sin(a_*3+y)));H[q]+=np.clip(1-d*d,0,1)**.62*r*.95-np.exp(-((d-1.16)/.22)**2)*r*.22-np.exp(-(d/.26)**2)*r*.20*(r>7);V[q]=np.maximum(V[q],np.clip(1.15-d,0,1)*min(1,r/7))
+    return riempi(np.where(M>.02,np.maximum(H,-4),0),M),riempi(H0,M),M,T,mm,km,V,gr,z,L,hm
+yjp=lambda x:float(np.interp(x,*zip(*cr(MAN,False,10))))
+def _lb():
+    R=random.Random(21);o=[]
+    x=392
+    while x<806:
+        y=581+(abs(x-596)/210)**2*6;l=R.uniform(8,22);f=(x-596)*.0011;o.append(([(x-f*l*8,y-l),(x-f*l*3+R.uniform(-2,2),y-l*.5),(x,y)],R.uniform(2.6,6)));x+=R.uniform(17,46)
+    return o
+LABR=_lb()
+BR=(('#1c070f',0.),('#4c1412',.16),('#a53a12',.36),('#e8861e',.56),('#ffc648',.76),('#ffeea6',.94),('#fffbe4',1.15))
+def brace_(I):
+    X=[k for _,k in BR];C=np.array([esa(c) for c,_ in BR]);return np.stack([np.interp(I,X,C[:,i]) for i in range(3)],-1).astype(np.float32)
+def gola(H,M,T,mm,km,hm):   # quello che si vede in trasparenza
+    d=np.hypot((XX-FL[0])/1.10,YY-FL[1]);fe,ve,X,Y=lanterna();I=.40*np.exp(-(d/110)**2)+.50*np.exp(-(d/215)**2)+.50*np.exp(-((XX-720)/210)**2-((YY-850)/150)**2)
+    I*=.95+.10*rm_(28,321)+.05*rm_(9,322);I*=1-.5*sm(985,1050,YY+rm_(40,323)*8)
+    I=np.maximum(I,.25*(1-.4*sm(990,1050,YY)));f=sfoca(fe,2.2);I=I*(1-.94*f);v=sfoca(ve,3)*(1-f);I=I*(1-.30*v)+.34*v*np.exp(-((X/46)**2+((Y+2)/52)**2))
+    fi=sm(1.15,.55,np.abs(X+3*np.sin(Y*.07))/(1+15*np.clip((Y+50)/60,0,1)**.8*np.clip((26-Y)/18,0,1)**.5))*sm(-50,-40,Y)*(1-sm(20,26,Y));I=I*(1-.25*sfoca(fi,6))+.62*sfoca(fi,1.4)*(1-f*.8)   # la fiamma
+    # la mano fa ombra: rossa dove la carne e' sottile, nera dove ci sono le ossa; si perde verso il polso
+    lo=1-.8*sm(975,1050,YY);sp=np.clip(sfoca(hm,2)/16,0,1.2);tr=.47-.10*sp;bu=np.clip(sfoca(mm,1.2),0,1)*lo;I=I*(1-bu*(1-tr))*(1-.20*sfoca(mm,10)*lo);or_=np.clip(sfoca(mm,1.2)-sfoca(mm,3.2),0,1);I=I*(1-1.5*np.clip(or_,0,.6)*lo);I=I*(1-.80*np.clip(sfoca(ossa_m(),1.1),0,1)*lo)
+    cr_=np.abs(np.sin((np.arctan2(YY-760,XX-598)*24+rm_(22,325)*1.1)))**6*sm(90,240,np.hypot(XX-598,(YY-760)*1.1));I*=1-.12*cr_
+    return I
+def luce_gola(H,M):   # la gola illumina mento, narici, palpebre e tesa dal basso
+    nx,ny,nz=normali(sfoca(H,2));dx,dy=(XX*.62+CE[0]*.38)-XX,820.-YY;r=np.hypot(dx,dy)+1;dz=34.;q=np.sqrt(r*r+dz*dz);k=np.clip((nx*dx+ny*dy+nz*dz)/q-.10,0,1)*np.exp(-np.maximum(0,YY*-1+690)/190);return sfoca(k*(M>.02),7)
+def testa_r(k=1.,look=((2,2),(0,2)),g=0):
+    H,H0,M,T,mm,km,V,gr,z,L,hm=scolpita(k,g)
+    mac=sm(.15,.75,rm_(30,331)+.45*rm_(11,332));p=fondi(PE_,SC,mac*.88*(1-sm(610,700,YY)));p=fondi(p,('#d8cf86','#8a8a48','#262036'),np.clip(np.exp(-((rm_(30,331)+.45*rm_(11,332)-.08)/.16)**2)*.6,0,1)*(1-sm(600,680,YY)));p=fondi(p,PL,np.clip(sm(616,690,YY)*(.72+.22*rm_(18,333))+.55*qq(596,560,240,30),0,.95));p=fondi(p,LI,np.clip(.8*qq(404,432,90,44)+.8*qq(784,428,90,44)+.45*qq(300,690,50,60)+.5*qq(900,690,50,70)+.35*(1-gr)*z,0,.85))
+    p=fondi(p,VR,np.clip(V*1.1,0,.85));p=fondi(p,('#e0a07c','#8c4a3c','#341424'),np.clip(.55*qq(596,506,90,30)+.6*qq(596,592,300,16),0,.7))
+    cav=np.clip(sfoca(H0,7)-H0,0,30);C=luci(H,p,base=.38,forza=.62,cavo=.036,bagno=.72,luc=34,viola=.5,scuro=.14*sm(700,900,XX)+cav*.012)
+    n=(sfoca(H0,4)-H0-2.6)/2.0;kk=np.clip(n,0,1)[...,None]*M[...,None]*(1-T[...,None]*.6);C=C*(1-kk*.9)+esa(INK)*kk*.9
+    lg=luce_gola(H,M);C=1-(1-C)*(1-lg[...,None]*1.25*np.array([1.,.56,.16],np.float32)*(.25+.75*sm(.05,.4,C.mean(-1)))[...,None])
+    I=gola(H,M,T,mm,km,hm);E=brace_(I);nx,ny,nz=normali(sfoca(H,1.4));l=nx*LU[0]+ny*LU[1]+nz*LU[2];E=E*np.clip(.62+.62*l,.30,1.30)[...,None];sp=np.clip(nx*HV[0]+ny*HV[1]+nz*HV[2],0,1);E=E+(1-E)*(sp**60*.80+sp**14*.07)[...,None]*esa('#fff2d0')
+    vv=(np.clip((nx*.9-.66)/.34,0,1)*.40)[...,None];E=E+(1-E)*vv*esa('#8a5cf0');C=C*(1-T[...,None])+np.clip(E,0,1)*T[...,None]
+    s=ombra(M,10,18,12,.66)+contorno(M,8,3)+immagine(C,M,1)
+    R=random.Random(41);v=''.join(brush(P_,w+1.5,.1,.35,'#3a0a14',.30)+brush(P_,w,.1,.35,'#5e1018',.62) for P_,w in vene_g(R));_n[0]+=1;s+=f'<mask id="mg{_n[0]}">{immagine(np.ones((N,N,3),np.float32),T*(1-sm(.03,.35,sfoca(mm,16)))*(1-np.clip(sfoca(lanterna()[0],5)*2.4,0,1))*np.clip(FIAMMA()/110-.35,0,1))}</mask><g mask="url(#mg{_n[0]})">{v}</g>'
+    s+=''.join(occhio_r(o,k*(1. if i==0 else .82),l,i,g) for i,(o,l) in enumerate(zip(OCR,look)))
+    # china
+    for (P_,*_x),w in zip(RUGH,(6,5,6,6,7,7,7,7,4.4,4.4)):s+=brush(P_,w,.35,.45,j=.12)
+    for o in OCR:s+=brush(oqr(o,[(-1.24,.02),(-.8,-.50),(-.05,-.68),(.72,-.52),(1.30,.10)]),8,.3,.35)+brush(oqr(o,[(-1.0,-.34),(-.5,-.82),(.1,-.94),(.8,-.74)]),4.5,.4,.45)+brush(oqr(o,[(-1.18,.30),(-.7,.84),(.05,1.02),(.8,.86),(1.24,.40)]),6.5,.35,.4)+brush(oqr(o,[(-1.02,.92),(-.4,1.30),(.3,1.40),(.95,1.12)]),5.5,.4,.4)+brush(oqr(o,[(-.7,1.52),(0,1.72),(.7,1.56)]),3.6,.45,.45)
+    s+=brush(BOC,11,.16,.16)+brush([(BOC[0][0]+6,BOC[0][1]-8),(282,690),(292,716),(316,742)],8,.15,.8)+brush([(BOC[-1][0]-4,BOC[-1][1]-8),(912,672),(904,704),(882,732)],8,.15,.8)+brush([(360,668),(440,664),(520,668),(600,671),(690,666),(770,658),(838,652)],6,.35,.35)+brush(MAN,8.5,.30,.30,j=.14,mn=.02)
+    s+=shape([(536,512),(548,498),(566,500),(570,510),(556,512),(546,518)],INK)+shape([(660,510),(648,497),(630,499),(625,509),(640,511),(650,517)],INK)+brush([(528,522),(526,500),(542,486)],5,.4,.4)+brush([(668,520),(670,498),(654,485)],5,.4,.4)+brush([(572,522),(596,530),(622,521)],5,.35,.35)
+    s+=''.join(brush(q,1.2+w*.22,.5,.25,op=.7) for q,w in LABR[::2])
+    for x,y,r in L[:27]:s+=brush([(x+r*math.cos(a_),y+r*math.sin(a_)) for a_ in np.linspace(-.3,2.3,8)],2.2+r*.12,.35,.35)
+    R=random.Random(4)
+    for i,q in ((0,3),(2,2),(4,3),(6,1),(18,2),(19,1)):   # peli bianchi: escono dalle verruche, ognuno per conto suo
+        x,y,r=VER[i]
+        for _ in range(q):a_=R.uniform(.9,1.9)+(.35 if x<596 else -.35);l=R.uniform(34,74);c_=R.uniform(-.7,.7);P_=[(x,y),(x+math.cos(a_)*l*.35,y+math.sin(a_)*l*.35),(x+math.cos(a_+c_*.5)*l*.7,y+math.sin(a_+c_*.5)*l*.7),(x+math.cos(a_+c_)*l,y+math.sin(a_+c_)*l)];s+=brush([(u+1.2,w_+1.6) for u,w_ in P_],2.8,.02,.9,INK,.55)+brush(P_,2.0,.02,.9,'#efe8d2')
+    s+=hatch([(908,430),(896,480),(906,540)],[(872,440),(862,484),(866,530)],11,4,.06,lo=.4,hi=.9)+hatch([(930,574),(938,624),(934,680)],[(900,582),(904,624),(904,664)],10,4,.06,lo=.35,hi=.8)+hatch([(626,430),(636,468)],[(606,428),(610,466)],7,3.2,.08,lo=.4,hi=.95)
+    return s
+def occhio_r(o,k,look,i,g=0):   # oro venato di nero, pupilla coricata
+    x,y,a,r,e=o;su,gi=palp(o,k,g);E=cr(su)+cr(gi);cx,cy=x+look[0],y+13+look[1];ir=33.;R=random.Random(i+70);s=f'<path d="{path(E)}" fill="#b99a58"/>'+sf(x+e*a*.86,y+16,24,24,'#5e2a2c',.8,0)+sf(x-e*a*.9,y+10,18,18,'#8a3e34',.75,0)
+    for _ in range(11):q=R.choice((-1,1));v=R.uniform(-.02,.44)*a;s+=brush([(x+q*a*1.04,y+v*.7+6),(x+q*a*.84,y+v),(x+q*a*.60,y+v+R.uniform(-5,5))],2.6,.1,.8,'#a3301e',.75)
+    s+=f'<circle cx="{cx}" cy="{cy}" r="{ir+5}" fill="{INK}"/><circle cx="{cx}" cy="{cy}" r="{ir}" fill="#a8540e"/>'+sf(cx,cy+10,29,20,'#f2b428',.95,0)+sf(cx-2,cy+20,18,9,'#ffe88a',.85,0)
+    for q in range(46):g_=q/46*6.283+R.uniform(-.07,.07);a0,a1=R.uniform(.92,1.),R.uniform(.44,.74);s+=brush([(cx+math.cos(g_)*ir*a0,cy+math.sin(g_)*ir*a0),(cx+math.cos(g_+.1)*ir*(a0+a1)/2,cy+math.sin(g_+.1)*ir*(a0+a1)/2),(cx+math.cos(g_)*ir*a1,cy+math.sin(g_)*ir*a1)],2.6,.05,.8,'#2a0c0a' if q%3 else '#ffe9a0',.8)
+    pu=[(-20,-1),(-15,-7),(-4,-5.5),(6,-6),(15,-7.5),(20,0),(15,7),(5,6),(-5,6.4),(-15,7.4)];s+=f'<g transform="rotate({r*.5} {cx} {cy})"><path d="{path(cr([(cx+u,cy+v) for u,v in pu],True,6))}" fill="#ffd860" stroke="#ffd860" stroke-width="3.4"/><path d="{path(cr([(cx+u,cy+v) for u,v in pu],True,6))}" fill="#06030a"/></g>'
+    T=cr(su);s+=f'<path d="{path(T+[(p[0],p[1]+17) for p in T[::-1]])}" fill="#160810" opacity=".66" filter="url(#b5)"/><ellipse cx="{cx-14}" cy="{cy-5}" rx="6.4" ry="4.8" fill="#fffdf0"/><circle cx="{cx+13}" cy="{cy+14}" r="2.6" fill="#fff"/>'+brush([(cx-16,cy+22),(cx,cy+27),(cx+14,cy+23)],3,.4,.4,'#ffb050',.8)
+    return clip(E,s)+brush([(p[0],p[1]+2) for p in gi],5.5,.2,.2,'#e8a070',.85)+brush(gi,5,.25,.25)+brush([(p[0],p[1]-1) for p in su],13,.14,.14)
+# ═══ I PANNI
+LAN=('#a86478','#54203c','#1a0818');MUF=('#a8b45a','#55662e','#1c2018');TEL=('#8fb0a6','#2c4c52','#0b121c');LEG=('#d3b48a','#7a5638','#26141c');FER=('#c9b6a4','#6a5450','#1a1018');RUG_=('#e08a4a','#8a3c1c','#2a0f14')
+TESA=[(290,296),(336,282),(404,280),(500,302),(596,316),(692,304),(786,284),(856,288),(906,306)]   # il bordo del berretto, giu' tra un occhio e l'altro
+CUP=[(300,270),(292,206),(318,146),(384,96),(486,66),(590,56),(700,62),(800,88),(872,136),(902,198),(900,276),(760,300),(596,310),(440,300)]
+def scalda(C,H,m,q=1.,cx=598,cy=880,giu=300.):   # la luce della gola sulle cose vicine
+    nx,ny,nz=normali(sfoca(H,2));dx,dy=cx-XX,cy-YY;r=np.hypot(dx,dy);r=np.maximum(0,r-250)+1;l=np.hypot(dx,dy)+1;k=np.clip((nx*dx/l+ny*dy/l)*.9+nz*.22-.08,0,1)*np.exp(-r/giu)*q
+    return 1-(1-C)*(1-np.clip(k,0,1)[...,None]*1.15*np.array([1.,.56,.17],np.float32)*(.25+.75*sm(.05,.4,C.mean(-1)))[...,None])
+def stoffa(H,m,p,seme,w=8,omb=(9,15,10,.6),caldo=1.,extra=None,**k):
+    b=dict(base=.38,forza=.62,cavo=.036,bagno=.5,luc=26);b.update(k);C=luci(riempi(H,m),p,seme=seme,**b);C=scalda(C,H,m,caldo)
+    if extra is not None:C=extra(C)
+    return (ombra(m,*omb) if omb else '')+contorno(m,w,seme)+immagine(C,m,1)
+def punti(c,v):f=c-np.floor(c)-.5;v=v+np.abs(f)*1.5;v=v-np.floor(v);return np.sqrt(np.clip(1-(2*v-1)**2,0,1))*np.clip(1-(np.abs(np.abs(f)-.25)/.25)**2.4,0,1),f
+def bt():return np.interp(XX,*zip(*cr(TESA,False,10)))
+def pelucchi(m,n,seme,cols=('#a86478','#54203c','#d09a9c')):
+    R=random.Random(seme);y,x=np.where((m>.4)&(m<.95));p=''
+    for _ in range(n):i=R.randrange(len(x));g=R.uniform(0,6.28);p+=brush([(x[i],y[i]),(x[i]+math.cos(g)*6,y[i]+math.sin(g)*6),(x[i]+math.cos(g+.5)*R.uniform(8,16),y[i]+math.sin(g+.5)*R.uniform(8,16))],1.8,.1,.7,R.choice(cols),.8)
+    return p
+def cupola():
+    mc=masc(cr(CUP,True));B=bt();cx=594+(YY-180)*.02;larg=np.maximum(8,np.interp(YY,[50,60,80,110,150,200,260,320],[20,90,176,238,280,300,306,306]));xn=np.clip((XX-cx)/larg,-1,1)
+    rg=YY-(B-316)*np.clip((YY-60)/240,0,1)+34*xn*xn;c=(np.arcsin(xn)/math.pi+.5)*34;st,f=punti(c,rg/11.5+rm_(9,501)*.10);H=gonfia(mc,120)+st*4.6*sm(14,60,larg/2)+rm_(24,502)*3.4+rm_(2,503)*.4
+    for q in(([(352,196),(430,150),(530,136)],16,10,9),([(850,170),(800,214),(730,240)],16,11,-9),([(470,96),(560,120),(650,112)],12,7,7),([(330,238),(420,222),(500,236)],12,8,7)):solco(H,*q)
+    um=sm(-.2,.9,rm_(34,505)+.4*rm_(11,506)+sm(150,250,YY)*.9-.5);p=fondi(LAN,('#6a5a52','#3a2434','#160a18'),um*.55);ri=np.exp(-((YY-(B-118)-14*np.sin(XX*.021)-9*rm_(20,507))/3.5)**2);p=fondi(p,('#d8c8b0','#a08478','#4a3040'),ri*.55*np.clip(.7+.5*rm_(10,508),0,1));p=fondi(p,MUF,np.clip(rm_(18,509)*.5+sm(200,262,YY)*.45-.42,0,.7))
+    s=stoffa(H,mc,p,51,8,(6,10,8,.5),0.,base=.37,bagno=.10,luc=12,cavo=.05,viola=.3)+pelucchi(mc,150,52)
+    return s
+def risvolto():
+    B=bt()
+    u=(YY-(B-40+3*np.sin(XX*.03)))/42;mb=np.clip((1-np.abs(u))*42+.5,0,1)*np.clip(XX-284+8*u*u*0+.5,0,1)*np.clip(912-XX+.5,0,1);xq=np.clip((XX-598)/314,-1,1);ed=np.clip(1-np.abs(xq)**14,0,1);mb=mb*(np.abs(u)<np.sqrt(np.clip(1-np.maximum(0,(np.abs(xq)-.93)/.07)**2,0,1))+.02);mb=np.clip((sfoca(mb,2.4)-.5)*3+.5,0,1)
+    c=(np.arcsin(xq)/math.pi+.5)*56;st,f=punti(c,(YY-B)/11.+rm_(9,511)*.1);cos_=np.abs(np.cos(math.pi*c/2));H=np.sqrt(np.clip(1-u*u,0,1))*30+gonfia(mb,16,300)+cos_*7+st*3.6+rm_(22,512)*3
+    um=sm(-.3,.8,rm_(26,515)+.4*rm_(9,516)-.1);p=fondi(LAN,('#6a5a52','#3a2434','#160a18'),um*.45);p=fondi(p,MUF,np.clip(rm_(16,519)*.55+sm(.2,1,u)*.35-.30,0,.8))
+    s=ombra(mb,2,3,9,.75)+ombra(mb,3,16,8,.75)+stoffa(H,mb,p,53,8,None,.9,base=.38,bagno=.12,luc=12,cavo=.05,viola=.3,)+pelucchi(mb,190,54);return s
+def biglietto():   # sola andata
+    x,y,g=768,166,11;Q=[(-62,-40),(58,-42),(62,-30),(56,-22),(62,-12),(62,40),(-60,42),(-56,24),(-62,12)];s=f'<g transform="translate({x} {y}) rotate({g})">';q=[(a,b) for a,b in Q];R=random.Random(8)
+    s+=f'<path d="{path([(a+5,b+8) for a,b in q])}" fill="#0c0514" opacity=".6" filter="url(#b1)"/><path d="{path(q)}" fill="{INK}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/><path d="{path(q)}" fill="#dcc690"/>'
+    s+=sf(-40,30,60,26,'#7a5a34',.55,2)+sf(50,-30,30,22,'#f4e8bc',.7,1)+sf(30,34,40,20,'#6a7a3a',.45,2)
+    s+='<path d="M-52 -30H50M-52 -26H50" stroke="#8a2a1c" stroke-width="2" opacity=".8"/><text x="-4" y="-7" font-family="Georgia,DejaVu Serif,serif" font-weight="700" font-size="17" text-anchor="middle" fill="#5a1614" letter-spacing="1.2">SOLO</text><text x="-2" y="13" font-family="Georgia,DejaVu Serif,serif" font-weight="700" font-size="19" text-anchor="middle" fill="#5a1614" letter-spacing=".6">ANDATA</text>'
+    s+=f'<circle cx="36" cy="-12" r="6.5" fill="#2a0c1e"/><path d="M30 -9a6.5 6.5 0 0 0 11 2" stroke="#f8ecc4" stroke-width="1.6" fill="none"/>'+brush([(-50,-36),(-30,8),(-34,38)],2.4,.3,.4,'#6a4a2c',.7)+brush([(10,-40),(16,-10),(8,20)],2,.3,.4,'#6a4a2c',.55)+hatch([(56,-20),(58,36)],[(38,-14),(40,34)],9,2.4,.05,op=.6)
+    return s+'</g>'
+def lenticchie(P_,seme,dove=None):   # lenticchia d'acqua: foglioline piatte a due o tre, sparse, incollate dall'umido
+    R=random.Random(seme);s='';F=[]
+    for x,y,n,sp in P_:
+        k=0
+        for _ in range(400):
+            a,b=x+R.gauss(0,sp),y+R.gauss(0,sp*.6)
+            if k<n and dove[int(min(N-1,max(0,b))),int(min(N-1,max(0,a)))]>.97 and all(math.hypot(a-u,b-v)>13 for u,v in F):F.append((a,b));k+=1
+    for a,b in F:
+        g=R.uniform(0,360);z=R.uniform(.62,1.05);q=R.choice((1,2,2,3));s+=f'<g transform="translate({a:.1f} {b:.1f}) rotate({g:.0f}) scale({z:.2f})"><ellipse cx="2.5" cy="3" rx="{5+q*2}" ry="6" fill="#0c0514" opacity=".45"/>'
+        for h in range(q):
+            an=h*(2.2 if q==3 else 3.0)+R.uniform(-.2,.2);d=0 if q==1 else 4.4;u,v=math.cos(an)*d,math.sin(an)*d;c=R.choice(('#7f9c30','#64862a','#94ad3c','#a89a3c'));rx,ry=R.uniform(4.6,5.8),R.uniform(3.6,4.6);t=f'rotate({math.degrees(an):.0f} {u:.1f} {v:.1f})';s+=f'<ellipse cx="{u:.1f}" cy="{v:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{c}" stroke="{INK}" stroke-width="1.5" transform="{t}"/><path d="M{u-rx*.55:.1f} {v:.1f}H{u+rx*.6:.1f}" stroke="#d8e890" stroke-width="1" opacity=".7" transform="{t}"/><ellipse cx="{u-1.2:.1f}" cy="{v-1.4:.1f}" rx="1.7" ry="1" fill="#f0f8b8" opacity=".8"/>'
+        s+='</g>'
+    return s
+SPA=[(330,930),(240,926),(166,956),(108,1014),(76,1094),(60,1190),(56,1290),(1146,1290),(1142,1190),(1126,1096),(1090,1018),(1032,960),(952,928),(860,930)]
+COL_S=[(330,790),(262,752),(212,770),(182,820),(178,894),(200,966),(250,1034),(326,1096),(420,1150),(500,1190),(560,1210),(560,1130),(470,1080),(390,1020),(340,940)]
+COL_D=[(864,790),(932,746),(986,760),(1020,808),(1028,884),(1008,960),(960,1030),(886,1092),(796,1146),(716,1186),(650,1212),(630,1140),(720,1086),(806,1024),(856,940)]
+def telaio(m,alto,pieghe,seme):
+    H=gonfia(m,alto)
+    for q in pieghe:solco(H,*q)
+    return H+rm_(34,seme)*4+rm_(13,seme+1)*1.6+rm_(4,seme+2)*.35
+def cerata_p(seme,y0=1000):   # tela cerata: verde petrolio, alghe dove ristagna, screpolata sulle pieghe
+    p=fondi(TEL,('#5c6a50','#26342e','#0c1016'),np.clip(rm_(38,seme+4)*.5+.2,0,.8));return fondi(p,('#c0c2a0','#7c8468','#2a3030'),np.clip(1.4*(np.abs(rm_(7,seme+5))<.07)*np.clip(rm_(30,seme+6),0,1),0,.45))
+def cerata():
+    m=masc(cr(SPA[:6],False)+SPA[6:8]+cr(SPA[8:],False));pg=[([(236,960),(206,1040),(196,1120),(200,1200)],15,20,12),([(960,962),(1000,1050),(1016,1130),(1012,1200)],15,20,-12),([(160,1000),(220,1040),(280,1090)],12,14,9),([(1050,1010),(980,1060),(900,1110)],12,14,-9),([(330,1090),(380,1150),(400,1210)],12,12,8),([(880,1090),(840,1150),(826,1210)],12,12,-8),([(1086,1060),(1050,1120),(1046,1200)],10,12,-7),([(470,1140),(520,1180),(540,1220)],10,9,6)]
+    s=stoffa(telaio(m,104,pg,61),m,cerata_p(61),62,8,(9,15,10,.6),.75,base=.36,bagno=.85,luc=24,viola=.45,scuro=.10*sm(1000,1190,YY))
+    s+=''.join(brush(P,w,.3,.5) for (P,*_),w in zip(pg,(9,9,6,6,6,6,5,5)))+hatch([(1100,1060),(1128,1200)],[(1056,1080),(1066,1200)],16,4.6,.05,lo=.4,hi=.95);return s
+def colletto():
+    s=''
+    for Q,sd,pg in((COL_S,71,[([(300,800),(262,880),(286,968)],10,12,8),([(214,800),(222,900),(262,990)],8,8,6),([(300,1030),(390,1092),(480,1140)],9,10,8)]),(COL_D,81,[([(900,800),(940,870),(920,960)],10,12,-8),([(996,800),(990,890),(950,984)],8,8,-6),([(906,1030),(820,1088),(740,1136)],9,10,-8)])):
+        m=masc(cr(Q,True,10));H=telaio(m,40,pg,sd);k=sfoca(m,9);cu=np.exp(-((k-.80)/.035)**2)*m;H-=5*cu;s+=stoffa(H,m,cerata_p(sd),sd+1,8,(10,16,11,.7),1.25,base=.37,bagno=.85,luc=24,viola=.4)
+        # cucitura: punti lunghi, qualcuno saltato
+        n=len(Q);C=cr(Q,True,10);M_=np.array([sum(a for a,_ in Q)/n,sum(b for _,b in Q)/n]);d=dist_(C);P_=[]
+        ys,xs=np.where(np.abs(d+17)<.6);R=random.Random(sd)
+        o=sorted(zip(xs,ys),key=lambda q:math.atan2(q[1]-M_[1],q[0]-M_[0]));u=None;L_=[]
+        for a,b in o:
+            if u is None or math.hypot(a-u[0],b-u[1])>13:L_.append((a,b));u=(a,b)
+        for (a,b),(a1,b1) in zip(L_,L_[1:]):
+            if math.hypot(a-a1,b-b1)<24 and R.random()>.12:s+=brush([(a+(a1-a)*.18+1.5,b+(b1-b)*.18+2),(a+(a1-a)*.80+1.5,b+(b1-b)*.80+2)],4,.2,.2,INK,.7)+brush([(a+(a1-a)*.18,b+(b1-b)*.18),(a+(a1-a)*.80,b+(b1-b)*.80)],2.8,.2,.2,'#d8c08a')
+        s+=''.join(brush(P,5.5,.35,.5) for P,*_ in pg)
+    return s
+def goccioline(R,box,n,dentro):   # acqua sulla cerata
+    s=''
+    for _ in range(n):
+        x,y=R.uniform(box[0],box[2]),R.uniform(box[1],box[3]);r=R.choice((2,2.6,3.4,4.6,6))
+        if dentro[int(min(N-1,y)),int(x)]<.9:continue
+        s+=f'<ellipse cx="{x+1.4:.1f}" cy="{y+2:.1f}" rx="{r*1.05:.1f}" ry="{r*1.2:.1f}" fill="#04080e" opacity=".55"/><ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r*.9:.1f}" ry="{r*1.08:.1f}" fill="#7fa8a0" opacity=".55"/><path d="M{x-r*.5:.1f} {y+r*.45:.1f}Q{x:.1f} {y+r*1.05:.1f} {x+r*.55:.1f} {y+r*.35:.1f}" stroke="#ffc070" stroke-width="{max(1,r*.3):.1f}" fill="none" opacity=".8"/><circle cx="{x-r*.3:.1f}" cy="{y-r*.4:.1f}" r="{max(.8,r*.26):.1f}" fill="#fff"/>'
+    return s
+def bottoni():   # ogni bottone e' il pagamento di qualcuno: una moneta, un dente
+    m=np.clip(27-np.hypot(XX-606,YY-1112)+.5,0,1);d=np.hypot(XX-606,YY-1112)/27;a=np.arctan2(YY-1112,XX-606);H=np.sqrt(np.clip(1.05-d**4,0,2))*8-3*np.exp(-((d-.80)/.05)**2)+2*np.exp(-((d-.9)/.05)**2)*np.cos(a*22)
+    for x,y,rx,ry,h in((606,1106,11,11,5),(606,1119,6,5,4),(601,1106,3,3.4,-6),(611,1106,3,3.4,-6),(606,1112,1.8,2.4,-4)):bozza(H,x,y,rx,ry,h)
+    H-=9*np.exp(-(((XX-606)/4)**2+((YY-1092)/4)**2)**2);p=fondi(OTT,('#8fb09a','#4a6a5c','#1a2024'),np.clip(rm_(6,91)*.4-.1,0,.8));s=ombra(m,5,8,5,.8)+contorno(m,6,91)+immagine(luci(H,p,base=.42,forza=.62,cavo=.06,bagno=.6,luc=26,seme=91),m,1)+brush([(606,1093),(600,1084),(590,1082)],5,.1,.3)+brush([(606,1093),(600,1084),(590,1082)],2.6,.1,.3,'#d8c08a')
+    return s
+def asta_x(y):return 128+(y-150)*.062
+def pertica():
+    P=[(asta_x(150),150),(asta_x(480)-4,480),(asta_x(800)+3,800),(asta_x(1240),1240)];H,m,t,u=tubo_h(P,lambda t:35+5*t,.72,30);v=u*15+rm_(20,601)*2.2;H=np.where(m>0,H-1.5*np.abs(np.sin(v*1.5+rm_(60,602)*2))-1.0*np.abs(np.sin(v*3.7)),0);R=random.Random(3);T_=[]
+    for y0 in(318,398,478,560,640,722,806):   # una tacca a viaggio, a mazzi di cinque
+        for k in range(R.choice((4,4,3,4)) if y0<800 else 2):y=y0+k*12+R.uniform(-1.5,1.5);T_.append(((asta_x(y)-13,y+R.uniform(-3,2)),(asta_x(y)+11,y+R.uniform(-3,3)),3.4))
+        if y0<800:T_.append(((asta_x(y0)-15,y0+44),(asta_x(y0)+14,y0-8),3.4))
+    for a,b,w in T_:solco(H,[a,((a[0]+b[0])/2,(a[1]+b[1])/2),b],w,7,0,.2,.3)
+    kn=0
+    for x,y in((asta_x(285)+4,285),(asta_x(604)-5,604),(asta_x(760)+6,764)):d=np.hypot((XX-x)/9,(YY-y)/15);H+=3*np.exp(-d**2)-2.4*np.exp(-((d-1)/.2)**2);kn=kn+np.exp(-d**2)
+    p=fondi(LEG,('#8a7a62','#4a3a36','#1a1018'),np.clip(rm_(26,603)*.5+.15,0,.8));p=fondi(p,('#8a5a38','#4a2a20','#1c0c14'),np.clip(kn,0,.8));p=fondi(p,MUF,np.clip(sm(820,1150,YY)*.9+rm_(14,604)*.35-.2,0,.85))
+    s=stoffa(H,m,p,63,7,(8,8,8,.6),1.1,base=.38,bagno=.25,luc=18,cavo=.06)
+    s+=''.join(brush([a,b],3.8,.15,.4,'#3a0c14',.9)+brush([(a[0]+1,a[1]+2.6),(b[0]+1,b[1]+2.6)],1.6,.2,.4,'#f0d8a8',.6) for a,b,_ in T_)
+    # puntale di ferro col gancio: la lanterna stava qui
+    G=[(asta_x(196),204),(asta_x(150)-1,150),(118,104),(98,70),(66,62),(42,82),(40,112),(56,130)];h,mg,t,u=tubo_h(G,lambda t:25-15*t**1.1,.9);gh=masc([(asta_x(140)-22,140),(asta_x(140)+22,142),(asta_x(226)+23,226),(asta_x(226)-23,224)]);u2=np.clip((XX-asta_x(YY))/23,-1,1);h2=np.sqrt(np.clip(1-u2*u2,0,1))*20+3*np.exp(-((YY-150)/5)**2)+3*np.exp(-((YY-216)/5)**2);ma=np.maximum(mg,gh);h=np.where(ma>.02,somma(np.where(mg>0,h+7,-1e3),np.where(gh>.02,h2,-1e3),6),0)+rm_(4,611)*.7+rm_(10,612)*.9
+    p=fondi(FER,RUG_,np.clip(rm_(9,613)*.5+.45,0,1));s+=stoffa(h,ma,p,64,7,(6,9,6,.6),0,base=.36,bagno=.55,luc=24,cavo=.06)
+    for y in(176,):s+=f'<circle cx="{asta_x(y)+2:.1f}" cy="{y}" r="6.5" fill="{INK}"/><circle cx="{asta_x(y)+1:.1f}" cy="{y-1}" r="4.6" fill="#8a6a5c"/><circle cx="{asta_x(y)-.4:.1f}" cy="{y-2.4}" r="1.6" fill="#f0dcc4"/>'
+    def maglia_c(x,y,rx,ry,g,a0=0,a1=360,sd=1):
+        c,s_=math.cos(math.radians(g)),math.sin(math.radians(g));P_=[(x+rx*math.cos(math.radians(q))*c-ry*math.sin(math.radians(q))*s_,y+rx*math.cos(math.radians(q))*s_+ry*math.sin(math.radians(q))*c) for q in np.linspace(a0,a1,14)];h,m_,t,u=tubo_h(P_,lambda t:6.6,1.);return stoffa(h,m_,fondi(FER,RUG_,np.clip(rm_(5,620+sd)*.5+.4,0,1)),620+sd,5,(4,6,4,.5),0,base=.38,bagno=.6,luc=24)
+    s+=maglia_c(46,126,8,15,8,sd=1)+maglia_c(47,150,5,15,-6,sd=2)+maglia_c(45,175,8,15,6,sd=3)+maglia_c(48,199,8,15,-16,20,262,sd=4);return s
+def nodi_m(t,b,c):return b*(1-.10*t)*(.80+.24*math.exp(-((t-.10)/.10)**2)+.24*math.exp(-((t-.50)/.10)**2)+.10*math.exp(-((t-.80)/.08)**2))
+def pugno():   # la mano che stringe la pertica: ossa, nocche, membrana tra le dita, unghie spezzate
+    D_=[([(84,1000),(116,978),(166,968),(216,976),(246,998),(240,1016)],46),([(78,1042),(112,1022),(168,1012),(222,1018),(254,1040),(248,1058)],47),([(80,1086),(114,1068),(170,1058),(220,1064),(248,1084),(242,1100)],44),([(88,1126),(118,1112),(168,1104),(210,1108),(234,1126),(228,1138)],38)]
+    dor=masc(cr([(70,1000),(88,972),(112,964),(128,1000),(130,1060),(132,1110),(130,1150),(134,1220),(50,1220),(54,1150),(52,1090),(58,1040)],True));H=np.full((N,N),-1e3,np.float32);M=np.zeros((N,N),np.float32);G=gonfia(dor,36,600)
+    for (P_,w),x0 in zip(D_,(82,90,98,106)):x,y=P_[1];solco(G,[(x0,1150),((x0+x)/2-7,(1150+y)/2),(x-8,y+2)],6.5,-11,0,.25,.1);bozza(G,x-6,y+2,16,13,11)   # tendini e nocche
+    for P_ in([(84,1150),(80,1090),(92,1034)],[(98,1146),(98,1100),(100,1072)],[(74,1140),(66,1090),(80,1030)]):solco(G,P_,6,7,0,.3,.3)
+    for P_ in([(64,1132),(76,1100),(70,1068),(84,1040)],[(76,1100),(94,1086),(98,1060)]):solco(G,P_,3.4,-4.5,0,.2,.3)   # vene
+    solco(G,[(54,1160),(90,1168),(130,1158)],5,8,5,.2,.2)
+    H=np.where(dor>.02,G,H);M=np.maximum(M,dor)
+    hp,mp,tp,up=tubo_h([(96,984),(116,936),(146,900),(172,866),(184,842)],lambda t:44*(1-.16*t)*(.86+.18*math.exp(-((t-.48)/.12)**2)+.10*math.exp(-((t-.86)/.1)**2)),.9);H=np.where(mp>0,somma(H,hp+4,10),H);M=np.maximum(M,mp)
+    web=masc(cr([(84,990),(146,984),(152,1010),(146,1030),(156,1052),(148,1074),(154,1096),(140,1122),(88,1130)],True));Hw=gonfia(web,14,300)+6;H=np.where(web>.02,somma(H,Hw,6),H);M=np.maximum(M,web);dd=[]
+    for i,(P_,w) in enumerate(D_):
+        h,m,t,u=tubo_h(P_,lambda t,w=w:nodi_m(t,w,0),.88);h=np.where(m>0,h+(14-2*i)*sm(0,.25,t)-22*sm(.86,1,t),-1e3);sop=np.where(m>0,np.maximum(h,-20),-1e3);H=np.where(m>0,np.where(t<.22,somma(H,sop,10),np.maximum(H,sop)),H);M=np.maximum(M,m);dd.append((m,t,u))
+        for t0,k in((.44,3),(.50,4),(.56,3)):   # grinze sulla nocca
+            Q=cr(P_,False,20);x,y=at(Q,t0);x1,y1=at(Q,t0+.02);g=math.atan2(y1-y,x1-x)+math.pi/2;l=w*.30;solco(H,[(x-math.cos(g)*l,y-math.sin(g)*l),(x+3,y),(x+math.cos(g)*l,y+math.sin(g)*l)],2.6,k,0,.4,.4)
+    H=np.where(M>.02,np.maximum(H,-4),0);H0=H.copy();g1,i1=squame(8,707,1,1,.5);H=H+(sfoca(g1,1)-1)*1.5*(.4+.8*i1)+rm_(3,705)*.3+rm_(9,706)*1.0;V=np.zeros((N,N),np.float32);R=random.Random(5);L=[]
+    for _ in range(260):
+        x,y=R.uniform(46,240),R.uniform(860,1180);r=R.choice((2,2.6,3.4,4.4,6))
+        if M[int(y),int(x)]>.95 and all((x-a)**2+(y-c)**2>(r+d+3)**2 for a,c,d in L) and len(L)<46:L.append((x,y,r));d=np.hypot(XX-x,YY-y)/r;H=H+np.clip(1-d*d,0,1)**.62*r*.8-np.exp(-((d-1.16)/.22)**2)*r*.2;V=np.maximum(V,np.clip(1.15-d,0,1)*min(1,r/6))
+    H=riempi(H,M);p=fondi(PE_,SC,np.clip(sm(.2,.8,rm_(20,711)+.4*rm_(8,712))*.8,0,1));noc=sum(np.exp(-(((XX-at(cr(P_,False,20),.5)[0])/20)**2+((YY-at(cr(P_,False,20),.5)[1])/15)**2)) for P_,_ in D_);p=fondi(p,('#e0a888','#96584a','#341628'),np.clip(noc*.65,0,.8));tra=web*sm(122,136,XX)*(1-np.max([m for m,t,_ in dd],0));p=fondi(p,('#d08a78','#7a3a3e','#2a1020'),np.clip(tra*.8,0,.8));p=fondi(p,LI,np.clip(.5*qq(70,1090,26,60)+.35*qq(110,1130,30,40),0,.6));p=fondi(p,VR,np.clip(V,0,.8))
+    cav=np.clip(sfoca(riempi(H0,M),6)-riempi(H0,M),0,30);s=stoffa(H,M,p,65,7,(8,14,9,.7),1.1,base=.39,bagno=.7,luc=32,cavo=.045,viola=.3,scuro=cav*.014)
+    # china tra un dito e l'altro
+    for i,(m,t,u) in enumerate(dd):s+=tinta_(INK,np.clip((sfoca(m,1.4)-.12)*4,0,1)*(1-np.clip(m*2,0,1))*sm(.16,.34,t if i<0 else sfoca(np.where(m>0,t,0),3)/np.maximum(sfoca(m,3),.05))*sfoca(M,1))
+    for P_,w in D_:
+        Q=cr(P_,False,20)
+        for t0,l in((.45,.24),(.50,.32),(.55,.25)):x,y=at(Q,t0);x1,y1=at(Q,t0+.02);g=math.atan2(y1-y,x1-x)+math.pi/2;l=w*l;s+=brush([(x-math.cos(g)*l,y-math.sin(g)*l),(x+3,y),(x+math.cos(g)*l,y+math.sin(g)*l)],2.6,.4,.4,op=.85)
+    # unghie: corno scuro, righe, terra sotto
+    for (P_,w),(u0,g,l_) in zip(D_+[([(116,936),(146,900),(172,866),(184,842)],36)],((.80,14,24),(.80,14,25),(.80,12,23),(.80,14,20),(.86,-58,23))):
+        x,y=at(cr(P_,False,20),u0);x1,y1=at(cr(P_,False,20),u0+.03);a=math.atan2(y1-y,x1-x);L_=lambda q:[(x+c*l_*math.cos(a)-d*w*.36*math.sin(a),y+c*l_*math.sin(a)+d*w*.36*math.cos(a)) for c,d in q];Q=cr(L_([(-.55,-.55),(-.70,0),(-.55,.6),(.1,.86),(.62,.74),(.74,.30),(.60,.10),(.80,-.25),(.60,-.72),(.1,-.86)]),True,6);m=masc(Q);h=gonfia(m,8,200,3)
+        s+=tinta_('#3a0e18',np.clip((sfoca(m,3)-.10)*2.4,0,.85)*(1-m))+tinta_(INK,np.clip((sfoca(m,1.6)-.2)*4,0,1)*(1-m))+immagine(scalda(luci(h+np.sin(((XX-x)*-math.sin(a)+(YY-y)*math.cos(a))*1.6)*.35,fondi(('#cbb880','#6c5230','#22121a'),('#5a4428','#2c1a1c','#12080e'),np.clip(sm(.15,.75,((XX-x)*math.cos(a)+(YY-y)*math.sin(a))/l_)*.75+.35*rm_(5,731),0,.9)),base=.40,forza=.6,bagno=.7,luc=26,seme=9),h,m,.9),m,1)+brush(L_([(-.45,-.45),(-.56,0),(-.45,.5)]),2,.3,.3,'#fff0c0',.6)
+    return s
+def polsino():   # la manica rimboccata: il polso ci entra
+    or2=[(16,1158),(24,1156),(40,1165),(66,1173),(96,1176),(128,1172),(150,1164),(164,1155),(172,1158)]
+    m=masc(cr(or2,False)+cr([(172,1158),(181,1184),(186,1230),(190,1300)],False)+cr([(6,1300),(8,1230),(9,1186),(16,1158)],False));H=telaio(m,44,[([(16,1196),(60,1214),(100,1217),(140,1212),(180,1198)],8,15,9),([(60,1220),(70,1250),(66,1280)],9,9,6)],95);H+=6*np.exp(-((YY-np.interp(XX,*zip(*cr(or2,False)))-7)/5)**2)
+    return ombra(m,2,0,9,.8)+stoffa(H,m,cerata_p(95),96,8,(9,14,9,.65),.8,base=.38,bagno=.85,luc=24)+brush([(14,1194),(60,1212),(100,1215),(140,1210),(180,1196)],6,.2,.3)
+def cose():
+    ms=masc(cr(SPA[:6],False)+SPA[6:8]+cr(SPA[8:],False));return goccioline(random.Random(15),(190,960,1130,1200),90,ms)+lenticchie(((1012,986,9,24),(1070,1046,6,18),(980,1104,5,22),(300,1092,5,18)),16,sfoca(ms,8))
+def sopra():return lenticchie(((366,190,10,30),(478,232,4,22),(560,100,5,34),(330,256,4,16),(640,262,3,26),(872,236,4,18)),17,sfoca(np.maximum(masc(cr(CUP,True)),np.clip((YY-bt()+80)*(bt()-YY),0,1)*(XX>286)*(XX<910)),7))
+PEZZI=[cerata,cose,colletto,bottoni,testa_r,cupola,biglietto,risvolto,sopra,pertica,pugno,polsino]
+def fai(k):random.seed(616+k);_n[0]=600000+k*1000;return PEZZI[k]()
+if __name__=='__main__':
+    from multiprocessing import Pool
+    F=[int(q) for q in sys.argv[1:]]   # solo alcuni pezzi: python3 remo.py 8 10
+    with Pool(4) as p:r=p.map(fai,F or range(len(PEZZI)),1)
+    scrivi('remo',''.join(r))
