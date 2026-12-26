@@ -44,6 +44,9 @@ for n in('cassa','cassa-sveglia'):
 # la valvola di Kaktus: chiusa e aperta. A sinistra ha l'insegna accesa, quindi un filo d'arancio
 for n in('valvola','valvola-aperta'):
     a=np.asarray(penombra(o(n).crop((140,16,950,1196)),(.88,.80,.90))).astype(float);x=np.arange(a.shape[1])[None,:,None];k=.26*np.exp(-x/150)*(a[...,:3].max(-1,keepdims=True)>60);a[...,:3]=a[...,:3]+(255-a[...,:3])*k*np.array([.95,.50,.16]);Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').resize((270,393),LZ).save(S+n+'.webp',quality=88,method=6)
+# il pentolino di Nonna Nebula: socchiuso e scoperchiato, appeso sotto la mensola. A destra prende il verde della porta
+for n in('pentolino','pentolino-bolle'):
+    a=np.asarray(penombra(o(n).crop((196,0,996,1176)),(.84,.76,.90))).astype(float);x=np.arange(a.shape[1])[None,::-1,None];k=.22*np.exp(-np.clip(x-14,0,None)/90)*(a[...,:3].max(-1,keepdims=True)>60);a[...,:3]=a[...,:3]+(255-a[...,:3])*k*np.array([.62,.86,.22]);Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').resize((300,441),LZ).save(S+n+'.webp',quality=88,method=6)
 q=o('re-sasso-sotto');f=o('fiore');f=f.crop(f.getbbox());f=f.resize((int(f.width*600/f.height),600),LZ).rotate(-14,Image.BICUBIC,expand=True);a=np.asarray(f).astype(float);a[...,:3]=a[...,:3]*np.array([1.0,.80,.58])*.92+np.array([40,18,0]);a[...,3]*=.94;f=Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA')
 q.alpha_composite(f,(604-f.width//2,590-f.height//2));q.alpha_composite(o('re-sasso-sopra'));q.save('fin/fiore-ambra.png');quad(q,256).save(S+'fiore-ambra.webp',quality=90)
 import math
