@@ -1373,7 +1373,7 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-palu .oc-cadente img{filter:hue-rotate(38deg) saturate(.8) brightness(.92)}
 @keyframes ocPlana{to{transform:translateY(100%)}}
 @keyframes ocFoglia{from{transform:translateX(-70%) rotate(-38deg)}to{transform:translateX(70%) rotate(24deg)}}
-html[data-oc-calm] .oc-cadente{display:none}@media(prefers-reduced-motion:reduce){.oc-dip .oc-cadente{display:none}}
+html[data-oc-calm] .oc-cadente,.oc-dip.piove .oc-cadente{display:none}@media(prefers-reduced-motion:reduce){.oc-dip .oc-cadente{display:none}}
 .oc-me1,.oc-me2{left:0;width:100%;background:url(assets/orto/scena/orto-mensola.webp) 50% 0/100% 100% no-repeat}
 .oc-me2{transform:scaleX(-1)}
 .oc-me1::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:55%;height:95%;background:linear-gradient(rgba(12,6,18,.78),rgba(12,6,18,0))}
@@ -1481,6 +1481,8 @@ html[data-oc-calm] .oc-dip .oc-ch,html[data-oc-calm] .oc-dip .oc-sp,html[data-oc
 .oc-conto b{font:400 26px/1 var(--f-disp);color:#FFE100}.oc-conto span{font:600 16px/1.2 var(--f-lab)}
 .oc-fog{position:absolute;top:-52px;width:48px;height:48px;background-size:36px 36px;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;cursor:pointer;animation:ocCade 3s linear forwards;touch-action:none}
 @keyframes ocCade{to{transform:translate(var(--dx,10px),560px) rotate(120deg)}}
+/* nei mondi disegnati la foglia da acchiappare e' disegnata anche lei, in quattro tinte */
+.oc-fog.dis{background-image:url(assets/orto/scena/foglia-secca.webp);background-size:48px 48px;image-rendering:auto;filter:hue-rotate(var(--hu,0deg)) saturate(1.25) brightness(1.15)}
 .oc-fog.presa{animation-play-state:paused;opacity:0;transition:opacity .16s}
 .oc-vo{position:absolute;bottom:16%;width:33.33%;height:150px;padding:0;border:0;background:none;cursor:pointer;transition:left .5s ease-in-out}
 .oc-vo canvas{position:absolute;left:50%;bottom:0;width:100px;height:120px;margin-left:-50px;image-rendering:pixelated}
@@ -2742,7 +2744,7 @@ CAT.fx=[
  {id:'bolle',n:'Bolle',r:{liv:13},d:'Salgono e fanno plop'},
  {id:'stelline',n:'Stelline',r:{st:'ufo',n:5,t:'Prendi 5 dischi in transito'},d:'Rubate a un disco in transito'},
  {id:'occhietti',n:'Occhietti',r:{st:'occhio',n:5,t:'Trova l\'occhio 5 volte'},d:'Ti guardano toccare'},
- {id:'pixel',n:'Pixel',r:{st:'foglia',n:60,t:'Acchiappa 60 foglie nella pioggia di pixel'},d:'Parenti del Pixel Perduto'},
+ {id:'pixel',n:'Pixel',r:{st:'foglia',n:60,t:'Acchiappa 60 foglie mentre piovono'},d:'Parenti del Pixel Perduto'},
  {id:'boh',n:'Fumetto «boh»',r:{ob:8},d:'Risponde a tutto'}
 ];
 CAT.ti=[
@@ -2844,7 +2846,7 @@ let evFra=rnd(120,240),evTipo='',evT=0,evUltimo='',evD={};
 const attesa=()=>{evFra=rnd(120,240)*(haPg(8)?.55:1)};
 // un premio vale tot secondi della produzione di adesso
 function premio(sec){let s=0;for(let w=0;w<S.mondi;w++)for(let i=0;i<NV;i++){const l=S.vasi[w][i];if(l)s+=resaVaso(w,i,l)/OC_CONFIG.vasi[i].tempo*(auto(i)?1:.4)}return Math.max(5,s*moltiplica()*sec)}
-function chiudiEvento(){if(!evTipo)return;evTipo='';clearTimeout(evD.to);evD={};const e=$('ocEv');if(e){e.innerHTML='';e.className='oc-ev'}attesa()}
+function chiudiEvento(){if(!evTipo)return;evTipo='';clearTimeout(evD.to);evD={};const e=$('ocEv');if(e){e.innerHTML='';e.className='oc-ev'}dipEl&&dipEl.classList.remove('piove');attesa()}
 function invito(tx,f){const e=$('ocEv');if(!e)return;e.innerHTML=`<button type="button" class="oc-invito"><b>${tx}</b><span>Tocca per giocare</span></button>`;e.firstChild.addEventListener('click',()=>{e.innerHTML='';evT=0;f()})}
 const EV={
  disco:{inizia(){const e=$('ocEv');e.innerHTML='<button type="button" class="oc-ufo" aria-label="Disco in transito: toccalo"><canvas width="32" height="20"></canvas></button>';evD.b=e.firstChild;evD.y=rnd(.06,.24);evD.d=Math.random()<.5?1:-1;evD.dur=calmo()?15:10;
@@ -2852,10 +2854,10 @@ const EV={
    evD.b.addEventListener('pointerdown',ev=>{ev.stopPropagation();EV.disco.preso()});evD.b.addEventListener('click',ev=>{if(ev.detail===0)EV.disco.preso()});annuncia('<b>Disco in transito!</b><span>Toccalo prima che esca</span>')},
   va(){const k=evT/evD.dur,b=evD.b;if(k>=1||!b){chiudiEvento();return}const q=evD.d>0?k:1-k,w=b.parentElement;b.style.transform=`translate(${(-80+q*(w.clientWidth+80)).toFixed(1)}px,${(w.clientHeight*evD.y+Math.sin(evT*1.8)*12).toFixed(1)}px)`},
   preso(){if(evTipo!=='disco')return;const g=premio(150);guadagna(g);daiXp(15+S.liv*4);conta('ufo');conta('ev');chiudiEvento();annuncia('<b>+'+fmt(g)+' ✨</b><span>Il disco ha perso il carico</span>');suona('liv')}},
- pioggia:{inizia(){invito('☔ Pioggia di pixel',()=>{evD.via=true;evD.n=0;evD.p=0;evD.g=0;$('ocEv').className='oc-ev gioca';$('ocEv').innerHTML='<div class="oc-conto"><b id="ocCo">15</b><span id="ocCn">0 foglie</span></div>';
+ pioggia:{inizia(){invito('☔ Pioggia di foglie',()=>{evD.via=true;evD.n=0;evD.p=0;evD.g=0;$('ocEv').className='oc-ev gioca';dipEl&&dipEl.classList.add('piove');$('ocEv').innerHTML='<div class="oc-conto"><b id="ocCo">15</b><span id="ocCn">0 foglie</span></div>';
     $('ocEv').onpointerdown=ev=>{const f=ev.target.closest('.oc-fog');if(!f||f.dataset.p)return;f.dataset.p=1;f.classList.add('presa');evD.n++;const g=premio(5);evD.g+=g;guadagna(g);conta('foglia');testo($('ocCn'),evD.n+(evD.n===1?' foglia':' foglie'));suona('racc');setTimeout(()=>f.remove(),200)}})},
   va(dt){if(!evD.via){if(evT>14)chiudiEvento();return}const e=$('ocEv');if(!e)return;testo($('ocCo'),String(Math.max(0,Math.ceil(15-evT))));
-   evD.p-=dt;if(evD.p<0&&evT<13.4){evD.p=calmo()?.85:.5;const f=document.createElement('i');f.className='oc-fog';f.style.left=rnd(2,86)+'%';f.style.animationDuration=(calmo()?4.4:rnd(2.6,3.6))+'s';f.style.backgroundImage='url('+fogliaUrl(Math.floor(Math.random()*4))+')';f.addEventListener('animationend',()=>f.remove());e.appendChild(f)}
+   evD.p-=dt;if(evD.p<0&&evT<13.4){evD.p=calmo()?.85:.5;const f=document.createElement('i');f.className='oc-fog';f.style.left=rnd(2,86)+'%';f.style.animationDuration=(calmo()?4.4:rnd(2.6,3.6))+'s';const q=Math.floor(Math.random()*4);if(dipEl){f.classList.add('dis');f.style.setProperty('--hu',[0,62,232,-24][q]+'deg')}else f.style.backgroundImage='url('+fogliaUrl(q)+')';f.addEventListener('animationend',()=>f.remove());e.appendChild(f)}
    if(evT>=15){const n=evD.n,g=evD.g;if(n){daiXp(n*(2+S.liv*.5));conta('ev')}chiudiEvento();annuncia(n?'<b>+'+fmt(g)+' ✨</b><span>'+n+(n===1?' foglia acchiappata':' foglie acchiappate')+'</span>':'<b>Neanche una</b><span>Le foglie ringraziano</span>')}}},
  occhio:{inizia(){invito('👁 L\'occhio si nasconde',()=>{evD.via=true;evD.o=[0,1,2];evD.s=Math.floor(Math.random()*3);const e=$('ocEv');e.className='oc-ev gioca scuro';e.innerHTML='<div class="oc-conto"><span id="ocCn">Guarda bene dove va…</span></div>'+[0,1,2].map(i=>`<button type="button" class="oc-vo" data-i="${i}" disabled aria-label="Vaso ${i+1}"><span>${i===evD.s?sprHtml(11,64,'felice'):''}</span><canvas width="${PW}" height="${PH}"></canvas></button>`).join('');
     evD.b=[...e.querySelectorAll('.oc-vo')];const im=vasoVuoto();evD.b.forEach(b=>b.lastChild.getContext('2d').drawImage(im,0,0));EV.occhio.posa();
@@ -2886,7 +2888,7 @@ function ore420(){
 const PASSI={nota:"go('journal')",art:"go('library')",strain:"go('strains')",calc:"go('tools')",visita:"go('tana')"};
 const GIORNO=[
  {id:'g-racc',k:'racc',n:120,t:'Raccogli 120 volte',c:3},{id:'g-tap',k:'tap',n:200,t:'Tocca i vasi 200 volte',c:3},{id:'g-liv',k:'liv',n:25,t:'Compra 25 livelli di vaso',c:3},
- {id:'g-ev',k:'ev',n:2,t:'Gioca 2 mini-eventi',c:4},{id:'g-fog',k:'foglia',n:12,t:'Acchiappa 12 foglie nella pioggia di pixel',c:4},{id:'g-ufo',k:'ufo',n:1,t:'Prendi un disco in transito',c:3},
+ {id:'g-ev',k:'ev',n:2,t:'Gioca 2 mini-eventi',c:4},{id:'g-fog',k:'foglia',n:12,t:'Acchiappa 12 foglie mentre piovono',c:4},{id:'g-ufo',k:'ufo',n:1,t:'Prendi un disco in transito',c:3},
  {id:'g-vis',k:'visita',n:2,t:'Fai 2 scambi con chi bussa alla Tana',c:4}
 ],GIORNO_APP=[
  {id:'g-nota',k:'nota',n:1,t:'Aggiungi una nota al diario',c:6},{id:'g-art',k:'art',n:1,t:'Leggi un articolo della Libreria',c:5},{id:'g-str',k:'strain',n:1,t:'Metti una scheda strain a confronto',c:5},{id:'g-calc',k:'calc',n:1,t:'Fai un conto con un calcolatore',c:5}
