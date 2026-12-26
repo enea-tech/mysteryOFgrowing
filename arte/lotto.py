@@ -7,7 +7,7 @@ elif n.startswith(('pianta','fiore')):k=dict(onda=2.5,vol=.6,ao=.42,giri=60,line
 elif n.startswith('brodo') or n in('seme','spora','goccia','vaso','foglia-secca'):k=dict(onda=6,vol=.8,ao=.4,giri=200)
 if n.startswith('fungo'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith('elettrico'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
-if n.startswith(('golosa','regina','ninfea')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
+if n.startswith(('golosa','regina','ninfea','canna')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dict(onda=1.2 if n.startswith(('tarantola','cu-')) else 3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
@@ -24,4 +24,10 @@ if n.startswith('lumacosmo'):
     import numpy as np;from finitura import sfoca,lum,S;from lumacosmo import maschera   # gia' scolpito: la finitura unisce, poi torna la grana fine; il cielo resta intatto
     o=np.asarray(Image.open(f'strati/{n}.png').convert('RGBA'),np.float32)/255;q=np.asarray(r,np.float32)/255;L=lum(o[...,:3]);d=np.clip(L-sfoca(L,4),-.10,.10)*(1-S(.02,.25,sfoca((L<.16)*1.,2)))*(o[...,3]>.99);q[...,:3]=np.clip(q[...,:3]*(1+.85*d[...,None]/np.maximum(lum(q[...,:3]),.25)[...,None]),0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
     r=Image.composite(Image.open(f'strati/{n}.png').convert('RGBA'),r,Image.fromarray((maschera()*255).astype('uint8')))
+if n.startswith('canna'):   # l'esca fa luce davvero: verde sul fianco del viso, sulle foglie e sull'orlo; la china resta nera
+    import numpy as np;from finitura import lum,S
+    q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;X=(X-26)/.955;Y=(Y-22)/.955;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);L_=lum(q[...,:3]);su=(.06+.94*S(.10,.34,L_))[...,None]
+    c=q[...,:3]*(1-.20*(1-np.clip(G(950,350,330,330)*1.5+G(600,960,130,60)+G(600,560,170,110)*.6,0,1)))[...,None]
+    for col,k in((( .30,1.,.66),.40*G(822,560,95,190)+.30*G(790,452,90,80)+.34*G(905,190,70,110)+.26*G(960,650,90,60)+.30*G(840,720,60,40)),((.55,1.,.66),.30*G(944,336,26,70)),((.22,1.,.62),.34*G(600,955,110,46)+.22*G(380,712,60,26)+.16*G(1070,360,70,90))):c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
+    q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
 r.save(f'fin/{n}.png')
