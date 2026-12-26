@@ -1463,7 +1463,7 @@ html[data-oc-calm] :is(.oc-ufo img,.oc-vo.dis i),html[data-oc-calm] .oc-dip .oc-
 #oco-tela{position:relative}
 #oco-campo{position:relative;flex:1;min-height:0}
 #ocOrto .oc-scena{position:absolute;inset:0;width:auto;aspect-ratio:auto;border:0;box-shadow:none}
-#ocOrto .oc-ann{top:60px}:is(#ocTana,#ocOrto) .oc-ann{background:var(--carta);border-color:var(--ink);border-radius:13px 10px 15px 11px;box-shadow:0 4px 0 var(--ink)}#oco-campo:has(.oc-ev:not(:empty)) #ocBln{visibility:hidden}#ocOrto .oc-ev:has(.oc-invito,.oc-conto)~.oc-ann{top:122px}
+#ocOrto .oc-ann{top:60px}:is(#ocTana,#ocOrto,#ocPala) .oc-ann{background:var(--carta);border-color:var(--ink);border-radius:13px 10px 15px 11px;box-shadow:0 4px 0 var(--ink)}#oco-campo:has(.oc-ev:not(:empty)) #ocBln{visibility:hidden}#ocOrto .oc-ev:has(.oc-invito,.oc-conto)~.oc-ann{top:122px}
 #oco-su{position:absolute;inset:8px 8px auto;display:flex;gap:5px;z-index:5}
 #oco-su .oct-targa{flex:none;color:var(--carta);text-align:left;font-variant-numeric:tabular-nums}
 #oco-su .oco-q{width:44px;padding:0;justify-content:center}#oco-su .oco-q svg{width:24px}
@@ -1637,14 +1637,14 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 .oct-aperta,.oct-aperta body{overflow:hidden}
 /* il sito dietro si ferma: niente foglie, fumo o ragno da animare sotto la scena */
 .oct-aperta body>:is(#leaves,#smoke,#ragno,.stoner-gradient,.page-bg,.grunge,.scanline,.hero-glow){display:none!important}.oct-aperta body>:is(.header,.bottom-nav,#app){visibility:hidden}
-:is(#ocTana,#ocOrto){--ink:#120c14;--carta:#efe6cf;--arancio:#f08a3c;--lime:#b6f04a;--legno:#3b2419;--legno2:#5a3725;color-scheme:dark;position:fixed;inset:0;z-index:240;background:#17101f;color:var(--carta);font:600 18px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:0;text-transform:none;overflow:hidden;user-select:none;-webkit-user-select:none}
-:where(#ocTana,#ocOrto) *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-:where(#ocTana,#ocOrto) button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;letter-spacing:0;text-transform:none}
-:where(#ocTana,#ocOrto) img{max-width:none}
-:is(#ocTana,#ocOrto) :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-:is(#oct-tela,#oco-tela){height:100%;max-width:500px;margin:auto;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);display:flex;flex-direction:column;background:#17101f;box-shadow:0 0 0 4px var(--ink)}
-:is(#ocTana,#ocOrto) .oc-ann{top:138px;z-index:8;opacity:0;transform:translate(-50%,-14px);transition:transform .26s,opacity .2s}:is(#ocTana,#ocOrto) .oc-ann.su{opacity:1;transform:translate(-50%,0)}
-@media(min-width:700px){:is(#ocTana,#ocOrto):before{content:"";position:absolute;inset:-40px;background:url(assets/orto/scena/garage.webp) 50% 30%/cover;filter:blur(18px) brightness(.42)}#oct-tela{position:relative}}
+:is(#ocTana,#ocOrto,#ocPala){--ink:#120c14;--carta:#efe6cf;--arancio:#f08a3c;--lime:#b6f04a;--legno:#3b2419;--legno2:#5a3725;color-scheme:dark;position:fixed;inset:0;z-index:240;background:#17101f;color:var(--carta);font:600 18px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:0;text-transform:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+:where(#ocTana,#ocOrto,#ocPala) *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+:where(#ocTana,#ocOrto,#ocPala) button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;letter-spacing:0;text-transform:none}
+:where(#ocTana,#ocOrto,#ocPala) img{max-width:none}
+:is(#ocTana,#ocOrto,#ocPala) :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+:is(#oct-tela,#oco-tela,#ocl-tela){height:100%;max-width:500px;margin:auto;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);display:flex;flex-direction:column;background:#17101f;box-shadow:0 0 0 4px var(--ink)}
+:is(#ocTana,#ocOrto,#ocPala) .oc-ann{top:138px;z-index:8;opacity:0;transform:translate(-50%,-14px);transition:transform .26s,opacity .2s}:is(#ocTana,#ocOrto,#ocPala) .oc-ann.su{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){:is(#ocTana,#ocOrto,#ocPala):before{content:"";position:absolute;inset:-40px;background:url(assets/orto/scena/garage.webp) 50% 30%/cover;filter:blur(18px) brightness(.42)}#oct-tela{position:relative}}
 .oct-ignoto{filter:brightness(0) drop-shadow(0 0 1px #b79ad6)}
 /* scena */
 #oct-scena{position:relative;flex:1;overflow:hidden;container-type:size;background:linear-gradient(#17101f,#1d1426)}
@@ -1685,10 +1685,10 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 @keyframes oct-respira{50%{transform:scale(1.006,1.013)}}
 .oct-tocca #oct-ospite div{filter:drop-shadow(3px 0 0 var(--arancio)) drop-shadow(-3px 0 0 var(--arancio)) drop-shadow(0 -3px 0 var(--arancio))}
 /* nuvoletta */
-#oct-nube{position:absolute;left:12px;right:12px;top:58px;min-height:62px;background:var(--carta);color:#1b121d;border:4px solid var(--ink);border-radius:22px 30px 26px 34px/28px 22px 34px 24px;padding:9px 16px 11px;font-size:19px;line-height:1.18;opacity:0;transform:scale(.92) translateY(8px);transform-origin:52% 100%;transition:.18s;pointer-events:none;z-index:4}
-#oct-nube.oct-on{opacity:1;transform:none}
-#oct-nube b{display:block;font:400 15px/1.2 "Permanent Marker",cursive;color:#6a3b86}
-#oct-nube svg{position:absolute;left:54%;bottom:-25px;width:44px;height:29px}
+:is(#oct-nube,#ocl-nube){position:absolute;left:12px;right:12px;top:58px;min-height:62px;background:var(--carta);color:#1b121d;border:4px solid var(--ink);border-radius:22px 30px 26px 34px/28px 22px 34px 24px;padding:9px 16px 11px;font-size:19px;line-height:1.18;opacity:0;transform:scale(.92) translateY(8px);transform-origin:52% 100%;transition:.18s;pointer-events:none;z-index:4}
+:is(#oct-nube,#ocl-nube).oct-on{opacity:1;transform:none}
+:is(#oct-nube,#ocl-nube) b{display:block;font:400 15px/1.2 "Permanent Marker",cursive;color:#6a3b86}
+:is(#oct-nube,#ocl-nube) svg{position:absolute;left:54%;bottom:-25px;width:44px;height:29px}
 /* vasi */
 .oct-vaso{background:none;border:0;padding:0;width:32.4%;aspect-ratio:1;bottom:4%;transition:opacity .3s,transform .4s;z-index:2}
 #oct-v0{left:.6%}#oct-v1{left:33.8%;bottom:3%}#oct-v2{left:67%}
@@ -1725,31 +1725,31 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 .oct-vola{position:absolute;z-index:6;width:44px;pointer-events:none;animation:oct-vola .9s ease-out forwards}
 @keyframes oct-vola{0%{transform:translate(-50%,0) scale(.5);opacity:0}25%{opacity:1;transform:translate(-50%,-22px) scale(1.1)}100%{transform:translate(calc(-50% + var(--x,0px)),-110px) scale(.8);opacity:0}}
 /* testata */
-#oct-su{position:absolute;inset:8px 8px auto;display:flex;gap:7px;z-index:5}
+:is(#oct-su,#ocl-su){position:absolute;inset:8px 8px auto;display:flex;gap:7px;z-index:5}
 #oct-occhiata{position:absolute;left:8px;top:64px;width:46px;height:46px;padding:0;z-index:5;background:#120c14e0;border:3px solid #6a5478;border-radius:14px 11px 15px 12px;touch-action:manipulation}#oct-occhiata[hidden]{display:none}#oct-occhiata svg{display:block;width:26px;margin:auto;transition:transform .3s}#oct-occhiata path{fill:none;stroke:var(--carta);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}#oct-occhiata.oct-vivo{border-color:var(--arancio)}#oct-occhiata.oct-vivo path{stroke:var(--arancio)}#oct-occhiata.oct-giu svg{transform:rotate(180deg)}
 .oct-bassa,.oct-bassa *{touch-action:pan-x pinch-zoom}
 .oct-targa{display:flex;align-items:center;gap:6px;background:var(--ink);border:2px solid #4b3c52;border-radius:11px 14px 10px 15px;padding:3px 10px 3px 6px;height:44px;font-size:20px}
 .oct-targa img{width:26px;height:26px}
 .oct-targa small{display:block;font-size:14px;line-height:1.05;color:#cdbfa8}
-#oct-risp{flex:1;text-align:left;color:var(--carta)}#oct-risp>span{flex:1}#oct-risp #oct-viso{width:34px;height:34px;border-radius:9px 11px 8px 12px;background:#33233c;flex:none}
+:is(#oct-risp,#ocl-risp){flex:1;text-align:left;color:var(--carta)}:is(#oct-risp,#ocl-risp)>span{flex:1}:is(#oct-risp,#ocl-risp) :is(#oct-viso,#ocl-viso){width:34px;height:34px;border-radius:9px 11px 8px 12px;background:#33233c;flex:none}
 #oct-stato{position:absolute;left:8px;right:8px;top:58px;display:flex;flex-wrap:wrap;gap:6px;z-index:3;pointer-events:none;transition:opacity .2s}.oct-dentro~#oct-stato{opacity:0}#oct-occhiata:not([hidden])~#oct-stato{left:62px}
 .oct-bollo{display:flex;align-items:center;gap:6px;background:var(--ink);border:2px solid #4b3c52;border-radius:12px 10px 14px 9px;padding:2px 9px 2px 4px;font-size:18px;font-variant-numeric:tabular-nums}.oct-bollo img{width:32px;height:32px}.oct-tondo{border-radius:9px;background:#33233c}
-#oct-risp .oct-ti,.oct-compito .oct-ti{display:flex;height:9px;margin-top:3px;background:#3a2c40;border-radius:4px;overflow:hidden}
-#oct-risp i,.oct-compito .oct-ti i{background:var(--lime);transition:width .6s}
-#oct-suono{padding:0;width:44px;justify-content:center;flex:none}
-#oct-suono svg{width:24px}
+:is(#oct-risp,#ocl-risp) .oct-ti,.oct-compito .oct-ti{display:flex;height:9px;margin-top:3px;background:#3a2c40;border-radius:4px;overflow:hidden}
+:is(#oct-risp,#ocl-risp) i,.oct-compito .oct-ti i{background:var(--lime);transition:width .6s}
+:is(#oct-suono,#ocl-suono){padding:0;width:44px;justify-content:center;flex:none}
+:is(#oct-suono,#ocl-suono) svg{width:24px}
 /* fronte del bancone */
-#oct-fronte{position:relative;min-height:234px;flex:none;padding:12px 12px 10px;border-top:5px solid var(--ink);display:flex;flex-direction:column;gap:8px;background:repeating-linear-gradient(90deg,transparent 0 22%,#120c14 22% calc(22% + 4px),#7a4c30 calc(22% + 4px) calc(22% + 6px),transparent calc(22% + 6px) 25%),linear-gradient(var(--legno2),var(--legno) 40%,#2a1912);overflow-y:auto}
-#oct-fronte p{margin:0;background:#170e18;border-radius:10px 13px 11px 9px;padding:8px 12px;line-height:1.2}
-#oct-fronte .oct-nota{padding:5px 12px;font-size:16px}
-#oct-fronte p b{color:#ffc07a;font-weight:600}
+:is(#oct-fronte,#ocl-fronte){position:relative;min-height:234px;flex:none;padding:12px 12px 10px;border-top:5px solid var(--ink);display:flex;flex-direction:column;gap:8px;background:repeating-linear-gradient(90deg,transparent 0 22%,#120c14 22% calc(22% + 4px),#7a4c30 calc(22% + 4px) calc(22% + 6px),transparent calc(22% + 6px) 25%),linear-gradient(var(--legno2),var(--legno) 40%,#2a1912);overflow-y:auto}
+:is(#oct-fronte,#ocl-fronte) p{margin:0;background:#170e18;border-radius:10px 13px 11px 9px;padding:8px 12px;line-height:1.2}
+:is(#oct-fronte,#ocl-fronte) .oct-nota{padding:5px 12px;font-size:16px}
+:is(#oct-fronte,#ocl-fronte) p b{color:#ffc07a;font-weight:600}
 .oct-file{display:grid;gap:8px;grid-auto-rows:minmax(48px,auto);margin-top:auto}
 .oct-tre{grid-template-columns:repeat(3,minmax(0,1fr))}.oct-due{grid-template-columns:repeat(2,minmax(0,1fr))}
 .oct-b{background:var(--carta);color:#1b121d;border:3px solid var(--ink);border-radius:12px 9px 14px 10px/10px 14px 9px 13px;padding:6px 10px;font-size:18px;line-height:1.1;min-height:48px;box-shadow:0 4px 0 var(--ink);text-align:center}
 .oct-b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .oct-b.oct-f{background:var(--arancio)}.oct-b.oct-v{background:var(--lime)}
 .oct-b:disabled{background:#6d6068;color:#171018;cursor:default}
-.oct-b small{display:block;font-size:15px;line-height:1.05}#oct-fronte{scrollbar-width:none}
+.oct-b small{display:block;font-size:15px;line-height:1.05}:is(#oct-fronte,#ocl-fronte){scrollbar-width:none}
 .oct-scelta{text-align:left;padding-left:14px}
 .oct-b.oct-ico{display:flex;align-items:center;justify-content:center;gap:7px;text-align:left}.oct-b.oct-ico img{width:32px;height:32px;flex:none}
 .oct-scambio{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:4px;align-items:stretch}
@@ -1837,7 +1837,7 @@ button.oct-bollo{pointer-events:auto;min-height:44px;color:var(--carta);border-c
 #oct-cassa{left:86.2%;top:58.2%;width:15.4%;aspect-ratio:340/391;background-image:url(assets/orto/scena/cassa.webp);transform-origin:50% 100%}.oct-suona #oct-cassa{background-image:url(assets/orto/scena/cassa-sveglia.webp);animation:oct-batte .56s ease-in-out infinite}@keyframes oct-batte{0%,100%{transform:none}30%{transform:scale(1.05,1.035)}}
 .oct-suona .oct-vaso .oct-dond{animation-duration:1.12s}
 /* la bustina cucita: freme finché non la apri, poi caccia la lingua col seme sopra */
-.oct-dono{display:flex;align-items:center;gap:12px;flex:1 0 auto}.oct-dono>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}#oct-fronte .oct-dono p{font-size:18px}.oct-dono .oct-file{margin-top:0}
+.oct-dono{display:flex;align-items:center;gap:12px;flex:1 0 auto}.oct-dono>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}:is(#oct-fronte,#ocl-fronte) .oct-dono p{font-size:18px}.oct-dono .oct-file{margin-top:0}
 .oct-bustina{position:relative;flex:none;width:clamp(134px,21vh,166px);aspect-ratio:380/510;padding:0;border:0;background:0 0;animation:oct-freme 2.4s ease-in-out infinite;transform-origin:50% 92%;touch-action:manipulation}.oct-bustina img{display:block;width:100%;height:100%}@keyframes oct-freme{0%,58%,100%{transform:none}64%{transform:rotate(-3deg)}70%{transform:rotate(3.4deg) scale(1.02)}76%{transform:rotate(-2.6deg)}82%{transform:rotate(1.8deg)}90%{transform:none}}
 .oct-bustina.oct-rotta{animation:oct-spalanca .42s cubic-bezier(.3,1.6,.5,1) both}@keyframes oct-spalanca{0%{transform:scale(.9,1.08)}45%{transform:scale(1.09,.95)}100%{transform:none}}.oct-bustina .oct-semino{position:absolute;left:34.6%;top:52%;width:31%;height:auto;animation:oct-emerge .5s .16s cubic-bezier(.3,1.5,.5,1) both}@keyframes oct-emerge{0%{transform:translateY(-62%) scale(.45);opacity:0}30%{opacity:1}100%{transform:none}}
 .oct-vaso.oct-vivo .oct-interra{filter:drop-shadow(1.5px 0 0 var(--arancio)) drop-shadow(-1.5px 0 0 var(--arancio)) drop-shadow(0 -1.5px 0 var(--arancio))}
@@ -1846,7 +1846,7 @@ button.oct-bollo{pointer-events:auto;min-height:44px;color:var(--carta);border-c
 .oct-scheda{display:flex;align-items:center;gap:11px;background:#170e18;border-radius:10px 13px 11px 9px;padding:7px 11px 8px 8px;line-height:1.15}.oct-scheda>div{flex:1;min-width:0}.oct-scheda b{font-size:19px;color:#ffc07a;font-weight:600;margin-right:9px}.oct-scheda small{display:block;font-size:16px;line-height:1.16;margin-top:2px}
 .oct-fig{display:flex;align-items:center;justify-content:center;height:32px;font-size:26px;line-height:1}.oct-fig img{width:100%;height:100%;object-fit:contain}.oct-scheda .oct-fig{flex:none;width:72px;height:64px}
 .oct-chi q{display:block;quotes:none;font:400 15.5px/1.2 "Permanent Marker",cursive;color:#efe6cf;margin-top:3px}.oct-chi .oct-fig img{border-radius:11px 13px 10px 12px;background:#33233c}
-.oct-compito{background:#170e18;border-radius:10px 13px 11px 9px;padding:7px 12px 8px;line-height:1.15}#oct-fronte .oct-compito p{display:flex;justify-content:space-between;gap:10px;background:none;padding:0;line-height:1.15}.oct-compito span{flex:none;color:var(--lime);font-variant-numeric:tabular-nums}.oct-compito small{display:block;font-size:15.5px;line-height:1.16;margin-top:5px;color:#dccfb8}.oct-compito .oct-ti{margin-top:5px}.oct-facce4 .oct-fig{height:42px;padding:0;overflow:hidden}.oct-facce4 .oct-fig img{object-fit:cover;object-position:50% 20%}
+.oct-compito{background:#170e18;border-radius:10px 13px 11px 9px;padding:7px 12px 8px;line-height:1.15}:is(#oct-fronte,#ocl-fronte) .oct-compito p{display:flex;justify-content:space-between;gap:10px;background:none;padding:0;line-height:1.15}.oct-compito span{flex:none;color:var(--lime);font-variant-numeric:tabular-nums}.oct-compito small{display:block;font-size:15.5px;line-height:1.16;margin-top:5px;color:#dccfb8}.oct-compito .oct-ti{margin-top:5px}.oct-facce4 .oct-fig{height:42px;padding:0;overflow:hidden}.oct-facce4 .oct-fig img{object-fit:cover;object-position:50% 20%}
 .oct-tacche{display:inline-flex;gap:4px;vertical-align:2px}.oct-tacche i{width:11px;height:11px;border:2px solid #a18bb0;border-radius:52% 46% 50% 54%}.oct-tacche .oct-on{background:var(--lime);border-color:var(--lime)}
 .oct-b.oct-cella{padding:3px 6px 4px;min-height:58px}.oct-cella small{margin-top:1px}.oct-celle{margin-top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.oct-cella .oct-fig{background:#1b1224;border-radius:8px 10px 7px 11px;padding:2px 5px;color:#cdbfa8}
 #oct-colata{--u:min(1cqw,calc((100cqh - 128px)/74));left:calc(5*var(--u));bottom:2.2%;width:calc(43*var(--u));aspect-ratio:880/980;z-index:3;visibility:hidden;opacity:0;touch-action:none;-webkit-touch-callout:none}
@@ -1861,15 +1861,68 @@ button.oct-bollo{pointer-events:auto;min-height:44px;color:var(--carta);border-c
 .oct-colata .oct-vaso{opacity:0;transform:translateY(40%);pointer-events:none}.oct-colata #oct-ospite div{filter:none}#oct-ospite{transition:height .4s,left .5s}.oct-colata #oct-ospite{left:65%;height:min(86cqw,calc(100cqh - 15.6cqw - 130px))}
 .oct-cola{touch-action:none;-webkit-touch-callout:none}.oct-cola .oct-altola{font-size:22px}.oct-giu .oct-altola{transform:rotate(-3deg) scale(.95);background:var(--lime)}.oct-cola .oct-lato{width:138px}.oct-cola .oct-conta{font-size:20px;min-height:24px}
 .oct-cola .oct-colpi i,.oct-colata~* .oct-cucito .oct-colpi i{flex:none;width:38px;height:38px}
-#oct-avviso{position:absolute;left:12px;right:12px;top:62px;z-index:7;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:var(--ink);border:3px solid var(--arancio);border-radius:13px 10px 15px 11px;padding:8px 14px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
-#oct-avviso.oct-giu{top:auto;bottom:8px}#oct-avviso.oct-on{opacity:1;transform:none}
-@media(max-height:620px){#oct-fronte{min-height:206px}#oct-nube{font-size:17px;top:54px}}
+:is(#oct-avviso,#ocl-avviso){position:absolute;left:12px;right:12px;top:62px;z-index:7;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:var(--ink);border:3px solid var(--arancio);border-radius:13px 10px 15px 11px;padding:8px 14px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+:is(#oct-avviso,#ocl-avviso).oct-giu{top:auto;bottom:8px}:is(#oct-avviso,#ocl-avviso).oct-on{opacity:1;transform:none}
+@media(max-height:620px){:is(#oct-fronte,#ocl-fronte){min-height:206px}:is(#oct-nube,#ocl-nube){font-size:17px;top:54px}}
 @media(max-width:374px){.oct-b.oct-casella{font-size:15px}.oct-b{font-size:17px;padding:5px 5px}.oct-scelta{padding-left:12px}.oct-roba span{font-size:17px}.oct-roba img{width:25px;height:25px}}
-@media(max-height:500px) and (min-width:600px){.oct-tre .oct-b.oct-ico{padding-inline:5px;gap:4px;font-size:18px}.oct-tre .oct-b.oct-ico img{width:27px;height:27px}.oct-b.oct-casella{font-size:15px;padding-inline:0}.oct-busta{flex:0 0 146px;margin:auto 0}#oct-tela{flex-direction:row;max-width:1000px}#oct-fronte{width:340px;border-top:0;border-left:5px solid var(--ink)}#oct-ospite{height:calc(100cqh - 9cqw - 84px)}#oct-nube{right:46%}#oct-nube svg{left:auto;right:12px}#oct-ospite{left:66%}.oct-colata #oct-ospite{left:74%}.oct-cola{flex-direction:column}}
+@media(max-height:500px) and (min-width:600px){.oct-tre .oct-b.oct-ico{padding-inline:5px;gap:4px;font-size:18px}.oct-tre .oct-b.oct-ico img{width:27px;height:27px}.oct-b.oct-casella{font-size:15px;padding-inline:0}.oct-busta{flex:0 0 146px;margin:auto 0}:is(#oct-tela,#ocl-tela){flex-direction:row;max-width:1000px}:is(#oct-fronte,#ocl-fronte){width:340px;border-top:0;border-left:5px solid var(--ink)}#oct-ospite{height:calc(100cqh - 9cqw - 84px)}:is(#oct-nube,#ocl-nube){right:46%}:is(#oct-nube,#ocl-nube) svg{left:auto;right:12px}#oct-ospite{left:66%}.oct-colata #oct-ospite{left:74%}.oct-cola{flex-direction:column}}
 @media(max-width:374px){#oct-calata b{font-size:32px}.oct-cola .oct-altola{font-size:20px}.oct-cola .oct-colpi i{width:34px;height:34px}.oct-cola .oct-conta{font-size:18px}}
 .oct-calmo .oct-passa #oct-lunga{clip-path:inset(0)}
-@media(prefers-reduced-motion:reduce){.oct-passa #oct-lunga{clip-path:inset(0)}.oct-bussa.oct-sopra~#oct-calata b{opacity:1}#ocTana *,#ocTana *:before{animation:none!important;transition-duration:.01s!important}.oct-bussa #oct-toc{opacity:1;transform:rotate(-7deg)}}
-.oct-calmo *,.oct-calmo *:before{animation:none!important;transition-duration:.01s!important}.oct-calmo .oct-bussa #oct-toc{opacity:1;transform:rotate(-7deg)}.oct-calmo .oct-bussa.oct-sopra~#oct-calata b{opacity:1}
+/* ═ la palafitta della Palude: stessa cornice della Tana, stanza e prove sue ═ */
+#ocl-tela{position:relative}#ocl-quinta{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size;background:linear-gradient(#17101f,#1d1426)}
+#ocl-scena{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}#ocl-scena::-webkit-scrollbar{display:none}.ocl-dentro .ocl-punto{pointer-events:none}
+#ocl-mondo{position:relative;width:100%;aspect-ratio:1080/1920;overflow:hidden;background:url(assets/orto/palafitta.webp) 0 0/100% 100%}#ocl-mondo>*{position:absolute}
+.ocl-punto{touch-action:manipulation}.ocl-punto path{stroke-width:4}
+#ocl-o-pesce{left:34.07%;top:12.40%;width:37.41%;height:10.57%}#ocl-o-stufa{left:10.74%;top:35.10%;width:33.70%;height:35.52%}#ocl-o-botola{left:46.30%;top:71.15%;width:28.06%;height:8.44%}#ocl-o-barca{left:43.89%;top:39.11%;width:14.35%;height:11.72%}
+#ocl-luce{inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 37.1% 18.6%,#fff0a8b8 0,#ffcf5a73 9%,#ffb03a26 24%,transparent 44%);mix-blend-mode:screen;transition:opacity .6s}.ocl-luce #ocl-luce{opacity:1}
+/* chi arriva: la porta, la finestra o la botola */
+#ocl-entra{display:none;padding:0;background:none;border:0;border-radius:9px;touch-action:manipulation}.ocl-bussa #ocl-entra{display:block;animation:ocl-trema 2.4s infinite}#ocl-entra svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 9px #f08a3ccc)}#ocl-entra path{fill:#f08a3c1f;stroke:var(--arancio);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ocl-bussa .ocl-punto{pointer-events:none}
+[data-via=porta] #ocl-entra{left:44.72%;top:30.42%;width:23.89%;height:40.10%}[data-via=finestra] #ocl-entra{left:12.59%;top:20.16%;width:19.91%;height:12.08%}[data-via=botola] #ocl-entra{left:46.30%;top:71.15%;width:28.06%;height:8.44%}
+@keyframes ocl-trema{0%,26%,100%{transform:none}5%{transform:translateX(2px)}10%{transform:translateX(-3px)}16%{transform:translateX(2px)}21%{transform:translateX(-1px)}}
+#ocl-toc{z-index:3;font:46px/1 Bangers,Impact,sans-serif;color:var(--arancio);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;opacity:0;white-space:nowrap;pointer-events:none}
+[data-via=porta] #ocl-toc{left:42%;top:40%}[data-via=finestra] #ocl-toc{left:8%;top:33.500%;color:#c9b3ff}[data-via=botola] #ocl-toc{left:30%;top:64.500%;color:#9fe0a4;font-size:40px}
+.ocl-bussa #ocl-toc{animation:ocl-toc 2.4s infinite}@keyframes ocl-toc{0%,72%,100%{opacity:0;transform:rotate(-7deg) scale(.6)}8%{opacity:1;transform:rotate(-8deg) scale(1.08)}14%,54%{opacity:1;transform:rotate(-6deg)}}
+#ocl-ospite{z-index:2;left:50%;bottom:18.85%;height:min(76cqw,calc(100cqh - var(--q,22cqw) - 142px));aspect-ratio:1;transform:translateX(-50%);pointer-events:none}
+#ocl-ospite>div,#ocl-facce,#ocl-facce img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%}#ocl-facce img{opacity:0}#ocl-facce img.oct-on{opacity:1}
+#ocl-ospite>div{transform:translate(9%,-17%) scale(.4);filter:brightness(.1);opacity:0;transition:transform .95s cubic-bezier(.3,.8,.4,1),filter .95s,opacity .25s}
+[data-via=finestra] #ocl-ospite>div{transform:translate(-36%,-78%) scale(.2) rotate(-10deg)}[data-via=botola] #ocl-ospite>div{transform:translate(6%,82%);transition:transform 1.8s cubic-bezier(.3,.05,.25,1),filter 1.8s,opacity .3s}
+.ocl-dentro #ocl-ospite>div{transform:none;filter:none;opacity:1}.ocl-dentro #ocl-facce{animation:oct-respira 4.4s ease-in-out infinite}
+#ocl-banco{z-index:3;left:0;right:0;top:80.2%;bottom:0;background:url(assets/orto/palafitta.webp) 0 100%/100% auto;pointer-events:none}
+.ocl-vola{z-index:7;width:44px;height:44px}.ocl-vola img,.ocl-vola .ocl-pz{width:44px;height:44px;margin:0}
+/* testata, nuvoletta e avvisi hanno le regole della Tana */
+#ocl-spore{font-variant-numeric:tabular-nums}
+/* pannello */
+.oc-ri.ocl-pz{width:40px;height:40px;margin:-1px 0 -3px;background-size:660% 132%;background-position:97.300% 28%}.ocl-pz.ocl-vuoto{filter:brightness(0) opacity(.42)}.oct-roba .oc-ri.ocl-pz{width:42px;height:42px;margin:-5px -2px -5px -4px}
+.ocl-cesta{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:#170e18;border-radius:10px 13px 11px 9px;padding:4px 7px}.ocl-cesta span{display:flex;flex-direction:column;align-items:center;line-height:1}.ocl-cesta b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.ocl-cesta .ocl-piena b{color:var(--lime)}
+.ocl-cose{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:auto}.oct-b.ocl-cosa{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 2px 4px;line-height:1}.ocl-cosa small{font-size:15px;white-space:nowrap}
+.ocl-foto{display:block;width:62px;height:38px;border:2px solid var(--ink);border-radius:9px 12px 8px 11px;background:#17101f url(assets/orto/palafitta.webp) no-repeat}.ocl-f-pesce{background-size:167px auto;background-position:-54px -34px}.ocl-f-stufa{background-size:244px auto;background-position:-37px -206px}.ocl-f-botola{background-size:212px auto;background-position:-96px -272px}.ocl-f-barca{background-size:270px auto;background-position:-115px -194px}
+.oct-scheda .ocl-foto{transform:scale(1.12)}.ocl-chiusa .ocl-foto{filter:brightness(.42) saturate(.25)}.oct-b.ocl-chiusa:disabled{background:#8d8190}
+.ocl-gente{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ocl-gente>div{display:flex;align-items:center;gap:8px;background:#170e18;border-radius:11px 9px 13px 10px;padding:5px 8px 6px 5px;line-height:1.05}.ocl-gente img{flex:none;width:48px;height:48px;border-radius:11px 13px 10px 12px;background:#33233c}.ocl-gente span{flex:1}.ocl-gente b{color:#ffc07a;font-weight:600;font-size:17px}.ocl-gente small{display:block;font-size:14.500px;color:#dccfb8}
+.ocl-gente .oct-ti,.ocl-durata{display:flex;height:8px;margin-top:4px;background:#3a2c40;border-radius:4px;overflow:hidden}.ocl-gente .oct-ti i,.ocl-durata i{background:var(--lime);width:0}
+#ocl-fronte .ocl-pausa{background:none;text-align:center;opacity:.55;margin:auto}
+/* le prove */
+.ocl-gioco{display:flex;align-items:center;justify-content:center;gap:9px;flex-direction:column;background:#170e18;border-radius:10px 13px 11px 9px;padding:10px 12px;margin:auto 0;text-align:center}.ocl-gioco b{font-weight:600;font-size:21px;color:#ffc07a}
+#ocl-nebbia,#ocl-occhi{position:absolute;inset:0;z-index:4;pointer-events:none}#ocl-nebbia{opacity:0;transition:opacity .8s;background:radial-gradient(ellipse 60% 22% at 18% 82%,#7f9a7a4d,transparent 70%),radial-gradient(ellipse 60% 20% at 88% 58%,#7a86a040,transparent 70%),radial-gradient(ellipse 70% 18% at 60% 22%,#8d7fa03d,transparent 70%),radial-gradient(circle at 47% calc(100% - 45cqw),#ffb04a24 0,#1a102433 13cqw,#150d1ed9 33cqw,#0d0813f5 60cqw)}
+.ocl-g-occhi~#ocl-nebbia{opacity:1}.ocl-g-occhi~#ocl-su{opacity:.4;transition:opacity .6s}
+.ocl-occhi{position:absolute;width:112px;height:62px;padding:4px 0;margin:-31px 0 0 -56px;background:none;border:0;pointer-events:auto;touch-action:none;transform-origin:50% 55%;animation:ocl-apre .2s ease-out both}.ocl-occhi svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 9px #d8f04a66)}.ocl-occhi:focus-visible{outline-offset:-2px;border-radius:30px}
+@keyframes ocl-apre{0%{transform:scaleY(.06);opacity:.3}100%{transform:none;opacity:1}}.ocl-occhi.ocl-via{animation:ocl-chiude .2s ease-in both}@keyframes ocl-chiude{0%{transform:none;opacity:1}100%{transform:scaleY(.04);opacity:0}}
+#ocl-lampo{position:absolute;left:77.500%;top:47.8%;width:150%;height:150%;margin:-75% 0 0 -75%;background:radial-gradient(circle,#fffbd0 0,#ffef7ad9 7%,#ffd84a6b 16%,#ffc23a24 32%,transparent 50%);mix-blend-mode:screen;opacity:0;transition:opacity .07s}#ocl-lampo.ocl-on{opacity:1}
+.ocl-g-codice #ocl-mondo:after{content:"";position:absolute;inset:0;z-index:1;background:#0d0813a6}.ocl-seg{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:7px;background:#1b121d;vertical-align:-1px}.ocl-seg.ocl-lu{width:34px}
+.oct-b.ocl-versa,.oct-b.ocl-pompa{display:flex;align-items:center;justify-content:center;gap:18px;flex:1;min-height:172px;margin:auto 0;background:#241630;color:var(--carta);touch-action:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}.oct-b.ocl-versa:active,.oct-b.ocl-pompa:active{transform:none;box-shadow:0 4px 0 var(--ink)}.ocl-versa.ocl-alt{background:#5c1620}
+.ocl-calice svg{display:block;width:122px;height:146px}.ocl-quadro{display:block}.ocl-quadro svg{display:block;width:152px;height:152px}.ocl-dx{display:grid;gap:8px;justify-items:center;width:156px}.ocl-dx b{font-size:20px;font-weight:600;line-height:1.05;min-height:21px}.ocl-dx .oct-altola{font-size:22px;padding:12px 14px}.ocl-dx small{color:#dccfb8}.ocl-durata{width:120px;margin:0}
+.ocl-versa.oct-giu .oct-altola,.ocl-pompa:active .oct-altola{transform:rotate(-3deg) scale(.95);background:var(--lime)}
+.ocl-trema #ocl-facce{animation:ocl-ciglia .11s linear infinite}@keyframes ocl-ciglia{0%,100%{transform:translateX(-.35%)}50%{transform:translateX(.35%)}}
+/* vita nella stanza: il fuoco nel cuore respira, e gli occhi dietro la porta, nella botola e nel dente ogni tanto si chiudono */
+#ocl-mondo:before{content:"";position:absolute;left:6%;top:42%;width:42%;height:24%;background:radial-gradient(closest-side,#ff9a3a59,#ff6a2a1f 60%,transparent);mix-blend-mode:screen;animation:ocl-brace 3.6s ease-in-out infinite;pointer-events:none}@keyframes ocl-brace{0%,100%{opacity:.35}38%{opacity:1}56%{opacity:.6}74%{opacity:.95}}
+.ocl-palp{background:#07050c;border-radius:45%;opacity:0;pointer-events:none;animation:ocl-palp 7.4s steps(1) infinite}@keyframes ocl-palp{0%,100%{opacity:0}46%{opacity:1}48.500%{opacity:0}53%{opacity:1}55%{opacity:0}}
+.oct-calmo .ocl-bussa #ocl-toc{opacity:1;transform:rotate(-6deg)}
+@media(max-height:620px){.oct-b.ocl-versa,.oct-b.ocl-pompa{min-height:150px}.ocl-quadro svg{width:130px;height:130px}.ocl-calice svg{width:104px;height:124px}}
+@media(max-height:500px) and (min-width:600px){#ocl-ospite{left:71%;height:calc(100cqh - var(--q,14cqw) - 52px)}#ocl-nebbia{background:radial-gradient(circle at 68% calc(100% - 27cqw),#ffb04a24 0,#1a102433 9cqw,#150d1ed9 22cqw,#0d0813f5 44cqw)}}
+#ocPala.ocl-nuda :is(.oct-punto,#ocl-luce,.ocl-palp,#ocl-su img,.ocl-cose,.ocl-cesta){display:none}#oco-casa{position:absolute;touch-action:manipulation}#oco-casa[hidden]{display:none}#ocTabs.oco-sei{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.oco-sei .oco-nav small{font-size:14px;letter-spacing:-.15px}
+.oct-b.oco-passo{width:100%;margin:2px 0 10px;min-height:52px;font-size:19px}.oct-b.oco-passo img{width:38px;height:38px;border:2px solid var(--ink);border-radius:9px 11px 8px 12px}
+@media(prefers-reduced-motion:reduce){.oct-passa #oct-lunga{clip-path:inset(0)}.oct-bussa.oct-sopra~#oct-calata b{opacity:1}#ocTana *,#ocTana *:before,#ocPala *,#ocPala *:before,#ocPala *:after{animation:none!important;transition-duration:.01s!important}.oct-bussa #oct-toc{opacity:1;transform:rotate(-7deg)}}
+.oct-calmo *,.oct-calmo *:before,.oct-calmo *:after{animation:none!important;transition-duration:.01s!important}.oct-calmo .oct-bussa #oct-toc{opacity:1;transform:rotate(-7deg)}.oct-calmo .oct-bussa.oct-sopra~#oct-calata b{opacity:1}
 /* ===== FINE ORTO COSMICO ===== */
 </style><!--oc-->
 </head>
@@ -1969,7 +2022,7 @@ const vuoto=()=>({
  st:{},g:{d:'',m:[],c:{},ok:[]},ob:[],presi:[],visti:[],
  look:{pg:0,sk:'street',co:'',fx:'',ti:'',img:''},
  opt:{suoni:false,calmo:false,home:true},
- nome:'',logo:0,pend:{s:0,xp:0,sec:0},tana:tanaVuota(),sto:storieVuote(),palude:0
+ nome:'',logo:0,pend:{s:0,xp:0,sec:0},tana:tanaVuota(),sto:storieVuote(),palude:0,pala:palaVuota()
 });
 const num=(v,d=0,mx=Number.MAX_VALUE)=>typeof v==='number'&&isFinite(v)&&v>=0?Math.min(v,mx):d;
 const int=(v,d=0,mx=1e9)=>Math.floor(num(v,d,mx));
@@ -1978,7 +2031,7 @@ const nums=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.ke
 // la Tana: rispetto r, visite v, attesa a, promessa t, turno u di ogni visitatore; tre vasi con crescita g e acqua a
 // gli oggetti dei clienti nella Tana e chi li ha portati: arrivano col primo regalo. l = livello (0: non c'è ancora), t = secondi prima di poterlo usare
 const OGG_DI={neon:'zorbo',pentolino:'nebula',valvola:'kaktus',cassa:'micelio',zerbino:'sgrinfio',tela:'tarantola',buca:'lumacosmo',registro:'resina'};
-const stanza=()=>{const o=S.tana.ogg;let n=0;for(const k in o)n+=o[k].l;return n};
+const stanza=()=>{const o=S.tana.ogg;let n=0;for(const k in o)n+=o[k].l;for(const k in S.pala.ogg)n+=S.pala.ogg[k].l;return n};
 function tanaVuota(){const p=()=>({r:0,v:0,a:0,t:0,u:0,d:0});return{p:{zorbo:p(),nebula:p(),kaktus:p(),micelio:p(),sgrinfio:p(),tarantola:p(),lumacosmo:p(),resina:p()},ultimo:'',turno:0,guardia:0,musica:0,mani:0,fili:0,scia:0,ambra:0,fine:0,busta:0,inv:{viola:0,brace:0,dente:0,capel:0,orecchio:0,occhio:0},pre:{viola:0,brace:0,dente:0,capel:0,orecchio:0,occhio:0},brodi:{cometa:0,rugiada:0,stella:0},semi:{brace:0,dente:0,capel:0,orecchio:0,occhio:0},ins:0,ogg:Object.fromEntries(Object.keys(OGG_DI).map(k=>[k,{l:0,t:0}])),vasi:[{p:'viola',g:1,a:1,f:0},{p:'viola',g:.55,a:.25,f:0},null],migl:{lampada:0,acqua:0,terra:0,nonna:0,porta:0,turni:0,tubi:0,cassa:0,dischi:0,lombrico:0,zerbino:0,guanti:0,resto:0,tela:0,nodi:0,coperta:0,buca:0,vento:0,calzino:0,registro:0,fossile:0,laurea:0},aiuto:1}}
 function pulisciTana(j){
  const d=tanaVuota(),o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};if(!j||typeof j!=='object'||!Array.isArray(j.vasi))return d;
@@ -1991,6 +2044,17 @@ function pulisciTana(j){
  d.ins=int(j.ins,0,200);Object.keys(OGG_DI).forEach(k=>{const x=o(o(j.ogg)[k]),p=d.p[OGG_DI[k]];d.ogg[k]=p.d>0||p.r>=4?{l:Math.max(1,int(x.l,1,5)),t:num(x.t,0,900)}:{l:0,t:0}});
  d.vasi=[0,1,2].map(i=>{const v=j.vasi[i];if(!v||typeof v!=='object')return i<2||d.p.zorbo.r>=9?{p:null}:null;if(!Object.keys(d.inv).includes(v.p))return{p:null};const z={p:v.p,g:num(v.g,0,1),a:num(v.a,0,1),f:int(v.f,0,2)};if(v.s)z.s=1;if(v.r)z.r=1;if(v.x)z.x=2;if(v.l)z.l=1;if(v.e&&z.g>=1)z.e=int(v.e,0,2);if(v.o&&z.g>=1)z.o=num(v.o,0,1);if(v.p==='capel'&&z.g<1){z.k=int(v.k,0,3);z.d=int(v.d,0,z.k);z.t=int(v.t,0,z.k-z.d);z.b=num(v.b,0,10)}return z});
  [['brace',1],['occhio',3]].forEach(([k,n])=>{if(d.p.zorbo.v>=n&&!d.semi[k]&&!d.inv[k]&&!d.vasi.some(v=>v&&v.p===k))d.semi[k]=1});   // mai senza semi rari
+ return d;
+}
+// la Palafitta: i quattro ospiti come nella Tana, la cesta con i raccolti della Palude, gli oggetti della stanza (l livello, t ricarica, v usi, via = barca partita)
+const PALA_CHI=['remo','ottavio','zanzara','ilpalombaro'],PALA_DI={barca:'remo',pesce:'ottavio',stufa:'zanzara',botola:'ilpalombaro'};
+function palaVuota(){return{p:Object.fromEntries(PALA_CHI.map(c=>[c,{r:0,v:0,a:0,u:0,d:0}])),ultimo:'',turno:0,cesta:Array(NV).fill(0),ogg:Object.fromEntries(Object.keys(PALA_DI).map(k=>[k,{l:0,t:0,v:0,via:0}])),luce:0,fine:0}}
+function pulisciPala(j){
+ const d=palaVuota(),o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};j=o(j);
+ PALA_CHI.forEach(c=>{const x=o(o(j.p)[c]);d.p[c]={r:int(x.r,0,9999),v:int(x.v,0,1e6),a:x.a?1:0,u:int(x.u),d:int(x.d,0,3)}});
+ if(PALA_CHI.includes(j.ultimo))d.ultimo=j.ultimo;d.turno=int(j.turno);d.luce=num(j.luce,0,300);d.fine=j.fine?1:0;
+ if(Array.isArray(j.cesta))d.cesta=d.cesta.map((_,i)=>int(j.cesta[i],0,20));
+ for(const k in PALA_DI){const x=o(o(j.ogg)[k]);if(d.p[PALA_DI[k]].r>=4)d.ogg[k]={l:Math.max(1,int(x.l,1,5)),t:num(x.t,0,900),v:int(x.v),via:k==='barca'&&x.via?1:0}}
  return d;
 }
 // ogni campo letto dal disco passa da qui: un salvataggio rovinato non può fermare l'app
@@ -2012,7 +2076,7 @@ function pulisci(j){
  const p=j.pend||{};d.pend={s:num(p.s,0,1e300),xp:num(p.xp,0,1e12),sec:num(p.sec,0,1e8)};
  d.tana=pulisciTana(j.tana);
  if(j.sto&&typeof j.sto==='object')for(const c in d.sto){const x=j.sto[c]||{},f=int(x.f,0,3);d.sto[c]={f,q:f<3?num(x.q,0,STORIE[c].p[f].n):0,r:int(x.r,0,f),d:int(x.d,0,3)}}else d.prima=1;   // prima = giocava quando le missioni non le davano i personaggi
- d.palude=int(j.palude)&63;
+ d.palude=int(j.palude)&63;d.pala=pulisciPala(j.pala);
  d.liv=livDaXp(d.xp);
  return d;
 }
@@ -2039,7 +2103,8 @@ const auto=i=>haPg(i+1);
 const B=k=>S.bonus[k]||0;
 let evento420=false;
 function moltiplica(){return (1+OC_CONFIG.salto.resa*S.salti)*(1+.1*B('radici'))*(1+OC_CONFIG.tana.stanza*stanza())*(haPg(11)?2:1)*(evento420?4.2:1)}
-const resaVaso=(w,i,l)=>OC_CONFIG.vasi[i].resa*scala(w)*l*raddoppio(l);
+const inPalude=w=>w===1?(S.pala.luce>0?2:1)*(S.pala.p.ottavio.r>=15?1.25:1):1;   // il pesce lampada e la dinamo di Ottavio
+const resaVaso=(w,i,l)=>OC_CONFIG.vasi[i].resa*scala(w)*l*raddoppio(l)*inPalude(w);
 const sconto=()=>haPg(7)?.9:1;
 const costoLiv=(w,i,l)=>OC_CONFIG.vasi[i].costo*scala(w)*Math.pow(OC_CONFIG.crescitaCosto,l)*sconto();
 function costoN(w,i,n){const r=OC_CONFIG.crescitaCosto,l=S.vasi[w][i];return costoLiv(w,i,l)*(Math.pow(r,n)-1)/(r-1)}
@@ -2061,7 +2126,7 @@ function raccogli(w,i,n){
  let k=n;
  if(haPg(10)){if(n>20)k=n*1.45;else for(let q=0;q<n;q++)if(Math.random()<.05){k+=9;avvisa('x10',{w,i})}}
  const g=resaVaso(w,i,S.vasi[w][i])*k*moltiplica();
- guadagna(g);daiXp(n*OC_CONFIG.vasi[i].xp*(1+OC_CONFIG.xp.mondo*w));conta('racc',n);if(w===1&&!(S.palude>>i&1)){S.palude|=1<<i;avvisa('palude',i)}
+ guadagna(g);daiXp(n*OC_CONFIG.vasi[i].xp*(1+OC_CONFIG.xp.mondo*w));conta('racc',n);if(w===1){if(!(S.palude>>i&1)){S.palude|=1<<i;avvisa('palude',i)}Palafitta.raccolto(i,n)}
  return g;
 }
 function passo(dt,ev){
@@ -2092,6 +2157,7 @@ function compra(w,i,n){
 // tempo passato fuori dal gioco → raccolto da ritirare. Orologio tornato indietro = zero
 function calcolaOffline(sec){
  if(!(sec>0))return;
+ S.pala.luce=0;   // la lampada si spegne quando esci
  const o=OC_CONFIG.offline,mx=(haPg(9)?o.oreKaktus:o.oreMax)*3600,t=Math.min(sec,mx),q=o.quota*(1+.1*B('sonno'));
  const s=resaAuto()/(evento420?4.2:1)*t*q,x=xpAuto()*t*o.xp;
  if(s>0||x>0){S.pend.s=Math.min(1e300,S.pend.s+s);S.pend.xp+=x;S.pend.sec+=t}
@@ -2317,7 +2383,7 @@ function montaDip(box){
 // misure in pixel veri: il ripiano segue la larghezza, le piante riempiono lo spazio che resta
 function misuraDip(box,w,h,u){
  const D=DIP[S.mondo],k=w/1080,l=w/3,hh=h,K=Math.max(k,h/1240);h-=SU;let s,riga,y1,y2,me;   // SU: la barra in alto, le piante restano sotto. y1, y2: dove poggiano le piante delle due file; me: alto e altezza dei due ripiani
- if(D.z){s=Math.min(462*k,(h-184*k)/1.89);riga=.945*s;y2=hh-104*k;y1=y2-riga-74*k-Math.max(0,h-184*k-2*riga)*.45;me=[[y1-169*k,440*k],[y2-109*k,380*k]];if(dipEl)dipEl.style.backgroundPositionY=clamp((y1-592*K)*.5,Math.max(-90*K,hh-1240*K),0)+'px'}
+ if(D.z){s=Math.min(462*k,(h-184*k)/1.89);riga=.945*s;y2=hh-104*k;y1=y2-riga-74*k-Math.max(0,h-184*k-2*riga)*.45;me=[[y1-169*k,440*k],[y2-109*k,380*k]];const Y=clamp((y1-592*K)*.5,Math.max(-90*K,hh-1240*K),0),c=$('oco-casa');if(dipEl)dipEl.style.backgroundPositionY=Y+'px';if(c)c.style.cssText=`left:${(w-1080*K)/2+606*K}px;top:${Y+86*K}px;width:${256*K}px;height:${278*K}px`}   // c: la palafitta dipinta sul rospo, si tocca per entrare
  else{s=Math.min(l*1.36,(h-188*k-4)/1.93);riga=.965*s+94*k;const m2=hh-131*k,m1=m2-riga-Math.max(0,h-2*riga)*.35;y1=m1+34*k;y2=m2+34*k;me=[m1,m2].map(m=>[m-16*k,236*k])}
  const q=c=>dipEl?[...dipEl.querySelectorAll(c)]:[],p=q('.oc-pi'),a=q('.oc-ai');q('.oc-me1,.oc-me2').forEach((e,i)=>{e.style.top=me[i][0]+'px';e.style.height=me[i][1]+'px'});
  posti=Array.from({length:NV},(_,i)=>{const x=l*(i%3)+l/2,y=i<3?y1:y2,b=box.querySelector('[data-v="'+i+'"]'),alt=y+94*k-(y-.965*s),z=D.z?s*D.z[i]:s;
@@ -2455,7 +2521,7 @@ let tParla=6,raf=0,ultimo=0,tUi=0,tSalva=0,qta=1,tab='vasi',ultimoMondo=-1;
 const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 const calmo=()=>mq.matches||!!(S&&S.opt.calmo);
 const inGioco=()=>typeof currentPage!=='undefined'&&currentPage==='orto';
-const inScena=()=>inTana()||inGioco()&&!!cv;
+const inScena=()=>inTana()||inPala()||inGioco()&&!!cv;
 const ico2=n=>'<svg class="ico" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const PAN={};
 
@@ -2463,7 +2529,7 @@ function htmlEta(){return `<div class="oc-eta card" role="dialog" aria-label="Co
 function testata(t,sub,dx){return `<div class="oc-tit"><div><h1 class="t-graffiti" style="color:var(--sec)">${t}</h1><p class="t-tech">${sub}</p></div>${dx||''}</div>`}
 const html=()=>{carica();return S.eta?'<div class="oc" style="min-height:70vh"></div>':`<div class="oc">${testata('Orto Cosmico','Il gioco di GROW 420')}${htmlEta()}</div>`};
 // ── schermo intero, per la Tana e per l'orto: si mette sopra all'app e la lascia ferma dietro ──
-const DIETRO=()=>[...document.body.children].filter(e=>e.id!='ocTana'&&e.id!='ocOrto'&&!e.classList.contains('oc-ov')&&/^(DIV|HEADER|NAV|MAIN|FOOTER|SECTION|BUTTON|A)$/.test(e.tagName)&&e.id!='ocTap'&&!/toast/i.test(e.id+e.className));
+const DIETRO=()=>[...document.body.children].filter(e=>e.id!='ocTana'&&e.id!='ocOrto'&&e.id!='ocPala'&&!e.classList.contains('oc-ov')&&/^(DIV|HEADER|NAV|MAIN|FOOTER|SECTION|BUTTON|A)$/.test(e.tagName)&&e.id!='ocTap'&&!/toast/i.test(e.id+e.className));
 function schermoSu(e){document.body.appendChild(e);document.documentElement.classList.add('oct-aperta');DIETRO().forEach(x=>{if(!x.inert){x.inert=true;x.dataset.octInert=1}})}
 function schermoGiu(e){if(!e)return;e.remove();document.documentElement.classList.remove('oct-aperta');document.querySelectorAll('[data-oct-inert]').forEach(x=>{x.inert=false;delete x.dataset.octInert})}
 const svgSuono=si=>`<svg viewBox="0 0 24 24" fill="none" stroke="${si?'#b6f04a':'#cdbfa8'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="${si?'#b6f04a':'#cdbfa8'}"/>${si?'<path d="M16.5 9q2 3 0 6M19.5 6.500q4 5.500 0 11"/>':'<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}</svg>`;
@@ -2472,7 +2538,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('ocOrto')&&tab!=='vasi'&
 function montaOrto(){
  schermoGiu($('ocOrto'));
  const e=document.createElement('div');e.id='ocOrto';e.setAttribute('role','region');e.setAttribute('aria-label','Orto Cosmico');
- e.innerHTML=`<div id="oco-tela"><div id="oco-campo"><div class="oc-scena" id="ocScena"><canvas id="ocCv" aria-hidden="true"></canvas>${S.vasi[0].map((_,i)=>`<button type="button" class="oc-v" data-v="${i}"><span class="oc-lv"></span><span class="oc-pr"><i></i></span></button>`).join('')}<div class="oc-voli" id="ocVoli" aria-hidden="true"></div><div class="oc-ev" id="ocEv"></div><div class="oc-ann" id="ocAnn" role="status"></div></div>
+ e.innerHTML=`<div id="oco-tela"><div id="oco-campo"><div class="oc-scena" id="ocScena"><canvas id="ocCv" aria-hidden="true"></canvas><button type="button" class="oct-punto" id="oco-casa" onclick="go('palafitta')" hidden><svg viewBox="606 86 256 278" preserveAspectRatio="none" aria-hidden="true"><path d="M645 188C647 180 652 159 660 150C668 141 690 126 702 122C714 117 741 119 750 116C759 112 761 98 766 96C772 94 785 95 789 99C793 103 790 121 796 129C802 137 829 150 834 158C839 165 837 178 836 183C834 188 824 191 824 195C822 199 827 204 828 213C829 222 826 253 830 261C833 269 849 267 852 270C855 273 855 282 850 285C846 288 824 281 819 290C814 298 824 341 812 350C799 358 749 354 726 354C703 354 648 358 638 350C626 341 646 298 644 290C641 281 620 288 616 285C613 282 615 270 616 267C618 264 626 270 627 262C628 255 624 220 627 213C630 206 646 212 648 208C650 205 643 195 645 188Z"/></svg></button>${S.vasi[0].map((_,i)=>`<button type="button" class="oc-v" data-v="${i}"><span class="oc-lv"></span><span class="oc-pr"><i></i></span></button>`).join('')}<div class="oc-voli" id="ocVoli" aria-hidden="true"></div><div class="oc-ev" id="ocEv"></div><div class="oc-ann" id="ocAnn" role="status"></div></div>
 <div id="oco-su"><button type="button" class="oct-targa oco-q" onclick="go('home')" aria-label="Esci dal gioco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="oct-targa oco-sp"><img src="${ORTO}spora.webp" alt="Spore"><span><b id="ocSp">0</b><small><span id="ocPs">0</span>/s</small></span></div><button type="button" class="oct-targa oco-io" id="ocMe" onclick="OrtoCosmico.parla()" aria-label="${E(PG[S.look.pg].n)}: tocca per una frase"><span class="oco-mu">${facciaMia(34)}</span><span><small>Liv <span id="ocLv">1</span></small><span class="oct-ti" role="progressbar" aria-label="Esperienza" aria-valuemin="0" aria-valuemax="100" id="ocXpB"><i id="ocXp"></i></span></span></button><button type="button" class="oct-targa oco-cr" onclick="OrtoCosmico.tab('mondi')" aria-label="Cristalli: tocca per vedere a che cosa servono"><img src="${ORTO}cristallo.webp" alt=""><b id="ocCr">0</b></button><button type="button" class="oct-targa oco-q" id="oco-suono" onclick="OrtoCosmico.muto()" aria-label="Suoni"></button></div><span class="oc-bln" id="ocBln" role="status"></span></div>
 <div id="oco-posto"></div><section id="oco-fronte" aria-label="Pannello dell'orto"><div id="oco-testa"></div><div class="oc-pan" id="ocPan"></div><div id="ocTabs" role="group" aria-label="Che cosa guardare"></div></section></div>`;
  schermoSu(e);muto();
@@ -2481,12 +2547,13 @@ function muto(){const b=$('oco-suono');if(b){b.setAttribute('aria-pressed',S.opt
 // i cinque pulsanti in basso. Sui vasi il primo cambia quanti livelli si comprano, altrove riporta ai vasi
 const QTA=[1,10,25,0],TITOLI={mondi:'Mondi e Portale',missioni:'Missioni',altro:'Altro'};
 function disegnaTabs(){
- const t=$('ocTabs');if(!t)return;const v=tab==='vasi',D='<i class="oc-dot"></i>',n=(QTA.indexOf(qta)+1)%4,T=Tana.adesso(),apre=S.mondi<NM&&S.spore>=OC_CONFIG.costoMondi[S.mondi],pr=daRitirare(),nn=nuovi().length>0;
- const b=(k,im,tx,az,al,d)=>`<button type="button" class="oct-b oco-nav${tab===k?' on':''}${d&&k==='missioni'?' oct-f':''}" onclick="${az}" ${al?`aria-label="${al}"`:''} ${k!=='tana'&&k!=='vasi'?`aria-pressed="${tab===k}"`:''}>${im}<small>${tx}</small>${d?D:''}</button>`;
+ const t=$('ocTabs');if(!t)return;const v=tab==='vasi',D='<i class="oc-dot"></i>',n=(QTA.indexOf(qta)+1)%4,T=Tana.adesso(),apre=S.mondi<NM&&S.spore>=OC_CONFIG.costoMondi[S.mondi],pr=daRitirare(),nn=nuovi().length>0,pala=S.mondo===1&&palaAperta(),L=pala&&Palafitta.adesso();t.classList.toggle('oco-sei',pala);const cs=$('oco-casa');if(cs){cs.hidden=!pala||!dipinto();cs.classList.toggle('oct-vivo',pala&&L.v);if(pala)cs.setAttribute('aria-label','La palafitta: '+L.t)}
+ const b=(k,im,tx,az,al,d)=>`<button type="button" class="oct-b oco-nav${tab===k?' on':''}${d&&k==='missioni'?' oct-f':''}" onclick="${az}" ${al?`aria-label="${al}"`:''} ${k!=='tana'&&k!=='pala'&&k!=='vasi'?`aria-pressed="${tab===k}"`:''}>${im}<small>${tx}</small>${d?D:''}</button>`;
  t.innerHTML=(v?b('vasi',`<b>${qta?'×'+qta:'MAX'}</b>`,'compra',`OrtoCosmico.qta(${QTA[n]})`,`Compri ${qta?qta===1?'un livello':qta+' livelli':'tutti i livelli che puoi'} alla volta. Tocca per cambiare`):b('vasi',`<i class="oco-vasino" aria-hidden="true"></i>`,'Vasi',"OrtoCosmico.tab('vasi')"))
  +b('mondi','<i class="oco-mondino"></i>','Mondi',"OrtoCosmico.tab('mondi')",apre?'Mondi: puoi aprirne uno nuovo':'',apre)
  +b('missioni',`<img src="${ORTO}ok.webp" alt="">`,'Missioni',"OrtoCosmico.tab('missioni')",pr?'Missioni: c\'è un premio da ritirare':'',pr)
  +b('tana',`<img class="oco-viso" src="${ORTO}${T.f}.webp" alt="">`,'La Tana',"go('tana')",'La Tana: '+E(T.t),T.v)
+ +(pala?b('pala',`<img class="oco-viso${L.ig?' oct-ignoto':''}" src="${ORTO}${L.f}.webp" alt="">`,'Palafitta',"go('palafitta')",'La palafitta: '+E(L.t),L.v):'')
  +b('altro',`<img src="${ORTO}valvola.webp" alt="">`,'Altro',"OrtoCosmico.tab('altro')",nn?'Altro: ci sono novità nel Camerino':'',nn);
  const f=$('oco-tela'),h=$('oco-testa');f.classList.toggle('oco-alta',!v);h.innerHTML=v?'':`<h2>${TITOLI[tab]||''}</h2><button type="button" class="oct-b oco-x" onclick="OrtoCosmico.tab('vasi')" aria-label="Chiudi e torna ai vasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 }
@@ -2507,7 +2574,7 @@ PAN.vasi={
 /* i mondi come cartoline: sotto, il Portale */
 PAN.mondi={
  html(){return MONDI.map((o,w)=>{if(w>S.mondi)return'';const a=w<S.mondi,qui=w===S.mondo,c=OC_CONFIG.costoMondi[w],f=w<DIP.length?`background-image:url(${ORTO}orto-${DIP[w].f}.webp)`:`background:linear-gradient(120deg,${o.col},#241a33 78%)`;
-   return a?`<button type="button" class="oco-carta${qui?' on':''}" style="${f}" aria-pressed="${qui}" onclick="OrtoCosmico.mondo(${w})"><span><b>${w+1}. ${E(o.nome)}${S.completi.includes(w+1)?' ★':''}</b><small>${E(o.sub)}</small></span><em>${qui?'Sei qui':'Vai'}</em></button>`
+   return a?`<button type="button" class="oco-carta${qui?' on':''}" style="${f}" aria-pressed="${qui}" onclick="OrtoCosmico.mondo(${w})"><span><b>${w+1}. ${E(o.nome)}${S.completi.includes(w+1)?' ★':''}</b><small>${E(o.sub)}</small></span><em>${qui?'Sei qui':'Vai'}</em></button>${w===1?`<button type="button" class="oct-b oct-ico oco-passo" onclick="go('palafitta')"><img src="${ORTO}${Palafitta.adesso().f}.webp" alt=""${Palafitta.adesso().ig?' class="oct-ignoto"':''}><span>La palafitta<small>${E(Palafitta.adesso().t)}</small></span></button>`:''}`
    :`<button type="button" class="oco-carta chiusa" data-apri="${w}" onclick="OrtoCosmico.apri(${w})"><span><b>${w+1}. ${E(o.nome)}</b><small>Si apre con ${fmt(c)} Spore</small><span class="oct-ti"><i></i></span></span><em>Apri</em></button>`}).join('')+PAN.salto.html()},
  dopo(p){PAN.salto.dopo(p)},
  agg(p){const b=p.querySelector('[data-apri]');if(!b)return;const k=clamp(S.spore/OC_CONFIG.costoMondi[+b.dataset.apri],0,1);b.classList.toggle('ok',k>=1);b.querySelector('.oct-ti i').style.transform='scaleX('+k.toFixed(3)+')'}
@@ -2521,7 +2588,7 @@ let segni='';
 function aggiorna(tutto){
  testo($('ocSp'),fmt(S.spore));testo($('ocPs'),fmt(resaAuto()));testo($('ocCr'),fmt(S.cri));testo($('ocLv'),String(S.liv));
  const a=xpPer(S.liv),b=xpPer(S.liv+1),k=clamp((S.xp-a)/(b-a),0,1),x=$('ocXp');if(x)x.style.transform='scaleX('+k+')';const xb=$('ocXpB');if(xb)xb.setAttribute('aria-valuenow',Math.round(k*100));testo($('ocXt'),fmt(S.xp-a)+' / '+fmt(b-a)+' XP');
- testo($('ocColl'),aperti().length+' di '+tutti().length);const sg=[S.mondi<NM&&S.spore>=OC_CONFIG.costoMondi[S.mondi],nuovi().length>0,Tana.adesso().v,daRitirare()].join();if(sg!==segni){segni=sg;disegnaTabs()}   // i pallini sui pulsanti
+ testo($('ocColl'),aperti().length+' di '+tutti().length);const sg=[S.mondi<NM&&S.spore>=OC_CONFIG.costoMondi[S.mondi],nuovi().length>0,Tana.adesso().v,daRitirare(),S.mondo===1&&palaAperta()&&Palafitta.adesso().v].join();if(sg!==segni){segni=sg;disegnaTabs()}   // i pallini sui pulsanti
  const p=$('ocPan'),f=(PAN[tab]||PAN.vasi).agg;if(p&&f&&p.firstChild)f(p);
 }
 function barre(){
@@ -2558,17 +2625,17 @@ function giro(ts){
  let dt=(ts-ultimo)/1000;ultimo=ts;if(dt<=0)return;
  if(dt>4){calcolaOffline(dt);mostraPend();dt=0}
  if(typeof ore420==='function')ore420();
- passo(dt,raccoltoVisto);Tana.giro(dt);
+ passo(dt,raccoltoVisto);Tana.giro(dt);Palafitta.giro(dt);
  tSalva+=dt;if(tSalva>OC_CONFIG.autosalva){tSalva=0;salva()}
- if(inTana())return;
+ if(inTana()||inPala())return;
  disegna(Math.min(dt,.1));
  if(typeof eventi==='function')eventi(dt);
  tUi+=dt;if(tUi>.12){tUi=0;barre();aggiorna()}
  tParla-=dt;if(tParla<0){tParla=rnd(22,40);parla()}
 }
 function avvia(){if(raf||document.hidden)return;ultimo=performance.now();tUi=1;raf=requestAnimationFrame(giro)}
-function ferma(){if(!raf)return;Tana.pausa();cancelAnimationFrame(raf);raf=0;clearTimeout(annT);annT=0;coda=[];part.length=0;if(typeof chiudiEvento==='function')chiudiEvento();salva();if(typeof zitto==='function')zitto()}
-function rientro(){const d=(Date.now()-S.t)/1000;S.t=Date.now();if(d>0){calcolaOffline(d);Tana.lontano(d)}mostraPend();salva()}
+function ferma(){if(!raf)return;Tana.pausa();Palafitta.pausa();cancelAnimationFrame(raf);raf=0;clearTimeout(annT);annT=0;coda=[];part.length=0;if(typeof chiudiEvento==='function')chiudiEvento();salva();if(typeof zitto==='function')zitto()}
+function rientro(){const d=(Date.now()-S.t)/1000;S.t=Date.now();if(d>0){calcolaOffline(d);Tana.lontano(d);Palafitta.lontano(d)}mostraPend();salva()}
 function mostraPend(){
  const p=S.pend;if(!(p.s>0||p.xp>0))return;
  if(p.sec<OC_CONFIG.offline.minSec){ritiraPend();return}
@@ -2593,7 +2660,8 @@ function pagina(p){
  if(S)tintaDati();
  document.documentElement.classList.toggle('oc-dentro',p==='orto'||p==='camerino');
  if(p!=='tana')Tana.smonta();
- if(p!=='orto'){if(p!=='tana')ferma();else if(cv){chiudiEvento();part.length=0}cv=cx=dipEl=null;if($('ocOrto')){coda=[];clearTimeout(annT);annT=0;schermoGiu($('ocOrto'))}}
+ if(p!=='palafitta')Palafitta.smonta();
+ if(p!=='orto'){if(p!=='tana'&&p!=='palafitta')ferma();else if(cv){chiudiEvento();part.length=0}cv=cx=dipEl=null;if($('ocOrto')){coda=[];clearTimeout(annT);annT=0;schermoGiu($('ocOrto'))}}
  if(p!==paginaPrima){chiudiFin();const da=paginaPrima;paginaPrima=p;if(typeof cambioPagina==='function')cambioPagina(p,da)}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)ferma();else if(sporco)salvaFuori()}else if(inScena()&&S&&S.eta&&!raf){rientro();avvia()}});
@@ -2628,7 +2696,7 @@ Object.assign(API,{
  apri(w){if(w!==S.mondi||w>=NM)return;const c=OC_CONFIG.costoMondi[w];if(S.spore<c){suona('no');annuncia('<b>Ancora chiuso</b><span>Servono '+fmt(c)+' ✨</span>');return}
   S.spore-=c;S.mondi=w+1;S.maxMondi=Math.max(S.maxMondi,S.mondi);S.vasi[w][0]=Math.max(1,S.vasi[w][0]);S.mondo=w;cresc[w].fill(0);cresc[w][0]=1e-6;suona('liv');annuncia('<b>Nuovo mondo!</b><span>'+E(MONDI[w].nome)+'</span>');avvisa('mondo',w);tab='vasi';preparaDip();disegnaTabs();misura();pannello();barre();salva()},
  compra(i){const w=S.mondo,n=qta||maxN(w,i),e=!S.vasi[w][i];if(compra(w,i,n)){if(e){cresc[w][i]=1e-6}salti[i]=1;scintille(i,6);suona('compra');aggiorna()}else{suona('no');const b=document.querySelector('.oco-cella[data-r="'+i+'"]');if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}}},
- ritira(){const p=ritiraPend();const o=$('ocOff');if(o)o.remove();suona('liv');salva();if(inGioco()||inTana()){annuncia('<b>+'+fmt(p.s)+' ✨</b><span>Bentornato in questa dimensione</span>');aggiorna()}},
+ ritira(){const p=ritiraPend();const o=$('ocOff');if(o)o.remove();suona('liv');salva();if(inScena()){annuncia('<b>+'+fmt(p.s)+' ✨</b><span>Bentornato in questa dimensione</span>');aggiorna()}},
 });
 // ── personaggi: r = come si sblocca, p = potere, f = frasi ──
 const PG=[
@@ -3144,7 +3212,7 @@ function decodifica(t){try{t=String(t).replace(/\s+/g,'');if(!t.startsWith('OC1.
 const inter=(k,n,d,v)=>`<button type="button" class="oc-inter" role="switch" aria-checked="${v}" onclick="OrtoCosmico.opz('${k}')"><span><b>${n}</b><small>${d}</small></span><i class="${v?'on':''}"></i></button>`;
 PAN.altro={html(){return `<div class="oct-file oct-due oco-vie"><button type="button" class="oct-b oct-ico${nuovi().length?' oct-f':''}" onclick="go('camerino')"><img src="${ORTO}specchio.webp" alt=""><span>Camerino<small id="ocColl"></small></span></button><button type="button" class="oct-b oct-ico" onclick="go('home')"><img src="${ORTO}zerbino.webp" alt=""><span>Esci<small>torna al sito</small></span></button></div><p class="oc-pross">Livello <b>${S.liv}</b>, <span id="ocXt"></span></p><h3 class="oc-h3">Impostazioni</h3>${inter('suoni','Suoni','Bip fatti in casa',S.opt.suoni)}${inter('calmo','Effetti calmi','Meno movimento, stesso orto',S.opt.calmo)}${inter('home','Mascotte in Home','Quella nell\'angolo, che parla',S.opt.home)}
 <label class="oc-campo"><b>Il tuo nome</b><small>Facoltativo. Resta su questo telefono, vicino al titolo.</small><input class="inp" id="ocNome" maxlength="20" autocomplete="off" value="${E(S.nome)}" placeholder="Come ti chiamano nell'orto?" onchange="OrtoCosmico.nome(this.value)"></label>
-<h3 class="oc-h3">Come si gioca</h3><p class="oc-pross">Tocca un vaso per far crescere la pianta, poi toccala per raccogliere le Spore. Con quelle potenzi i vasi e apri mondi. Salendo di livello arrivano personaggi che lavorano da soli, anche quando non ci sei. I Cristalli arrivano da missioni, livelli e Salti.</p><p class="oc-pross"><b>Le missioni.</b> Dopo il primo scambio, chi bussa alla Tana comincia a chiederti qualcosa: tre missioni a testa, e alla terza ti lascia una skin, una cornice o un effetto. Le trovi qui in «Missioni» e nella Tana, sul foglio attaccato al frigo.</p><p class="oc-pross"><b>La Tana.</b> Cura tre piante sul bancone e apri a chi bussa: ogni visitatore vuole fiori e lascia Spore, semi e favori. Lì il tempo passa solo quando ci sei: se sei altrove le piante crescono e non hanno sete. I semi rari arrivano nelle bustine che ti lasciano, oppure li compri con Spore o Cristalli scegliendo quale. Gli oggetti che ti lasciano si usano e si potenziano: ogni livello fa rendere di più anche i vasi.</p><p class="oc-pross"><b>L'ambra.</b> I fiori in ambra del Prof. Resina si usano dal pulsante «Ambra» nella Tana: colala su una pianta pronta e dopo il raccolto resta nel vaso, dalla a chi aspetta al posto dei fiori che mancano, o scioglila in Cristalli.</p>
+<h3 class="oc-h3">Come si gioca</h3><p class="oc-pross">Tocca un vaso per far crescere la pianta, poi toccala per raccogliere le Spore. Con quelle potenzi i vasi e apri mondi. Salendo di livello arrivano personaggi che lavorano da soli, anche quando non ci sei. I Cristalli arrivano da missioni, livelli e Salti.</p><p class="oc-pross"><b>Le missioni.</b> Dopo il primo scambio, chi bussa alla Tana comincia a chiederti qualcosa: tre missioni a testa, e alla terza ti lascia una skin, una cornice o un effetto. Le trovi qui in «Missioni» e nella Tana, sul foglio attaccato al frigo.</p><p class="oc-pross"><b>La palafitta.</b> Si apre con la Palude Fluo. Quello che raccogli lì finisce nella cesta, e quattro ospiti lo vogliono: ognuno ha una prova sua, facoltativa, e lascia un oggetto da usare.</p><p class="oc-pross"><b>La Tana.</b> Cura tre piante sul bancone e apri a chi bussa: ogni visitatore vuole fiori e lascia Spore, semi e favori. Lì il tempo passa solo quando ci sei: se sei altrove le piante crescono e non hanno sete. I semi rari arrivano nelle bustine che ti lasciano, oppure li compri con Spore o Cristalli scegliendo quale. Gli oggetti che ti lasciano si usano e si potenziano: ogni livello fa rendere di più anche i vasi.</p><p class="oc-pross"><b>L'ambra.</b> I fiori in ambra del Prof. Resina si usano dal pulsante «Ambra» nella Tana: colala su una pianta pronta e dopo il raccolto resta nel vaso, dalla a chi aspetta al posto dei fiori che mancano, o scioglila in Cristalli.</p>
 <h3 class="oc-h3">Partita</h3><div class="oc-fb"><button type="button" class="wdg-btn ghost block" onclick="OrtoCosmico.esporta()">Esporta come testo</button><button type="button" class="wdg-btn ghost block" onclick="OrtoCosmico.importa()">Importa una partita</button><button type="button" class="wdg-btn ghost block oc-peric" onclick="OrtoCosmico.cancella(1)">Cancella la partita</button></div>`}};
 Object.assign(API,{
  opz(k){if(!(k in S.opt))return;S.opt[k]=!S.opt[k];applica();if(k==='suoni'&&S.opt.suoni)suona('liv');muto();if(tab!=='vasi')pannello();salvaFuori()},
@@ -4165,6 +4233,292 @@ return{monta,smonta,adesso,giro:giroT,lontano:s=>passo(s,1),pausa(){finisci&&fin
 API.tana=()=>{carica();return S.eta?'<div class="oc" style="min-height:70vh"></div>':`<div class="oc">${testata('Orto Cosmico','Il gioco di GROW 420')}${htmlEta()}</div>`};
 API.daChi=c=>{go('tana');setTimeout(()=>Tana.foglio(c),80)};   // dalla lista dell'orto dritto al foglio di quel personaggio
 API.entraTana=()=>{carica();if(!S.eta)return;Tana.monta();if(!raf){rientro();avvia()}};
+// ═══ LA PALAFITTA: il posto della Palude Fluo. Quello che si raccoglie nel secondo mondo finisce nella cesta, e quattro ospiti lo vogliono ═══
+// Vive in S.pala. Ha regole sue: niente vasi da curare, una prova diversa per ogni ospite e quattro oggetti già disegnati nella stanza.
+const inPala=()=>typeof currentPage!=='undefined'&&currentPage==='palafitta';
+const palaAperta=()=>S.maxMondi>1;
+const Palafitta=(()=>{
+const $=i=>document.getElementById('ocl-'+i),CHI=PALA_CHI,FIORI=DIP[1].p,NOMI=()=>MONDI[1].piante,caso=l=>l[Math.floor(Math.random()*l.length)];
+const SEMI={brace:'Brace Lenta',dente:'Dente di Leone',capel:'Capelvenere',orecchio:'Orecchio d\'Elefante',occhio:'Occhio Pigro'};
+const OSPITI={
+remo:{n:'Remo Nebbia',suono:'SCIAC',via:'porta',avvisa:'Una barca ha toccato il molo.',entra:'Sta legando la barca. Lei non vuole.',gradi:[[0,'Faccia nuova'],[4,'Biglietto timbrato'],[9,'Posto a prua'],[15,'Equipaggio']],
+ visite:[
+  {parla:[{t:'Buonasera. Non ti muovere troppo: queste assi preferiscono chi sta fermo.'},
+    {t:'Traghetto gente da quarant\'anni. All\'andata pagano tutti. Del ritorno non so dirti: non capita spesso.',s:[{t:'«Quanto costa il ritorno?»',r:1,f:'contento',d:'Ecco una domanda che non mi fa mai nessuno.'},{t:'«E chi non paga?»',r:0,f:'duro',d:'Sotto le assi c\'è un elenco. È in ordine di altezza.'}]},
+    {t:'La lanterna ce l\'ho in gola e si nutre come me: male. Mi servono Ninfee.'}],vuole:[4,0,0,0,0,0],offre:{spore:32}},
+  {parla:[{t:'Stanotte c\'è nebbia. È la stessa di ieri, la riconosco dall\'odore.'},
+    {t:'Ho un passeggero che lampeggia. Dice di fare l\'elettricista. Io non chiedo: ho portato di peggio, e pagava meglio.',s:[{t:'«Fallo salire»',r:1,f:'contento',d:'È già sul tetto della barca. Fa contatto.'},{t:'«Lampeggia come?»',r:0,d:'Corto, lungo, corto. Può essere un messaggio. Può essere una malattia.'}]}],vuole:[5,3,0,0,0,0],offre:{spore:46}},
+  {parla:[{t:'Ti devo parlare della barca. Di notte rema da sola.'},
+    {t:'La moneta che ho sotto la lingua non è mia. È del primo passeggero.',s:[{t:'«E lui dov\'è?»',r:1,d:'Vicino. Non guardare la botola.'},{t:'«Posso vederla?»',r:0,f:'duro',d:'Si vede quando parlo. Dopo, no.'}]}],vuole:[0,5,3,0,0,0],offre:{spore:64,s_dente:1}}],
+ giri:[{parla:[{t:'La barca ha fame. Io no: io ho la lanterna.'}],vuole:[5,0,3,0,0,0],offre:{spore:58}},
+  {parla:[{t:'Ho perso un passeggero. Niente di grave: era già passato.'}],vuole:[4,5,0,2,0,0],offre:{spore:76}},
+  {parla:[{t:'Oggi l\'acqua è ferma. Quando è ferma sta ascoltando.'}],vuole:[0,4,4,0,2,0],offre:{spore:96,s_dente:1}}],
+ prova:{k:'occhi',b:'Chiudi gli occhi nella nebbia',t:'Spengo tutto e resta la mia gola. Quando un paio d\'occhi si apre, toccalo. Si chiudono solo se li guardi per primi.',fa:'Lascia fare a Remo',se:'Li chiudo io. A modo mio: con il remo.',
+  e:[['Non ne hai chiuso nemmeno uno. Adesso sanno la strada.','duro'],['Qualcuno è rimasto aperto. Rema tu, io guardo dietro.','neutro'],['Quasi tutti. Gli altri ci seguono, ma da lontano.','neutro'],['Tutti chiusi. Stasera la nebbia dorme prima di noi.','contento']]},
+ passo:{spore:16},colmo:{s_brace:1},tieni:'Va bene. La barca sa aspettare. È l\'unica cosa che sa fare da ferma.',torna:'Sono passato di nuovo. Il fiume va in una direzione sola, io no.',ciao:'Ci vediamo. Di solito ci si vede sempre.',lascia:'Come vuoi. La prossima corsa parte quando parte.',
+ doni:[['La barca resta legata qui fuori. Le dai tre raccolti, lei va e torna con qualcosa. Non chiederle dove.','La barca di Remo è alla porta'],['Ti lascio la mia rete. Tiene più roba, e ha già scelto da che parte mordere.','Nella cesta ora stanno 20 raccolti per pianta'],['Sei equipaggio. La barca adesso conosce la scorciatoia: passa sotto.','La barca torna in metà tempo']]},
+ottavio:{n:'Ottavio Watt',suono:'BZZT',via:'porta',avvisa:'La lampada trema. Qualcuno ha toccato i fili.',entra:'Sta passando dal contatore.',gradi:[[0,'Faccia nuova'],[4,'Contatto'],[9,'Messa a terra'],[15,'Alta tensione']],
+ visite:[
+  {parla:[{t:'Fermi tutti. Questa casa ha un impianto del millenovecento e mai.'},
+    {t:'Ho seguito un filo dal molo fin qui. Dall\'altra parte del filo c\'era un dito.',s:[{t:'«L\'hai staccato?»',r:1,f:'contento',d:'Mai staccare niente senza sapere cosa alimenta. Vedo che ci capiamo.'},{t:'«Di chi?»',r:0,d:'Non ha risposto. Però faceva contatto.'}]},
+    {t:'Mi servono Canne Fosforine. La mia coda va a intermittenza: è un modo gentile per dire che si sta spegnendo.'}],vuole:[0,5,0,0,0,0],offre:{spore:44}},
+  {parla:[{t:'Ho dormito nella cassetta dei fusibili. Comoda. C\'era già qualcuno.'},
+    {t:'Una signora gira attorno alla mia coda da tre notti. Non è elettrica. Ronza comunque.',s:[{t:'«Vuole mangiarti?»',r:1,f:'contento',d:'No. Vuole presentarsi. È peggio.'},{t:'«Spegni la coda»',r:0,f:'duro',d:'L\'ultimo che me l\'ha detto adesso fa il paralume.'}]}],vuole:[0,4,4,0,0,0],offre:{spore:60}},
+  {parla:[{t:'Il contatore di questa palafitta gira al contrario. Vuol dire che la corrente ce la dà qualcuno, da sotto.'},
+    {t:'Prima o poi bisogna restituirgliela.',s:[{t:'«Quanta?»',r:1,d:'Tre secoli. A rate.'},{t:'«Stacca tutto»',r:0,f:'duro',d:'Stacca tu. Io tengo famiglia. In un barattolo, ma la tengo.'}]}],vuole:[0,0,5,3,0,0],offre:{spore:86,s_capel:1}}],
+ giri:[{parla:[{t:'C\'è una presa, in cucina, che respira. Le ho messo un tappo. Adesso russa.'}],vuole:[0,5,3,0,0,0],offre:{spore:70}},
+  {parla:[{t:'Ho provato i barattoli. Uno ha detto grazie.'}],vuole:[3,0,4,3,0,0],offre:{spore:92}},
+  {parla:[{t:'Stanotte il molo era acceso tutto. Non l\'ho acceso io.'}],vuole:[0,4,0,3,2,0],offre:{spore:116,s_capel:1}}],
+ prova:{k:'codice',b:'Ripeti il codice della coda',t:'Guarda la coda. Corto è corto, lungo è lungo. Se sbagli non succede niente. Di solito.',fa:'Lascia fare a Ottavio',se:'Lo batto io. Tu tieni il secchio. Non guardare nel secchio.',
+  e:[['Questo non era un codice. Era un cortocircuito.','duro'],['Ho capito una parola. Era una parolaccia.','neutro'],['Quasi. Hai detto «pane» invece di «aiuto». Succede.','neutro'],['Perfetto. Là fuori qualcuno ha appena risposto.','contento']]},
+ passo:{spore:19},colmo:{s_capel:1},tieni:'Lo segno sul muro. Il muro si ricorda.',torna:'Rieccomi. Sono passato dal filo, faceva prima.',ciao:'Se senti odore di bruciato, sono io che me ne vado.',lascia:'Tranquillo il mondo, senza luce. Tranquillo e fermo.',
+ doni:[['Ho collegato il pesce. Se gli tocchi la lampada, la Palude lavora il doppio. Lui non soffre. Quasi.','Il pesce lampada si accende'],['Filo nuovo. Viene da una casa dove non abitava più nessuno. Da un po\'.','Il pesce lampada dura il doppio'],['C\'è una dinamo sotto il molo. Gira da sola. Non so chi pedala.','La Palude rende il 25% in più, sempre']]},
+zanzara:{n:'Madama Zanzara',suono:'ZZZZZ',via:'finestra',avvisa:'Un ronzio alla finestra. Educato, ma insiste.',entra:'Sta sistemando le ali. Vuole che si noti.',gradi:[[0,'Faccia nuova'],[4,'Conoscenza'],[9,'Invito a cena'],[15,'Famiglia']],
+ visite:[
+  {parla:[{t:'Che bel colorito. Lo dico sempre, all\'inizio.'},
+    {t:'Vengo da una famiglia antica. Eravamo quattromila, tutte sullo stesso soffitto. Poi hanno acceso la luce.',s:[{t:'«Gradisce da bere?»',r:1,f:'contento',d:'Una signora non chiede da bere. Chiude gli occhi e aspetta.'},{t:'«Vuole il mio sangue?»',r:0,f:'duro',d:'Che volgarità. Prima si fa conversazione.'}]},
+    {t:'Mi servono Alghe Canterine. Per il collo. Il mio, stavolta.'}],vuole:[0,0,5,0,0,0],offre:{spore:54,cri:1}},
+  {parla:[{t:'Ho ballato con Remo. Non balla. Però non si è spostato.'},
+    {t:'Stanotte qualcuno bussava da sotto. Tre colpi, con educazione. Non aprite la botola in vestaglia.',s:[{t:'«Chi è?»',r:1,d:'Uno che ha perso il nome, non le buone maniere.'},{t:'«Ci metto sopra un peso»',r:0,f:'duro',d:'Ci abbiamo già provato con mio marito. Il peso era lui.'}]}],vuole:[0,0,4,4,0,0],offre:{spore:72,cri:1}},
+  {parla:[{t:'Questo calice è un ricordo di un ricevimento. Di un invitato, per la precisione.'},
+    {t:'Lo riempio e ripenso a lui.',s:[{t:'«Com\'era?»',r:1,f:'contento',d:'Fruttato.'},{t:'«E se lo rivuole?»',r:0,d:'Ci ha provato. Adesso è la tenda della finestra.'}]}],vuole:[0,0,0,4,0,2],offre:{spore:120,cri:2}}],
+ giri:[{parla:[{t:'Vi trovo in salute. Che peccato, a vederla da lontano.'}],vuole:[0,0,5,2,0,0],offre:{spore:84,cri:1}},
+  {parla:[{t:'Ho dato una festa. Sono venuti tutti. Qualcuno è anche andato via.'}],vuole:[4,0,0,4,0,1],offre:{spore:108,cri:1}},
+  {parla:[{t:'Non sopporto più le candele. Si consumano davanti agli ospiti, senza ritegno.'}],vuole:[0,0,4,0,2,2],offre:{spore:140,cri:2}}],
+ prova:{k:'calice',b:'Riempile il calice',t:'Io chiudo gli occhi. Voi non versate niente. Così restiamo due persone per bene.',fa:'Lascia fare a Madama',se:'Faccio da sola. Voltatevi. No, il collo tenetelo coperto.',
+  e:[['Il calice è vuoto e io ho visto tutto. Il contrario era più elegante.','duro'],['Un fondo. Si vede che in casa si risparmia.','neutro'],['Un dito sotto l\'orlo. Mia madre avrebbe pianto. Mio padre avrebbe bevuto.','neutro'],['Il calice è pieno. Che sorpresa: non ho visto nulla.','contento']]},
+ passo:{spore:22},colmo:{cri:1},tieni:'Aspetterò alla finestra. Con la luce spenta, grazie.',torna:'Sono di nuovo io. Fate finta di averlo sperato.',ciao:'Ci rivedremo. Io, almeno, vi rivedrò.',lascia:'Capisco. La miseria non si nasconde sotto le assi: scricchiola.',
+ doni:[['La stufa è un cuore di famiglia. Datele quello che avanza: mastica e ringrazia in Spore.','La stufa mangia i raccolti che avanzano'],['Ho parlato bene di voi. Adesso chi viene qui ha la decenza di chiedere meno.','Ogni ospite chiede un raccolto in meno'],['Siete di famiglia. In famiglia ci si morde, ma si paga meglio.','Ogni affare rende il 20% di Spore in più']]},
+ilpalombaro:{n:'Il Palombaro',suono:'TOC TOC TOC',via:'botola',avvisa:'Bussano. Da sotto.',entra:'Sta salendo. C\'è voluto un secolo, aspetta altri due secondi.',gradi:[[0,'Faccia nuova'],[4,'Luce in alto'],[9,'Filo d\'aria'],[15,'Fondo comune']],
+ visite:[
+  {parla:[{t:'Permesso. Vengo dal piano di sotto.'},
+    {t:'Ho un nome. È scritto dentro lo scafandro, dalla parte sbagliata.',s:[{t:'«Da quanto sei lì sotto?»',r:1,d:'Dal 1911. Dovevo riprendere un anello. Avevo detto: cinque minuti.'},{t:'«Quella è acqua?»',r:0,d:'È il posto da cui vengo. Me lo porto dietro, come tutti.'}]},
+    {t:'Mi servono Bollicine. Dormono, fanno compagnia e non chiedono l\'ora.'}],vuole:[0,0,0,5,0,0],offre:{spore:96}},
+  {parla:[{t:'Le mani che escono dalla botola non sono mie. Sono colleghi.'},
+    {t:'Laggiù c\'è un Fungo col casco uguale al mio. Non ci salutiamo.',s:[{t:'«Siete parenti?»',r:1,f:'contento',d:'Stesso sarto.'},{t:'«Chi ha copiato chi?»',r:0,f:'duro',d:'Io avevo un buco. Lui ci è cresciuto dentro. Chiamalo come vuoi.'}]}],vuole:[0,0,0,4,3,0],offre:{spore:128,s_orecchio:1}},
+  {parla:[{t:'Ho trovato l\'anello.'},
+    {t:'Era ancora al dito giusto. Il dito era attaccato a lei, e lei mi ha chiesto dove fossi stato.',s:[{t:'«E tu?»',r:1,d:'Ho detto: traffico.'},{t:'«Portala qui»',r:0,d:'È già qui. La botola la tiene lei.'}]}],vuole:[0,0,0,0,4,3],offre:{spore:180,cri:2}}],
+ giri:[{parla:[{t:'Oggi pioveva anche sotto. Al contrario.'}],vuole:[0,0,4,4,0,0],offre:{spore:120}},
+  {parla:[{t:'Un pesce mi ha chiesto la strada. Gliel\'ho detta. Non è più tornato: buon segno.'}],vuole:[4,0,0,3,3,0],offre:{spore:146,cri:1}},
+  {parla:[{t:'Ho lasciato la pompa accesa nel 1911. Dite a qualcuno di spegnerla.'}],vuole:[0,3,0,0,3,3],offre:{spore:190,s_orecchio:1}}],
+ prova:{k:'pompa',b:'Tieni l\'acqua nel casco',t:'Il casco perde. Pompa piano: troppa e non vedo, poca e mi tocca respirare. Non ci sono più abituato.',fa:'Lascia fare al Palombaro',se:'Pompo io. Ho un secolo di pratica e nessuno che me lo chieda.',
+  e:[['Aria. Che schifo. Come fate, tutti i giorni?','duro'],['Ho respirato due volte. Laggiù non dirlo a nessuno.','neutro'],['Bene. L\'acqua alle sopracciglia: è casa.','neutro'],['Livello perfetto. Per un attimo mi è tornato il mio nome. Poi, una bolla.','contento']]},
+ passo:{spore:26},colmo:{s_occhio:1},tieni:'Aspetto sotto. È dove aspetto meglio.',torna:'Sono risalito. Mi hanno tenuto il posto, laggiù.',ciao:'Torno giù. Se bussano tre volte sono io. Se bussano quattro, no.',lascia:'Va bene. Non ho fretta dal 1911.',
+ doni:[['La botola si può aprire. Metti dentro la mano: qualcuno te ne mette una sua, con qualcosa dentro.','Nella botola ora si può pescare'],['Ho detto a quelli di sotto che di te ci si può fidare. Adesso rispondono prima.','La botola è pronta in metà tempo'],['Ti ho portato l\'anello. Non era per te, ma lei ha detto che va bene.','Ogni affare alla palafitta dà un Cristallo']]}
+};
+/* gli oggetti della stanza: quelli già disegnati, uno per ospite. t = secondi di ricarica al livello 1 */
+const COSE={
+ barca:{di:'remo',n:'La barca di Remo',uso:'Manda la barca',t:210,fa:l=>`Le dai 3 raccolti e torna con ${fmt(carico(l)*valoreTana())} Spore. Un viaggio su tre porta anche un seme.`},
+ pesce:{di:'ottavio',n:'Il pesce lampada',uso:'Accendi la lampada',t:300,fa:l=>`La Palude rende il doppio per ${secondi(luceDi(l))}, finché resti nel gioco.`},
+ stufa:{di:'zanzara',n:'La stufa col cuore',uso:'Dalle da mangiare',t:150,fa:l=>`Mangia fino a ${3+l} raccolti che non servono a nessuno: ${fmt(7*valoreTana()*(1+.25*(l-1)))} Spore l'uno.`},
+ botola:{di:'ilpalombaro',n:'La botola',uso:'Metti dentro la mano',t:360,fa:l=>`Qualcuno, da sotto, ti passa quello che ha trovato${l>1?`: +${(l-1)*25}% di Spore`:''}.`}};
+const P=()=>S.pala,grado=(c=chi())=>OSPITI[c].gradi.reduce((a,g,i)=>P().p[c].r>=g[0]?i:a,0),fav=(c,g)=>P().p[c].r>=OSPITI[c].gradi[g][0];
+const secondi=s=>s<60?Math.ceil(s)+' secondi':s<=61?'un minuto':Math.floor(s/60)+' min'+(s%60>=1?' e '+Math.floor(s%60)+' s':''),mmss=s=>{s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const luceDi=l=>(50+15*l)*(fav('ottavio',2)?2:1),carico=l=>54+18*l,carica=(k,l=P().ogg[k].l)=>COSE[k].t*(1-.08*(l-1))*((k=='barca'&&fav('remo',3)||k=='botola'&&fav('ilpalombaro',2))?.5:1);
+const cesta=()=>P().cesta,posto=()=>fav('remo',2)?20:12,totale=()=>cesta().reduce((a,b)=>a+b,0);
+const noto=c=>P().p[c].v>0||P().p[c].a||scena&&scena.c==c,ordine=c=>{const g=OSPITI[c],v=P().p[c].v,o=v<3?g.visite[v]:g.giri[(v-3)%3];if(!fav('zanzara',2))return o;const w=[...o.vuole],k=w.indexOf(Math.max(...w));if(w[k]>1)w[k]--;return{...o,vuole:w}};
+const manca=o=>o.vuole.some((n,i)=>cesta()[i]<n),mancano=o=>o.vuole.map((n,i)=>n>cesta()[i]?`${n-cesta()[i]} ${NOMI()[i]}`:'').filter(Boolean).join(' e ');
+const libero=i=>Math.max(0,cesta()[i]-CHI.reduce((a,c)=>a+(P().p[c].a?ordine(c).vuole[i]:0),0)),avanzo=()=>cesta().reduce((a,_,i)=>a+libero(i),0);
+// toglie n raccolti da dove ce ne sono di più, senza toccare quelli promessi
+function togli(n){const p=[];for(let q=0;q<n;q++){let m=-1;for(let i=0;i<NV;i++)if(libero(i)>0&&(m<0||libero(i)>libero(m)))m=i;if(m<0)break;cesta()[m]--;p.push(m)}return p}
+/* figure e suoni */
+const FOTO='assets/orto/scena/',img=(n,c='')=>`<img src="${FOTO}${n}.webp" alt="" class="${c}" draggable="false">`,pz=(i,c='')=>`<i class="oc-ri dip ocl-pz ${c}" style="background-image:url(${FOTO}orto-${FIORI[i]}.webp)" aria-hidden="true"></i>`;
+const ICO=k=>k=='spore'?'spora':k=='cri'?'cristallo':'seme-'+k.slice(2),nome=(k,n)=>k=='spore'?'Spore':k=='cri'?n>1?'Cristalli':'Cristallo':(n>1?'semi':'seme')+' di '+SEMI[k.slice(2)];
+const dette=o=>Object.entries(o).filter(x=>x[1]).map(([k,n])=>`${fmt(n)} ${nome(k,n)}`).join(', ').replace(/, ([^,]*)$/,' e $1');
+const dai=o=>{for(const k in o){const n=o[k];if(k=='spore')guadagna(n);else if(k=='cri')S.cri+=n;else S.tana.semi[k.slice(2)]=Math.min(9999,S.tana.semi[k.slice(2)]+n)}};
+const facce={},facceDi=c=>['','-chiusi','-parla','-contento','-duro'].map(e=>c+e),FI={neutro:0,chiusi:1,parla:2,contento:3,duro:4};
+function prepara(c){if(facce[c]>0)return;facce[c]=1;Promise.all([...facceDi(c),c+'-mini'].map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=no;i.src=FOTO+n+'.webp'}))).then(()=>{facce[c]=2},()=>{facce[c]=-1})}
+let modo='casa',cosa='',scena=null,conto=4,scritto=null,finisci=null,faccia='neutro',F=[],mira='',atteso='',palp=3,tic=0,tAvv=0,senzaRete=false,gioco=null;
+const chi=()=>scena?scena.c:mira||P().ultimo||'remo',bussa=()=>!!$('mondo')&&$('mondo').classList.contains('ocl-bussa');
+const mostra=n=>{for(let i=0;i<F.length;i++)F[i].classList.toggle('oct-on',i==FI[n])},posa=n=>{faccia=n||'neutro';mostra(faccia)};
+const zitta=()=>$('nube')&&$('nube').classList.remove('oct-on');
+function di(t,f,poi){
+ clearInterval(scritto);posa(f);const d=$('detto');$('nube').classList.add('oct-on');
+ const fine=()=>{clearInterval(scritto);scritto=null;d.textContent=t;mostra(faccia);finisci=null;poi&&poi()};
+ if(calmo()){fine();return}
+ d.innerHTML='<span></span><span style="opacity:0"></span>';let i=0;finisci=fine;
+ scritto=setInterval(()=>{i+=2;d.firstChild.textContent=t.slice(0,i);d.lastChild.textContent=t.slice(i);if(i%6==0){mostra((i/6)%2?'parla':faccia);suona('vocina')}if(i>=t.length)fine()},36);
+}
+function avviso(t){const a=$('avviso');if(!a)return;a.innerHTML=conIcone(t);a.classList.toggle('oct-giu',!!scena);a.classList.add('oct-on');clearTimeout(tAvv);tAvv=setTimeout(()=>a.classList.remove('oct-on'),Math.max(2600,t.length*48))}
+/* cose che volano: dal punto della stanza (in % del disegno) verso l'alto */
+function vola(x,y,l){const m=$('mondo');if(!m)return;l.slice(0,6).forEach((h,k,a)=>{const s=document.createElement('span');s.className='oct-vola ocl-vola';s.innerHTML=h;s.style.cssText=`left:${x}%;top:${y}%;--x:${(k-(a.length-1)/2)*40}px;animation-delay:${k*.07}s`;m.append(s);setTimeout(()=>s.remove(),calmo()?700:1400)})}
+/* chi arriva: Remo apre la strada, porta Ottavio, la coda di Ottavio attira Madama, e lei sente bussare da sotto */
+const PUO={remo:()=>1,ottavio:()=>P().p.remo.v>1||P().p.ottavio.v,zanzara:()=>P().p.ottavio.v>1||P().p.zanzara.v,ilpalombaro:()=>P().p.zanzara.v>1||P().p.ilpalombaro.v};
+const prossimo=()=>CHI.filter(c=>PUO[c]()&&(!P().p[c].a||!manca(ordine(c)))).sort((a,b)=>(P().p[a].a?-1e6:0)-(P().p[b].a?-1e6:0)+(a==P().ultimo?1e5:0)-(b==P().ultimo?1e5:0)+P().p[a].u-P().p[b].u)[0];
+function chiama(){
+ if(nuda)return;
+ atteso=prossimo();if(!atteso)return;if(facce[atteso]!==2){prepara(atteso);conto=facce[atteso]===-1?20:1;if(facce[atteso]===-1){facce[atteso]=0;senzaRete=true;if(modo=='casa')fronte()}return}
+ senzaRete=false;const m=$('mondo'),g=OSPITI[atteso];m.classList.add('ocl-bussa');m.dataset.via=g.via;m.dataset.chi=atteso;$('toc').textContent=g.suono;const sv=$('entra').firstChild;sv.setAttribute('viewBox',VIE[g.via][0]);sv.firstChild.setAttribute('d',VIE[g.via][1]);$('entra').setAttribute('aria-label',{porta:'Porta: apri',finestra:'Finestra: apri',botola:'Botola: apri'}[g.via]);suona(g.via=='botola'?'basso':g.via=='finestra'?'vocina':'acqua');if(modo=='casa')fronte();
+}
+function apri(){
+ if(scena||!bussa())return;const m=$('mondo'),c=atteso,g=OSPITI[c],p=P().p[c];m.classList.remove('ocl-bussa');
+ P().ultimo=c;mira='';p.u=++P().turno;$('facce').innerHTML=facceDi(c).map(e=>img(e)).join('');F=$('facce').children;$('nome').textContent=g.n;scena={c,g,o:ordine(c),n:0,r:0,fase:'attendi',passo:0,una:0,k:valoreTana()};modo='visita';void $('ospite').offsetWidth;m.classList.add('ocl-dentro');posa('neutro');testata();$('fronte').innerHTML=barraCesta()+`<p>${g.entra}</p>`;guardato=0;appoggia();
+ setTimeout(()=>{if(!scena||!$('nube'))return;if(p.a){fronte();di(g.torna,'neutro',torna)}else battuta()},calmo()?0:c=='ilpalombaro'?1900:1050);
+}
+function battuta(){const p=scena.o.parla[scena.n];if(!p){scena.fase='baratto';fronte();return}scena.fase='attendi';fronte();di(p.t,p.f,()=>{if(!p.s&&scena.n==scena.o.parla.length-1){scena.n++;scena.fase='baratto'}else if(p.s)scena.fase='parla';else{scena.n++;scena.fase='avanti'}fronte()})}
+function scegli(i){const c=scena.o.parla[scena.n].s[i];scena.r+=c.r;scena.n++;scena.fase='attendi';fronte();if(c.r)avviso(`${scena.g.n}: rispetto +${c.r}`);di(c.d,c.f,()=>{scena.fase='avanti';fronte()})}
+const torna=()=>{scena.fase='baratto';fronte()};
+const offerta=()=>{const o={...scena.o.offre},piu=(x,q)=>{for(const k in x)o[k]=(o[k]||0)+x[k]*q};piu(scena.g.passo,scena.passo);if(scena.passo>2)piu(scena.g.colmo,1);if(fav('zanzara',3))o.spore*=1.2;if(fav('ilpalombaro',3))o.cri=(o.cri||0)+1;o.spore=Math.round(o.spore*scena.k);return o};
+function affare(){
+ if(!scena||scena.fase!='baratto'||manca(scena.o))return;const p=P().p[scena.c],o=offerta();scena.o.vuole.forEach((n,i)=>cesta()[i]-=n);dai(o);conta('pala');
+ p.a=0;p.v++;p.r=Math.max(0,p.r+2+scena.r);scena.preso=o;scena.fase='attendi';suona('compra');vola(50,56,Object.keys(o).map(k=>img(ICO(k))));testata();
+ const dopo=grado(),d=[];for(;p.d<dopo;p.d++){const x=scena.g.doni[p.d];if(x)d.push(x)}scena.doni=d;const og=Object.keys(COSE).find(k=>COSE[k].di==scena.c);if(p.d>0&&!P().ogg[og].l){P().ogg[og]={l:1,t:0,v:0,via:0}}
+ if(!P().fine&&CHI.every(c=>P().p[c].v>2)){P().fine=1;scena.fine=1}salva();fronte();avviso('+ '+dette(o));dono();
+}
+function dono(){const d=scena.doni.shift();if(d){di(d[0],'contento',()=>{suona('liv');avviso(d[1]);scena.fase='dono';scena.nota=d[1];testata();fronte()})}else if(scena.fine){scena.fine=0;di('Dopo la Palude c\'è un altro posto. Ci si arriva solo se si resta svegli. Tieni pronta la valigia.','neutro',()=>{scena.fase='ciao';fronte()})}else di(scena.g.ciao,'contento',()=>{scena.fase='ciao';fronte()})}
+function tieni(){if(!scena||scena.fase!='baratto')return;P().p[scena.c].a=1;scena.fase='attendi';fronte();di(scena.g.tieni,'neutro',()=>{scena.fase='ciao';fronte()})}
+function lascia(){if(!scena||scena.fase!='baratto')return;P().p[scena.c].a=0;scena.fase='attendi';fronte();di(scena.g.lascia,'duro',()=>{scena.fase='ciao';fronte()})}
+function esce(){if(!scena)return;clearInterval(scritto);scritto=finisci=null;const m=$('mondo');fineGioco();scena=null;modo='casa';zitta();m.classList.remove('ocl-dentro');conto=calmo()?14:rnd(12,20);salva();testata();guardato=0;fronte();appoggia()}
+/* ── le prove ── */
+const VOLTA={occhi:7,codice:5};
+function prova(){if(!scena||scena.fase!='baratto'||scena.una)return;scena.una=1;scena.fase='attendi';fronte();di(scena.g.prova.t,'neutro',()=>{scena.fase='via';fronte();const b=$('fronte').querySelector('button');b&&b.focus({preventScroll:true})})}
+function saltaProva(){if(!scena||scena.fase!='via')return;scena.passo=1;scena.fase='attendi';fronte();di(scena.g.prova.se,'neutro',torna)}
+function parte(){if(!scena||scena.fase!='via')return;scena.fase='gioco';zitta();const k=scena.g.prova.k;gioco={k,t:0,n:0,ok:0};GIOCHI[k].via(gioco);$('scena').classList.add('ocl-g-'+k);fronte();GIOCHI[k].dopo&&GIOCHI[k].dopo(gioco)}
+function fineGioco(){if(!gioco)return;const k=gioco.k;gioco=null;$('scena').classList.remove('ocl-g-'+k);$('occhi').innerHTML='';$('lampo').className='';$('ospite').classList.remove('ocl-trema')}
+function esito(n){const e=scena.g.prova.e[n];fineGioco();scena.passo=n;scena.fase='attendi';if(n>2){scena.r++;suona('liv')}else suona(n?'compra':'no');fronte();if(n>2)avviso(`${scena.g.n}: rispetto +1`);di(e[0],e[1],torna)}
+const quadri=(n,f)=>`<span class="oct-colpi">${Array.from({length:n},(_,i)=>`<i class="${f(i)}">${f(i)=='oct-si'?'✓':f(i)=='oct-no'?'–':''}</i>`).join('')}</span>`;
+const POSTI=[[18,36],[81,31],[25,62],[77,64],[18,80],[82,83],[50,24],[31,46],[69,45],[21,22],[66,79],[36,86]];
+const occhioSvg=v=>`<svg viewBox="0 0 120 56" aria-hidden="true"><defs><radialGradient id="ocl-iri${v}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbffc0"/><stop offset=".45" stop-color="${['#d8f04a','#ffb13c','#ff7a5a'][v]}"/><stop offset="1" stop-color="${['#4b6a18','#7a3a10','#5c1420'][v]}"/></radialGradient></defs>${[[30,-7],[90,7]].map(([x,a])=>`<g transform="rotate(${a} ${x} 28)"><path d="M${x-27} 30Q${x-10} 6 ${x+4} 9Q${x+19} 12 ${x+27} 27Q${x+10} 47 ${x-4} 46Q${x-19} 44 ${x-27} 30Z" fill="#17101a" stroke="#0a060c" stroke-width="5"/><path d="M${x-22} 30Q${x-8} 13 ${x+4} 14Q${x+16} 16 ${x+22} 27Q${x+9} 41 ${x-3} 41Q${x-15} 40 ${x-22} 30Z" fill="url(#ocl-iri${v})"/><path d="M${x} 14Q${x+7} 28 ${x} 41Q${x-6} 28 ${x} 14Z" fill="#0a060c"/><path d="M${x-22} 29Q${x-8} 13 ${x+4} 14Q${x+16} 16 ${x+22} 27Q${x+6} 20 ${x-22} 29Z" fill="#0a060c" opacity=".45"/><circle cx="${x-7}" cy="22" r="3" fill="#fff"/></g>`).join('')}</svg>`;
+const GIOCHI={
+ // la nebbia ha gli occhi: si aprono a coppie, si chiudono toccandoli. Con gli effetti calmi restano aperti di più e non si muovono
+ occhi:{via(g){g.l=[...POSTI].sort(()=>Math.random()-.5).slice(0,VOLTA.occhi);g.q=.7;g.e=null;posa('duro')},
+  h:g=>`<div class="ocl-gioco"><b>Tocca gli occhi appena si aprono</b>${quadri(VOLTA.occhi,i=>g.esi&&g.esi[i]!==undefined?g.esi[i]?'oct-si':'oct-no':'')}</div>`,
+  chiudi(g,ok){if(!g.e)return;const e=g.e;g.e=null;(g.esi=g.esi||[]).push(ok?1:0);if(ok){g.ok++;suona('tap')}e.classList.add('ocl-via');e.disabled=true;setTimeout(()=>e.remove(),260);g.q=calmo()?.6:.32;fronte()},
+  passo(g,dt){if(g.e){g.v-=dt;if(g.v<=0)this.chiudi(g,0);return}g.q-=dt;if(g.q>0)return;if(g.n>=VOLTA.occhi){const k=g.ok/VOLTA.occhi;esito(k>.99?3:k>=.7?2:k>=.28?1:0);return}
+   const[x,y]=g.l[g.n],b=document.createElement('button');b.type='button';b.className='ocl-occhi';b.dataset.a='occhio';b.setAttribute('aria-label','Un paio d\'occhi: chiudili');b.style.cssText=`left:${x}%;top:${y}%`;b.innerHTML=occhioSvg(g.n%3);$('occhi').append(b);g.e=b;g.v=calmo()?3.4:Math.max(1.05,1.6-g.n*.08);g.n++;b.focus({preventScroll:true})}},
+ // il codice della coda: prima tre segnali, poi cinque. Mai più di due lampi al secondo; con gli effetti calmi niente lampi, solo parole
+ codice:{via(g){g.c=Array.from({length:VOLTA.codice},()=>Math.random()<.5?0:1);if(new Set(g.c).size<2)g.c[2]^=1;g.giro=0;this.fai(g)},
+  fai(g){g.lungo=g.giro?VOLTA.codice:3;g.fatti=[];g.st='mostra';g.i=-1;g.q=.7;posa('neutro')},
+  h:g=>`<div class="ocl-gioco"><b>${g.st=='mostra'?calmo()&&g.i>=0&&g.i<g.lungo?(g.c[g.i]?'Lungo':'Corto'):'Guarda la coda':'Adesso tu'}</b>${quadri(g.lungo,i=>g.fatti[i]===undefined?'':g.fatti[i]?'oct-si':'oct-no')}</div><div class="oct-file oct-due">${b('segnale','<i class="ocl-seg"></i>Corto','v',`data-k="0" ${g.st=='mostra'?'disabled':''}`)}${b('segnale','<i class="ocl-seg ocl-lu"></i>Lungo','v',`data-k="1" ${g.st=='mostra'?'disabled':''}`)}</div>`,
+  passo(g,dt){if(g.st!='mostra')return;g.q-=dt;if(g.q>0)return;const l=$('lampo');if(g.on){g.on=0;l.className='';g.q=.36;if(calmo())g.q=.5;return}g.i++;if(g.i>=g.lungo){g.st='tocca';fronte();const e=$('fronte').querySelector('[data-a=segnale]');e&&e.focus({preventScroll:true});return}g.on=1;const lu=g.c[g.i];if(!calmo())l.className=lu?'ocl-on ocl-lu':'ocl-on';suona(lu?'basso':'tin');g.q=calmo()?1.1:lu?.85:.26;if(calmo())fronte()},
+  batti(g,k){if(g.st!='tocca')return;const ok=g.c[g.fatti.length]===k;g.fatti.push(ok);suona(k?'basso':'tin');if(!ok){suona('no');const n=g.giro?g.fatti.filter(Boolean).length>2?2:1:g.fatti.filter(Boolean).length>1?1:0;fronte();g.st='fine';setTimeout(()=>{if(gioco===g)esito(n)},calmo()?300:650);return}
+   if(g.fatti.length<g.lungo){fronte();return}if(g.giro){g.st='fine';fronte();setTimeout(()=>{if(gioco===g)esito(3)},calmo()?300:650)}else{g.giro=1;g.st='fine';posa('contento');fronte();setTimeout(()=>{if(gioco===g){this.fai(g);fronte()}},calmo()?500:900)}}},
+ // il calice: si versa solo mentre lei tiene gli occhi chiusi. Prima di aprirli le tremano le ciglia
+ calice:{via(g){g.pieno=0;g.st='chiusi';g.q=1.5;g.colpe=0;g.giu=0;posa('chiusi')},
+  h:g=>`<button type="button" class="oct-b ocl-versa" data-a="niente" aria-label="Tieni premuto per versare"><span class="ocl-calice">${CALICE}</span><span class="ocl-dx"><b id="ocl-st">Ha gli occhi chiusi</b><span class="oct-altola">Tieni premuto</span>${quadri(3,i=>i<g.colpe?'oct-no':'')}<small>alla terza smette</small></span></button>`,dopo(g){this.agg(g)},
+  agg(g){const l=$('vino');if(l)l.style.transform=`translateY(${(1-g.pieno)*62}px)`;testo($('st'),g.st=='chiusi'?g.giu?'Versa, versa':'Ha gli occhi chiusi':g.st=='trema'?'Le tremano le ciglia':'Ti sta guardando');const e=$('fronte').querySelector('.ocl-versa');if(e){e.classList.toggle('oct-giu',!!g.giu);e.classList.toggle('ocl-alt',g.st=='aperti')}},
+  passo(g,dt){g.t+=dt;g.q-=dt;if(g.giu&&g.st!='aperti'){g.pieno=Math.min(1,g.pieno+dt/5.2);if((g.go=(g.go||0)-dt)<=0){g.go=.24;suona('cola')}}
+   if(g.giu&&g.st=='aperti'&&!g.visto){g.visto=1;g.colpe++;g.pieno=Math.max(0,g.pieno-.12);posa('duro');suona('no');vibra(12);fronte();this.agg(g)}
+   if(g.q<=0){if(g.st=='chiusi'){g.st='trema';g.q=calmo()?.9:.55;$('ospite').classList.add('ocl-trema')}else if(g.st=='trema'){g.st='aperti';g.q=rnd(.8,1.3);g.visto=0;g.gr=.2;$('ospite').classList.remove('ocl-trema');posa('neutro')}else{g.st='chiusi';g.q=rnd(1.1,2.5);posa('chiusi')}}
+   this.agg(g);if(g.pieno>=1||g.colpe>2||g.t>22){const n=g.pieno>=1?3:g.pieno>=.62?2:g.pieno>=.25?1:0;esito(n)}}},
+ // la pompa: la lancetta scende da sola, ogni colpo la alza. Conta quanto resta nel verde
+ pompa:{via(g){g.a=.56;g.b=0;g.ok=0;g.f=Math.random()*6;posa('neutro')},
+  h:g=>`<button type="button" class="oct-b ocl-pompa" data-a="niente" aria-label="Pompa: tieni la lancetta nel verde"><span class="ocl-quadro">${QUADRO}</span><span class="ocl-dx"><b id="ocl-st">Nel verde</b><span class="oct-altola">Pompa</span><span class="oct-ti ocl-durata"><i id="ocl-du"></i></span><small>tienila nel verde</small></span></button>`,dopo(g){this.agg(g)},
+  agg(g){const l=$('lancia');if(l)l.style.transform=`rotate(${-118+g.a*236}deg)`;const z=g.a<.4?0:g.a>.74?2:1;testo($('st'),['Troppa aria','Nel verde','Troppa acqua'][z]);if(z!=g.z){g.z=z;posa(['duro','contento','chiusi'][z])}const d=$('du');if(d)d.style.width=Math.min(100,g.t/13*100)+'%'},
+  batti(g){g.b+=.34;suona('acqua');vibra(6);const e=$('fronte').querySelector('.ocl-pompa');if(e&&!calmo()&&e.animate)e.firstChild.animate([{transform:'scale(1)'},{transform:'scale(.955)'},{transform:'scale(1)'}],{duration:170})},
+  passo(g,dt){g.t+=dt;g.a+=g.b*dt*2.4;g.b=Math.max(0,g.b-dt*1.15);g.a-=dt*(.15+.075*Math.sin(g.t*1.3+g.f));g.a=clamp(g.a,0,1);if(g.a>=.4&&g.a<=.74)g.ok+=dt;this.agg(g);if(g.t>=13){const k=g.ok/13;esito(k>.86?3:k>.62?2:k>.32?1:0)}}}
+};
+const CALICE='<svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="ocl-ve" x1="0" x2="1"><stop offset="0" stop-color="#5d5470" stop-opacity=".75"/><stop offset=".3" stop-color="#cfc6e6" stop-opacity=".38"/><stop offset="1" stop-color="#2c2238" stop-opacity=".8"/></linearGradient><linearGradient id="ocl-vi" x1="0" x2="1"><stop offset="0" stop-color="#5c0d1c"/><stop offset=".35" stop-color="#d23a44"/><stop offset="1" stop-color="#4a0916"/></linearGradient><clipPath id="ocl-cc"><path d="M19 8Q16 62 50 70Q84 62 81 8Z"/></clipPath></defs><ellipse cx="50" cy="112" rx="29" ry="6" fill="#0a060c" opacity=".55"/><path d="M46 68Q48 92 45 98Q26 101 24 108Q50 116 76 108Q74 101 55 98Q52 92 54 68Z" fill="#6f6484" stroke="#120c14" stroke-width="4" stroke-linejoin="round"/><path d="M19 8Q16 62 50 70Q84 62 81 8Z" fill="#1d1426"/><g clip-path="url(#ocl-cc)"><g id="ocl-vino" style="transform:translateY(62px)"><path d="M10 10Q22 6 34 10T58 10T82 10T100 10V120H10Z" fill="url(#ocl-vi)"/><path d="M10 10Q22 6 34 10T58 10T82 10" fill="none" stroke="#ff9a92" stroke-width="2.500"/></g></g><path d="M19 8Q16 62 50 70Q84 62 81 8Z" fill="url(#ocl-ve)" stroke="#120c14" stroke-width="4.500" stroke-linejoin="round"/><path d="M19 8Q50 15 81 8" fill="none" stroke="#120c14" stroke-width="3"/><path d="M28 17Q27 44 39 58" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M12 15H20M12 15" stroke="#f0b04a" stroke-width="3"/><path d="M36 104Q50 109 62 105" fill="none" stroke="#cfc6e6" stroke-width="2.500" stroke-linecap="round" opacity=".6"/></svg>';
+const QUADRO=(()=>{const P=(r,a)=>[60+r*Math.sin(a*Math.PI/180),60-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' '),arco=(a,b,c,w)=>`<path d="M${P(37,a)}A37 37 0 ${b-a>180?1:0} 1 ${P(37,b)}" fill="none" stroke="${c}" stroke-width="${w}"/>`,g=x=>-118+x*236;
+ return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="ocl-ot" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f3c877"/><stop offset=".5" stop-color="#a8692c"/><stop offset="1" stop-color="#4a2712"/></radialGradient><radialGradient id="ocl-qu" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#f3ead0"/><stop offset=".7" stop-color="#d9c79c"/><stop offset="1" stop-color="#8b7650"/></radialGradient></defs><ellipse cx="63" cy="66" rx="54" ry="53" fill="#0a060c" opacity=".5"/><circle cx="60" cy="60" r="55" fill="url(#ocl-ot)" stroke="#120c14" stroke-width="4.500"/><circle cx="60" cy="60" r="45" fill="url(#ocl-qu)" stroke="#120c14" stroke-width="4"/>${[20,92,163,234,306].map(a=>`<circle cx="${P(50,a).replace(' ','" cy="')}" r="2.600" fill="#3a1e0e"/>`).join('')}${arco(g(0),g(.4),'#b9573f',8)}${arco(g(.4),g(.74),'#5f9b2c',10)}${arco(g(.74),g(1),'#3f6f96',8)}${Array.from({length:11},(_,i)=>`<path d="M${P(41,g(i/10))}L${P(i%5?36:32,g(i/10))}" stroke="#1b121d" stroke-width="${i%5?1.6:2.8}"/>`).join('')}<path d="M27 47Q33 34 45 27" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M72 88Q80 82 83 74M74 90L79 97" fill="none" stroke="#6d5a38" stroke-width="1.500"/><g id="ocl-lancia" style="transform-origin:60px 60px"><path d="M56.500 68L60 25L63.500 68Z" fill="#a3151a" stroke="#120c14" stroke-width="2.200" stroke-linejoin="round"/></g><circle cx="60" cy="60" r="6.500" fill="url(#ocl-ot)" stroke="#120c14" stroke-width="3"/></svg>`})();
+/* ── gli oggetti ── */
+const pieno=k=>P().ogg[k].l>0&&P().ogg[k].t<=0,tetto=k=>Math.min(5,1+grado(COSE[k].di)+(grado(COSE[k].di)>2?1:0)),miei=()=>Object.keys(COSE).filter(k=>P().ogg[k].l);
+const puoUsare=k=>pieno(k)&&(k=='barca'?P().ogg.barca.via||avanzo()>2:k=='stufa'?avanzo()>0:1);
+const USA={
+ barca(o){if(o.via){o.via=0;const g=Math.round(carico(o.l)*valoreTana()),x={spore:g};if(o.v%3==0)x['s_'+['dente','brace','capel','orecchio'][o.v/3%4]]=1;dai(x);suona('compra');vola(60,48,Object.keys(x).map(k=>img(ICO(k))));avviso('La barca ha riportato '+dette(x));return}
+  const p=togli(3);if(p.length<3)return;o.via=1;o.v++;o.t=carica('barca');suona('acqua');vola(60,56,p.map(i=>pz(i)));avviso(`La barca è partita. Torna tra ${secondi(o.t)}`)},
+ pesce(o){P().luce=luceDi(o.l);o.t=carica('pesce')+P().luce;suona('sblocco');avviso(`La Palude rende il doppio per ${secondi(P().luce)}`)},
+ stufa(o){const p=togli(3+o.l);if(!p.length)return;const g=Math.round(p.length*7*valoreTana()*(1+.25*(o.l-1)));guadagna(g);o.t=carica('stufa');suona('compra');vola(27,54,p.map(i=>pz(i)));avviso(`La stufa ha masticato ${p.length>1?p.length+' raccolti':'un raccolto'}: + ${fmt(g)} Spore`)},
+ botola(o){const[t,x]=PESCA[o.v++%PESCA.length],y={...x};if(y.spore)y.spore=Math.round(y.spore*valoreTana()*(1+.25*(o.l-1)));dai(y);o.t=carica('botola');suona('tin');vola(60,72,Object.keys(y).map(k=>img(ICO(k))));avviso(`${t} + ${dette(y)}`)}
+};
+const PESCA=[['Una mano fredda, educata.',{cri:1}],['Uno stivale. Dentro, qualcosa si sposta.',{spore:60}],['Ti hanno stretto la mano. A lungo.',{s_brace:1}],['Una dentiera. Funziona ancora.',{spore:80}],['Tre dita e un pacchetto.',{cri:2}],['Una bottiglia con un messaggio: «Occupato».',{spore:70}],['Qualcuno ha detto «tieni» senza bolle.',{s_occhio:1}],['Un orologio fermo al 1911.',{spore:100,cri:1}]];
+function tocca(k){if(scena||!P().ogg[k]||!P().ogg[k].l)return;cosa=k;if(modo!='cosa'&&puoUsare(k))usa(k);else{modo='cosa';fronte()}}
+function usa(k){if(scena||!puoUsare(k))return;USA[k](P().ogg[k]);conta('palaogg');salva();testata();stanzaSu();fronte()}
+const prezzo=l=>Math.round(premio(OC_CONFIG.tana.livSec[l-1]));
+function potenzia(k,cri){const o=P().ogg[k];if(scena||!o.l||o.l>=tetto(k))return;const c=cri?OC_CONFIG.tana.livCri[o.l-1]:prezzo(o.l);if((cri?S.cri:S.spore)<c)return;if(cri)S.cri-=c;else S.spore-=c;const r=o.t/carica(k);o.l++;o.t=r*carica(k);conta('ogg');suona('liv');avviso(`${COSE[k].n}: livello ${o.l}. +5% di Spore, sempre`);salva();testata();fronte()}
+/* ── il pannello ── */
+const b=(a,t,c='',x='')=>`<button type="button" class="oct-b${c.split(' ').filter(Boolean).map(x=>' oct-'+x).join('')}" data-a="${a}" ${x}>${t}</button>`;
+const tacche=l=>`<span class="oct-tacche" role="img" aria-label="Livello ${l} di 5">${[1,2,3,4,5].map(i=>`<i${i<=l?' class="oct-on"':''}></i>`).join('')}</span>`;
+const barraCesta=(w)=>`<div class="ocl-cesta" role="group" aria-label="La cesta: raccolti della Palude">${cesta().map((n,i)=>`<span class="${n>=posto()?'ocl-piena':''}" title="${E(NOMI()[i])}">${pz(i,n?'':'ocl-vuoto')}<b data-c="${i}" aria-label="${E(NOMI()[i])}: ${n}">${n}</b></span>`).join('')}</div>`;
+const ritaglio=k=>`<i class="ocl-foto ocl-f-${k}" aria-hidden="true"></i>`;
+const statoDi=k=>{const o=P().ogg[k];return k=='pesce'&&P().luce>0?'acceso '+mmss(P().luce):o.t>0?mmss(o.t):k=='barca'&&o.via?'è tornata':!puoUsare(k)?'servono raccolti':'pronta'.replace(/a$/,k=='pesce'?'o':'a')};
+const richieste=()=>CHI.filter(c=>P().p[c].a).map(c=>`<b>${OSPITI[c].n}</b> aspetta ${ordine(c).vuole.map((n,i)=>n?`${n} ${NOMI()[i]}`:'').filter(Boolean).join(' e ')}`).join('. ');
+function consiglio(){
+ if(senzaRete)return'I disegni della palafitta non sono ancora su questo telefono. Torna quando hai rete: poi resta tutto qui.';
+ if(!P().turno)return'Qui si porta quello che raccogli nella Palude: ogni tanto un raccolto finisce da solo nella cesta. Qualcuno sta già arrivando.';
+ const a=CHI.find(c=>P().p[c].a&&manca(ordine(c)));if(a)return`<b>${OSPITI[a].n}</b> torna quando hai ancora ${mancano(ordine(a))}.`;
+ if(S.mondi<2)return'La Palude adesso è chiusa: riaprila dai Mondi e la cesta riprende a riempirsi.';
+ const u=miei().find(puoUsare);if(u)return{barca:P().ogg.barca.via?'La barca è tornata. Dentro c\'è qualcosa che si muove poco.':'La barca è alla porta e ha fame: tre raccolti e parte.',pesce:'Il pesce ha la lampada carica: accesa, la Palude rende il doppio.',stufa:'La stufa batte i denti. Se avanza qualcosa, a lei va bene.',botola:'Dalla botola qualcuno fa segno di avvicinarsi.'}[u];
+ return totale()?'Tutto tranquillo. Sotto le assi, meno.':'La cesta è vuota: i raccolti arrivano dai vasi della Palude Fluo.';
+}
+function fronte(){
+ const e=$('fronte');if(!e)return;let h='';const N=NOMI();
+ if(modo=='casa')h=`${bussa()?`<div class="oct-file" style="margin-top:0">${b('apri',`${OSPITI[atteso].avvisa}<small>${{porta:'Apri la porta',finestra:'Apri la finestra',botola:'Alza la botola'}[OSPITI[atteso].via]}</small>`,'f')}</div>`:`<p id="ocl-cons">${consiglio()}</p>`}<div class="ocl-cose">${Object.keys(COSE).map(k=>{const o=P().ogg[k];return `<button type="button" class="oct-b ocl-cosa${o.l?puoUsare(k)?' oct-f':'':' ocl-chiusa'}" data-a="cosa" data-k="${k}" ${o.l?'':'disabled'} aria-label="${o.l?COSE[k].n:'Un oggetto che non puoi ancora usare'}">${ritaglio(k)}<small data-s="${k}">${o.l?statoDi(k):'?'}</small></button>`}).join('')}</div>${barraCesta()}<div class="oct-file oct-tre" style="margin-top:0">${b('esci','Esci')}${b('tana','La Tana')}${b('palude','La Palude')}</div>`;
+ else if(modo=='cosa'){const k=cosa,o=P().ogg[k],C=COSE[k],mx=tetto(k),g=OSPITI[C.di],p=o.l<5?prezzo(o.l):0,c=OC_CONFIG.tana.livCri[o.l-1];
+  h=`<div class="oct-scheda"><span class="oct-fig">${ritaglio(k)}</span><div><b>${C.n}</b>${tacche(o.l)}<small>${C.fa(o.l)}</small></div></div><div class="oct-file">${b('usa',puoUsare(k)?k=='barca'&&o.via?'Scarica la barca':C.uso:`${k=='barca'&&o.via?'È in viaggio':C.uso}<small data-s="${k}">${statoDi(k)}</small>`,puoUsare(k)?'f':'',`data-k="${k}" ${puoUsare(k)?'':'disabled'}`)}</div>${o.l>=5?'<p class="oct-nota">Livello massimo.</p>':o.l>=mx?`<p class="oct-nota">Per il livello ${o.l+1}, il rispetto di ${g.n} deve arrivare a «${g.gradi[Math.min(3,mx)][1]}».</p>`:`<div class="oct-file oct-due" style="margin-top:0">${b('potenzia',`Potenzia<small>${fmt(p)} Spore</small>`,'v',`data-k="${k}" data-c="0" ${S.spore<p?'disabled':''}`)}${b('potenzia',`Potenzia<small>${c} Cristalli 🔮</small>`,'v',`data-k="${k}" data-c="1" ${S.cri<c?'disabled':''}`)}</div>`}<div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`}
+ else if(modo=='gente')h=`<div class="ocl-gente">${CHI.map(c=>{const p=P().p[c],g=OSPITI[c],q=grado(c),x=g.gradi[q+1];return noto(c)?`<div><img src="${FOTO}${c}-mini.webp" alt=""><span><b>${g.n}</b><small>${g.gradi[q][1]}</small><span class="oct-ti"><i style="width:${x?(p.r-g.gradi[q][0])/(x[0]-g.gradi[q][0])*100:100}%"></i></span></span></div>`:`<div><img class="oct-ignoto" src="${FOTO}${c}-mini.webp" alt=""><span><b>Qualcuno</b><small>non si è ancora fatto vedere</small></span></div>`}).join('')}</div>${richieste()?`<p class="oct-nota">${richieste()}.</p>`:''}<div class="oct-file">${b('casa','Indietro')}</div>`;
+ else if(scena){const s=scena,o=s.o;
+  if(s.fase=='parla')h=barraCesta()+`<div class="oct-file">${o.parla[s.n].s.map((x,i)=>b('scegli',x.t,'scelta',`data-i="${i}"`)).join('')}</div>`;
+  else if(s.fase=='avanti')h=barraCesta()+`<div class="oct-file">${b('avanti','Continua','f')}</div>`;
+  else if(s.fase=='baratto'){const f=offerta(),no=manca(o);h=`<div class="oct-scambio"><div><h3>Vuole</h3><div class="oct-roba">${o.vuole.map((n,i)=>n?`<span class="${cesta()[i]<n?'oct-no':''}" title="${E(N[i])}">${pz(i)}<span>${Math.min(cesta()[i],n)} di ${n}</span></span>`:'').join('')}</div></div><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 10h20l-6-6M27 20H7l6 6" fill="none" stroke="#f08a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Offre</h3><div class="oct-roba">${Object.entries(f).map(([k,n])=>`<span title="${nome(k,n)}">${img(ICO(k))}<span>× ${fmt(n)}</span></span>`).join('')}</div></div></div>${s.una?'':`<div class="oct-file" style="margin-top:0">${b('prova',`${s.g.prova.b}<small>se va bene, offre di più</small>`)}</div>`}<div class="oct-file oct-due">${no?b('tieni','Ti aspetto<small>torna quando li hai</small>','f'):b('affare','Affare fatto','v')}${b('lascia','Non oggi')}</div>`}
+  else if(s.fase=='via')h=`<div class="oct-file">${b('parte',s.g.prova.b,'f')}${b('salta',s.g.prova.fa)}</div>`;
+  else if(s.fase=='gioco')h=GIOCHI[gioco.k].h(gioco);
+  else if(s.fase=='dono')h=`<p><b>${s.nota}</b></p><div class="oct-file">${b('dono','Continua','f')}</div>`;
+  else if(s.fase=='ciao')h=barraCesta()+`<div class="oct-file">${b('saluta','Ciao','f')}</div>`;
+  else h=barraCesta()+'<p class="ocl-pausa">…</p>'}
+ e.innerHTML=conIcone(h);
+}
+function testata(){
+ testo($('spore'),fmt(S.spore));const c=chi(),G=OSPITI[c].gradi,g=grado(c),x=G[g+1],ig=!noto(c);$('viso').src=`${FOTO}${c}-mini.webp`;$('viso').classList.toggle('oct-ignoto',ig);testo($('grado'),ig?'Nessuno ti conosce, qui':OSPITI[c].n+': '+G[g][1].toLowerCase());$('ri').style.width=(x?clamp((P().p[c].r-G[g][0])/(x[0]-G[g][0]),0,1)*100:100)+'%';
+ $('suono').setAttribute('aria-pressed',S.opt.suoni);$('suono').innerHTML=svgSuono(S.opt.suoni);
+}
+// quello che cambia da solo, senza ridisegnare i pulsanti sotto il dito
+function stanzaSu(){const m=$('mondo');if(!m)return;m.classList.toggle('ocl-luce',P().luce>0);for(const k in COSE){const e=$('o-'+k),o=P().ogg[k];if(!e)continue;e.disabled=!o.l;e.classList.toggle('oct-vivo',!scena&&!bussa()&&puoUsare(k))}}
+let firma='';
+function battito(){
+ if(!$('mondo'))return;testo($('spore'),fmt(S.spore));stanzaSu();const f=$('fronte');f.querySelectorAll('[data-c]').forEach(e=>{const n=cesta()[+e.dataset.c];if(!Number.isInteger(n)||e.tagName!='B')return;if(e.textContent!=n){e.textContent=n;e.parentNode.classList.toggle('ocl-piena',n>=posto());e.previousElementSibling.classList.toggle('ocl-vuoto',!n)}});f.querySelectorAll('[data-s]').forEach(e=>{const k=e.dataset.s;if(P().ogg[k].l)testo(e,statoDi(k))});
+ if(modo=='casa'){const q=Object.keys(COSE).map(k=>puoUsare(k)?1:0).join('')+consiglio();if(q!==firma){firma=q;fronte()}}else if(modo=='cosa'){const q=cosa+puoUsare(cosa);if(q!==firma){firma=q;fronte()}}
+}
+/* ── tempo ── */
+const semi=new Float64Array(NV);
+// un raccolto della Palude ogni 12 secondi di pianta (le piante lente: uno a raccolto). Lo chiama raccogli()
+function raccolto(i,n){if(!palaAperta())return;semi[i]+=n*Math.min(1,OC_CONFIG.vasi[i].tempo/12);const k=Math.floor(semi[i]);if(k<1)return;semi[i]-=k;cesta()[i]=Math.min(posto(),cesta()[i]+k)}
+function passo(dt){for(const k in COSE){const o=P().ogg[k];if(o.t>0)o.t=Math.max(0,o.t-dt)}if(P().luce>0)P().luce=Math.max(0,P().luce-dt)}
+function giro(dt){
+ passo(dt);if(!$('mondo'))return;
+ if(gioco&&dt<1)GIOCHI[gioco.k].passo(gioco,Math.min(dt,.1));
+ if(!scena&&!bussa()){conto-=dt;if(conto<=0){conto=2;if(modo=='casa')chiama()}}
+ if(scena&&!scritto&&!gioco&&!calmo()){palp-=dt;if(palp<0){palp=rnd(2.2,5);mostra('chiusi');setTimeout(()=>{if(!scritto&&!gioco)mostra(faccia)},130)}}
+ tic+=dt;if(tic>.33){tic=0;battito()}
+}
+// mentre non c'eri: qualche raccolto (uno ogni 5 minuti per pianta che lavora da sola) e gli oggetti si ricaricano
+function lontano(s){passo(s);if(S.mondi>1)for(let i=0;i<NV;i++)if(S.vasi[1][i]&&auto(i))cesta()[i]=Math.min(posto(),cesta()[i]+Math.floor(s/300))}
+/* ── montare e smontare ── */
+const VIE={porta:['483 584 258 770','M484 588C496 559 586 584 610 584C634 584 726 557 738 586C750 615 741 828 741 900C741 972 743 1312 738 1354C733 1396 698 1355 683 1353C668 1351 599 1336 580 1333C561 1330 492 1359 483 1319C474 1279 486 968 486 900C486 832 472 617 484 588Z'],finestra:['136 387 215 232','M140 390C150 379 226 387 245 387C264 387 337 379 347 390C357 401 350 479 350 500C350 521 361 603 351 614C341 625 265 618 245 618C225 618 146 630 136 619C126 608 139 521 139 500C139 479 130 401 140 390Z'],botola:['500 1366 303 162','M520 1370C532 1365 617 1366 640 1366C663 1366 749 1362 762 1368C775 1374 776 1418 780 1430C784 1442 798 1491 800 1500C802 1509 817 1521 803 1524C789 1527 678 1528 650 1528C622 1528 513 1530 500 1526C487 1522 505 1498 506 1488C507 1478 513 1431 514 1420C515 1409 508 1375 520 1370Z']};
+const punto=(k,q,d)=>`<button type="button" class="oct-punto ocl-punto" id="ocl-o-${k}" data-a="cosa" data-k="${k}" aria-label="${COSE[k].n}" disabled><svg viewBox="${q}" preserveAspectRatio="none"><path d="${d}"/></svg></button>`;
+// la stanza resta appoggiata in basso, anche quando il pannello cambia altezza; se la trascini, resta dove la lasci
+let nuda=false,guardato=0,occhiata=null;const appoggia=()=>{const s=$('scena');if(!s)return;const w=s.clientWidth,k=.115+.085*clamp((1.45-s.clientHeight/w)/.5,0,1);$('quinta').style.setProperty('--q',(33.5-k*100).toFixed(1)+'cqw');if(!guardato)s.scrollTop=s.scrollHeight-s.clientHeight-w*k};   // sugli schermi bassi il bancone scende un po'
+function monta(){
+ if($('mondo'))return;const e=document.createElement('div');e.id='ocPala';e.setAttribute('role','region');e.setAttribute('aria-label','La palafitta');e.classList.toggle('oct-calmo',calmo());
+ e.innerHTML=`<div id="ocl-tela"><div id="ocl-quinta"><div id="ocl-scena"><div id="ocl-mondo">
+<div id="ocl-luce"></div><i class="ocl-palp" style="left:62.9%;top:38.2%;width:4.5%;height:2.1%"></i><i class="ocl-palp" style="left:75.3%;top:28%;width:7.2%;height:1.5%;animation-delay:-3.1s"></i><i class="ocl-palp" style="left:58.3%;top:77.8%;width:5.4%;height:1.1%;animation-delay:-5.2s"></i>${punto('pesce','368 238 404 203','M368 362C369 355 372 341 374 335C376 329 382 329 383 324C384 319 379 310 381 305C383 300 394 303 397 296C400 289 397 271 401 262C405 253 411 248 420 244C429 240 445 236 455 238C465 240 474 247 482 256C490 265 491 286 503 290C515 294 547 282 556 278C565 274 554 271 556 266C558 261 560 249 566 248C572 247 584 261 590 260C596 259 596 243 602 243C608 243 616 258 624 260C632 262 644 253 650 258C656 263 648 280 657 290C666 300 695 315 706 318C717 321 713 315 722 308C731 301 753 277 760 276C767 275 762 292 764 300C766 308 772 313 772 322C772 331 770 341 767 352C764 363 764 387 754 388C744 389 719 358 706 357C693 356 680 370 674 379C668 388 672 406 667 412C662 418 648 409 642 414C636 419 640 439 633 441C626 443 610 432 601 427C592 422 594 413 580 412C566 411 539 423 520 423C501 423 481 418 468 414C455 410 446 403 442 396C438 389 447 381 447 372C447 363 440 351 440 342C440 333 441 326 448 319C455 312 479 306 482 298C485 290 473 276 468 268C463 260 457 254 450 252C443 250 433 252 427 257C421 262 415 273 413 280C411 287 412 295 414 300C416 305 423 304 426 311C429 318 433 329 434 340C435 351 435 366 432 376C429 386 422 395 416 400C410 405 404 408 398 408C392 408 384 403 379 398C374 393 371 384 369 378C367 372 367 369 368 362Z')}${punto('stufa','116 674 364 682','M150 703C157 696 167 696 175 698C183 700 194 704 200 712C206 720 203 737 209 744C215 751 234 749 236 752C238 755 221 768 222 764C223 760 232 736 240 727C248 718 265 720 270 712C275 704 267 686 272 680C277 674 291 674 300 674C309 674 321 676 326 682C331 688 324 707 330 712C336 717 345 710 362 710C379 710 420 707 432 710C444 713 438 722 436 730C434 738 428 752 421 760C414 768 403 774 396 781C389 788 383 793 380 802C377 811 375 832 378 836C381 840 392 833 396 828C400 823 396 811 402 806C408 801 419 797 430 798C441 799 460 802 468 810C476 818 475 838 477 848C479 858 481 864 480 872C479 880 475 886 471 893C467 900 462 910 458 917C454 924 451 928 450 938C449 948 453 962 452 975C451 988 445 1001 444 1015C443 1029 449 1045 446 1060C443 1075 433 1095 427 1107C421 1119 407 1122 409 1130C411 1138 433 1150 437 1158C441 1166 436 1170 432 1177C428 1184 410 1191 410 1201C410 1211 430 1226 433 1236C436 1246 431 1249 427 1258C423 1267 408 1282 407 1292C406 1302 414 1311 420 1320C426 1329 443 1340 446 1346C449 1352 444 1356 436 1356C428 1356 410 1360 400 1349C390 1338 377 1308 376 1292C375 1276 390 1268 393 1256C396 1244 408 1226 393 1222C378 1218 336 1233 306 1232C276 1231 226 1215 210 1218C194 1221 207 1238 209 1250C211 1262 220 1277 221 1290C222 1303 218 1316 214 1327C210 1338 207 1351 196 1356C185 1361 157 1358 150 1355C143 1352 148 1341 154 1335C160 1329 178 1324 184 1317C190 1310 195 1301 193 1290C191 1279 174 1264 170 1250C166 1236 172 1218 170 1206C168 1194 159 1185 158 1176C157 1167 160 1160 163 1154C166 1148 175 1150 174 1143C173 1136 164 1124 158 1110C152 1096 144 1078 140 1060C136 1042 136 1018 136 1000C136 982 142 964 140 950C138 936 127 929 123 917C119 905 116 891 116 880C116 869 116 858 120 850C124 842 135 840 138 830C141 820 137 805 136 790C135 775 132 756 134 742C136 728 143 710 150 703Z')}${punto('botola','500 1366 303 162','M520 1370C541 1361 600 1366 640 1366C680 1366 739 1357 762 1368C785 1379 774 1408 780 1430C786 1452 796 1484 800 1500C804 1516 828 1519 803 1524C778 1529 700 1528 650 1528C600 1528 524 1533 500 1526C476 1519 504 1506 506 1488C508 1470 512 1440 514 1420C516 1400 499 1379 520 1370Z')}${punto('barca','474 751 155 225','M550 751C559 751 569 754 577 762C585 770 594 785 599 798C604 811 605 825 605 840C605 855 602 878 597 890C592 902 581 908 578 915C575 922 576 932 581 933C586 934 606 918 609 922C612 926 607 948 602 956C597 964 586 969 577 972C568 975 556 977 545 976C534 975 520 972 511 966C502 960 497 952 494 941C491 930 491 904 494 902C497 900 505 920 511 926C517 932 525 937 529 935C533 933 539 923 536 915C533 907 519 898 513 886C507 874 500 856 499 840C498 824 501 806 505 793C509 780 516 769 523 762C530 755 541 751 550 751Z')}
+<button type="button" id="ocl-entra" data-a="apri" aria-label="Porta"><svg preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><b id="ocl-toc" aria-hidden="true"></b><div id="ocl-ospite"><div><span id="ocl-facce"></span><i id="ocl-lampo"></i></div></div><div id="ocl-banco"></div><i class="ocl-palp" style="z-index:4;left:46%;top:89.2%;width:3.6%;height:.9%;animation-delay:-1.7s"></i></div></div>
+<div id="ocl-nebbia" aria-hidden="true"></div><div id="ocl-occhi"></div>
+<div id="ocl-su"><div class="oct-targa">${img('spora')}<span id="ocl-spore" aria-label="Spore">0</span></div><button type="button" class="oct-targa" id="ocl-risp" data-a="gente" aria-label="Chi frequenta la palafitta"><img id="ocl-viso" src="${FOTO}remo-mini.webp" alt=""><span><small id="ocl-grado"></small><span class="oct-ti"><i id="ocl-ri"></i></span></span></button><button type="button" class="oct-targa" id="ocl-suono" data-a="suono" aria-label="Suoni"></button></div>
+<div id="ocl-nube" role="status"><b id="ocl-nome"></b><span id="ocl-detto"></span><svg viewBox="0 0 44 29" aria-hidden="true"><path d="M4 0C8 14 20 24 40 28C30 20 27 10 28 0" fill="#efe6cf" stroke="#120c14" stroke-width="4"/><path d="M2 0H30" stroke="#efe6cf" stroke-width="7"/></svg></div><div id="ocl-avviso" role="status"></div></div>
+<section id="ocl-fronte" aria-label="Bancone della palafitta"></section></div>`;
+ schermoSu(e);
+ e.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(t&&!t.disabled)AZ[t.dataset.a]&&AZ[t.dataset.a](t.dataset,ev);else if(finisci&&ev.target.closest('#ocl-quinta'))finisci()});
+ // occhi, codice, pompa e calice rispondono quando il dito scende
+ const vale=ev=>ev.type!='keydown'||!ev.repeat&&(ev.key==' '||ev.key=='Enter');
+ const giu=ev=>{if(!gioco||!vale(ev)||ev.button>0)return;const g=gioco,t=ev.target.closest('.ocl-occhi,[data-a=segnale],.ocl-pompa,.ocl-versa');if(!t||t.disabled)return;if(ev.type=='keydown')ev.preventDefault();if(t.matches('.ocl-occhi'))GIOCHI.occhi.chiudi(g,1);else if(t.dataset.a=='segnale')GIOCHI.codice.batti(g,+t.dataset.k);else if(t.matches('.ocl-pompa'))GIOCHI.pompa.batti(g);else{g.giu=1;if(ev.pointerId!=null)g.dito=ev.pointerId}};
+ e.addEventListener('pointerdown',giu);e.addEventListener('keydown',giu);
+ const su=ev=>{if(gioco&&gioco.giu&&(ev.type=='keyup'?ev.key==' '||ev.key=='Enter':ev.pointerId===gioco.dito))molla()};['pointerup','pointercancel','keyup'].forEach(n=>e.addEventListener(n,su));e.addEventListener('contextmenu',ev=>{if(ev.target.closest('.ocl-versa,.ocl-pompa'))ev.preventDefault()});
+ const g=new Image();g.onload=()=>{nuda=false;e.classList.remove('ocl-nuda');if(senzaRete){senzaRete=false;if(modo=='casa')fronte()}};g.onerror=()=>{nuda=senzaRete=true;e.classList.add('ocl-nuda');if(modo=='casa')fronte()};g.src='assets/orto/palafitta.webp';
+ CHI.forEach(c=>{if(facce[c]===-1)facce[c]=0;const i=new Image();i.src=FOTO+c+'-mini.webp'});prepara(prossimo()||'remo');['cristallo','seme-brace','seme-dente','seme-capel','seme-orecchio','seme-occhio',...FIORI.map(n=>'orto-'+n)].forEach(n=>{const i=new Image();i.src=FOTO+n+'.webp'});
+ modo='casa';scena=null;gioco=null;firma='';conto=Math.min(Math.max(conto,2.5),6);tic=0;guardato=0;testata();stanzaSu();fronte();appoggia();const s=$('scena');['wheel','touchmove'].forEach(n=>s.addEventListener(n,()=>{if(!scena)guardato=1},{passive:true}));if(window.ResizeObserver){occhiata=new ResizeObserver(appoggia);occhiata.observe(s)}
+}
+const molla=()=>{if(gioco&&gioco.giu){gioco.giu=0;gioco.dito=null}};addEventListener('blur',molla);
+function smonta(){const e=document.getElementById('ocPala');if(!e)return;clearInterval(scritto);scritto=finisci=null;scena=null;gioco=null;modo='casa';F=[];if(occhiata)occhiata.disconnect();occhiata=null;schermoGiu(e)}
+const AZ={apri,scegli:d=>scegli(+d.i),avanti:battuta,prova,parte,salta:saltaProva,affare,tieni,lascia,dono,saluta:esce,
+ cosa:d=>tocca(d.k),usa:d=>usa(d.k),potenzia:d=>potenzia(d.k,+d.c),casa(){if(!scena){modo='casa';firma='';fronte()}},gente(){if(!scena){modo=modo=='gente'?'casa':'gente';firma='';fronte()}},
+ suono(){S.opt.suoni=!S.opt.suoni;if(S.opt.suoni)suona('liv');salva();testata()},esci(){go('home')},tana(){go('tana')},palude(){if(S.mondi>1)S.mondo=1;go('orto')}};
+// per i pulsanti dell'orto: f = figura, t = in parole, v = vale la pena di passare
+function adesso(){const a=CHI.find(c=>P().p[c].a&&!manca(ordine(c))),u=miei().find(puoUsare),c=a||P().ultimo||'remo';return{f:c+'-mini',v:!!a||!!P().ogg.barca.l&&!!P().ogg.barca.via&&pieno('barca')||!P().turno,ig:!P().turno,t:a?OSPITI[a].n+' può tornare: hai quello che cercava':u?COSE[u].n+' si può usare':P().turno?'quattro ospiti che vogliono i raccolti della Palude':'qualcuno sta arrivando in barca'}}
+return{monta,smonta,giro,lontano,raccolto,adesso,pausa(){finisci&&finisci();molla()},inVisita:()=>!!scena};
+})();
+API.palafitta=()=>{carica();return S.eta?'<div class="oc" style="min-height:70vh"></div>':`<div class="oc">${testata('Orto Cosmico','Il gioco di GROW 420')}${htmlEta()}</div>`};
+API.entraPalafitta=()=>{carica();if(!S.eta)return;if(!palaAperta()){setTimeout(()=>go('orto'),0);return}Palafitta.monta();if(!raf){rientro();avvia()}};
 // all'apertura dell'app: mascotte (e stile) scelti già al loro posto prima del primo disegno
 function avvioApp(){carica();applica()}
 try{avvioApp()}catch(e){console.warn('Orto Cosmico',e)}
@@ -6887,6 +7241,7 @@ const navItems=[
 {id:'orto',label:'Orto',icon:'🛸',color:'var(--np)'},
 {id:'camerino',label:'Camerino',icon:'🎭',color:'var(--nk)',nascosta:true},
 {id:'tana',label:'La Tana',icon:'🛸',color:'var(--np)',nascosta:true},
+{id:'palafitta',label:'La palafitta',icon:'🛸',color:'var(--np)',nascosta:true},
 {id:'journal',label:'Journal',icon:'📓',color:'var(--np)'},
 {id:'gallery',label:'Galleria',icon:'🖼️',color:'var(--np)'},
 {id:'dashboard',label:'Dashboard',icon:'📊',color:'var(--nc)'},
@@ -7151,6 +7506,7 @@ case'profile':html=renderProfile();break;
 case'orto':html=OrtoCosmico.html();break;
 case'camerino':html=OrtoCosmico.camerino();break;
 case'tana':html=OrtoCosmico.tana();break;
+case'palafitta':html=OrtoCosmico.palafitta();break;
 default:html=renderHome()
 }
 // stessa pagina (toggle step, filtri, stoner…): niente fade-in e scroll invariato → niente "sfarfallio"
@@ -7185,6 +7541,7 @@ case'profile':initProfile();break;
 case'orto':OrtoCosmico.entra();break;
 case'camerino':OrtoCosmico.entraCamerino();break;
 case'tana':OrtoCosmico.entraTana();break;
+case'palafitta':OrtoCosmico.entraPalafitta();break;
 default:initHome()
 }
 Alerts.kick();

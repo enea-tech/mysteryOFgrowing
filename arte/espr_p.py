@@ -2,9 +2,10 @@
 #   python3 espr_p.py nome          -> strati/nome.svg e strati/nome-{chiusi,contento,duro}.svg: le palpebre sono ridisegnate, il resto e' lo stesso
 #   (strati.js e lotto.py)
 #   python3 espr_p.py volto nome    -> fin/nome-{parla,contento,duro}.png: bocca, guance e fronte si muovono con la loro pelle, inchiostro compreso
-import sys,os,math,pickle,importlib
+import sys,os,math,pickle,importlib,shutil
 import numpy as np
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 sys.path.insert(0,'.')
 # quale pezzo rifare, come si chiama la palpebra; per ogni faccia: quanto cala quella di sopra, quanto sale quella di sotto, quanto si aggrotta
 VISI={'remo':(5,'palp',dict(chiusi=(.95,0,0),contento=(.16,.42,0),duro=(.20,.12,.30))),
@@ -63,9 +64,13 @@ def denti(X,Y,C,L,giu,col=('#e6dcae','#8a7446')):   # aguzzi o storti, ognuno co
         v=(Y-giu)*np.sign(l)/abs(l);u=(X-x-k*v)/np.maximum(w*(1-np.clip(v,0,1)**1.4),.4);m=np.clip((1-np.abs(u))*w*.8,0,1)*(v>-.4)*(v<1);o=np.clip((1.45-np.abs(u))*w*.6,0,1)*(v<1.16)*(v>-.4);C=C*(1-o[...,None]*.85)+esa('#0c040a')*(o*.85)[...,None];c=esa(col[0])*(1-np.clip(.30+.45*u+.35*(1-np.clip(v,0,1)),0,1))[...,None]+esa(col[1])*np.clip(.30+.45*u+.35*(1-np.clip(v,0,1)),0,1)[...,None];C=C*(1-m[...,None])+c*m[...,None]
     return C
 def volto(n):
-    m=importlib.import_module(n);A=lambda v:np.asarray(Image.open(f'fin/{n}{v}.png').convert('RGBA'),np.float32)
+    m=importlib.import_module(n);os.makedirs('volti',exist_ok=True)
+    for v in('contento','duro'):   # si parte sempre dal disegno fermo, tenuto da parte: rilanciare non deforma due volte
+        f=f'fin/{n}-{v}.png'
+        if Image.open(f).info.get('volto')!='mosso':shutil.copy(f,f'volti/{n}-{v}.png')
+    A=lambda v:np.asarray(Image.open(f'volti/{n}{v}.png' if v else f'fin/{n}.png').convert('RGBA'),np.float32);segno=PngInfo();segno.add_text('volto','mosso')
     def pre(a):q=a.copy();q[...,:3]*=q[...,3:]/255;return q   # colori gia' moltiplicati per l'opacita': niente aloni ai bordi
-    def scrive(a,v):al=np.maximum(a[...,3:],1e-3);q=a.copy();q[...,:3]=np.where(a[...,3:]>.5,a[...,:3]*255/al,0);Image.fromarray(np.clip(q,0,255).round().astype('uint8'),'RGBA').save(f'fin/{n}-{v}.png')
+    def scrive(a,v):al=np.maximum(a[...,3:],1e-3);q=a.copy();q[...,:3]=np.where(a[...,3:]>.5,a[...,:3]*255/al,0);Image.fromarray(np.clip(q,0,255).round().astype('uint8'),'RGBA').save(f'fin/{n}-{v}.png',pnginfo=segno)
     if n=='remo':
         def dentro(X,Y,a,b,z,t):
             C=gola_(X,Y,a,b,z,t,'#14050c','#6c1f1c','#b4504a',.50);x,y=560,float(np.interp(560,X[0],b[0]))-13;r=np.hypot((X-x)/21,(Y-y)/9);C=C*(1-.7*S_(1.5,.9,np.hypot((X-x-2)/22,(Y-y-4)/9.5))[...,None]);mo=S_(1.04,.96,r)[...,None];c=esa('#f0c860')*(.62+.45*np.clip(-(X-x)/30-(Y-y)/14+.3,0,1))[...,None]*(1-.35*np.exp(-((r-.72)/.07)**2))[...,None];return C*(1-mo)+c*mo   # la moneta, sulla lingua
