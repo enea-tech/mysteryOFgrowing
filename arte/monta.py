@@ -56,19 +56,19 @@ def bordo(n,out,pelo=False):
         b=k.crop((0,1255,1320,1256)).getbbox();ImageDraw.Draw(k).rectangle((b[0],1262,b[2],1319),fill=255);ImageDraw.floodfill(k,(0,0),128);k=k.point(lambda v:0 if v==128 else 255)   # i vuoti chiusi tra le zampe diventano fondo arancio
         d=k.filter(ImageFilter.GaussianBlur(4)).point(lambda v:max(0,min(255,int((v-110)*7)))).crop((60,60,1260,1260))
     q=Image.new('RGBA',im.size,(224,122,53,255))
-    if n in('ninfea-2','ninfea-3') or n.startswith(('canna','alga','bollicina')):   # tra la mano e il viso, o tra una canna e l'altra, restano finestrelle chiuse: li' va china, l'arancio solo attorno alla sagoma
+    if n in('ninfea-2','ninfea-3') or n.startswith(('canna','alga','bollicina','palombaro')):   # tra la mano e il viso, o tra una canna e l'altra, restano finestrelle chiuse: li' va china, l'arancio solo attorno alla sagoma
         f=d.point(lambda v:255 if v>127 else 0);ImageDraw.floodfill(f,(0,0),128);
         while (np.asarray(f)==0).any():   # i vuoti grandi restano aperti, si chiudono solo le fessure
             y,x=np.argwhere(np.asarray(f)==0)[0];ImageDraw.floodfill(f,(int(x),int(y)),60);ImageDraw.floodfill(f,(int(x),int(y)),128 if (np.asarray(f)==60).sum()>(2500 if n=='canna-0' else 9000) else 200)
         f=f.point(lambda v:255 if v==128 else 0);d=ImageChops.lighter(d,ImageChops.invert(f.filter(ImageFilter.MaxFilter(3))));v=f
-        if n.startswith(('alga','bollicina')):v=v.filter(ImageFilter.GaussianBlur(13)).point(lambda k:255 if k>14 else 0)   # tondo
+        if n.startswith(('alga','bollicina','palombaro')):v=v.filter(ImageFilter.GaussianBlur(13)).point(lambda k:255 if k>14 else 0)   # tondo
         else:
             for _ in range(4):v=v.filter(ImageFilter.MaxFilter(11))
         q.paste((13,9,18,255),mask=ImageChops.invert(v.filter(ImageFilter.GaussianBlur(1.5))))
-    if n.startswith(('alga','bollicina')):   # contorno senza gradini: gli angoli vivi si arrotondano
+    if n.startswith(('alga','bollicina','palombaro')):   # contorno senza gradini: gli angoli vivi si arrotondano
         d=d.filter(ImageFilter.GaussianBlur(9)).point(lambda v:max(0,min(255,int((v-100)*9))));d=ImageChops.lighter(d,a.filter(ImageFilter.GaussianBlur(5)).point(lambda v:max(0,min(255,int((v-14)*12)))))
     q.putalpha(d);q.alpha_composite(im);q.resize((1024,1024),LZ).save(out)
-R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('micelio',R+'micelio.png');bordo('sgrinfio',R+'sgrinfio.png');bordo('tarantola',R+'tarantola.png',True);bordo('ninfea',R+'ninfea.png');bordo('canna',R+'canna.png');bordo('alga',R+'alga.png');bordo('bollicina',R+'bollicina.png');Image.open('fin/palude-molo.png').convert('RGB').save(R+'palude.webp',quality=88,method=6);bordo('lumacosmo',R+'lumacosmo.png');bordo('resina',R+'resina.png');bordo('muffetta',R+'muffetta.png');bordo('bulbo',R+'bulbo.png');bordo('fungo',R+'fungo.png');bordo('elettrico',R+'elettrico.png');bordo('golosa',R+'golosa.png');bordo('regina',R+'regina.png');[bordo(f'{n}-{i}',R+f'{n}-{i}.png') for n in('muffetta','bulbo','fungo','elettrico','golosa','regina','ninfea','canna','alga','bollicina') for i in range(4)];A.save(R+'garage.webp',quality=88,method=6)
+R=os.environ.get('INTERI','../assets/orto/');bordo('zorbo',R+'zorbo.png');bordo('nebula',R+'nebula.png');bordo('kaktus',R+'kaktus.png');bordo('micelio',R+'micelio.png');bordo('sgrinfio',R+'sgrinfio.png');bordo('tarantola',R+'tarantola.png',True);bordo('ninfea',R+'ninfea.png');bordo('canna',R+'canna.png');bordo('alga',R+'alga.png');bordo('bollicina',R+'bollicina.png');bordo('palombaro',R+'palombaro.png');Image.open('fin/palude-molo.png').convert('RGB').save(R+'palude.webp',quality=88,method=6);bordo('lumacosmo',R+'lumacosmo.png');bordo('resina',R+'resina.png');bordo('muffetta',R+'muffetta.png');bordo('bulbo',R+'bulbo.png');bordo('fungo',R+'fungo.png');bordo('elettrico',R+'elettrico.png');bordo('golosa',R+'golosa.png');bordo('regina',R+'regina.png');[bordo(f'{n}-{i}',R+f'{n}-{i}.png') for n in('muffetta','bulbo','fungo','elettrico','golosa','regina','ninfea','canna','alga','bollicina') for i in range(4)];A.save(R+'garage.webp',quality=88,method=6)
 v=o('vaso');v.alpha_composite(o('pianta-occhio'));v.save('fin/pianta-intera.png');bordo('pianta-intera',R+'pianta-occhio.png')
 G=os.environ.get('GIOCO','../assets/orto/scena/');os.makedirs(G,exist_ok=True)
 # la scena dell'orto: parete, mensola con la stessa luce viola, e le sei piante in strisce da cinque fasi (senza bordo arancio)
