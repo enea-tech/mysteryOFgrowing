@@ -78,3 +78,16 @@ def tappeto(x,y,w,h,l,seme):   # muschio cresciuto sull'orlo di un'asse: una mac
     for f in range(3):
         for i in range(int(w/9)):a=x+R.uniform(-.46,.46)*w;e=h*math.sqrt(max(0,1-(2*(a-x)/w)**2));b=y-e*(.85-.42*f)+R.uniform(-3,3);d=R.uniform(-6,6);z=R.uniform(6,12);s+=brush([(a,b+6),(a+d*.3,b),(a+d,b-z)],6,.1,.8)+brush([(a-1,b+5),(a-1+d*.3,b),(a-1+d,b-z*.7)],3.2,.1,.8,('#6f8c36','#94b24a','#cfe06a')[f])
     return s
+def gonfia(PP,box):   # una o piu' sagome unite, gonfiate come un palloncino solo: dove si toccano non resta nessuna giuntura
+    from PIL import Image,ImageDraw
+    x0,y0,x1,y1=box;W,H=x1-x0,y1-y0;M=Image.new('L',(W,H));d=ImageDraw.Draw(M);u=None
+    for Q in PP:d.polygon([(x-x0,y-y0) for x,y in Q],fill=255)
+    for s,n in((8,700),(4,300),(2,160)):
+        w,h=W//s,H//s;m=np.asarray(M.resize((w,h),Image.BOX),np.float32)/255;u=np.zeros((h,w),np.float32) if u is None else np.asarray(Image.fromarray(u).resize((w,h),Image.BILINEAR))*m
+        for _ in range(n):p=np.pad(u,1);u=((p[:-2,1:-1]+p[2:,1:-1]+p[1:-1,:-2]+p[1:-1,2:]+s*s)/4*m).astype(np.float32)
+    return 2*np.sqrt(np.maximum(0,np.asarray(Image.fromarray(u).resize((W,H),Image.BICUBIC))))
+def pelle_unica(z,box,pal,amb=.47,dif=.55,ao=.012,mo=1.6):   # il rilievo prende la stessa luce dappertutto; pal(x,y) -> 0..1 tra due tavolozze
+    from PIL import Image;from finitura import sfoca;import io,base64
+    x0,y0,x1,y1=box;P,Q,k=pal;z=sfoca(z.astype(np.float32),mo);gy,gx=np.gradient(z);n=np.sqrt(gx*gx+gy*gy+1);l=amb+dif*(-gx*LUC[0]-gy*LUC[1]+LUC[2])/n-np.clip((sfoca(z,15)-z)*ao,0,.30)
+    r=np.random.default_rng(8);g=sfoca(r.normal(0,1,z.shape).astype(np.float32),7);l=np.clip(l+g/g.std()*.016,0,1);Y,X=np.mgrid[y0:y1,x0:x1];K=np.clip(k(X,Y),0,1)[...,None]
+    T=lambda p:np.array([[int(tinta(p,i/255)[j:j+2],16) for j in(1,3,5)] for i in range(256)],np.float32);i=(l*255).astype(int);c=T(P)[i]*(1-K)+T(Q)[i]*K;b=io.BytesIO();Image.fromarray(c.round().astype('uint8')).save(b,'PNG');return f'<image x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"/>'
