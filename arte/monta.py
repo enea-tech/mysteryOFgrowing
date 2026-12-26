@@ -47,6 +47,11 @@ for n in('valvola','valvola-aperta'):
 # il pentolino di Nonna Nebula: socchiuso e scoperchiato, appeso sotto la mensola. A destra prende il verde della porta
 for n in('pentolino','pentolino-bolle'):
     a=np.asarray(penombra(o(n).crop((196,0,996,1176)),(.84,.76,.90))).astype(float);x=np.arange(a.shape[1])[None,::-1,None];k=.22*np.exp(-np.clip(x-14,0,None)/90)*(a[...,:3].max(-1,keepdims=True)>60);a[...,:3]=a[...,:3]+(255-a[...,:3])*k*np.array([.62,.86,.22]);Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').resize((300,441),LZ).save(S+n+'.webp',quality=88,method=6)
+# i semi della Tana e la bustina cucita: chiusa, e sveglia con la lingua fuori (il seme ci si appoggia nel gioco)
+for n in('viola','brace','occhio'):o('seme-'+n).crop((70,54,1130,1114)).resize((208,208),LZ).save(S+'seme-'+n+'.webp',quality=90)
+# nel vaso vuoto il seme sta gia' nella terra: stessa tela del vaso (600), sepolto per un quarto, con la sua ombra
+q=o('seme-viola').crop((70,54,1130,1114)).resize((190,190),LZ).rotate(-9,Image.BICUBIC);a=np.array(q);a[133:,:,3]=0;q=Image.fromarray(a);z=o('seme-zolla').crop((300,540,900,740)).resize((174,58),LZ);b=Image.new('RGBA',(600,600));d=Image.new('L',(600,600),0);ImageDraw.Draw(d).ellipse((226,410,392,446),fill=150);b.paste((14,8,14,255),(0,0),d.filter(ImageFilter.GaussianBlur(6)));b.alpha_composite(q,(208,300));y,x=np.mgrid[0:600,0:600];c=Image.new('RGBA',(600,600));c.alpha_composite(z,(214,397));e=np.array(c).astype(float);e[...,:3]*=.80;e[...,3]*=np.clip(424+13*np.sqrt(np.clip(1-((x-300)/104)**2,0,1))-y+.5,0,1);b.alpha_composite(Image.fromarray(e.astype('uint8'),'RGBA'));penombra(b,(.86,.78,.90)).save(S+'seme-in-terra.webp',quality=90)
+for n in('bustina','bustina-aperta'):o(n).crop((180,60,1030,1200)).resize((380,510),LZ).save(S+n+'.webp',quality=88,method=6)
 q=o('re-sasso-sotto');f=o('fiore');f=f.crop(f.getbbox());f=f.resize((int(f.width*600/f.height),600),LZ).rotate(-14,Image.BICUBIC,expand=True);a=np.asarray(f).astype(float);a[...,:3]=a[...,:3]*np.array([1.0,.80,.58])*.92+np.array([40,18,0]);a[...,3]*=.94;f=Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA')
 q.alpha_composite(f,(604-f.width//2,590-f.height//2));q.alpha_composite(o('re-sasso-sopra'));q.save('fin/fiore-ambra.png');quad(q,256).save(S+'fiore-ambra.webp',quality=90)
 import math
