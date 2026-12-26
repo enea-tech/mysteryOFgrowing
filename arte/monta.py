@@ -74,7 +74,10 @@ G=os.environ.get('GIOCO','../assets/orto/scena/');os.makedirs(G,exist_ok=True)
 # la scena dell'orto: parete, mensola con la stessa luce viola, e le sei piante in strisce da cinque fasi (senza bordo arancio)
 Image.open('fin/muro.png').convert('RGB').save(G+'orto-muro.webp',quality=84,method=6)
 m=o('mensola').crop((60,484,1140,720));a=np.asarray(m).astype(float);x=np.linspace(-1,1,a.shape[1])[None,:,None];a[...,:3]*=np.array([.86,.74,.92])*(1.04-.5*abs(x)**2.4);Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').save(G+'orto-mensola.webp',quality=86,method=6)
-for n in('muffetta','bulbo','fungo','elettrico','golosa','regina'):
+# la Palude: paesaggio, i due moli (stessa larghezza della scena, tagliati attorno alle assi: l'orlo sta a 177 e a 117 dall'alto) e altre sei strisce. Sfondo e moli in penombra, cosi' le piante restano davanti
+penombra(Image.open('fin/palude.png').convert('RGB').convert('RGBA').resize((1080,1240),LZ),(.80,.74,.82)).convert('RGB').save(G+'orto-palude.webp',quality=80,method=6)
+for k,y0 in((1,105),(2,165)):penombra(Image.open(f'fin/molo{k}f.png').convert('RGBA').crop((90,int(y0*1.5),1710,int(545*1.5))).resize((1080,545-y0),LZ),(.84,.78,.86)).save(G+f'orto-molo{k}.webp',quality=82,method=6)
+for n in('muffetta','bulbo','fungo','elettrico','golosa','regina','ninfea','canna','alga','bollicina','palombaro','loto'):
     q=Image.new('RGBA',(2400,480),(0,0,0,0))
     for i in range(5):q.paste(o(n+(f'-{i}' if i<4 else '')).resize((480,480),LZ),(i*480,0))
     q.save(G+f'orto-{n}.webp',quality=80,method=6)

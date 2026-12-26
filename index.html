@@ -1359,7 +1359,7 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-q.on{background:var(--sec);color:#141414;border-color:#141414}
 .oc-riga{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px solid var(--line)}
 .oc-ri{flex:none;width:40px;height:48px;image-rendering:pixelated}
-/* primo mondo dipinto */
+/* mondi dipinti: Garage e Palude */
 .oc-scena.dip{background:#1a1024}.oc-scena.dip>canvas{image-rendering:auto;pointer-events:none}
 .oc-dip{position:absolute;inset:0;overflow:hidden;background:#1a1024 url(assets/orto/scena/orto-muro.webp) 50% 0/cover no-repeat;pointer-events:none}
 .oc-dip i,.oc-dip img{position:absolute;display:block}
@@ -1372,8 +1372,8 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-pi.pronta .oc-luce{opacity:1}
 .oc-fa{position:absolute;inset:0;visibility:hidden}
 .oc-fa i{inset:0;background-size:500% 100%;background-position:var(--f,0%) 0;background-repeat:no-repeat}
-.oc-va{clip-path:inset(calc(var(--b) - .6%) 0 0 0)}
-.oc-ch{clip-path:inset(0 0 calc(100% - var(--b)) 0);transform-origin:50% var(--b)}
+.oc-va{clip-path:var(--cv,inset(calc(var(--b) - .6%) 0 0 0))}
+.oc-ch{clip-path:var(--cc,inset(0 0 calc(100% - var(--b)) 0));transform-origin:50% var(--b)}
 .oc-fa.ferma,.oc-fa.su{visibility:visible;z-index:2}.oc-fa.giu{visibility:visible;z-index:1}
 .oc-fa.ferma .oc-ch{animation:ocDond 3.4s ease-in-out infinite alternate}
 .oc-fa.su .oc-ch{animation:ocDond 3.4s ease-in-out infinite alternate,ocCresce .5s cubic-bezier(.3,.9,.4,1) both}
@@ -1395,8 +1395,24 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .dip .oc-v.vuoto .oc-lv{padding:6px 0}
 .dip .oc-pr{left:calc(18% + 4px);right:calc(18% + 4px);bottom:calc(var(--fr)/2 - 9px);height:5px;border:0;background:#3b3548}
 .dip .oc-v.pronto .oc-pr{background:#141414}.dip .oc-v.pronto .oc-pr i{background:#141414}
-html[data-oc-calm] .oc-dip .oc-ch,html[data-oc-calm] .oc-dip .oc-sp{animation-name:none}html[data-oc-calm] .oc-fa.su .oc-ch{animation:ocAppare .15s both!important}html[data-oc-calm] .oc-fa.colta .oc-ch{animation:ocVia .3s both!important}
-@media(prefers-reduced-motion:reduce){.oc-dip .oc-ch,.oc-dip .oc-sp{animation-name:none}.oc-fa.su .oc-ch{animation:ocAppare .15s both!important}.oc-fa.colta .oc-ch{animation:ocVia .3s both!important}}
+/* Palude Fluo: paesaggio, due moli, e chi sta chiuso nel vetro, nel casco o nella barca respira senza muovere il contenitore */
+.oc-palu{background:#160f2c url(assets/orto/scena/orto-palude.webp) 50% 0/100% auto no-repeat;animation:ocAppare .35s}
+.oc-palu .oc-me1{background-image:url(assets/orto/scena/orto-molo1.webp)}.oc-palu .oc-me2{background-image:url(assets/orto/scena/orto-molo2.webp);transform:none}
+.oc-palu .oc-me1::before{content:none}.oc-palu .oc-sp{top:var(--sy,0)}
+.oc-palu .oc-luce{background:radial-gradient(50% 50% at 50% 46%,rgba(226,255,120,.7),rgba(150,226,70,.32) 52%,rgba(120,200,60,0))}
+.oc-palu .oc-om{bottom:var(--om);background:radial-gradient(50% 50% at 50% 50%,rgba(6,3,12,.92),rgba(6,3,12,.62) 58%,rgba(6,3,12,0))}
+.oc-resp{-webkit-mask:var(--mr);mask:var(--mr);transform-origin:var(--or,50% 70%);animation:ocRespira 3.6s ease-in-out infinite alternate}
+.oc-fa.su .oc-resp{animation:ocRespira 3.6s ease-in-out infinite alternate,ocSale .55s cubic-bezier(.3,.9,.4,1) both}
+.oc-fa.colta .oc-resp{animation:ocAnima .62s ease-in both!important}
+.oc-pi.sagoma .oc-resp{visibility:hidden}.oc-palu .oc-pi.sagoma .oc-fa{filter:brightness(0) drop-shadow(0 0 1.5px rgba(214,255,110,.75));opacity:.66}
+@keyframes ocRespira{from{transform:none}to{transform:translateY(-.5%) scale(1.016,1.022)}}
+@keyframes ocSale{from{opacity:0;translate:0 5%;scale:.95}to{opacity:1;translate:0 0;scale:1}}
+@keyframes ocAnima{from{opacity:.95}to{opacity:0;transform:translateY(-26%) scale(1.1,1.16)}}
+.oc-buio{background:#130b17;border-radius:45%;opacity:0;animation:ocBatte 6.4s linear infinite}
+.oc-me1 .oc-buio{animation-duration:8.6s;animation-delay:-3s}
+@keyframes ocBatte{0%,91%,97%,100%{opacity:0}92.5%,95.5%{opacity:1}}
+html[data-oc-calm] .oc-dip .oc-ch,html[data-oc-calm] .oc-dip .oc-sp,html[data-oc-calm] .oc-dip .oc-resp,html[data-oc-calm] .oc-buio{animation-name:none}html[data-oc-calm] .oc-fa.su .oc-resp{animation:ocAppare .15s both!important}html[data-oc-calm] .oc-fa.colta .oc-resp{animation:ocVia .3s both!important}html[data-oc-calm] .oc-fa.su .oc-ch{animation:ocAppare .15s both!important}html[data-oc-calm] .oc-fa.colta .oc-ch{animation:ocVia .3s both!important}
+@media(prefers-reduced-motion:reduce){.oc-palu,.oc-dip .oc-ch,.oc-dip .oc-sp,.oc-dip .oc-resp,.oc-buio{animation-name:none}.oc-fa.su .oc-resp{animation:ocAppare .15s both!important}.oc-fa.colta .oc-resp{animation:ocVia .3s both!important}.oc-fa.su .oc-ch{animation:ocAppare .15s both!important}.oc-fa.colta .oc-ch{animation:ocVia .3s both!important}}
 .oc-ri.dip{width:54px;height:54px;margin:-3px -2px -3px -6px;image-rendering:auto;background-size:500% 100%;background-position:100% 0}
 .oc-riga.vuoto .oc-ri{filter:brightness(0) opacity(.55)}
 .oc-rt{flex:1;min-width:0}
@@ -2117,7 +2133,7 @@ function misura(){
  const cw=Math.round(W*z),ch=Math.round(H*z);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
  cx=cv.getContext('2d');cx.setTransform(z,0,0,z,0,0);cx.imageSmoothingEnabled=d;cx.clearRect(0,0,W,H);
  box.classList.toggle('dip',d);dipEl=$('ocDip');
- scenaOra=scenaDi();if(d){if(!dipEl&&dipOk)montaDip(box);misuraDip(box,w,h,u);sfondoDi='';return}
+ scenaOra=scenaDi();if(dipEl&&dipEl._w!==S.mondo){dipEl.remove();dipEl=null}if(d){if(!dipEl&&dipOk[S.mondo])montaDip(box);misuraDip(box,w,h,u);sfondoDi='';return}
  if(dipEl){dipEl.remove();dipEl=null}
  h1=Math.round(H*.43);h2=Math.round(H*.96);
  const r1=Math.round(H*.55),r2=Math.round(H*.93),l=W/3;
@@ -2146,37 +2162,48 @@ function disegna(dt){
  if(typeof disegnaCompagni==='function')disegnaCompagni(cx,dt);
  for(let q=part.length-1;q>=0;q--){const a=part[q];a.v-=dt;if(a.v<=0){part.splice(q,1);continue}a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=70*dt;R(cx,a.c,a.x,a.y,a.v>.4?2:1,a.v>.4?2:1)}
 }
-// ═══ il primo mondo è dipinto: parete, due mensole e sei piante, ognuna in una striscia con le sue cinque fasi ═══
-const ORTO='assets/orto/scena/',PIA=['muffetta','bulbo','fungo','elettrico','golosa','regina'],
- BORDO=[.74,.715,.7,.745,.735,.77],            // dove finisce il vaso: sopra la pianta si muove, sotto sta tutto fermo
+// ═══ i mondi dipinti: uno sfondo, due ripiani e sei piante, ognuna in una striscia con le sue cinque fasi ═══
+const ORTO='assets/orto/scena/',
+ // b: dove finisce il vaso (sopra la pianta si muove, sotto sta tutto fermo)
+ DIP=[{f:'muro',m:['mensola'],p:['muffetta','bulbo','fungo','elettrico','golosa','regina'],b:[.74,.715,.7,.745,.735,.77]},
+ // z: grandezza, x: spostamento, a: altezza a cui la pianta tocca le assi; css: ritaglio di ciò che ondeggia e zona di chi respira dentro vetro, casco e barca
+ {f:'palude',m:['molo1','molo2'],p:['ninfea','canna','alga','bollicina','palombaro','loto'],b:[.675,.6,.625,.3,.275,0],
+  z:[1,.95,.93,.95,.95,1.02],x:[0,-8,-13,2,10,-10],a:[.955,.935,.94,.915,.935,.945],
+  css:['--sy:5%','','',
+   '--cc:polygon(0 0,100% 0,100% 30%,40% 30%,33.5% 36.5%,29% 43%,0 43%);--cv:polygon(100% 29.5%,100% 100%,0 100%,0 42.5%,29% 42.5%,33.5% 36%,40% 29.5%);--mr:radial-gradient(31% 21% at 49% 56%,#000 62%,transparent)',
+   '--cc:polygon(0 0,100% 0,100% 27.5%,76% 27.5%,69% 24.5%,61% 21.5%,55% 19%,56% 3%,33% 3%,31% 18%,29.5% 27.5%,26.2% 34.5%,23.5% 45%,22.5% 62%,0 62%);--cv:polygon(100% 27%,100% 100%,0 100%,0 62%,22.5% 62%,23.5% 45%,26.2% 34.5%,29.5% 27%,31% 18%,33% 3%,56% 3%,55% 18.6%,61% 21%,69% 24%,76% 27%);--mr:radial-gradient(21% 28% at 47.5% 54%,#000 66%,transparent)',
+   '--mr:radial-gradient(27% 40% at 50% 53%,#000 74%,transparent);--or:50% 82%;--sy:5%']}],
  VISI={1:'zorbo',2:'nebula',3:'sgrinfio',4:'micelio',5:'tarantola',6:'lumacosmo'};            // compagni già ridisegnati (gli altri restano a pixel finché non tocca a loro)
-let dipOk=0,dipEl=null,fasi=[],saltiP=[],sporaIm=null,sporche=false,scenaOra='';   // dipOk: 0 sto guardando se i disegni ci sono, 1 ci sono, -1 niente rete (scena a pixel)
-const dipinto=()=>S.mondo===0&&dipOk>=0,scenaDi=()=>dipinto()?(dipOk?'dip':'attesa'):'pixel';
-// prima solo la parete: se manca (primo avvio senza rete) non si chiede altro
+let dipOk=DIP.map(()=>0),dipVa=[],dipEl=null,fasi=[],saltiP=[],sporaIm=null,sporche=false,scenaOra='';   // dipOk, per ogni mondo: 0 sto guardando se i disegni ci sono, 1 ci sono, -1 niente rete (scena a pixel)
+const dipinto=()=>dipOk[S.mondo]>=0,scenaDi=()=>dipinto()?(dipOk[S.mondo]?'dip':'attesa')+S.mondo:'pixel';
+// prima solo lo sfondo: se manca (primo avvio senza rete) non si chiede altro
 function preparaDip(){
- if(dipOk>0||sporaIm)return;dipOk=0;sporaIm=new Image();
- const poi=v=>{dipOk=v;if(v<0)sporaIm=null;if(cv){misura();if(tab==='vasi')pannello()}},no=()=>{if(dipOk>=0)poi(-1)},m=new Image();
- m.onerror=no;m.onload=()=>{sporaIm.src=ORTO+'spora.webp';poi(1);['mensola',...PIA].forEach(n=>{const im=new Image();im.onerror=no;im.src=ORTO+'orto-'+n+'.webp'})};m.src=ORTO+'orto-muro.webp';
+ const w=S.mondo,d=DIP[w];if(!d||dipOk[w]>0||dipVa[w])return;dipOk[w]=0;dipVa[w]=1;
+ const poi=v=>{dipOk[w]=v;if(v<0){dipVa[w]=0;if(sporaIm&&!sporaIm.naturalWidth)sporaIm=null}if(cv&&S.mondo===w){misura();if(tab==='vasi')pannello()}},no=()=>{if(dipOk[w]>=0)poi(-1)},m=new Image();
+ m.onerror=no;m.onload=()=>{if(!sporaIm){sporaIm=new Image();sporaIm.src=ORTO+'spora.webp'}poi(1);[...d.m,...d.p].forEach(n=>{const im=new Image();im.onerror=no;im.src=ORTO+'orto-'+n+'.webp'})};m.src=ORTO+'orto-'+d.f+'.webp';
 }
-const stri=i=>dipOk>0?`background-image:url(${ORTO}orto-${PIA[i]}.webp)`:'';
+const stri=i=>dipOk[S.mondo]>0?`background-image:url(${ORTO}orto-${DIP[S.mondo].p[i]}.webp)`:'';
+const buio=(x,y,l,a)=>`<i class="oc-buio" style="left:${x}%;top:${y}%;width:${l}%;height:${a}%"></i>`;   // la palpebra di chi guarda dal buio
 function montaDip(box){
- dipEl=document.createElement('div');dipEl.id='ocDip';dipEl.className='oc-dip';dipEl.setAttribute('aria-hidden','true');
- dipEl.innerHTML='<i class="oc-me1"></i><i class="oc-me2"></i>'+PIA.map((_,i)=>`<div class="oc-pi" style="--b:${BORDO[i]*100}%"><i class="oc-om"></i><i class="oc-luce"></i>${['a','b'].map(()=>`<span class="oc-fa"><i class="oc-va" style="${stri(i)}"></i><i class="oc-ch" style="${stri(i)}"></i></span>`).join('')}<img class="oc-sp" src="${ORTO}spora.webp" alt=""></div>`).join('')+PIA.map((_,i)=>{const c=i+1;return`<img class="oc-ai${VISI[c]?'':' px'}" src="${VISI[c]?ORTO+VISI[c]+'-mini.webp':sprUrl(c,0)}" alt="">`}).join('');
+ const d=DIP[S.mondo],pal=!!d.z;dipEl=document.createElement('div');dipEl.id='ocDip';dipEl.className='oc-dip'+(pal?' oc-palu':'');dipEl._w=S.mondo;dipEl.setAttribute('aria-hidden','true');
+ dipEl.innerHTML=`<i class="oc-me1">${pal?buio(34.6,33.6,4.6,4.6):''}</i><i class="oc-me2">${pal?buio(64.8,24.6,4.2,4.2):''}</i>`+d.p.map((_,i)=>{const c=pal?d.css[i]:'';return`<div class="oc-pi" style="--b:${d.b[i]*100}%${pal?`;--om:${(1-d.a[i])*100-5}%;${c}`:''}"><i class="oc-om"></i><i class="oc-luce"></i>${['a','b'].map(()=>`<span class="oc-fa"><i class="oc-va" style="${stri(i)}"></i><i class="oc-ch" style="${stri(i)}"></i>${c?`<i class="oc-resp" style="${stri(i)}"></i>`:''}</span>`).join('')}<img class="oc-sp" src="${ORTO}spora.webp" alt=""></div>`}).join('')+d.p.map((_,i)=>{const c=i+1;return`<img class="oc-ai${VISI[c]?'':' px'}" src="${VISI[c]?ORTO+VISI[c]+'-mini.webp':sprUrl(c,0)}" alt="">`}).join('');
  box.prepend(dipEl);fasi=Array(NV).fill(-2);saltiP=Array(NV).fill(0);
 }
-// misure in pixel veri: la mensola segue la larghezza, le piante riempiono lo spazio che resta
+// misure in pixel veri: il ripiano segue la larghezza, le piante riempiono lo spazio che resta
 function misuraDip(box,w,h,u){
- const k=w/1080,l=w/3,s=Math.min(l*1.3,(h-188*k-4)/1.93),riga=.965*s+94*k,m2=h-131*k,m1=m2-riga-Math.max(0,h-2*riga)*.35;
- const q=c=>dipEl?[...dipEl.querySelectorAll(c)]:[],p=q('.oc-pi'),a=q('.oc-ai');q('.oc-me1,.oc-me2').forEach((e,i)=>{e.style.top=((i?m2:m1)-16*k)+'px';e.style.height=236*k+'px'});
- posti=Array.from({length:NV},(_,i)=>{const x=l*(i%3)+l/2,y=(i<3?m1:m2)+34*k,b=box.querySelector('[data-v="'+i+'"]'),alt=y+94*k-(y-.965*s);
-  if(p[i])p[i].style.cssText+=`;left:${x-s/2}px;top:${y-.982*s}px;width:${s}px;height:${s}px`;
+ const D=DIP[S.mondo],k=w/1080,l=w/3;let s,riga,y1,y2,me;   // y1, y2: dove poggiano le piante delle due file; me: alto e altezza dei due ripiani
+ if(D.z){s=Math.min(446*k,(h-184*k)/1.89);riga=.945*s;y2=h-104*k;y1=y2-riga-74*k-Math.max(0,h-184*k-2*riga)*.45;me=[[y1-169*k,440*k],[y2-109*k,380*k]];if(dipEl)dipEl.style.backgroundPositionY=clamp((y1/k-592)*.5,-90,0)*k+'px'}
+ else{s=Math.min(l*1.3,(h-188*k-4)/1.93);riga=.965*s+94*k;const m2=h-131*k,m1=m2-riga-Math.max(0,h-2*riga)*.35;y1=m1+34*k;y2=m2+34*k;me=[m1,m2].map(m=>[m-16*k,236*k])}
+ const q=c=>dipEl?[...dipEl.querySelectorAll(c)]:[],p=q('.oc-pi'),a=q('.oc-ai');q('.oc-me1,.oc-me2').forEach((e,i)=>{e.style.top=me[i][0]+'px';e.style.height=me[i][1]+'px'});
+ posti=Array.from({length:NV},(_,i)=>{const x=l*(i%3)+l/2,y=i<3?y1:y2,b=box.querySelector('[data-v="'+i+'"]'),alt=y+94*k-(y-.965*s),z=D.z?s*D.z[i]:s;
+  if(p[i])p[i].style.cssText+=`;left:${x-z/2+(D.z?D.x[i]*k:0)}px;top:${y-(D.z?D.a[i]:.982)*z}px;width:${z}px;height:${z}px`;
   const d=clamp(76*k*1.25,30,52);if(a[i])a[i].style.cssText=`left:${Math.max(i%3?0:3,x-l*.32-d*.62)}px;top:${Math.min(h-d-3,y+56*k-d/2)}px;width:${d}px;height:${d}px`;
   if(b){b.style.left=(x-l/2)+'px';b.style.width=l+'px';b.style.top=(y-.965*s)+'px';b.style.height=alt+'px';b.style.setProperty('--fr',76*k+'px')}
   return{x:x/u,y:y/u}});
 }
 function stadioDip(i){
- const T=OC_CONFIG.vasi[i].tempo,k=cresc[0][i]/T;
- if(!S.vasi[0][i])return -1;
+ const T=OC_CONFIG.vasi[i].tempo,k=cresc[S.mondo][i]/T;
+ if(!S.vasi[S.mondo][i])return -1;
  if(auto(i))return T<=1?4:Math.min(4,Math.floor(k*5));
  return k>=1?4:T<=1?(k<.5?0:2):Math.min(3,Math.floor(k*4));   // il primo vaso è rapidissimo: salta due fasi, così non sfarfalla
 }
@@ -2205,7 +2232,7 @@ const terra=(x,W,H,h,c,c2,r,n=30)=>{R(x,c,0,h,W,H-h);for(let y=h+4,k=5;y<H;y+=k,
 const stelle=(x,W,h,n,r,c='#fff')=>{for(let q=0;q<n;q++){x.globalAlpha=.3+r()*.7;R(x,c,r()*W,r()*h,1,1)}x.globalAlpha=1};
 const occhiello=(x,X,Y,r,c)=>{disco(x,'#fffdf0',X,Y,r);disco(x,c||'#1a1024',X+1,Y,Math.max(1,r-2))};
 MONDI.push(
-{nome:'Palude Fluo',sub:'Le lucciole hanno gli occhiali. Tu no.',col:'#2EF2C8',
+{nome:'Palude Fluo',sub:'Sotto le assi qualcuno conta i giorni.',col:'#2EF2C8',
  piante:['Ninfea Miope','Canna Fosforina','Alga Canterina','Bollicina Pigra','Fungo Palombaro','Loto Stralunato'],
  pal:['#0f6e5c','#1fb38c','#7dffc4','#d23ad8','#ff9df0','#e8ff5a','#4a2a78','#7a4ec0'],
  bg(x,W,H,h1,h2){const r=seme(21);for(let y=0;y<h1;y+=4)R(x,['#1a0f3c','#22124a','#2c1659','#3a1a68','#4a1f76'][Math.floor(y/h1*5)],0,y,W,4);stelle(x,W,h1*.6,26,r,'#c8ffe8');
@@ -2449,9 +2476,9 @@ Object.assign(API,{
  eta(ok){carica();if(!ok){go('home');return}S.eta=true;S.t=Date.now();salva();renderPage()},
  tab(k){tab=k;disegnaTabs();pannello()},
  qta(n){qta=n;pannello()},
- mondo(w){if(w>=S.mondi)return;S.mondo=w;part.length=0;disegnaMondi();misura();pannello();barre()},
+ mondo(w){if(w>=S.mondi)return;S.mondo=w;part.length=0;preparaDip();disegnaMondi();misura();pannello();barre()},
  apri(w){if(w!==S.mondi||w>=NM)return;const c=OC_CONFIG.costoMondi[w];if(S.spore<c){suona('no');annuncia('<b>Ancora chiuso</b><span>Servono '+fmt(c)+' ✨</span>');return}
-  S.spore-=c;S.mondi=w+1;S.maxMondi=Math.max(S.maxMondi,S.mondi);S.vasi[w][0]=Math.max(1,S.vasi[w][0]);S.mondo=w;cresc[w].fill(0);cresc[w][0]=1e-6;suona('liv');annuncia('<b>Nuovo mondo!</b><span>'+E(MONDI[w].nome)+'</span>');avvisa('mondo',w);disegnaTabs();disegnaMondi();pannello();salva()},
+  S.spore-=c;S.mondi=w+1;S.maxMondi=Math.max(S.maxMondi,S.mondi);S.vasi[w][0]=Math.max(1,S.vasi[w][0]);S.mondo=w;cresc[w].fill(0);cresc[w][0]=1e-6;suona('liv');annuncia('<b>Nuovo mondo!</b><span>'+E(MONDI[w].nome)+'</span>');avvisa('mondo',w);preparaDip();disegnaTabs();disegnaMondi();pannello();salva()},
  compra(i){const w=S.mondo,n=qta||maxN(w,i),e=!S.vasi[w][i];if(compra(w,i,n)){if(e){cresc[w][i]=1e-6}salti[i]=1;scintille(i,6);suona('compra');aggiorna()}else{suona('no');const b=document.querySelector('[data-r="'+i+'"] .oc-buy');if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}}},
  ritira(){const p=ritiraPend();const o=$('ocOff');if(o)o.remove();suona('liv');salva();if(inGioco()||inTana()){annuncia('<b>+'+fmt(p.s)+' ✨</b><span>Bentornato in questa dimensione</span>');aggiorna()}},
 });
@@ -2794,7 +2821,7 @@ ${p?`<p class="oc-pross">Prossimo sblocco: <b>${p[0]==='pg'?'un nuovo personaggi
 Object.assign(API,{
  salto(){const c=criSalto();if(!c){suona('no');annuncia('<b>Portale chiuso</b><span>Si apre dal mondo '+OC_CONFIG.salto.mondoMin+'</span>');return}
   finestra('ocSalta','Fai il Salto?',`<div class="oc-off-s">🌀</div><p>Spore, vasi e mondi ripartono da zero.</p><p>Ricevi <b>${c} 🔮</b> e la resa sale a <b>+${Math.round((S.salti+1)*OC_CONFIG.salto.resa*100)}%</b> per sempre.</p>`,[['Salta','OrtoCosmico.saltoSi()'],['Resto qui','OrtoCosmico.chiudi()',1]])},
- saltoSi(){chiudiFin();const c=salta();if(!c)return;suona('salto');part.length=0;tab='vasi';disegnaTabs();disegnaMondi();pannello();barre();annuncia('<b>Salto riuscito!</b><span>+'+c+' 🔮 · resa +'+Math.round(S.salti*OC_CONFIG.salto.resa*100)+'%</span>');salva()},
+ saltoSi(){chiudiFin();const c=salta();if(!c)return;suona('salto');part.length=0;tab='vasi';preparaDip();disegnaTabs();disegnaMondi();pannello();barre();annuncia('<b>Salto riuscito!</b><span>+'+c+' 🔮 · resa +'+Math.round(S.salti*OC_CONFIG.salto.resa*100)+'%</span>');salva()},
  chiudi:chiudiFin,
  bonus(id){const b=BONUS.find(x=>x.id===id);if(!b||B(id)>=b.max)return;const c=costoBonus(b);if(S.cri<c){suona('no');annuncia('<b>Mancano '+(c-S.cri)+' 🔮</b><span>Missioni, livelli e Salti ne danno</span>');return}S.cri-=c;S.bonus[id]=B(id)+1;suona('liv');pannello();salva()}
 });
@@ -3661,7 +3688,7 @@ function fronte(){
  else if(modo=='semi'){const libero=S.tana.vasi.findIndex(v=>v&&!v.p);if(!(S.tana.vasi[sel]&&!S.tana.vasi[sel].p))sel=libero;
   h=`<p>${libero<0?'I vasi sono tutti occupati. Ecco i semi che hai.':'Cosa pianti nel vaso '+['a sinistra','al centro','a destra'][sel]+'?'}</p><div class="oct-file oct-tre">${Object.keys(PIANTE).map(k=>{const n=k=='viola'?1:S.tana.semi[k];return b('pianta',`${PIANTE[k].n}<small>${k=='viola'?'sempre':n?'× '+n:'dal baratto'}, ${Math.round(PIANTE[k].tempo/velOra())} s</small>`,'v',`data-k="${k}" ${n&&libero>=0?'':'disabled'}`)}).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`}
  else if(modo=='banco')h=`<p>Con i Cristalli 🔮 migliori la Tana. Ne hai <b>${fmt(S.cri)}</b>: arrivano da missioni e livelli.</p><div class="oct-file oct-tre">${[['acqua','Vasi col fondo','sete più lenta',4],['lampada','Lampada viola','crescita +35%',8],['terra','Terra grassa','un fiore in più',14]].map(([k,t,d,c])=>b('migliora',`${t}<small>${S.tana.migl[k]?'fatto':d+', '+c+' 🔮'}</small>`,S.tana.migl[k]?'':'v',`data-k="${k}" data-c="${c}" ${S.tana.migl[k]||S.cri<c?'disabled':''}`)).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`;
- else if(modo=='fine')h=`<p><b>Per ora la storia si ferma qui.</b> Zorbo, Nonna Nebula, Kaktus, DJ Micelio, Sgrinfio, Tarantola 404, Lumacosmo e Prof. Resina continuano a passare con altri scambi. Fuori dalla porta, intanto, due voci identiche litigano su chi deve bussare per prima.</p><div class="oct-file">${b('casa','Continua','v')}</div>`;
+ else if(modo=='fine')h=`<p><b>Per ora la storia si ferma qui.</b> Zorbo, Nonna Nebula, Kaktus, DJ Micelio, Sgrinfio, Tarantola 404, Lumacosmo e Prof. Resina continuano a passare con altri scambi. Sotto la porta, intanto, entra un filo d'acqua viola. Viene dalla Palude, e qui non piove da un mese.</p><div class="oct-file">${b('casa','Continua','v')}</div>`;
  else if(modo=='visita'&&scena){const s=scena;
   if(s.fase=='attendi')h=`<div class="oct-file">${b('salta','Salta','','style="opacity:.75"')}</div>`;
   else if(s.fase=='parla')h=`<div class="oct-file">${s.o.parla[s.n].s.map((c,i)=>b('scegli',c.t,'scelta',`data-i="${i}"`)).join('')}</div>`;
