@@ -7,7 +7,7 @@ elif n.startswith(('pianta','fiore')):k=dict(onda=2.5,vol=.6,ao=.42,giri=60,line
 elif n.startswith('brodo') or n in('seme','spora','goccia','vaso','foglia-secca'):k=dict(onda=6,vol=.8,ao=.4,giri=200)
 if n.startswith('fungo'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith('elettrico'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
-if n.startswith(('golosa','regina','ninfea','canna','alga')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
+if n.startswith(('golosa','regina','ninfea','canna','alga','bollicina')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dict(onda=1.2 if n.startswith(('tarantola','cu-')) else 3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
@@ -44,6 +44,13 @@ if n.startswith('alga'):   # la voce fa luce: dalla gola sulle labbra, sul docci
         f=int(n[-1]);V,A_=(1.,.88,.30),(.35,.95,.70);acq=((A_,.22*G(250,800,130,30)+.24*G(840,806,120,26)),)
         c=q[...,:3]*(1-.17*(1-np.clip(G((560,515,515,515)[f],(780,700,700,560)[f],330,280)*1.4+G(600,870,420,70)*.5,0,1)))[...,None]
         LL=(((V,.34*G(560,776,56,40)+.24*G(560,830,150,26)),),((V,.20*G(515,814,220,16)+.05*G(515,740,90,60)),),((V,.42*G(515,818,230,14)+.12*G(515,780,120,40)),),((V,.40*G(515,684,40,34)+.24*G(500,690,130,90)+.16*G(700,610,50,60)+.16*G(515,820,150,24)),))[f]+acq
+    for col,k in LL:c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
+    q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
+if n.startswith('bollicina'):   # le bolle fanno luce di sogno: rosa e viola sui petali, sulle foglie, sul collo; il vetro rimanda la luna verde
+    import numpy as np;from finitura import lum,S
+    q=np.asarray(r,np.float32)/255;H_,W_=q.shape[:2];Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)*1200/H_;X=(X-26)/.95;Y=(Y-40)/.95;G=lambda x,y,a,b:np.exp(-((X-x)/a)**2-((Y-y)/b)**2);su=(.05+.95*S(.10,.34,lum(q[...,:3])))[...,None]
+    c=q[...,:3]*(1-.20*(1-np.clip(G(540,700,360,260)*1.4+G(600,240,460,170)*.8,0,1)))[...,None]
+    LL=(((.96,.56,1.),.30*G(320,300,70,70)+.30*G(540,215,60,50)+.30*G(800,245,70,60)+.20*G(600,330,110,40)+.16*G(420,420,120,70)+.12*G(218,430,110,30)+.20*G(700,640,60,26)),((.40,1.,.70),.20*G(280,640,60,140)+.14*G(960,760,40,140)+.12*G(760,960,120,60)),((1.,.86,.50),.14*G(420,960,240,70)))
     for col,k in LL:c=1-(1-c)*(1-np.array(col,np.float32)*k[...,None]*su)
     q=q.copy();q[...,:3]=np.clip(c,0,1);r=Image.fromarray((q*255).round().astype('uint8'),'RGBA')
 r.save(f'fin/{n}.png')

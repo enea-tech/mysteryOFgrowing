@@ -91,3 +91,19 @@ def pelle_unica(z,box,pal,amb=.47,dif=.55,ao=.012,mo=1.6,piu=0):   # il rilievo 
     x0,y0,x1,y1=box;P,Q,k=pal;z=sfoca(z.astype(np.float32),mo);gy,gx=np.gradient(z);n=np.sqrt(gx*gx+gy*gy+1);l=amb+dif*(-gx*LUC[0]-gy*LUC[1]+LUC[2])/n-np.clip((sfoca(z,15)-z)*ao,0,.30)
     r=np.random.default_rng(8);g=sfoca(r.normal(0,1,z.shape).astype(np.float32),7);l=np.clip(l+g/g.std()*.016+piu,0,1);Y,X=np.mgrid[y0:y1,x0:x1];K=np.clip(k(X,Y),0,1)[...,None]
     T=lambda p:np.array([[int(tinta(p,i/255)[j:j+2],16) for j in(1,3,5)] for i in range(256)],np.float32);i=(l*255).astype(int);c=T(P)[i]*(1-K)+T(Q)[i]*K;b=io.BytesIO();Image.fromarray(c.round().astype('uint8')).save(b,'PNG');return f'<image x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"/>'
+def corda(P,W,pal,segni=1,china=1,colore=1,orlo=5.5):   # un tralcio tondo fatto di sfere: dove gira stretto resta tondo anche il contorno. pal(t) -> tavolozza
+    pal_=pal if callable(pal) else (lambda t:pal);C=cr(P,False,16);w=cr([(i*50,v) for i,v in enumerate(W)],False,16);n=min(len(C),len(w));D=[0]
+    for a,b in zip(C,C[1:n]):D.append(D[-1]+math.dist(a,b))
+    m=max(2,int(D[-1]/2.6));L=[]
+    for i in range(m+1):
+        d=D[-1]*min(1,i/m);j=min(n-2,max(0,int(np.searchsorted(D,d))-1));f=(d-D[j])/((D[j+1]-D[j]) or 1);L.append((C[j][0]+(C[j+1][0]-C[j][0])*f,C[j][1]+(C[j+1][1]-C[j][1])*f,max(1.2,w[j][1]/2),i/m,(C[j+1][0]-C[j][0],C[j+1][1]-C[j][1])))
+    s=f'<g fill="{INK}">'+''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r+orlo:.1f}"/>' for x,y,r,_,_ in L)+'</g>' if china else ''
+    if colore:
+        for k in range(8):   # dal bordo in ombra al filo di luce
+            for x,y,r,t,_ in L:s+=f'<circle cx="{x-r*.045*k:.1f}" cy="{y-r*.06*k:.1f}" r="{r*(1-.115*k):.1f}" fill="{tinta(pal_(t),.22+.085*k)}"/>'
+    if segni:
+        for i in range(2,len(L)-2,4):
+            x,y,r,t,(dx,dy)=L[i];d=math.hypot(dx,dy) or 1;nx,ny=-dy/d,dx/d
+            if nx*.5+ny*.62<0:nx,ny=-nx,-ny
+            if nx*.5+ny*.62>.25:s+=brush([(x+nx*r*1.02,y+ny*r*1.02),(x+nx*r*(.5+.1*(i%3))+1,y+ny*r*(.5+.1*(i%3)))],3.8,.05,.85)
+    return s
