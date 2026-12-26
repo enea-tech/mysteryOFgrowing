@@ -1866,7 +1866,7 @@ const OC_CONFIG={
  tana:{resa:.6,                                // un punto di baratto nella Tana = 0,6 secondi della produzione dell'orto
   stanza:.05,                                  // ogni livello di ogni oggetto dei clienti: +5% di Spore, orto dei vasi compreso
   livSec:[150,500,1400,3600],livCri:[5,10,18,30], // per salire al livello 2, 3, 4, 5: secondi di produzione, oppure Cristalli
-  semi:{brace:{sec:45,cri:2},dente:{sec:70,cri:3},occhio:{sec:150,cri:5}},busta:.3}, // un seme comprato; e quanto spesso un cliente lascia una bustina (alla quarta volta senza, di sicuro)
+  semi:{brace:{sec:45,cri:2},dente:{sec:20,cri:1},occhio:{sec:150,cri:5}},busta:.3}, // un seme comprato; e quanto spesso un cliente lascia una bustina (alla quarta volta senza, di sicuro)
 };
 const CHIAVE='oc_save_v1', NV=OC_CONFIG.vasi.length, NM=6;
 const API={};
@@ -3009,8 +3009,8 @@ const Tana=(()=>{
 const PIANTE={
  viola:{n:'Viola Notte',img:'pianta-comune',tempo:36,sp:4,rar:'comune'},
  brace:{n:'Brace Lenta',img:'pianta-brace',tempo:55,sp:7,rar:'insolita',da:1,peso:3},   // da = visite di Zorbo dopo cui la conosci, peso = quanto spesso sta nelle bustine
- // eta = quattro disegni di crescita più quello col dente d'oro. oro: pronta è già pronta, ma dopo altri «dopo» secondi rende «per» volte tanto e ridà il seme; se la cogli prima, il seme è perso
- dente:{n:'Dente di Leone',img:'pianta-dente',eta:1,tempo:60,sp:7,rar:'insolita',da:2,peso:3,oro:{dopo:45,per:3}},
+ // eta = quattro disegni di crescita più quello col dente d'oro. una = il seme si consuma sempre, quindi costa meno di quello che rende l'oro. oro: pronta è già pronta, ma dopo altri «dopo» secondi rende «per» volte tanto
+ dente:{n:'Dente di Leone',img:'pianta-dente',eta:1,tempo:60,sp:7,rar:'insolita',da:2,peso:3,una:1,oro:{dopo:45,per:5}},
  occhio:{n:'Occhio Pigro',img:'pianta-occhio',tempo:100,sp:15,rar:'rara',da:3,peso:1}
 };
 const matura=v=>v.g>=1&&(!PIANTE[v.p].oro||v.o>=1),fase=v=>v.g<.3?1:v.g<.65?2:v.g<1?3:v.o>=1?5:4;
@@ -3775,16 +3775,16 @@ const tacche=l=>`<span class="oct-tacche" role="img" aria-label="Livello ${l} di
 /* piante */
 const legati=()=>1+S.tana.migl.nodi;   // fiori in più per ogni filo di seta
 function semina(p,a){const v={p,g:S.tana.migl.coperta?.2:0,a,f:0};if(S.tana.fili>0){S.tana.fili--;v.l=1}return v}
-function raccogli(v,meno){const n=(2+(v.f==2?1:0)+S.tana.migl.terra+(v.l?legati():0))*(v.x||1)-meno,cur=!v.s||S.tana.migl.calzino,P=PIANTE[v.p],oro=!!P.oro&&v.o>=1,seme=v.p!='viola'&&(!P.oro||oro);S.tana.inv[v.p]+=n;if(cur)S.tana.pre[v.p]+=n;const sp=Math.round(P.sp*(oro?P.oro.per:1)*valore()*(S.tana.migl.tela?2:1));guadagna(sp);daiXp(2+S.liv*.5);conta('racc');if(oro)conta('oro');if(seme)S.tana.semi[v.p]++;return{n,cur,sp,oro,seme}}
-// una mano svelta raccoglie e ripianta lo stesso seme. Un fiore se lo tiene, finché Sgrinfio non diventa complice
+function raccogli(v,meno){const n=(2+(v.f==2?1:0)+S.tana.migl.terra+(v.l?legati():0))*(v.x||1)-meno,cur=!v.s||S.tana.migl.calzino,P=PIANTE[v.p],oro=!!P.oro&&v.o>=1,seme=v.p!='viola'&&!P.una;S.tana.inv[v.p]+=n;if(cur)S.tana.pre[v.p]+=n;const sp=Math.round(P.sp*(oro?P.oro.per:1)*valore()*(S.tana.migl.tela?2:1));guadagna(sp);daiXp(2+S.liv*.5);conta('racc');if(oro)conta('oro');if(seme)S.tana.semi[v.p]++;return{n,cur,sp,oro,seme}}
+// una mano svelta raccoglie e ripianta lo stesso seme; se è di quelli che si consumano e sono finiti, mette Viola Notte. Un fiore se lo tiene, finché Sgrinfio non diventa complice
 let svelte=0;
-function manoSvelta(i){const v=S.tana.vasi[i],r=raccogli(v,S.tana.migl.guanti?0:1);S.tana.mani--;if(v.p!='viola')S.tana.semi[v.p]--;S.tana.vasi[i]=semina(v.p,1);return r}
+function manoSvelta(i){const v=S.tana.vasi[i],r=raccogli(v,S.tana.migl.guanti?0:1);S.tana.mani--;r.p=v.p=='viola'||S.tana.semi[v.p]>0?v.p:'viola';if(r.p!='viola')S.tana.semi[r.p]--;S.tana.vasi[i]=semina(r.p,1);return r}
 function vaso(i){
  const v=S.tana.vasi[i];if(modo=='versa'){versa(i);return}sel=i;
  if(!v){avviso('Il terzo vaso arriva quando Zorbo ti ritiene affidabile.');return}
  if(!v.p){modo=scena?modo:'semi';if(scena)avviso('Prima finisci con '+scena.g.n+'.');else fronte();return}
- if(v.g>=1&&!matura(v)&&!v.q){v.q=1;avviso(`Aspetta ${Math.ceil((1-(v.o||0))*PIANTE[v.p].oro.dopo/velOra())} secondi ed esce il dente d'oro: tre volte le Spore, e ti ridà il seme. Se hai fretta, toccala ancora.`);SU.tin()}   // chi ha fretta tocca due volte: così nessuno perde l'oro per sbaglio
- else if(v.g>=1){const{n,cur,sp,oro,seme}=raccogli(v,0);vola(i,[...(oro?['dente-oro']:[]),...Array(n).fill('fiore-'+v.p),'spora']);avviso(`${oro?'Dente d\'oro! ':''}${n} fiori di ${PIANTE[v.p].n}${cur?' curati':''}, ${fmt(sp)} Spore${seme?' e il suo seme':v.p!='viola'?'. Il seme è andato perso':''}`);if(oro)SU.tin();SU.ok();S.tana.vasi[i]={p:null};S.tana.aiuto=Math.max(S.tana.aiuto,2);if(!scena&&modo!='semi')modo='casa'}
+ if(v.g>=1&&!matura(v)&&!v.q){v.q=1;avviso(`Aspetta ${Math.ceil((1-(v.o||0))*PIANTE[v.p].oro.dopo/velOra())} secondi ed esce il dente d'oro: cinque volte le Spore. Se hai fretta, toccala ancora.`);SU.tin()}   // chi ha fretta tocca due volte: così nessuno perde l'oro per sbaglio
+ else if(v.g>=1){const{n,cur,sp,oro,seme}=raccogli(v,0);vola(i,[...(oro?['dente-oro']:[]),...Array(n).fill('fiore-'+v.p),'spora']);avviso(`${oro?'Dente d\'oro! ':''}${n} fiori di ${PIANTE[v.p].n}${cur?' curati':''}, ${fmt(sp)} Spore${seme?' e il suo seme':''}`);if(oro)SU.tin();SU.ok();S.tana.vasi[i]={p:null};S.tana.aiuto=Math.max(S.tana.aiuto,2);if(!scena&&modo!='semi')modo='casa'}
  else if(v.f==1){v.f=2;vola(i,['foglia-secca']);avviso('Foglia secca tolta: un fiore in più al raccolto');SU.ok()}
  else if(v.a<.75){v.a=1;vola(i,['goccia','goccia']);SU.acqua()}
  else avviso(`${PIANTE[v.p].n}: ${Math.ceil((1-v.g)*PIANTE[v.p].tempo/velOra())} secondi. Non ha sete.`);
@@ -3842,12 +3842,12 @@ function consiglio(){
  if(senzaRete)return '<b>I disegni della Tana si scaricano la prima volta con la rete.</b> Intanto l\'orto dei vasi funziona anche così.';
  if(bussa())return sopra()?'<b>Un filo scende dal soffitto.</b> Tiralo e scopri chi c\'è attaccato.':lento()?'<b>Una scia di stelle entra da sotto la porta.</b> Apri: qualcuno, prima o poi, bussa.':ambrato()?'<b>Da sotto la porta esce luce color ambra.</b> Hanno bussato, e la mano è rimasta attaccata.':'<b>Bussano.</b> Tocca la porta per aprire.';
  const v=S.tana.vasi.filter(Boolean),r=pronti();if(r.length&&!S.st.usa)return '<b>Gli oggetti dei clienti ora si usano.</b> Tocca quelli col bordo arancio: danno Spore, regali e altro.';
- if(v.some(x=>x.p&&x.g>=1&&x.o>=1))return '<b>È uscito il dente d\'oro.</b> Coglilo adesso: tre volte le Spore, e ti ridà il seme.';
+ if(v.some(x=>x.p&&x.g>=1&&x.o>=1))return '<b>È uscito il dente d\'oro.</b> Coglilo adesso: cinque volte le Spore.';
  if(v.some(x=>x.p&&matura(x)))return 'Il bordo arancio dice cosa puoi toccare. <b>Una pianta è pronta:</b> toccala per raccogliere.';
  if(v.some(x=>x.p&&x.f==1))return '<b>Una foglia si è seccata.</b> Toglila e avrai un fiore in più.';
  if(pieno('valvola')&&v.filter(x=>x.p&&x.g<1&&x.a<=.45).length>1)return `<b>Le piante hanno sete.</b> Gira la valvola${vede('valvola')?' sul tubo':' lassù (tocca la freccia)'} e le bagni tutte insieme.`;
  if(v.some(x=>x.p&&x.a<=.3))return '<b>Una pianta ha sete.</b> Toccala per bagnarla: '+(S.tana.migl.calzino?'all\'asciutto smette di crescere.':'se si secca, il fiore non vale come curato.');
- if(v.some(x=>x.p&&x.g>=1))return '<b>Il Dente di Leone è pronto, ma sta mettendo l\'ultimo dente.</b> Se aspetti è d\'oro: tre volte le Spore, e ti ridà il seme.';
+ if(v.some(x=>x.p&&x.g>=1))return '<b>Il Dente di Leone è pronto, ma sta mettendo l\'ultimo dente.</b> Se aspetti è d\'oro: cinque volte le Spore.';
  const nu=inVendita().find(k=>PIANTE[k].oro&&!S.st['pi_'+k]&&!S.tana.inv[k]);if(nu&&Math.floor(Date.now()/9e3)%3==0)return `<b>C'è un seme nuovo: ${PIANTE[nu].n}.</b> ${S.tana.semi[nu]?'Ce l\'hai: piantalo da «Semi».':'Lo compri da «Semi», e a volte lo lascia chi bussa.'}`;
  if(v.some(x=>!x.p))return '<b>Un vaso aspetta il suo seme.</b> Toccalo e scegli quale piantare.';
  if(r.length){const k=r[Math.floor(Date.now()/9e3)%r.length];return OGG[k].tip+(vede(k)?'':' È in alto: tocca la freccia.')}
@@ -3867,7 +3867,7 @@ function fronte(){
  else if(modo=='semi'){const libero=S.tana.vasi.findIndex(v=>v&&!v.p);if(!(S.tana.vasi[sel]&&!S.tana.vasi[sel].p))sel=libero;
   h=`<p>${libero<0?'I vasi sono tutti occupati. Ecco i semi che hai.':'Cosa pianti nel vaso '+['a sinistra','al centro','a destra'][sel]+'?'}</p><div class="oct-file oct-celle oct-qua">${Object.keys(PIANTE).map(k=>{const n=k=='viola'?1:S.tana.semi[k],P=PIANTE[k],ok=n&&libero>=0,v=!ok&&k!='viola'&&conosci(k),f=`<span class="oct-fig">${img('seme-'+k)}</span>${P.n}`;return v?b('negozio',`${f}<small>${n?'× '+n:'si compra'}</small>`,'cella',`data-k="${k}"`):b('pianta',`${f}<small>${n?(k=='viola'?'sempre':'× '+n)+`, ${Math.round(P.tempo/velOra())} s`:'dal baratto'}</small>`,'v cella',`data-k="${k}" ${ok?'':'disabled'}`)}).join('')}</div><div class="oct-file${inVendita().length?' oct-due':''}" style="margin-top:0">${inVendita().length?b('negozio','Compra semi'):''}${b('casa','Indietro')}</div>`}
  else if(modo=='negozio'){const l=inVendita();if(!l.includes(merce))merce=l[0]||'brace';const k=merce,P=PIANTE[k],c=OC_CONFIG.tana.semi[k],p=daSec(c.sec);
-  h=`<p><b>${P.n}</b>, pianta ${P.rar}. Pronta in ${Math.round(P.tempo/velOra())} secondi${P.oro?`. Dopo altri ${Math.round(P.oro.dopo/velOra())} esce il dente d'oro: tre volte le Spore, e ti ridà il seme. Se la cogli prima, il seme è perso.`:', e quando la raccogli ridà il suo seme.'}</p>${l.length>1?`<div class="oct-file oct-celle oct-${l.length>2?'tre':'due'}">${l.map(q=>b('negozio',`<span class="oct-fig">${img('seme-'+q)}</span><small>${S.tana.semi[q]?'ne hai '+S.tana.semi[q]:'nessuno'}</small>`,'cella'+(q==k?' scelto':''),`data-k="${q}" aria-pressed="${q==k}" aria-label="${PIANTE[q].n}, ne hai ${S.tana.semi[q]}"`)).join('')}</div>`:''}<div class="oct-file oct-due" style="margin-top:0">${b('compra',`Compra un seme<small>${fmt(p)} Spore</small>`,'v',`data-k="${k}" data-c="0" ${S.spore<p?'disabled':''}`)}${b('compra',`Compra un seme<small>${c.cri} Cristalli 🔮</small>`,'v',`data-k="${k}" data-c="1" ${S.cri<c.cri?'disabled':''}`)}</div><div class="oct-file oct-due" style="margin-top:0">${b('semi','Pianta')}${b('casa','Indietro')}</div>`}
+  h=`<p><b>${P.n}</b>, pianta ${P.rar}. Pronta in ${Math.round(P.tempo/velOra())} secondi${P.oro?`. Dopo altri ${Math.round(P.oro.dopo/velOra())} esce il dente d'oro: cinque volte le Spore.`:P.una?'.':', e quando la raccogli ridà il suo seme.'}${P.una?' Il seme si consuma: ogni volta ne serve uno nuovo.':''}</p>${l.length>1?`<div class="oct-file oct-celle oct-${l.length>2?'tre':'due'}">${l.map(q=>b('negozio',`<span class="oct-fig">${img('seme-'+q)}</span><small>${S.tana.semi[q]?'ne hai '+S.tana.semi[q]:'nessuno'}</small>`,'cella'+(q==k?' scelto':''),`data-k="${q}" aria-pressed="${q==k}" aria-label="${PIANTE[q].n}, ne hai ${S.tana.semi[q]}"`)).join('')}</div>`:''}<div class="oct-file oct-due" style="margin-top:0">${b('compra',`Compra un seme<small>${fmt(p)} Spore</small>`,'v',`data-k="${k}" data-c="0" ${S.spore<p?'disabled':''}`)}${b('compra',`Compra un seme<small>${c.cri} Cristall${c.cri>1?'i':'o'} 🔮</small>`,'v',`data-k="${k}" data-c="1" ${S.cri<c.cri?'disabled':''}`)}</div><div class="oct-file oct-due" style="margin-top:0">${b('semi','Pianta')}${b('casa','Indietro')}</div>`}
  else if(modo=='banco')h=`<p>Con i Cristalli 🔮 migliori la Tana. Ne hai <b>${fmt(S.cri)}</b>: arrivano da missioni e livelli.</p><div class="oct-file oct-tre">${[['acqua','Vasi col fondo','sete più lenta',4],['lampada','Lampada viola','crescita +35%',8],['terra','Terra grassa','un fiore in più',14]].map(([k,t,d,c])=>b('migliora',`${t}<small>${S.tana.migl[k]?'fatto':d+', '+c+' 🔮'}</small>`,S.tana.migl[k]?'':'v',`data-k="${k}" data-c="${c}" ${S.tana.migl[k]||S.cri<c?'disabled':''}`)).join('')}</div><div class="oct-file" style="margin-top:0">${b(miei().length?'stanza':'casa','Indietro')}</div>`;
  else if(modo=='stanza')h=`<p><b>${rango()}.</b> Più potenzi gli oggetti dei clienti, più rende tutto, orto dei vasi compreso: ora <b>+${resa()}%</b>.</p><div class="oct-file oct-celle">${Object.keys(OGG).map(k=>{const l=S.tana.ogg[k].l,c=OGG_DI[k];return l?b('scheda',`<span class="oct-fig">${img(OGG[k].im)}</span><small>${pieno(k)?'da usare':'livello '+l}</small>`,'cella'+(pieno(k)?' f':''),`data-k="${k}" aria-label="${OGG[k].n}, livello ${l}${pieno(k)?', da usare':''}"`):b('scheda',`<span class="oct-fig">?</span><small>${noto(c)?'da '+breve(c):'più avanti'}</small>`,'cella','disabled')}).join('')}</div><div class="oct-file oct-due" style="margin-top:0">${b('banco','Attrezzi<small>con i Cristalli 🔮</small>')}${b('casa','Indietro')}</div>`;
  else if(modo=='oggetto'){const o=OGG[ogg],x=S.tana.ogg[ogg],l=x.l,mx=tetto(ogg),g=GENTE[OGG_DI[ogg]],c=OC_CONFIG.tana.livCri[l-1],p=l<5?prezzo(l):0;
@@ -3905,7 +3905,7 @@ function passo(dt,lontano){
  const ferma=S.tana.guardia>0||scena&&S.tana.migl.porta;S.tana.guardia=Math.max(0,S.tana.guardia-dt);
  if(!scena&&!bussa())CHI.forEach(c=>{const p=S.tana.p[c];if(p.t>0){p.t-=dt;if(p.t<=0){if(manca(ordine(c)).length){p.t=-1;p.r=Math.max(0,p.r-2);avviso('Promessa scaduta. '+GENTE[c].no+'. Rispetto -2');SU.no();salva();testata()}else p.t=1}}});
  S.tana.vasi.forEach(v=>{if(!v||!v.p)return;if(v.g>=1){if(!matura(v)){v.o=Math.min(1,(v.o||0)+dg*vel()/PIANTE[v.p].oro.dopo);if(v.o>=1&&!scena){avviso('È uscito il dente d\'oro. Coglilo quando vuoi: non cade.');SU.tin()}}return}const t=PIANTE[v.p].tempo;if(!v.r&&!ferma)v.a=Math.max(0,v.a-dt/(S.tana.migl.acqua?60:30)/(S.tana.migl.tubi?2:1));if(v.a<=0)v.s=1;else v.g=Math.min(1,v.g+dg*vel()/t);if(v.f==0&&v.g>.42)v.f=S.tana.migl.lombrico?2:v.p=='viola'&&S.tana.p.zorbo.v==0?0:1;if(v.f==1&&v.g>=1){v.f=0;v.s=1}});
- if(!scena&&modo!='versa')S.tana.vasi.forEach((v,i)=>{if(!v||!v.p||!matura(v)||S.tana.mani<1)return;v.m=(v.m||0)+dt;if(v.m<3)return;const r=manoSvelta(i);vola(i,[...Array(r.n).fill('fiore-'+v.p),'mano-svelta']);avviso(`Una mano svelta ha raccolto e ripiantato: ${PIANTE[v.p].n}`);SU.ok();salva();testata()});
+ if(!scena&&modo!='versa')S.tana.vasi.forEach((v,i)=>{if(!v||!v.p||!matura(v)||S.tana.mani<1)return;v.m=(v.m||0)+dt;if(v.m<3)return;const r=manoSvelta(i);vola(i,[...Array(r.n).fill('fiore-'+v.p),'mano-svelta']);avviso(r.p==v.p?`Una mano svelta ha raccolto e ripiantato: ${PIANTE[v.p].n}`:`Una mano svelta ha raccolto: ${PIANTE[v.p].n}. I semi sono finiti, ha piantato ${PIANTE[r.p].n}`);SU.ok();salva();testata()});
  if(!scena&&!bussa()){if(prossimo())conto-=dt;if(conto<=0){conto=12;chiama()}}
 }
 
