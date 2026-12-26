@@ -48,7 +48,7 @@ def luci(H,pal,base=.43,forza=.56,cavo=.030,bagno=0,luc=46,verde=.0,viola=0,gran
     l=l+np.random.default_rng(seme).standard_normal(H.shape).astype(np.float32)*grana;C=rampa(pal,l)
     if verde:k=np.clip((nx*.86+ny*.12-.60)/.3,0,1)[...,None]*verde;C=C*(1-k)+esa('#a8dc4a')*k
     if viola:k=np.clip((nx*.9-ny*.1-.42)/.5,0,1)[...,None]*viola;C=C+(1-C)*k*esa('#8a5cf0')
-    if bagno:k=np.clip(nx*HV[0]+ny*HV[1]+nz*HV[2],0,1)**luc;k=(np.clip(k,0,1)*bagno*(.55+.45*np.clip(rumore(H.shape,9,seme+5)+.4,0,1)))[...,None];C=C+(1-C)*k*np.array([1,.97,.88],np.float32)
+    if np.any(bagno):k=np.clip(nx*HV[0]+ny*HV[1]+nz*HV[2],0,1)**luc;k=(np.clip(k,0,1)*bagno*(.55+.45*np.clip(rumore(H.shape,9,seme+5)+.4,0,1)))[...,None];C=C+(1-C)*k*np.array([1,.97,.88],np.float32)
     return np.clip(C,0,1)
 def immagine(C,m,filo=0):   # pezzo -> svg, ritagliato; filo = l'orlo sfuma nell'inchiostro, cosi' tra colore e contorno non resta luce
     if filo:k=(1-sm(.62,.97,sfoca(m,2)))[...,None];C=C*(1-k)+esa(INK)*k
