@@ -1275,13 +1275,16 @@ body.stoner-mode .stoner-gradient{background:linear-gradient(115deg,transparent 
 @keyframes holoSweep{0%{opacity:0;background-position:115% 0}12%{opacity:.8}55%{opacity:.55;background-position:-15% 0}72%,100%{opacity:0;background-position:-115% 0}}
 @media (prefers-reduced-motion:reduce){body.stoner-mode .stoner-gradient{animation:none;opacity:.18}}
 /* il Ragnetto bandito scende dalla testata appeso al filo, a testa in giù */
-#ragno{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:20%;z-index:90;pointer-events:none;animation:ragnoGiu 9s cubic-bezier(.45,.05,.3,1) forwards}
+#ragno{--rx:20vw;position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:var(--rx);z-index:90;width:64px;pointer-events:none;animation:ragnoGiu 9s cubic-bezier(.45,.05,.3,1) forwards}
 /* filo e ragno dondolano insieme attorno all'attacco in alto; il filo si piega appena all'indietro mentre oscilla */
 .ragno-sw{transform-origin:50% 0;animation:ragnoDondola 1.8s ease-in-out infinite}
 .ragno-filo{display:block;width:16px;height:120px;margin:0 auto;overflow:visible}
 .ragno-b{display:block;pointer-events:auto;width:64px;height:64px;margin:-6px auto 0;padding:0;border:0;background:none;cursor:pointer}
 .ragno-b img{width:100%;height:100%;image-rendering:pixelated;transform:rotate(180deg)}
-.ragno-bln{right:auto;left:70px;top:118px}
+/* nuvoletta sotto il ragno: larga quanto serve, mai fuori dallo schermo; la punta guarda sempre lui */
+.ragno-bln{--bw:min(250px,calc(100vw - 32px));--pt:min(calc(var(--rx) + 16px),calc(var(--bw)/2));right:max(calc(16px - var(--rx)),calc(32px - var(--bw)/2));top:190px;width:var(--bw);max-width:none;text-align:center;transform-origin:calc(100% - var(--pt)) 0}
+.ragno-bln::before{right:calc(var(--pt) - 10px);top:-13px;border-width:0 8px 13px;border-color:transparent transparent #141414}
+.ragno-bln::after{right:calc(var(--pt) - 8px);top:-9px;border-width:0 6px 10px;border-color:transparent transparent #FFFDF7}
 @keyframes ragnoGiu{0%{transform:translateY(-200px)}16%{transform:translateY(0)}80%{transform:translateY(0)}100%{transform:translateY(-200px)}}
 @keyframes ragnoDondola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){#ragno{display:none}}
@@ -1363,6 +1366,14 @@ html[data-oc-skin] #app h1.t-graffiti+p.t-tech,html[data-oc-skin] #app[data-page
 .oc-scena.dip{background:#1a1024}.oc-scena.dip>canvas{image-rendering:auto;pointer-events:none}
 .oc-dip{position:absolute;inset:0;overflow:hidden;background:#1a1024 url(assets/orto/scena/orto-muro.webp) 50% 0/cover no-repeat;pointer-events:none}
 .oc-dip i,.oc-dip img{position:absolute;display:block}
+/* le cimette a pixel del sito restano fuori dal gioco: qui cadono foglie disegnate, dentro la scena e dietro le piante */
+.oc-dentro #leaves{display:none}
+.oc-cadente{top:-13%;left:var(--x);width:var(--l);height:113%;transform:translateY(-1%);animation:ocPlana var(--t) linear var(--d) infinite}
+.oc-cadente img{top:0;left:0;width:100%;animation:ocFoglia 3.4s ease-in-out var(--d) infinite alternate}
+.oc-palu .oc-cadente img{filter:hue-rotate(38deg) saturate(.8) brightness(.92)}
+@keyframes ocPlana{to{transform:translateY(100%)}}
+@keyframes ocFoglia{from{transform:translateX(-70%) rotate(-38deg)}to{transform:translateX(70%) rotate(24deg)}}
+html[data-oc-calm] .oc-cadente{display:none}@media(prefers-reduced-motion:reduce){.oc-dip .oc-cadente{display:none}}
 .oc-me1,.oc-me2{left:0;width:100%;background:url(assets/orto/scena/orto-mensola.webp) 50% 0/100% 100% no-repeat}
 .oc-me2{transform:scaleX(-1)}
 .oc-me1::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:55%;height:95%;background:linear-gradient(rgba(12,6,18,.78),rgba(12,6,18,0))}
@@ -2186,8 +2197,8 @@ const stri=i=>dipOk[S.mondo]>0?`background-image:url(${ORTO}orto-${DIP[S.mondo].
 const buio=(x,y,l,a)=>`<i class="oc-buio" style="left:${x}%;top:${y}%;width:${l}%;height:${a}%"></i>`;   // la palpebra di chi guarda dal buio
 function montaDip(box){
  const d=DIP[S.mondo],pal=!!d.z;dipEl=document.createElement('div');dipEl.id='ocDip';dipEl.className='oc-dip'+(pal?' oc-palu':'');dipEl._w=S.mondo;dipEl.setAttribute('aria-hidden','true');
- dipEl.innerHTML=`<i class="oc-me1">${pal?buio(34.6,33.6,4.6,4.6):''}</i><i class="oc-me2">${pal?buio(64.8,24.6,4.2,4.2):''}</i>`+d.p.map((_,i)=>{const c=pal?d.css[i]:'';return`<div class="oc-pi" style="--b:${d.b[i]*100}%${pal?`;--om:${(1-d.a[i])*100-5}%;${c}`:''}"><i class="oc-om"></i><i class="oc-luce"></i>${['a','b'].map(()=>`<span class="oc-fa"><i class="oc-va" style="${stri(i)}"></i><i class="oc-ch" style="${stri(i)}"></i>${c?`<i class="oc-resp" style="${stri(i)}"></i>`:''}</span>`).join('')}<img class="oc-sp" src="${ORTO}spora.webp" alt=""></div>`}).join('')+d.p.map((_,i)=>{const c=i+1;return`<img class="oc-ai${VISI[c]?'':' px'}" src="${VISI[c]?ORTO+VISI[c]+'-mini.webp':sprUrl(c,0)}" alt="">`}).join('');
- box.prepend(dipEl);fasi=Array(NV).fill(-2);saltiP=Array(NV).fill(0);
+ dipEl.innerHTML=`<i class="oc-me1">${pal?buio(34.6,33.6,4.6,4.6):''}</i><i class="oc-me2">${pal?buio(64.8,24.6,4.2,4.2):''}</i>`+[[14,7,17,-4],[47,5.4,23,-15],[80,6.4,19,-10]].map(([x,l,t,q])=>`<i class="oc-cadente" style="--x:${x}%;--l:${l}%;--t:${t}s;--d:${q}s"><img src="${ORTO}foglia-secca.webp" alt=""></i>`).join('')+d.p.map((_,i)=>{const c=pal?d.css[i]:'';return`<div class="oc-pi" style="--b:${d.b[i]*100}%${pal?`;--om:${(1-d.a[i])*100-5}%;${c}`:''}"><i class="oc-om"></i><i class="oc-luce"></i>${['a','b'].map(()=>`<span class="oc-fa"><i class="oc-va" style="${stri(i)}"></i><i class="oc-ch" style="${stri(i)}"></i>${c?`<i class="oc-resp" style="${stri(i)}"></i>`:''}</span>`).join('')}<img class="oc-sp" src="${ORTO}spora.webp" alt=""></div>`}).join('')+d.p.map((_,i)=>{const c=i+1;return`<img class="oc-ai${VISI[c]?'':' px'}" src="${VISI[c]?ORTO+VISI[c]+'-mini.webp':sprUrl(c,0)}" alt="">`}).join('');
+ dipEl._p=[...dipEl.querySelectorAll('.oc-pi,.oc-ai')];box.prepend(dipEl);fasi=Array(NV).fill(-2);saltiP=Array(NV).fill(0);
 }
 // misure in pixel veri: il ripiano segue la larghezza, le piante riempiono lo spazio che resta
 function misuraDip(box,w,h,u){
@@ -2208,19 +2219,19 @@ function stadioDip(i){
  return k>=1?4:T<=1?(k<.5?0:2):Math.min(3,Math.floor(k*4));   // il primo vaso è rapidissimo: salta due fasi, così non sfarfalla
 }
 function disegnaDip(dt){
- const P=dipEl.children;
+ const P=dipEl._p;
  for(let i=0;i<NV;i++){
-  const st=stadioDip(i),e=P[2+i];
+  const st=stadioDip(i),e=P[i];
   e._t=(e._t||0)+dt;
   if(st!==fasi[i]&&(fasi[i]===-2||e._t>=.36)){   // mai più di tre cambi al secondo, anche a toccare di continuo
    e._t=0;
    const f=e.querySelectorAll('.oc-fa'),n=e._n?0:1,mai=fasi[i]===-2,colta=st<fasi[i];e._n=n;f[n].style.setProperty('--f',(st<0?4:st)*25+'%');f[n].className='oc-fa '+(mai||colta?'ferma':'su');f[1-n].className='oc-fa'+(mai?'':colta?' colta':' giu');e.classList.toggle('sagoma',st<0);fasi[i]=st;
   }
   const pr=fasi[i]===4&&!auto(i);if(pr!==!!e._p){e._p=pr;e.classList.toggle('pronta',pr)}
-  const co=st>=0&&auto(i);if(co!==!!e._c){e._c=co;P[2+NV+i].classList.toggle('su',co)}
+  const co=st>=0&&auto(i);if(co!==!!e._c){e._c=co;P[NV+i].classList.toggle('su',co)}
   if(salti[i]>saltiP[i]+.01&&!calmo()&&e.animate){
    e.animate([{transform:'none'},{transform:'scale(1.045,.94)'},{transform:'scale(.98,1.035)'},{transform:'none'}],{duration:300,easing:'ease-out'});
-   if(co)P[2+NV+i].animate([{transform:'none'},{transform:'translateY(-22%) rotate(-6deg)'},{transform:'none'}],{duration:320,easing:'ease-out'})}
+   if(co)P[NV+i].animate([{transform:'none'},{transform:'translateY(-22%) rotate(-6deg)'},{transform:'none'}],{duration:320,easing:'ease-out'})}
   salti[i]=Math.max(0,salti[i]-dt*5);saltiP[i]=salti[i];
  }
  if(!part.length&&!sporche)return;cx.clearRect(0,0,W,H);sporche=part.length>0;
@@ -2445,6 +2456,7 @@ function entra(){
 let paginaPrima='';
 function pagina(p){
  if(S)tintaDati();
+ document.documentElement.classList.toggle('oc-dentro',p==='orto'||p==='camerino');
  if(p!=='tana')Tana.smonta();
  if(p!=='orto'){if(p!=='tana')ferma();else if(cv){chiudiEvento();part.length=0}cv=cx=dipEl=null}
  if(p!==paginaPrima){chiudiFin();const da=paginaPrima;paginaPrima=p;if(typeof cambioPagina==='function')cambioPagina(p,da)}
