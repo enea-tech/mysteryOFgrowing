@@ -30,71 +30,87 @@ def corpo():
     r=190;x=(XX-CXT)/r;m=np.clip(r-np.abs(XX-CXT)+.5,0,1)*(YY>130)*(YY<1120);H=np.sqrt(np.clip(1-x*x,0,1))*r*.7+rm_(12,3)*1.2+rm_(60,4)*3-6*np.exp(-((YY-960)/5)**2)
     p=fondi(('#d8b070','#7e5230','#24121a'),('#7fae98','#3c6658','#141c24'),np.clip(rm_(26,5)*.4-.04,0,.6));return pezzo(H,m,p,6,8,(14,18,14,.5),scuro=.10+.16*sm(260,420,YY)*(1-sm(880,1000,YY)))
 # ═══ IL CUORE
-CU=[(452,352),(540,318),(640,322),(742,306),(842,330),(906,404),(916,508),(884,622),(822,730),(738,826),(648,910),(566,986),(498,1040),(440,1046),(402,1000),(384,912),(356,800),(332,680),(326,560),(346,444),(390,378)]
-def meridiani():
-    ax,ay=XX-A_[0],YY-A_[1];bx,by=XX-B_[0],YY-B_[1];th=np.arctan2(ax*by-ay*bx,ax*bx+ay*by);M=np.where(th>0,np.pi-th,-np.pi-th);L=np.log(np.hypot(ax,ay)+1)-np.log(np.hypot(bx,by)+1);return -M,L   # M: quanto si gira attorno, L: da attacco a punta
-def carne(ap):   # cuore, aorta, vena e vasi piccoli: un volume solo, una pelle sola
-    k=(1-.045*ap);C_=(620,680);P=[(C_[0]+(x-C_[0])*k,C_[1]+(y-C_[1])*(k+.02*ap)) for x,y in CU];mc=masc(cr(P,True));M,L=meridiani();ins=mc>.5
-    lo,hi=np.percentile(M[ins],1.5),np.percentile(M[ins],98.5);u=np.where(M<0,-M/lo,M/hi);u=np.clip(u+rm_(80,11)*.035,-1,1);a=np.arcsin(u*.985);n=9;w=(a/np.pi+.5)*n+.28;f=(w-np.floor(w))*2-1
-    rb=np.sqrt(np.clip(1-(np.abs(f)**2.2)*.97,0,1));co=np.cos(a);vicino=sm(-2.0,-.7,L)*(1-sm(1.6,3.2,L));gola=(1-rb)*vicino
-    H=gonfia(mc,92,1500,4);H=H-gola*26*(.35+.65*co)+rm_(30,12)*2.6+rm_(3,13)*.5+1.1*np.sin(L*46+rm_(20,14)*2)*vicino*.6
-    # orecchiette: due lembi carnosi che si ripiegano sull'attacco
-    for Q,h,q in(([(764,318),(850,312),(918,366),(934,440),(900,490),(846,470),(800,430),(762,384)],24,15),([(352,374),(398,352),(440,372),(452,420),(430,470),(386,500),(344,488),(326,430)],20,16)):b=sfoca(masc(cr(Q,True)),9);H=H+h*b*(1+.10*np.sin(XX*.09+YY*.13+rm_(26,q)*3.2))+rm_(14,q+3)*2.4*b;gola=gola*(1-b*.9)
-    s_,d,t,z=lin([(706,350),(668,470),(604,620),(534,780),(466,930)],60,20);H[s_]-=15*np.exp(-(d/12)**2)*punta(t,.1,.2)
-    # vene sottopelle: gonfiano la pelle e la tingono, senza bordo
-    ven=np.zeros((N,N),np.float32)
-    for P_,w_ in(([(716,340),(690,410),(664,470),(626,570),(604,620),(560,720),(528,800),(496,860),(470,930)],15),([(628,560),(580,572),(548,604),(502,618),(476,662),(440,690),(424,742)],10),([(590,660),(640,690),(668,728),(716,742),(746,776)],9),([(548,744),(510,752),(484,796),(456,820),(448,872)],8),([(500,620),(462,606),(430,622),(396,614),(372,640)],7),([(692,400),(742,424),(764,462),(810,500),(822,556),(850,600),(842,650)],10),([(778,474),(824,470),(858,500),(892,500)],7),([(826,560),(790,600),(796,650),(770,690)],6)):
-        h,t,T,S=tubo_h([(C_[0]+(x-C_[0])*k,C_[1]+(y-C_[1])*k) for x,y in P_],lambda t,w_=w_:w_*(1.15-.85*t)+1.4*math.sin(t*17+w_));g=sfoca(np.where(t>0,np.maximum(h,0),0)*sm(0,.05,T)*(1-sm(.9,1,T)),1.6);H=H+g*(1.5 if ap else 1.15);ven=np.maximum(ven,np.clip(g/(w_*.30)-.12,0,1))
-    ven=ven*mc;Hc=np.where(mc>0,H,-200.)
-    # l'aorta si tuffa nel cuore; la vena scende dalla flangia. somma = nessuna giunta
-    ha,ta,Ta,Sa=tubo_h(ARC,lambda t:132-30*t+7*math.sin(t*15)+14*max(0,1-t*5)+(9 if ap else 0),.95,18);fine=np.clip((YB+11*np.sqrt(np.clip(1-((XX-258)/54)**2,0,1))-YY)+.5,0,1);ta=np.where((Ta>.8),ta*fine,ta)
-    rug=np.sin(Ta*96+rm_(22,41)*1.7+Sa*1.1);ha=np.where(ta>0,ha+44-150*(1-sm(0,.15,Ta))+(2.7*rug+rm_(3,42)*.5+rm_(18,43)*1.8)*sm(.12,.3,Ta)+5*np.exp(-((YY-YB+4)/6)**2)*(Ta>.85),-1e3)
-    for (x,y),(X,Y),w_ in(((468,204),(503,104),44),((374,176),(353,90),40)):
-        h,t,T,S=tubo_h([(x,y),((x+X)/2+3,(y+Y)/2),(X,Y)],lambda t:w_*(1.55-.62*min(1,t*1.7)));h=np.where(t>0,h+34-60*(1-sm(0,.4,T))+1.5*np.sin(T*20+rm_(12,46)),-1e3);ha=np.where((t>0)|(ta>0),somma(ha,h,22),-1e3);Ta=np.where((t>0)&(ta<=0),.5,Ta);ta=np.maximum(ta,t)
-    hv,tv,Tv,Sv=tubo_h([(706,96),(715,200),(724,280),(716,350),(690,440)],lambda t:104+34*t+9*math.sin(t*11)+20*max(0,t*4-2.6),.95,18);hv=np.where(tv>0,hv+20-150*sm(.80,1,Tv)+3.4*np.sin(Tv*58+rm_(18,31)*2.2+Sv*1.3)*(1-sm(.6,.8,Tv))+rm_(16,32)*1.6,-1e3)
-    H=somma(somma(Hc,hv,30),ha,34);H=np.maximum(H,-40);m=np.maximum(np.maximum(mc,ta),tv)
-    ka=np.clip(.5+(ha-np.maximum(Hc,hv))/50,0,1)*sm(.08,.24,Ta);kv=np.clip(.5+(hv-np.maximum(Hc,ha))/50,0,1)*(1-sm(.62,.86,Tv))
+CU=[(452,342),(540,330),(640,340),(742,318),(806,300),(868,308),(916,360),(932,440),(922,530),(884,632),(822,734),(738,828),(648,911),(566,986),(498,1040),(440,1046),(404,1000),(388,912),(364,800),(344,690),(338,570),(346,460),(364,388),(400,350)]
+def liscio(D,r=13):   # chiude gli angoli rientranti: dove un ramo esce dal corpo il contorno si allarga
+    a=(sfoca(D,r)>.15).astype(np.float32);b=(sfoca(a,r)>.85).astype(np.float32);return np.clip((sfoca(np.maximum(D,b),4)-.5)*3.2+.5,0,1)
+def corrente(D,centro,tubi):   # le coste come fili d'acqua: partono dalla punta, si dividono e salgono nei rami. Equazione di Laplace, un valore fisso per ogni lato del contorno
+    z=3;d=D[1::z,1::z]>.5;yy,xx=np.mgrid[0:d.shape[0],0:d.shape[1]];X,Y=xx*z+1,yy*z+1
+    dx=np.interp(Y,[p[1] for p in centro],[p[0] for p in centro]);destra=X>dx;im=Image.new('L',(400,400),0);ImageDraw.Draw(im).polygon([(x/z,y/z) for x,y in tubi],fill=255);dentro=np.asarray(im)>127
+    P=np.where(destra,1.,np.where(dentro,0.,C1)).astype(np.float64);fisso=~d;P[d]=.5;ro=((xx+yy)%2==0)&d;ne=((xx+yy)%2==1)&d;ro[[0,-1]]=ne[[0,-1]]=False;ro[:,[0,-1]]=ne[:,[0,-1]]=False;I=[np.nonzero(q) for q in(ro,ne)]
+    for _ in range(900):
+        for y,x in I:P[y,x]+=1.95*((P[y-1,x]+P[y+1,x]+P[y,x-1]+P[y,x+1])*.25-P[y,x])
+    return np.asarray(Image.fromarray(P.astype(np.float32),'F').resize((N,N),Image.BICUBIC))
+NC,NA=9,5;C1=(math.sin((NA/NC-.5)*math.pi)+1)/2   # nove coste: cinque vanno nell'aorta, quattro nella vena. il solco tra i due rami scende dalla sella
+def filo_di(F,x,y,liv,passo=9,lim=130):   # segue una costa (o un solco) nei due versi
+    gy,gx=np.gradient(sfoca(F,3));o=[]
+    for v in(1,-1):
+        q=[];a,b=x,y
+        for _ in range(lim):
+            i_,j_=int(round(b)),int(round(a))
+            if not(4<i_<N-4 and 4<j_<N-4):break
+            g=np.array([gx[i_,j_],gy[i_,j_]]);n_=np.hypot(*g)
+            if n_<1e-6:break
+            e=np.clip((liv-F[i_,j_])/n_,-5,5);a+=v*passo*-g[1]/n_+e*g[0]/n_;b+=v*passo*g[0]/n_+e*g[1]/n_;q.append((a,b))
+        o.append(q)
+    return o[1][::-1]+[(x,y)]+o[0]
+def carne(ap):   # cuore, aorta e vena: un cactus solo. I due tubi sono rami, con le stesse coste del corpo
+    k=(1-.045*ap);C_=(620,680);sp_=lambda x,y:(C_[0]+(x-C_[0])*k,C_[1]+(y-C_[1])*(k+.02*ap));P=[sp_(x,y) for x,y in CU];mc=masc(cr(P,True))
+    ha,ta,Ta,Sa=tubo_h(ARC,lambda t:126-24*t+6*math.sin(t*15)+92*max(0,1-t*2.9)**2+(9 if ap else 0),.95,18);hv,tv,Tv,Sv=tubo_h([(706,60),(715,200),(724,280),(716,370),(676,520)],lambda t:106+22*t+7*math.sin(t*11)+104*max(0,t*2.6-1.45)**2,.95,18)
+    bocca=ta*(Ta>.72);D=np.maximum(liscio(np.maximum(np.maximum(mc,ta*(Ta<.80)),tv)),bocca)*np.clip(YY-96,0,1);F=corrente(D,[(714,0),(716,370),(640,600),(B_[0],1046),(B_[0],1200)],ARC+[(258,1200),(B_[0],1200),(B_[0],1046),(600,640)])
+    fine=np.clip((YB+11*np.sqrt(np.clip(1-((XX-258)/54)**2,0,1))-YY)+.5,0,1);D=np.where((XX<322)&(YY>330)&(YY<480),D*fine,D);m=D;ins=m>.5
+    a=np.arcsin(np.clip(F*2-1,-1,1))/np.pi+.5;w=a*NC;f=(w-np.floor(w))*2-1;rb=np.sqrt(np.clip(1-(np.abs(f)**2.3)*.97,0,1))
+    ba=1-(1-sm(0,42,ha))*(1-sm(.34,.56,Ta));bv=1-(1-sm(0,42,hv))*sm(.22,.44,Tv)   # vicino al cuore il bordo dei rami sfuma nella carne, senza spigolo
+    ra=sm(.30,.62,Ta)*(ta>0)*ba;rv=(1-sm(.40,.72,Tv))*(tv>0)*bv   # quanto siamo dentro al ramo
+    vicino=sm(24,150,np.hypot(XX-B_[0],(YY-1046)*1.0));gola=sfoca((1-rb)*vicino,1.8)
+    # volume: una membrana sola gonfiata su tutta la sagoma, e i rami che si arrotondano man mano che escono
+    H=gonfia(m,92,1500,4);ta_=np.where(ta>0,np.maximum(ha,0),0)*sm(.10,.46,Ta)*ba;tv_=np.where(tv>0,np.maximum(hv,0),0)*(1-sm(.42,.84,Tv))*bv;H=somma(H,sfoca(np.maximum(ta_,tv_),2),30);pf=26*(1-.60*np.maximum(ra,rv))
+    H=H-gola*pf+rm_(30,12)*2.4+rm_(3,13)*.5
+    q=[(790,322),(858,304),(916,350),(936,430),(906,484),(856,464),(812,424),(784,376)];b=sfoca(masc(cr(q,True)),11);H=H+20*b*(1+.10*np.sin(XX*.09+YY*.13+rm_(26,15)*3.2))
+    # grinze di traverso sui rami: nascono piano, lontano dall'attacco
+    H=H+(2.4*np.sin(Ta*96+rm_(22,41)*1.7+Sa*1.1)+rm_(16,43)*1.4)*sm(.36,.6,Ta)*sm(0,42,ha)+(2.8*np.sin(Tv*70+rm_(18,31)*2.0+Sv*1.3)+rm_(16,32)*1.2)*(1-sm(.30,.56,Tv))*sm(0,42,hv)+5*np.exp(-((YY-YB+4)/6)**2)*(XX<325)*(YY>300)
+    # vene sottopelle: passano dal cuore ai rami senza fermarsi all'attacco
+    ven=np.zeros((N,N),np.float32);blu=ven.copy()
+    for P_,w_,c in(([(470,930),(496,860),(528,800),(560,720),(604,620),(612,560),(590,480),(560,410),(552,350),(530,290),(520,230),(476,184),(420,160)],15,0),([(628,560),(580,572),(548,604),(502,618),(476,662),(440,690),(424,742)],10,0),([(590,660),(640,690),(668,728),(716,742),(746,776)],9,0),([(548,744),(510,752),(484,796),(456,820),(448,872)],8,0),([(500,620),(462,606),(430,622),(396,614),(372,640)],7,0),([(566,424),(520,420),(486,452),(440,456),(410,486),(380,488)],8,0),([(548,340),(512,322),(500,280),(478,248)],7,0),
+        ([(690,560),(694,480),(716,410),(728,350),(716,300),(730,250),(716,190)],13,1),([(706,440),(752,452),(772,490),(812,512),(824,560),(850,600),(842,650)],10,1),([(778,494),(824,480),(858,504),(892,500)],7,1),([(826,560),(790,600),(796,650),(770,690)],7,1),([(726,340),(764,360),(786,350),(820,372)],7,1)):
+        h,t,T,S=tubo_h([sp_(x,y) if y>340 else (x,y) for x,y in P_],lambda t,w_=w_:w_*(1.15-.75*t)+1.4*math.sin(t*17+w_));g=sfoca(np.where(t>0,np.maximum(h,0),0)*sm(0,.05,T)*(1-sm(.88,1,T)),1.6);H=H+g*(1.4 if ap else 1.05);e=np.clip(g/(w_*.30)-.12,0,1);ven=np.maximum(ven,e);blu=np.where(e>.02,np.maximum(blu,c*e),blu)
+    ven=ven*m;H=np.maximum(H,0)
+    # colore: verde ovunque. Il rosso e il blu entrano dai solchi e salgono lungo le coste, senza una riga di confine
     p=fondi(CAC,CAC2,np.clip(gola*1.7-.10+rm_(50,16)*.20,0,1));p=fondi(p,('#b8c07a','#5c6e36','#161e18'),np.clip(rb*.5-.32+rm_(36,17)*.25,0,.38));p=fondi(p,('#a870bc','#48265e','#120a22'),np.clip(sm(680,1010,YY)*.46+sm(760,900,XX)*.34+rm_(44,18)*.18,0,.72))
-    p=fondi(p,('#f0fff8','#48d8c4','#0c4a58') if ap else ('#c85a92','#6c1a4c','#1e0620'),ven*(.96 if ap else .82))
-    r=np.clip(.5+.5*np.sin(Ta*15+1)+rm_(40,44)*.5,0,1);pa=fondi(('#e0787e','#8e2236','#280814'),('#a8649c','#54204e','#16081e'),r*.8);
-    if ap:pa=fondi(pa,('#d0fff0','#3cb4b0','#123048'),np.exp(-((Sa+.05)/.40)**2)*np.clip(.55+.45*np.sin(Ta*22),0,1)*.75)
-    p=fondi(p,pa,ka);p=fondi(p,fondi(('#86a0c8','#2c4478','#0a1030'),('#a486c8','#48306e','#120a26'),np.clip(.5+.5*np.sin(Tv*24+2)+rm_(30,47)*.4,0,1)),kv)
+    ma=sm(.16,.88,Ta+rm_(34,48)*.05)*(ta>0)*ba;mv=(1-sm(.05,.80,Tv+rm_(34,49)*.05))*(tv>0)*bv;ua,uv=np.clip(ma*1.9-rb*(1-ma)*1.05,0,1),np.clip(mv*1.8-rb*(1-mv)*1.05,0,1)
+    p=fondi(p,('#e0787e','#8e2236','#280814'),sfoca(ua*m,2)*.92);p=fondi(p,('#8ea2d0','#33447e','#0c1032'),sfoca(uv*m,2)*.92)
+    vp=[np.where(blu[...,None]>ven[...,None]*.5,esa(x)*1.,esa(y)*1.).astype(np.float32) for x,y in zip(('#8a9ae0','#28327c','#080c30'),('#d05c80','#701a40','#1e0618'))];p=fondi(p,('#f0fff8','#48d8c4','#0c4a58') if ap else vp,ven*(.96 if ap else .80))
     C=luci(riempi(H,m),p,base=.37,forza=.66,cavo=.036,bagno=.42,luc=30,viola=.30,scuro=.10*sm(760,910,XX)*(YY>300)+.12*sm(860,1040,YY)+.10*np.clip(gola*1.6-.6,0,1)-.10*ven*ap)
     if ap:C=C+(1-C)*(np.clip(sfoca(ven,13)*.9,0,.42)*m)[...,None]*esa('#3cf0d0')
-    s=ombra(m,18,26,18,.74)+contorno(m,10,19)+immagine(orlo(C,m),m,1)
-    # l'orlo della carne sopra l'ottone e le pieghe dove i vasi entrano nel cuore
-    V=lambda mm,ll:(lambda e:(int(e%N),int(e//N)))(np.where(ins,(a-mm)**2*4+(L-ll)**2,9e9)[::3,::3].argmin())
-    def V(mm,ll):e=int(((a[::3,::3]-mm)**2*4+(L[::3,::3]-ll)**2+9e3*(~ins[::3,::3])).argmin());c_=len(range(0,N,3));return e%c_*3,e//c_*3
-    R=random.Random(5)
-    for j in range(1,n):
-        mm=((j-.28)/n-.5)*np.pi
-        if abs(mm)>1.38:continue
-        l0,l1=R.uniform(-1.2,-.8),R.uniform(1.5,2.3);cut=R.uniform(-.1,.5);g=R.uniform(.12,.30)
-        for a0,a1 in((l0,cut),(cut+g,l1)):
-            Q=[V(mm,l) for l in np.linspace(a0,a1,9)];Q=[q for i_,q in enumerate(Q) if i_==0 or math.dist(q,Q[i_-1])>9]
-            if len(Q)>2:s+=brush(Q,R.uniform(6,9),.35,.45,INK,.9)
-    for Q,w_ in(([(474,420),(492,462),(528,486),(560,488)],8),([(604,396),(612,436),(596,470)],7),([(650,372),(664,404),(690,420)],7),([(772,352),(770,384),(748,410)],7),([(800,432),(848,474),(900,488)],7),([(452,420),(430,470),(386,498)],7),([(840,350),(862,384),(858,420)],5),([(368,392),(392,420),(388,452)],5)):s+=brush(Q,w_,.35,.5,INK,.85)
-    s+=hatch([(900,500),(872,630),(730,820),(600,940)],[(800,500),(780,610),(660,780),(560,890)],44,4.4,.03,lo=.12,hi=.42)+hatch([(588,380),(574,300),(540,210),(480,144)],[(548,380),(534,310),(506,230),(450,172)],26,4,.03,lo=.2,hi=.7)
-    # areole e spine sulle coste
-    sp=''
-    for j in range(0,n+1):
-        mm=((j+.5-.28)/n-.5)*np.pi
-        if abs(mm)>1.42:continue
-        for l in np.arange(-.55+(j%2)*.30,1.75,.56):
-            l+=R.uniform(-.07,.07);x,y=V(mm,l)
-            if math.hypot(x-VX,y-VY)<VR+30 or mc[y,x]<.6 or ka[y,x]>.05 or kv[y,x]>.05:continue
-            z=.70+.42*math.cos(mm);z*=1-.26*max(0,l-.5);sp+=areola(x,y,z,math.sin(mm),R)
+    s=ombra(m,18,26,18,.74)+contorno(m,10,19)+immagine(orlo(C,m),m,1);R=random.Random(5)
+    # partenze: una riga a meta' del cuore, da li' ogni solco si segue in su e in giu'
+    riga=int(700);xs=np.arange(200,1000);va=lambda lv:(lambda c:(int(c),riga))(xs[np.abs(np.where(ins[riga,200:1000],a[riga,200:1000],9)-lv).argmin()]);Fa=a
+    buono=lambda x,y:0<=int(x)<N and 0<=int(y)<N and m[int(y),int(x)]>.5
+    def tratti(lv,w0,w1,op):
+        Q=[q for q in filo_di(Fa,*va(lv),lv) if buono(*q) and not(q[0]<330 and q[1]>YB-8) and q[1]>70];n_=len(Q);i_=0;t=''
+        while i_<n_-4:
+            l=R.randint(16,30);G=Q[i_:i_+l]
+            if len(G)>4:t+=brush(G[::2]+[G[-1]],R.uniform(w0,w1)*(.62 if G[len(G)//2][1]<330 else 1),.35,.4,INK,op)
+            i_+=l+R.randint(1,5)
+        return t
+    for j_ in range(1,NC):s+=tratti(j_/NC,6.5,9,.9)
+    s+=hatch([(900,500),(872,630),(730,820),(600,940)],[(800,500),(780,610),(660,780),(560,890)],44,4.4,.03,lo=.12,hi=.42)+hatch([(596,312),(582,262),(548,196),(488,140)],[(552,320),(538,276),(508,220),(460,172)],19,4,.03,lo=.2,hi=.6)
+    # areole e spine: solo sulle creste, piu' fitte in basso, si diradano salendo nei rami
+    sp='';messe=[]
+    for j_ in range(NC):
+        lv=(j_+.5)/NC;Q=[q for q in filo_di(Fa,*va(lv),lv) if buono(*q)];Q=[q for q in Q if q[1]>120 and not(q[0]<330 and q[1]>YB-70)];i_=3+(j_%2)*3
+        while i_<len(Q)-2:
+            x,y=Q[i_];su=y<350;z=(.92 if .2<lv<.8 else .74)*(.62 if su else 1)*(1-.25*max(0,(y-820)/200));i_+=R.randint(11,14) if not su else R.randint(15,20)
+            if math.hypot(x-VX,y-VY)<VR+30 or any(math.dist((x,y),q)<62 for q in messe) or y>1010 or y<262 and x>600 or j_ in(0,8):continue
+            messe.append((x,y));sp+=areola(x,y,z,(lv-.5)*1.7,R)
     E_=cr(P,True,8);sp2=''
     for i_ in range(6,len(E_),17):
         x,y=E_[i_];q=E_[(i_+2)%len(E_)];tx,ty=q[0]-x,q[1]-y;l=math.hypot(tx,ty) or 1;nx,ny=ty/l,-tx/l
-        if (430<x<830 and y<370) or (x-VX)**2+(y-VY)**2<(VR+30)**2:continue
+        if (400<x<830 and y<390) or (x-VX)**2+(y-VY)**2<(VR+30)**2:continue
         if mc[int(np.clip(y+ny*8,0,1199)),int(np.clip(x+nx*8,0,1199))]>.5:nx,ny=-nx,-ny
-        for g in(-.75,-.3,.12,.6):c,s__=math.cos(g+R.uniform(-.15,.15)),math.sin(g+R.uniform(-.15,.15));vx,vy=nx*c-ny*s__,nx*s__+ny*c;ln=R.uniform(22,38)*(1.7 if g==.12 else .9);sp2+=spina(x-nx*10,y-ny*10,x+vx*ln,y+vy*ln,5)
-    # il tappo d'ottone e il fiore sui due vasi piccoli
-    x,y=503,96;d=np.hypot((XX-x)/1.1,(YY-y)/.74);t=np.clip((30-d)*.9+.5,0,1);tp=pezzo(np.where(t>0,np.sqrt(np.clip(1-(d/32)**2,0,1))*20-3*np.exp(-((d-19)/3)**2),0),t,OTT,49,6,(5,8,5,.6),q=2,bagno=.9,base=.36)
-    return s+sp2+sp+tp+fiore(352,80,52,51)
+        for g in(-.75,-.3,.12,.6):c,s__=math.cos(g+R.uniform(-.15,.15)),math.sin(g+R.uniform(-.15,.15));vx,vy=nx*c-ny*s__,nx*s__+ny*c;ln=R.uniform(22,38)*(1.7 if g==.12 else .9)*(.45 if x>850 else 1);sp2+=spina(x-nx*10,y-ny*10,x+vx*ln,y+vy*ln,5)
+    return s+sp2+sp+fiore(352,98,52,51)
 YB=374   # dove finisce la carne dell'aorta, sopra la bocca d'ottone
-ARC=[(566,520),(548,430),(534,340),(516,250),(460,176),(368,152),(292,196),(262,284),(258,400)]
+ARC=[(600,640),(566,500),(546,400),(530,310),(512,240),(460,178),(368,152),(292,196),(262,284),(258,400)]
 def spina(x,y,X,Y,w=6):mx,my=(x+X)/2+(Y-y)*.08,(y+Y)/2-(X-x)*.08;P_=[(x,y),(mx,my),(X,Y)];return brush(P_,w+3.4,.02,.75)+brush(P_,w,.02,.9,'#efe0b8')+brush([(a-1,b-1) for a,b in P_[:2]],w*.4,.1,.6,'#fff8dc',.9)
 def areola(x,y,z,dx,R):   # sottili, tante lunghezze, una lunga in mezzo
     s=sf(x+4*z,y+6*z,12*z,9*z,'#0a1216',.55,1);n=R.choice((6,7,7,8));r0=R.uniform(0,6.28);G=[(r0+i*6.283/n+R.uniform(-.28,.28),R.uniform(13,30)*z,3.6*z) for i in range(n)]+[(R.uniform(-2.4,-.7),R.uniform(40,54)*z,5*z)]
