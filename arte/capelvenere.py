@@ -62,12 +62,13 @@ def treccia(C):
             r=Riga([q(sg*.42,-.55),q(sg*.80,-.10),q(sg*.95,.62),q(sg*.74,1.50),q(sg*.26,2.20),q(-sg*.26,2.78),q(-sg*.52,3.10)],[v*W(t0+pa)*wj for v in(26,46,60,62,56,40,18)],.62)
             C.metti(r,lambda t,j=j:-32+(48+3*(j==2))*float(sm(0,.32,t))-50*float(sm(.58,1,t)),i*3+j+20,luce=((.40,.09,1.),(.60,.04,.5)),cupo=.12 if sg>0 else 0.,fg=(1.9,6.5))
 HL=[(600+q*122,y) for q,y in((-1.0,852),(-.97,828),(-.88,804),(-.74,786),(-.57,774),(-.40,769),(-.25,772),(-.11,781),(.02,790),(.14,782),(.28,773),(.43,769),(.60,775),(.76,788),(.89,806),(.97,830),(1.0,852))]   # l'attaccatura, con la punta in mezzo
-def tirati(C):   # i capelli tirati dalla fronte alla treccia: a punta dove nascono
+K_HL=HL
+def tirati(C,dy=0):   # i capelli tirati dalla fronte alla treccia: a punta dove nascono
     for g in range(2):
-        for i,(x,y) in enumerate(HL if g==0 else [((a[0]+b[0])/2,(a[1]+b[1])/2-5) for a,b in zip(HL,HL[1:])]):
+        for i,(x,y) in enumerate([(x,min(852,y+dy)) for x,y in(HL if g==0 else [((a[0]+b[0])/2,(a[1]+b[1])/2-5) for a,b in zip(HL,HL[1:])])]):
             k=(x-600)/122;b=(600+k*64,704+abs(k)*18);m_=((x*.62+b[0]*.38)+k*24,(y*.50+b[1]*.50)-15*(1-abs(k)));C.metti(Riga([(x+k*2,min(y+9,846)),(x*.92+m_[0]*.08,y*.86+m_[1]*.14),m_,b,(600+k*34,672)],[3,20,29,27,20],.50),lambda t,k=k,g=g:4+30*math.sqrt(max(0,1-k*k))+12*float(sm(0,.4,t))+g*3-64*float(sm(.68,1,t)),i+60+g*30,luce=((.44+.05*k,.08,1.),(.62,.04,.4)),cupo=.10*abs(k)+.06*(k>.2),fg=(1.8,5.5))
 # ═══ CIOCCHE SCIOLTE: un fascio solo che si apre, e in fondo ogni capello si spacca in due
-def sciolta(C,P,W,n,seme,z0=0,sec=.74,fili=5,fino=.80,da=.44,sparsi=1.,lung=1.):
+def sciolta(C,P,W,n,seme,z0=0,sec=.74,fili=5,fino=.80,da=.44,sparsi=1.,lung=1.,gr=1.):   # gr: quanto sono grossi i ciuffetti in punta
     # n mazzetti che si incrociano piano; da meta' strada escono i capelli singoli: seguono la stessa onda, si assottigliano, e in fondo si spaccano in due
     R=random.Random(seme);A=Riga(P,W)
     for i in range(n):
@@ -76,10 +77,10 @@ def sciolta(C,P,W,n,seme,z0=0,sec=.74,fili=5,fino=.80,da=.44,sparsi=1.,lung=1.):
     for j in sorted(range(fili),key=lambda j:-abs(j-(fili-1)/2)):   # la fine della ciocca: ciuffetti a pennello, ognuno finisce in una lingua di serpente
         o=(j-(fili-1)/2)/((fili-1)/2);te=(.98-.13*abs(o)*R.uniform(.5,1.3))*1.;t0=da+R.uniform(0,.12);q=[t0+(te-t0)*k/5 for k in range(6)];f=R.uniform(0,6.28);K=[A.p(k,o*(.62+.42*float(sm(.55,1,k)))+.07*math.sin(k*11+f)) for k in q];d=A.dir(min(.985,te));g=math.atan2(d[1],d[0]);zz=z0+6+6*(1-abs(o))+R.uniform(-3,3);l=R.uniform(40,72)*lung
         for k in(1,2):a=g+o*sparsi*(.22*k);e=K[-1];K.append((e[0]+math.cos(a)*l/2,e[1]+math.sin(a)*l/2))
-        C.metti(Riga(K,[1,8,17,24,24,21,17,12.5],.70),lambda t,zz=zz:zz-3+9*float(sm(0,.5,t)),seme*5+j,secco=lambda t:.92*float(sm(.52,.96,t)),luce=((.34,.07,.9),(.60,.06,.8)),fg=(1.8,5.),punte=True)
+        C.metti(Riga(K,[v*gr for v in(1,8,17,24,24,21,17,12.5)],.70),lambda t,zz=zz:zz-3+9*float(sm(0,.5,t)),seme*5+j,secco=lambda t:.92*float(sm(.52,.96,t)),luce=((.34,.07,.9),(.60,.06,.8)),fg=(1.8,5.),punte=True)
         e=K[-1];D=(math.cos(a),math.sin(a));b=(e[0]-D[0]*13,e[1]-D[1]*13)
         for s_ in(-1,1):
-            c=a+s_*R.uniform(.24,.36);ll=R.uniform(44,64)*lung;m_=(e[0]+math.cos(c)*ll*.45,e[1]+math.sin(c)*ll*.45);C.metti(Riga([b,e,m_,(m_[0]+math.cos(c+s_*.55)*ll*.55,m_[1]+math.sin(c+s_*.55)*ll*.55)],[9,11,9.6,4.2],.80),lambda t,zz=zz,s_=s_:zz+3+s_,seme+j*2+(s_>0),secco=lambda t:1.,fg=(1.8,5.),punte=True)
+            c=a+s_*R.uniform(.24,.36);ll=R.uniform(44,64)*lung;m_=(e[0]+math.cos(c)*ll*.45,e[1]+math.sin(c)*ll*.45);C.metti(Riga([b,e,m_,(m_[0]+math.cos(c+s_*.55)*ll*.55,m_[1]+math.sin(c+s_*.55)*ll*.55)],[v*gr for v in(9,11,9.6,4.2)],.80),lambda t,zz=zz,s_=s_:zz+3+s_,seme+j*2+(s_>0),secco=lambda t:1.,fg=(1.8,5.),punte=True)
 def ribelli(A,n,seme,a=.03,b=.95,lun=(30,90)):   # i capelli che scappano dalla treccia
     R=random.Random(seme);s=''
     for i in range(n):
@@ -89,11 +90,11 @@ def ribelli(A,n,seme,a=.03,b=.95,lun=(30,90)):   # i capelli che scappano dalla 
     return s
 # ═══ LE BRACCIA: pelle e ossa. Braccio, mano e dita sono una pelle sola
 def braccio(P,W,DORSO,DITA,gomito,seme,nocche,verso):
-    A=Riga(P,W,.92);H,m,t,u=A.h();m=netta(m,1.8);gx,gy,gr=gomito
+    vuoto=lambda v=0.:np.full((N,N),v,np.float32);A=Riga(P,W,.92) if P else None;H,m,t,u=A.h() if P else(vuoto(-1e3),vuoto(),vuoto(),vuoto());m=netta(m,1.8) if P else m;gx,gy,gr=gomito or(0,-900,1)
     # ossa sotto la pelle: due nell'avambraccio, la punta del gomito, i tendini del polso
-    H=np.where(m>.3,H,-1e3);am=sm(.50,.58,t)*sm(1,.90,t);H=H-am*10*np.exp(-((u-.06)/.17)**2)+am*6*np.exp(-((u+.40)/.20)**2)+am*5*np.exp(-((u-.50)/.18)**2);br=sm(.02,.1,t)*sm(.42,.34,t);H=H+br*7*np.exp(-((u+.12)/.24)**2)-br*7*np.exp(-((u-.34)/.17)**2)-br*4*np.exp(-((u+.62)/.16)**2)
+    H=np.where(m>.3,H,-1e3);am=(sm(.50,.58,t) if gomito else sm(.02,.14,t))*sm(1,.90,t);H=H-am*10*np.exp(-((u-.06)/.17)**2)+am*6*np.exp(-((u+.40)/.20)**2)+am*5*np.exp(-((u-.50)/.18)**2);br=sm(.02,.1,t)*sm(.42,.34,t)*(gomito is not None);H=H+br*7*np.exp(-((u+.12)/.24)**2)-br*7*np.exp(-((u-.34)/.17)**2)-br*4*np.exp(-((u+.62)/.16)**2)
     go=np.exp(-(((XX-gx)**2+(YY-gy)**2)/gr**2)**1.3);d_=np.clip((gr*1.08-np.hypot(XX-gx,YY-gy))+.5,0,1);m=np.maximum(m,netta(d_,1.8));H=np.where(d_>0,somma(H,np.sqrt(np.clip((gr*1.08)**2-(XX-gx)**2-(YY-gy)**2,0,None))*.92,16),H)+go*5
-    mD=masc(cr(DORSO,True));hD=gonfia(mD,24,700,4)+10;H=np.where(mD>.4,somma(H,np.where(mD>.4,hD,-1e3),12),H);m=np.maximum(m,mD)*np.clip(riga(-3)-YY+.5,0,1);noc=go*.9;dd=[]
+    mD=masc(cr(DORSO,True)) if DORSO else vuoto();hD=gonfia(mD,24,700,4)+10 if DORSO else mD;H=np.where(mD>.4,somma(H,np.where(mD>.4,hD,-1e3),12),H);m=np.maximum(m,mD)*np.clip(riga(-3)-YY+.5,0,1);noc=go*.9;dd=[]
     for i,(P_,W_) in enumerate(DITA):
         r=Riga(P_,W_,.94);h,k,t_,u_=r.h();k=netta(k,1.8);ps=[float(q) for q in r.ti[1:-1]]
         for j,q in enumerate(ps):x,y=r.p(q);z=W_[j+1]*.62;b=np.exp(-((XX-x)**2+(YY-y)**2)/(z*z));h=h+b*(4.5 if j else 5.5);noc=np.maximum(noc,b*.8)
@@ -101,23 +102,30 @@ def braccio(P,W,DORSO,DITA,gomito,seme,nocche,verso):
     for a,b in nocche:   # tendini: dal polso a ogni nocca
         s_,d,tt,_=lin([a,((a[0]+b[0])/2,(a[1]+b[1])/2-2),b],22);H[s_]+=5.5*np.exp(-(d/5)**2)*punta(tt,.25,.12)*(m[s_]>.4)
     ve=np.zeros((N,N),np.float32);R=random.Random(seme)
-    for u0,a,b in((-.30,.05,.36),(.26,.12,.40),(-.08,.56,.92),(.40,.60,.86)):
+    for u0,a,b in((-.30,.05,.36),(.26,.12,.40),(-.08,.56,.92),(.40,.60,.86))[:4 if P else 0]:
         q=[A.p(a+(b-a)*k/6,u0+.24*math.sin(k*1.7+u0*9)) for k in range(7)];s_,d,tt,_=lin(q,16);ve[s_]=np.maximum(ve[s_],np.exp(-(d/3.6)**2)*punta(tt,.2,.3))
         z=q[3];q=[z,(z[0]+R.uniform(8,16)*verso,z[1]-14),(z[0]+R.uniform(14,26)*verso,z[1]-34)];s_,d,tt,_=lin(q,12);ve[s_]=np.maximum(ve[s_],.8*np.exp(-(d/2.6)**2)*punta(tt,.1,.6))
+    if not P:m=m*np.clip(riga(-3)-YY+.5,0,1)
     n1,n2,n3=rm_(30,seme),rm_(7,seme+1),rm_(3,seme+2);H=np.where(m>.4,H+ve*4+n1*1.4+n2*.9+n3*.55,-1e3);H=np.where(m>.4,sfoca(riempi(H,m,3),1.1),-1e3)
-    for q in range(5):   # grinze del gomito
+    for q in range(5 if gomito else 0):   # grinze del gomito
         a=.5+(q-2)*.012;solco(H,[(gx+verso*(-18+q*3),gy-22+q*11),(gx+verso*4,gy-26+q*13),(gx+verso*24,gy-18+q*9)],3.2,4,2)
     p=fondi(PEL,LIV,np.clip(.36+.30*n1+.30*sm(.1,1,u*verso*(t<.99))-.3*noc,0,1));p=fondi(p,ROT,np.clip(noc*.74,0,1));p=fondi(p,('#7a5a9a','#3a2458','#140a24'),ve*.72);p=fondi(p,('#6a4a3a','#33201e','#120a10'),np.clip(sm(790,858,YY+n1*10)*.8*sm(.0,.5,n2+.8),0,1))   # terra addosso
-    nx,ny,_z=normali(sfoca(H,2.5));lx=np.clip(nx*.62+ny*.50,0,1);ta=sm(.34,.62,lx)*sm(.40,.85,np.sin(t*A.L*(.40+.05*np.sin(t*17))+u*2.6+n1*1.6+n2*.5))*(m>.4)*sm(.03,.08,t)*sm(1.,.93,t);p=fondi(p,('#5a4668','#2a1a3a','#10081a'),ta*.80)
+    nx,ny,_z=normali(sfoca(H,2.5));lx=np.clip(nx*.62+ny*.50,0,1);ta=sm(.34,.62,lx)*sm(.40,.85,np.sin(t*(A.L if P else 0)*(.40+.05*np.sin(t*17))+u*2.6+n1*1.6+n2*.5))*(m>.4)*sm(.03,.08,t)*sm(1.,.93,t);p=fondi(p,('#5a4668','#2a1a3a','#10081a'),ta*.80)
     ma=sm(1.1,1.9,rm_(9,seme+9))*.5;p=fondi(p,('#a87a6a','#5c3a3c','#1c0e18'),ma)
     fi=np.zeros((N,N),np.float32)
     for r,k,t_,u_ in dd:fi=np.maximum(fi,k*sm(.70,1.,t_));
     p=fondi(p,('#b48a8a','#5a2c44','#1a0a1c'),fi*.55);return A,H,m,p,dd
-def ossa_china(A,verso):
+def ossa_china(A,verso,solo=False):   # solo = c'e' soltanto l'avambraccio
     z=.05 if verso>0 else 0.   # la china sulle braccia: segue le ossa, non il bordo
     s=''
-    for u,a,b,w in((.06,.56+z,.80,5),(-.52,.62,.86,3.6),(.58,.55+z,.70,3.4),(.34,.10,.36,5),(-.60,.14,.30,3.4),(-.16,.84,.95,3.4),(.22,.86,.96,3.2)):s+=brush([A.p(a+(b-a)*k/6,u+.05*math.sin(k*2.1)) for k in range(7)],w,.35,.45,'#1a0c1e',.85)
-    for u,a,b in((-.30,.60,.82),(-.10,.12,.34)):s+=brush([A.p(a+(b-a)*k/5,u) for k in range(6)],3.4,.4,.5,'#fbf6da',.42)
+    for u,a,b,w in((.06,.56+z,.80,5),(-.52,.62,.86,3.6),(.58,.55+z,.70,3.4),(.34,.10,.36,5),(-.60,.14,.30,3.4),(-.16,.84,.95,3.4),(.22,.86,.96,3.2)):
+        if solo:
+            if a<.5:continue
+            a,b=a*2-1,b*2-1
+        s+=brush([A.p(a+(b-a)*k/6,u+.05*math.sin(k*2.1)) for k in range(7)],w,.35,.45,'#1a0c1e',.85)
+    for u,a,b in((-.30,.60,.82),(-.10,.12,.34)):
+        if solo:a,b=a*.9,b*.9
+        s+=brush([A.p(a+(b-a)*k/5,u) for k in range(6)],3.4,.4,.5,'#fbf6da',.42)
     return s
 def avvolti(A,giri,seme):   # capelli stretti attorno al polso, come braccialetti
     R=random.Random(seme);s=''
@@ -144,22 +152,23 @@ SX=dict(P=[(452,890),(388,798),(306,706),(246,618),(300,548),(366,494),(430,444)
 DX=dict(P=[(752,890),(820,798),(902,694),(962,588),(938,502),(904,424),(872,352)],W=[58,50,48,62,58,50,42],gomito=(972,590,31),seme=640,verso=1,DORSO=[(850,362),(826,330),(808,290),(812,262),(836,246),(866,244),(888,258),(898,296),(896,340),(888,372)],
     DITA=[([(838,334),(800,316),(768,284),(748,250)],[34,27,27,18]),([(822,272),(806,218),(774,204),(744,226)],[31,27,24,16]),([(840,256),(832,194),(808,152),(778,128)],[31,27,23,15]),([(862,252),(872,184),(862,134),(840,96)],[30,26,22,15]),([(882,266),(914,212),(926,164),(920,120)],[27,22,20,13])],nocche=[((868,350),(824,276)),((874,346),(842,260)),((880,346),(862,256)),((886,348),(880,268))])
 # ═══ LA FRONTE: quello che spunta. Sotto le sopracciglia, meglio non scavare
-def fronte():
-    m=masc(cr([(480,900),(476,846),(484,806),(508,772),(550,748),(600,740),(650,748),(692,772),(716,806),(724,846),(720,900)],True))*np.clip(riga(-8)-YY+.5,0,1);H=gonfia(m,92,900,4);bozza(H,546,822,42,15,15,-6);bozza(H,654,822,42,15,15,6);bozza(H,600,836,14,20,-10)
-    for P,w,h in(([(506,806),(550,797),(600,803),(650,797),(694,806)],4.2,8),([(500,788),(540,783),(566,786)],3.6,5),([(588,840),(591,822),(586,808)],4,9),([(612,840),(609,822),(614,808)],4,9)):solco(H,P,w,h,5)
+def fronte(dy=0,ciglia=True):
+    HL=[(x,min(852,y+dy)) for x,y in K_HL];g=lambda P:[(x,y+dy) for x,y in P]
+    m=masc(cr(g([(480,900),(476,846),(484,806),(508,772),(550,748),(600,740),(650,748),(692,772),(716,806),(724,846),(720,900)]),True))*np.clip(riga(-8)-YY+.5,0,1);H=gonfia(m,92,900,4);bozza(H,546,822+dy,42,15,15,-6);bozza(H,654,822+dy,42,15,15,6);bozza(H,600,836+dy,14,20,-10)
+    for P,w,h in(([(506,806),(550,797),(600,803),(650,797),(694,806)],4.2,8),([(500,788),(540,783),(566,786)],3.6,5),([(588,840),(591,822),(586,808)],4,9),([(612,840),(609,822),(614,808)],4,9)):solco(H,g(P),w,h,5)
     n1,n2=rm_(26,660),rm_(6,661);ve=np.zeros((N,N),np.float32)
-    for P,w in(([(490,846),(502,822),(497,804),(512,790)],4),([(502,822),(516,814),(522,800)],3),([(710,846),(699,822),(704,804),(690,790)],4),([(699,822),(684,814)],3)):s_,d,t,_=lin(P,16);ve[s_]=np.maximum(ve[s_],np.exp(-(d/w)**2)*punta(t,.2,.3))
+    for P,w in(([(490,846),(502,822),(497,804),(512,790)],4),([(502,822),(516,814),(522,800)],3),([(710,846),(699,822),(704,804),(690,790)],4),([(699,822),(684,814)],3)):s_,d,t,_=lin(g(P),16);ve[s_]=np.maximum(ve[s_],np.exp(-(d/w)**2)*punta(t,.2,.3))
     att=np.zeros((N,N),np.float32)
     for x,y in HL[1:-1]:att=np.maximum(att,np.exp(-(((XX-x)/15)**2+((YY-y-8)/12)**2)))
-    H=H+ve*4+n1*1.2+n2*.8+rm_(3,662)*.5+5*att;p=fondi(PEL,LIV,np.clip(.30+.30*n1+.35*sm(640,760,XX),0,1));p=fondi(p,ROT,np.clip(att*.95+.25*np.exp(-((YY-836)/20)**2),0,1));p=fondi(p,('#7a5a9a','#3a2458','#140a24'),ve*.75);p=fondi(p,('#6a4a3a','#33201e','#120a10'),np.clip(sm(826,850,YY+n1*8)*.8,0,1))
+    H=H+ve*4+n1*1.2+n2*.8+rm_(3,662)*.5+5*att;p=fondi(PEL,LIV,np.clip(.30+.30*n1+.35*sm(640,760,XX),0,1));p=fondi(p,ROT,np.clip(att*.95+.25*np.exp(-((YY-836-dy)/20)**2),0,1));p=fondi(p,('#7a5a9a','#3a2458','#140a24'),ve*.75);p=fondi(p,('#6a4a3a','#33201e','#120a10'),np.clip(sm(826,850,YY+n1*8)*.8,0,1))
     s=pelle_(H,m,p,663,8)
     R=random.Random(5)
     for x,y in HL[1:-1]:   # dove la pelle tira: puntini di sangue e radici in vista
         for _ in range(3):a,b=x+R.uniform(-13,13),y+R.uniform(4,13);s+=f'<ellipse cx="{a:.1f}" cy="{b:.1f}" rx="{R.uniform(1.6,3.1):.1f}" ry="{R.uniform(1.8,3.6):.1f}" fill="#7a0c20" opacity=".9"/><circle cx="{a-.7:.1f}" cy="{b-1:.1f}" r=".9" fill="#ff9a90" opacity=".8"/>'
         for _ in range(5):a,b=x+R.uniform(-15,15),y+R.uniform(6,16);s+=brush([(a,b),(a+(600-a)*.03,b-9),(a+(600-a)*.07,b-20)],2.2,.5,.2,'#7a2c18',.9)
     for sg in(-1,1):   # le sopracciglia, aggrottate, mezze sotto terra
-        for i in range(46):
-            k=i/45;x=600+sg*(20+k*84)+R.uniform(-3,3);y=836-18*math.sin(min(1,k*1.25)*1.9)+k*12+R.uniform(-5,5);g=math.radians(-62+48*k+R.uniform(-9,9));l=R.uniform(15,24)*(1-.3*k);s+=brush([(x,y),(x+sg*math.cos(g)*l*.5,y+math.sin(g)*l*.5+1),(x+sg*math.cos(g)*l+sg*2,y+math.sin(g)*l+5)],4.2,.15,.7,R.choice((INK,'#3a1016','#6a2414','#a8501e','#d47a34')),.95)
+        for i in range(46 if ciglia else 0):
+            k=i/45;x=600+sg*(20+k*84)+R.uniform(-3,3);y=836+dy-18*math.sin(min(1,k*1.25)*1.9)+k*12+R.uniform(-5,5);g=math.radians(-62+48*k+R.uniform(-9,9));l=R.uniform(15,24)*(1-.3*k);s+=brush([(x,y),(x+sg*math.cos(g)*l*.5,y+math.sin(g)*l*.5+1),(x+sg*math.cos(g)*l+sg*2,y+math.sin(g)*l+5)],4.2,.15,.7,R.choice((INK,'#3a1016','#6a2414','#a8501e','#d47a34')),.95)
     return s,m
 # ═══ LA FELCE: gambi neri come fil di ferro, ventagli con l'orlo arricciato
 def felce_v(P,n,z,seme,dove=None):
@@ -176,9 +185,9 @@ def felce_v(P,n,z,seme,dove=None):
     st=brush(A.P,7.5,.30,.5,'#160810')+brush([(x-1.4,y-1.4) for x,y in A.P],2.2,.2,.6,'#a88cc0',.75);return tinta_(INK,contorno_k(np.maximum(M,netta(A.h()[1])),7,seme+4))+st+s+pezzo(H,M,p,seme+3,5,None,q=2,base=.42,forza=.58,bagno=.35,luc=22,viola=.15,cavo=.05),np.maximum(M,netta(A.h()[1]))
 # ═══ TUTTO INSIEME
 def sotto(m,M,dx=8,dy=13,s=9,k=.72):return ombra(m,dx,dy,s,k,np.clip(M*(1-m),0,1))   # ombra solo su quello che c'e' dietro, mai nel vuoto
-def terra_():   # la terra smossa: si alza dove qualcosa sta uscendo
-    P=[(398,868),(402,848),(418,838),(440,834),(466,838),(486,846),(520,840),(556,845),(600,841),(640,846),(682,841),(714,846),(736,838),(760,834),(782,838),(797,848),(800,868),(740,900),(600,910),(460,900)];m=masc(cr(P,True,8))*np.clip(riga()-YY+.5,0,1);b,i=squame(12,701,1.,.74,.05,XX+rm_(9,702)*3,YY+rm_(9,703)*3);H=gonfia(m,16,400,3)+7*sm(0,.9,b)**.6+rm_(5,704)*1.2
-    p=fondi(('#a06c46','#4e3024','#160b0f'),('#6e4632','#2e1b1a','#0e060a'),np.clip(i*1.3-.1,0,1));p=fondi(p,('#e0c08a','#94683e','#321c18'),(i>.90)*sm(.1,.5,b)*.8);return pezzo(H,m,p,705,4,None,1.*(YY<riga(-9)),q=2,base=.36,forza=.60,bagno=.10,luc=16)
+def terra_(P=None,dove=1.):   # la terra smossa: si alza dove qualcosa sta uscendo
+    P=P or [(398,868),(402,848),(418,838),(440,834),(466,838),(486,846),(520,840),(556,845),(600,841),(640,846),(682,841),(714,846),(736,838),(760,834),(782,838),(797,848),(800,868),(740,900),(600,910),(460,900)];m=masc(cr(P,True,8))*np.clip(riga()-YY+.5,0,1)*dove;b,i=squame(12,701,1.,.74,.05,XX+rm_(9,702)*3,YY+rm_(9,703)*3);H=gonfia(m,16,400,3)+7*sm(0,.9,b)**.6+rm_(5,704)*1.2
+    p=fondi(('#a06c46','#4e3024','#160b0f'),('#6e4632','#2e1b1a','#0e060a'),np.clip(i*1.3-.1,0,1));p=fondi(p,('#e0c08a','#94683e','#321c18'),(i>.90)*sm(.1,.5,b)*.8);return pezzo(H,m,p,705,4,None,1.*(YY<riga(-9))*dove,q=2,base=.36,forza=.60,bagno=.10,luc=16)
 def intera():
     fs,fm=fronte();C=Chioma()
     sciolta(C,[(586,376),(556,298),(498,230),(420,196),(336,206),(274,262),(262,322),(286,366)],[66,66,64,62,58,56,58,62],4,3,z0=16)
