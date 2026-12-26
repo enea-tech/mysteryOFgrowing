@@ -13,6 +13,7 @@ if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,mor
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
 if n.startswith('po-'):k=dict(onda=1.2,vol=.3,ao=.35,giri=20,linea=.7,morbido=.13)
 if n.startswith('re-'):k=dict(onda=0,vol=.3,ao=.35,giri=20,linea=.8,morbido=.10)
+if n.startswith(('palude_base','molo')):k=dict(onda=2.4,vol=.5,ao=.5,giri=26,linea=.62,morbido=.12,seme=7)
 if n=='mensola':k=dict(onda=3,vol=.55,ao=.5,linea=.75)
 if n.startswith('bulbo'):k=dict(onda=3,vol=.62,ao=.5,giri=26,linea=.7,morbido=.12)
 if n.startswith('muffetta'):k=dict(onda=2.5,vol=.66,ao=.5,giri=40,linea=.7,morbido=.3)

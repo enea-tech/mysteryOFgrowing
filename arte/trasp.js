@@ -1,0 +1,2 @@
+// disegni non quadrati, col fondo trasparente: nome larghezza altezza
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const a=process.argv.slice(2),w=+a[0],h=+a[1];const b=await chromium.launch();for(const f of a.slice(2)){const p=await b.newPage({viewport:{width:w,height:h}});await p.setContent(`<style>*{margin:0}svg{width:${w}px;height:${h}px;display:block}</style>`+fs.readFileSync('strati/'+f+'.svg','utf8'));await p.screenshot({path:'strati/'+f+'.png',omitBackground:true});await p.close()}await b.close()})()
