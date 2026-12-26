@@ -2,7 +2,7 @@
 from fumetto import *
 from finitura import sfoca
 random.seed(53)
-FASE=globals().get('FASE',4)
+FASE=globals().get('FASE',4)   # 0 sigillata, un occhio dietro l'impronta; 1 un naso nella nebbia; 2 mezza faccia e un alluce; 3 qualcuno si e' seduto accanto; 4 dorme
 PD=('#f2e2c2','#a98c8c','#2b1c36')        # pelle di chi non vede il sole: malva e cera
 KE=('#d3d882','#657c3c','#15282c')        # gambi
 CA=('#e79ab4','#8a3a62','#260e2c')        # calici, prugna
@@ -36,7 +36,9 @@ def calice(T,k=1):   # il fiore a tromba che soffia la bolla: nasce dal gambo, s
     a,b=T.p(.93,.5),T.p(1,.5);d=math.dist(a,b);f=((b[0]-a[0])/d,(b[1]-a[1])/d);e=lambda u,n:(b[0]+f[0]*u*k-f[1]*n*k,b[1]+f[1]*u*k+f[0]*n*k)
     return e,cr([e(-26,-13),e(4,-19),e(28,-33),e(46,-56),e(62,-66),e(66,-48),e(58,-32),e(70,-18),e(62,0),e(70,18),e(58,33),e(66,49),e(61,66),e(45,56),e(28,33),e(4,19),e(-26,13)],True,7)
 CAL={k:calice(TG[k],c) for k,c in(('S',1.06),('C',.90),('D',1.0))}
-BT=(150,170,990,1000);X,Y=campo(BT)
+if FASE<4:PARTE='gambi';exec(compile(open('bollicina_giovane.py').read(),'bollicina_giovane.py','exec'))
+ap,gx={0:(15,152),3:(13,116)}.get(FASE,(0,142))   # quanto e' aperto l'occhio che spia, e dove guarda
+BT={2:(150,80,990,1000),3:(60,170,990,1000)}.get(FASE,(150,170,990,1000));X,Y=campo(BT)
 z=gonfia([TE]+[T.giro() for T in TG.values()]+[Q for _,Q in CAL.values()],BT)*.62
 G=lambda a,b,ra,rb,h,p=2.:(lambda x,y:h*np.exp(-(((X-x)*math.cos(AN)-(Y-y)*math.sin(AN))/ra)**p-(((X-x)*math.sin(AN)+(Y-y)*math.cos(AN))/rb)**p))(*q(a,b))
 D=lambda a,b,ra,rb,h:(lambda x,y:h*np.sqrt(np.maximum(0,1-(((X-x)*math.cos(AN)-(Y-y)*math.sin(AN))/ra)**2-(((X-x)*math.sin(AN)+(Y-y)*math.cos(AN))/rb)**2)))(*q(a,b))
@@ -96,13 +98,13 @@ F+=rg([(-246,-84),(-204,-116),(-156,-122),(-106,-110),(-70,-84)],7,.3,.4)+rg([(-
 F+=brush(qq(LL),13,.12,.12)+ciglia(LL,9,13)
 F+=rg([(-206,18),(-160,20),(-128,8)],5,.3,.6,PF,0,6)+rg([(136,28),(172,32),(200,22)],5,.3,.6,PF,0,6)+rg([(-240,-40),(-196,-14),(-146,-8),(-94,-26)],6.5,.3,.5,PF,0,6)+rg([(-222,-18),(-176,4),(-124,2)],5.5,.3,.6,PF,0,6)
 # occhio destro: dorme anche lui, ma uno spiraglio guarda
-A=cr(qq([(80,-50),(112,-52),(152,-50),(198,-48),(236,-46),(200,-34),(152,-28),(108,-36)]),True,8);ox,oy=q(142,-46)
+A=cr(qq([(80,-50),(112,-52-ap*.6),(152,-50-ap),(198,-48-ap*.7),(236,-46),(200,-34+ap*.7),(152,-28+ap),(108,-36+ap*.7)]),True,8);ox,oy=q(gx,-46+ap*.2)
 oc=f'<path d="{path(A)}" fill="#e8dcc0"/>'+''.join(brush([q(157+math.cos(a)*80,-66+math.sin(a)*26),q(157+math.cos(a+.15)*56,-66+math.sin(a+.15)*16),q(155+math.cos(a)*34,-66+math.sin(a)*8)],3.6,.05,.9,'#a02f3a',.85) for a in [random.uniform(0,6.28) for _ in range(20)])
 oc+=f'<circle cx="{ox:.0f}" cy="{oy:.0f}" r="25" fill="{INK}"/><circle cx="{ox:.0f}" cy="{oy:.0f}" r="21.5" fill="#d79ae0"/>'+''.join(brush([(ox+math.cos(a)*21,oy+math.sin(a)*21),(ox+math.cos(a)*11,oy+math.sin(a)*11)],3.6,.05,.8,'#6c2f86' if i%2 else '#ffe8ff',.9) for i,a in enumerate(np.arange(0,6.28,.33)))+f'<ellipse cx="{ox:.0f}" cy="{oy:.0f}" rx="6" ry="9" fill="#0a0610"/><ellipse cx="{ox-8:.0f}" cy="{oy+7:.0f}" rx="4" ry="3" fill="#fff"/>'+sf(*q(157,-52),84,5,'#2a1838',.7,0)
-LR=[(72,-52),(110,-54),(152,-52),(200,-50),(246,-48)]
+LR=[(72,-52),(110,-54-ap*.6),(152,-52-ap),(200,-50-ap*.7),(246,-48)]
 F+=rg([(62,-78),(104,-108),(156,-114),(208,-106),(252,-74)],7,.3,.4)+rg([(84,-78),(154,-96),(226,-74)],5,.4,.4)+rg([(100,-66),(152,-76),(210,-64)],4.5,.4,.4)+hatch(qq(LR),qq([(84,-72),(112,-80),(150,-82),(196,-78),(232,-68)]),22,4.6,0,lo=.35,hi=1)
 F+=nero(A,8)+clip(A,oc)+brush(qq(LR),14,.12,.12)+ciglia(LR,8,9)
-F+=brush(qq([(74,-50),(108,-35),(154,-27),(206,-33),(244,-47)]),7,.2,.3)+rg([(84,-26),(140,-2),(196,-8),(244,-34)],7,.3,.5,PF,0,6)+rg([(112,2),(164,14),(214,2)],6,.3,.6,PF,0,6)
+F+=brush(qq([(74,-50),(108,-35+ap*.7),(154,-27+ap),(206,-33+ap*.7),(244,-47)]),7,.2,.3)+rg([(84,-26+ap*.5),(140,-2+ap*.6),(196,-8+ap*.6),(244,-34)],7,.3,.5,PF,0,6)+rg([(112,2),(164,14),(214,2)],6,.3,.6,PF,0,6)
 # naso: narici schiacciate all'insu'
 F+=rg([(-22,-54),(-40,-30),(-90,-6),(-118,26),(-106,58),(-72,66)],7.5,.6,.2,PF,-4,-2)+rg([(24,-56),(42,-32),(90,-10),(118,20),(108,54),(74,64)],8,.6,.2,'#d8bcc8',4,-2)
 for m in(-1,1):N=cr(qq([(m*22,54),(m*36,46),(m*62,40),(m*76,48),(m*60,62),(m*34,66)]),True,6);F+=nero(N,5)+f'<path d="{path(N)}" fill="#14060f"/>'+brush(qq([(m*26,68),(m*48,70),(m*72,58)]),4,.3,.3,'#c08a94',.7)
@@ -156,7 +158,7 @@ vetro+=clip(VE,luce([(262,742),(272,650),(318,574),(396,522)],30,.62)+luce([(300
 def voluta(P,w,o=.5):return brush(P,w,.35,.6,'#cfd8dc',o)+brush([(x,y+w*.45) for x,y in P],3.6,.35,.6,INK,.55)
 nebbia=sf(876,560,96,44,'#b9c6d0',.42,2)+sf(300,560,60,30,'#b9c6d0',.3,2)+sf(600,470,90,30,'#b9c6d0',.22,2)
 vetro+=clip(VE,''.join(sf(x,y,a,b,c,o,1) for x,y,a,b,c,o in((430,838,90,46,'#e8e6e4',.16),(640,800,70,50,'#e8e6e4',.14))))   # il fiato
-R=random.Random(5)
+vetro_s=vetro;R=random.Random(5)
 for x,y in((372,800),(392,852),(676,846),(700,800),(690,874)):r=R.uniform(4,7);vetro+=brush([(x,y-R.uniform(30,54)),(x+2,y-14),(x,y)],r*.9,.3,.05,'#f0fff4',.55)+f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*1.25}" fill="#dff4e6" stroke="{INK}" stroke-width="3" opacity=".9"/><circle cx="{x-r*.3}" cy="{y-r*.4}" r="{r*.32}" fill="#fff"/>'
 corpo=nero(VE,18)+clip(VE,fondo_v+CAPO+clip([(500,300),(700,300),(700,452),(500,452)],pie)+nebbia+mano_v)+vetro
 # ═══ COLLO della damigiana ═══
@@ -205,14 +207,14 @@ def omino(st):   # raggio della bolla = 100; schiena contro la curva, gambe dist
     return s
 def bolla(x,y,r,st):
     C=cerchio(0,0,100,100,60);s=f'<path d="{path(C)}" fill="#2a2150"/>'+sf(0,-10,86,80,'#171034',.9,1)+sf(0,78,84,36,'#5a4a86',.7,1)
-    s+=omino(st) if st is not None else ''
+    s+=omino(st) if isinstance(st,int) else st
     s+=sf(0,90,80,16,'#b9a6dc',.35,1)
     a=lambda g0,g1,k,w,c,o:brush(el(0,0,100*k,100*k,g0,g1,24),w,.45,.45,c,o)
     s+=a(20,130,.95,9,'#e27ab8',.85)+a(40,150,.88,5,'#f2c06a',.6)+a(-70,30,.95,8,'#6fd8cc',.8)+a(120,230,.95,8,'#7fe0c8',.7)+a(-60,10,.87,4,'#e27ab8',.55)
     s+=brush(el(0,0,80,80,190,262,20),11,.35,.5,'#ffffff',.92)+brush(el(0,0,80,80,272,284,6),9,.4,.4,'#ffffff',.9)+brush(el(0,0,84,84,30,62,12),5,.4,.4,'#ffffff',.8)
     i=nuovo();return f'<g transform="translate({x} {y}) scale({r/100})">{nero(C,13*100/r)}{clip(C,s)}{brush(C+[C[0]],3,.01,.01,"#b890d8",.9,mn=1)}</g>'
 BL_=[]
-for k,r,st in(('S',120,0),('D',112,1),('C',100,2)):
+for k,r,st in(('S',120,0),('D',112,1),('C',100,2)) if FASE==4 else():
     e=CAL[k][0];m=66*(1.06,.0,.9)[0 if k=='S' else 2] if k!='D' else 66;c=e(56+r/((1.06 if k=='S' else .9 if k=='C' else 1.)),0);BL_.append((c[0],c[1],r,st))
 bolle=''.join(bolla(*b) for b in BL_)
 # ═══ PAGLIA: la cesta intrecciata, con uno strappo ═══
@@ -287,17 +289,18 @@ def tappo(x,y,g,k=1):
     return f'<g transform="translate({x} {y}) rotate({g}) scale({k})">'+nero(Q,11)+clip(Q,volume(Q,('#e6c08a','#9a6a40','#2c1a20'),(0,2),(25,34),40,7,.47)+dots(0,4,18,24,22,1.4,3.4,'#5a3426',.85)+hatch([(20,-18),(23,24)],[(8,-16),(10,24)],10,4,0,lo=.4,hi=1))+nero(su_,6)+f'<path d="{path(su_)}" fill="#c99c66"/></g>'
 tap=brush([(548,400),(520,412),(503,430)],10,.02,.02,mn=.9)+brush([(548,400),(520,412),(503,430)],5,.02,.02,PG[0],mn=.9)+tappo(494,452,14,.74)
 SX,SY=1062,742
-def sveglia():
+def sveglia(SX=SX,SY=SY,g=14,rotta=1,corta=[(3,4),(-8,-10),(-16,-22)],lunga=[(-2,6),(12,-8),(18,-26),(30,-30)]):
     Q=cr([(62*math.cos(a)*(1-.10*math.exp(-((a-2.6)/.35)**2)-.10*math.exp(-((a-5.9)/.35)**2)),62*math.sin(a)*(1-.10*math.exp(-((a-2.6)/.35)**2)-.10*math.exp(-((a-5.9)/.35)**2))) for a in np.arange(0,6.28,.35)],True,5);DI=cerchio(0,0,46,46,40);s=''
     for m in(-1,1):
         s+=tubo([(m*30,46),(m*42,66),(m*46,76)],(17,13,9),OT,9,2,0,3,.02,8);C=cr([(m*6,-56),(m*12,-78),(m*30,-86),(m*48,-76),(m*52,-56),(m*30,-50)],True,6);s+=nero(C,10)+clip(C,volume(C,OT,(m*30,-62),(26,26),34,7,.47)+hatch([(m*30+22,-60),(m*30+14,-78)],[(m*30+8,-56),(m*30+4,-68)],6,3.6,0,lo=.4,hi=1))
     s+=tubo([(0,-54),(1,-74),(-6,-92)],(8,7,6),OT,8,3,0,3,0,8)+tubo([(-15,-94),(3,-92)],(12,12),OT,8,4,0,3,0,6)
-    s+=nero(Q,12)+clip(Q,volume(Q,OT,(0,0),(64,64),60,8,.47)+hatch([(60,10),(44,44),(6,62)],[(46,8),(34,34),(4,48)],16,4.4,.05,lo=.4,hi=1))+nero(DI,8)+clip(DI,volume(DI,('#f4ead0','#c8b494','#5a4658'),(0,0),(56,56),50,6,.54)+sf(26,28,30,24,'#6a4a62',.4,1)+''.join(brush([(math.cos(a)*41,math.sin(a)*41),(math.cos(a)*(31 if i%3==0 else 35),math.sin(a)*(31 if i%3==0 else 35))],6 if i%3==0 else 4,.05,.05) for i,a in enumerate(np.arange(0,6.28,.5236)))+brush([(3,4),(-8,-10),(-16,-22)],7,.05,.4)+brush([(-2,6),(12,-8),(18,-26),(30,-30)],5,.05,.4)+f'<circle cx="0" cy="2" r="4.6" fill="{INK}"/>'+''.join(brush(L,3,.05,.7,'#3a2a44',.95) for L in([(-34,20),(-14,14),(4,26),(26,18)],[(-14,14),(-10,-4),(-26,-14)],[(4,26),(2,42)],[(26,18),(34,2),(28,-14)]))+brush([(-32,-16),(-22,-30),(-8,-38)],6,.3,.4,'#ffffff',.9))
-    return f'<g transform="translate({SX} {SY}) rotate(14)">{s}</g>'
+    s+=nero(Q,12)+clip(Q,volume(Q,OT,(0,0),(64,64),60,8,.47)+hatch([(60,10),(44,44),(6,62)],[(46,8),(34,34),(4,48)],16,4.4,.05,lo=.4,hi=1))+nero(DI,8)+clip(DI,volume(DI,('#f4ead0','#c8b494','#5a4658'),(0,0),(56,56),50,6,.54)+sf(26,28,30,24,'#6a4a62',.4,1)+''.join(brush([(math.cos(a)*41,math.sin(a)*41),(math.cos(a)*(31 if i%3==0 else 35),math.sin(a)*(31 if i%3==0 else 35))],6 if i%3==0 else 4,.05,.05) for i,a in enumerate(np.arange(0,6.28,.5236)))+brush(corta,7,.05,.4)+brush(lunga,5,.05,.4)+f'<circle cx="0" cy="2" r="4.6" fill="{INK}"/>'+''.join(brush(L,3,.05,.7,'#3a2a44',.95) for L in([(-34,20),(-14,14),(4,26),(26,18)],[(-14,14),(-10,-4),(-26,-14)],[(4,26),(2,42)],[(26,18),(34,2),(28,-14)]) if rotta)+brush([(-32,-16),(-22,-30),(-8,-38)],6,.3,.4,'#ffffff',.9))
+    return f'<g transform="translate({SX} {SY}) rotate({g})">{s}</g>'
 KT=lambda t:tra(KE,('#e8c470','#8a5a34','#2a1a28'),(t-.86)*6)
 VIT=[(616,392),(624,346),(650,312),(690,310),(738,342),(812,390),(906,420),(992,470),(1048,548),(1080,630),(1116,682),(1138,728),(1134,764),(1106,786),(1062,790),(1014,778),(984,790),(992,820),(1034,842),(1076,848),(1110,830),(1132,846),(1120,872),(1098,868)];WV=[28,28,28,28,27,26,25,24,23,23,22,22,22,22,22,21,20,20,18,16,14,11,8,3]
 viticcio=f'<path d="{path([(x+8,y+16) for x,y in cr(VIT[4:9])],False)}" fill="none" stroke="#081214" stroke-width="24" opacity=".5" filter="url(#b1)"/>'+corda(VIT,WV,KT)
 giro_=VIT[11:17];mz=lambda a,b,k:(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);davanti_s=corda(giro_[1:5],[22]*4,KE,0,1,0)+corda([mz(giro_[1],giro_[0],.6)]+giro_[1:5]+[mz(giro_[4],giro_[5],.5)],[22]*5+[21],KE,1,0)
 ombra_s=f'<path d="{path([(x,y-13) for x,y in cr(giro_[1:5])],False)}" fill="none" stroke="#1a0e18" stroke-width="16" opacity=".5" filter="url(#b0)"/>'
 S=orlo_d+corpo+labbro+spago+cesta+bolle+gambi_f+foglie+brush(el(600,335,50,11,8,172),6,.1,.1)+tap+clip(FVV,viticcio)+sveglia()+clip(cerchio(SX,SY,60),ombra_s)+davanti_s
-salva('strati/bollicina.svg',1200,1200,f'<g transform="translate(26 40) scale(.95)">{S}</g>')
+if FASE<4:PARTE='scena';exec(compile(open('bollicina_giovane.py').read(),'bollicina_giovane.py','exec'))
+salva(f'strati/bollicina{"" if FASE==4 else f"-{FASE}"}.svg',1200,1200,f'<g transform="translate(26 40) scale(.95)">{S}</g>')
