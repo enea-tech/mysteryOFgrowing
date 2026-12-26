@@ -2,6 +2,7 @@
 from fumetto import *
 from finitura import sfoca
 random.seed(47)
+FASE=globals().get('FASE',4)   # 0 vasca libera e una bolla, 1 un ciuffo e quattro dita, 2 due occhi a pelo d'acqua, 3 si schiarisce la voce, 4 canta
 PD=('#ece8dc','#9a93a4','#271f3c')        # pelle d'annegata: lilla
 KE=('#d9d67c','#6c7c36','#16282a');KA=('#f6cf80','#a8742e','#3a1f24')   # alga: oliva, e ambra in punta
 LA=('#a84a62','#54182f','#180612')        # rossetto
@@ -29,6 +30,7 @@ v+=hatch([(1056,820),(1034,900),(986,968),(900,1030),(784,1062)],[(996,820),(978
 v+=brush(el(VX,VY+26,RX-14,RY,8,172),12,.12,.12,'#2a2036',.55)
 def graffio(P,w):return brush([(x+2,y+2) for x,y in P],w+3,.1,.35,'#fffbe8',.8)+brush(P,w,.08,.4,'#2a1826',.95)
 for gx,gy,n_ in((420,926,5),(486,934,5),(552,930,3)):   # quanti ne ha gia' fatti tuffare
+    if FASE<4:continue   # prima non c'era nessuno da contare
     for i in range(min(n_,4)):v+=graffio([(gx+i*12+R.uniform(-2,2),gy+R.uniform(-4,3)),(gx+i*12+R.uniform(-3,3),gy+22),(gx+i*12+R.uniform(-3,3),gy+46+R.uniform(-5,6))],5)
     if n_>4:v+=graffio([(gx-12,gy+38),(gx+18,gy+22),(gx+48,gy+2)],5)
 v+=riga([(690,960),(730,972),(774,962)],7,.3,.4,SM[0],0,6)+riga([(250,900),(284,914),(320,908)],6,.3,.4,SM[0],0,6)+hatch([(690,964),(730,977),(774,966)],[(700,980),(734,996),(768,982)],9,4.4,0,lo=.4,hi=1)
@@ -103,17 +105,17 @@ for P in([(398,470),(412,500),(404,532)],[(412,500),(426,512)],[(634,462),(620,4
 # sopracciglia sottili da diva, disegnate a matita
 for m,P in((-1,[(494,340),(470,340),(436,352),(404,376)]),(1,[(538,338),(562,336),(598,350),(630,376)])):F+=brush(P,9,.25,.6)+brush([(x,y-7) for x,y in P],3.4,.3,.5,'#fff8fa',.6)
 F+=riga([(500,322),(505,344),(500,374)],7,.3,.6,PD[0])+riga([(531,320),(526,344),(530,374)],7,.3,.6,PD[0])+riga([(452,322),(478,316),(500,324)],6,.4,.3,PD[0],0,5)+riga([(532,322),(556,314),(582,320)],6,.3,.4,PD[0],0,5)
-def occhio_d(x,y,m,seme):   # palpebra pesante, trucco sciolto, iride velata che guarda te
+def occhio_d(x,y,m,seme,gx=0,gy=0,pal=0,cola=1):   # palpebra pesante, trucco sciolto, iride velata che guarda te
     R=random.Random(seme);q=lambda a,b:(x+m*a,y+b);A=cr([q(-40,6),q(-24,-15),q(0,-23),q(26,-16),q(44,-2),q(28,16),q(2,23),q(-22,19)],True);c=f'<path d="{path(A)}" fill="#e9e3cf"/>'+sf(x,y-17,44,9,'#6c6a80',.8,0)
     for i in range(13):a=R.uniform(-.7,3.9);p=(x+math.cos(a)*42,y+math.sin(a)*21);c+=brush([p,(x+math.cos(a+.2)*28,y+math.sin(a+.2)*12),(x+math.cos(a)*18,y+math.sin(a)*7)],3.4,.05,.9,'#a3302a',.85)
-    X,Y=x-m*2,y-1;c+=f'<circle cx="{X}" cy="{Y}" r="13.5" fill="{INK}"/><circle cx="{X}" cy="{Y}" r="10.8" fill="#c4dccb"/>'
+    X,Y=x-m*2+gx,y-1+gy;c+=f'<circle cx="{X}" cy="{Y}" r="13.5" fill="{INK}"/><circle cx="{X}" cy="{Y}" r="10.8" fill="#c4dccb"/>'
     for i in range(14):a=i/14*6.283;c+=brush([(X+math.cos(a)*10.5,Y+math.sin(a)*10.5),(X+math.cos(a)*5.5,Y+math.sin(a)*5.5)],2.4,.05,.8,'#4c8478' if i%2 else '#f4ffe8',.9)
     c+=f'<circle cx="{X}" cy="{Y}" r="2.9" fill="#0a0610"/><ellipse cx="{X+5}" cy="{Y-6}" rx="2.4" ry="3.2" fill="#ffffff"/>'
-    su=[q(-42,8),q(-25,-15),q(1,-22),q(26,-15),q(50,-2)];PA=cr(su)+cr([q(50,-2),q(34,-28),q(4,-37),q(-26,-29),q(-42,8)]);s=nero(A,9)+clip(A,c)+nero(PA,8)+clip(PA,volume(PA,('#7f9c94','#33505a','#100f24'),(x,y-22),(48,20),34,5,.48)+hatch([q(-30,-2),q(2,-15),q(34,-8)],[q(-26,-16),q(2,-30),q(30,-20)],12,3.6,0,lo=.4,hi=.9))
+    su=[q(-42,8),q(-25,-15+pal),q(1,-22+pal),q(26,-15+pal),q(50,-2)];PA=cr(su)+cr([q(50,-2),q(34,-28),q(4,-37),q(-26,-29),q(-42,8)]);s=nero(A,9)+clip(A,c)+nero(PA,8)+clip(PA,volume(PA,('#7f9c94','#33505a','#100f24'),(x,y-22),(48,20),34,5,.48)+hatch([q(-30,-2),q(2,-15),q(34,-8)],[q(-26,-16),q(2,-30),q(30,-20)],12,3.6,0,lo=.4,hi=.9))
     s+=brush(su,11,.12,.25)+''.join(brush([q(a,b),q(a+c_*.5,b-7),q(a+c_,b-15)],5,.05,.85) for a,b,c_ in((20,-13,8),(32,-9,13),(44,-6,17)))
     s+=brush([q(-40,8),q(-22,19),q(2,24),q(28,17),q(46,0)],9,.2,.2)
     s+=riga([q(-36,20),q(-8,33),q(24,29),q(44,12)],7,.3,.5,PD[0],0,5)
-    for a,l,w in((-26,40,6),(-10,92,9),(4,58,6),(16,120,10),(30,70,7)):P=[q(a,14),q(a-2,14+l*.4),q(a+3,14+l*.75),q(a+1,14+l)];s+=brush(P,w,.05,.6,'#171024',.9,mn=.3)+(brush([(x_-2,y_) for x_,y_ in P[1:]],2.2,.2,.6,'#8f84a8',.8) if w>8 else '')   # il trucco cola
+    for a,l,w in((-26,40,6),(-10,92,9),(4,58,6),(16,120,10),(30,70,7)):l*=cola;P=[q(a,14),q(a-2,14+l*.4),q(a+3,14+l*.75),q(a+1,14+l)];s+=brush(P,w,.05,.6,'#171024',.9,mn=.3)+(brush([(x_-2,y_) for x_,y_ in P[1:]],2.2,.2,.6,'#8f84a8',.8) if w>8 else '')   # il trucco cola
     return s
 OC=occhio_d(455,400,-1,2)+occhio_d(575,398,1,5)
 # pieghe della bocca spalancata: la mandibola e' scesa troppo
@@ -264,5 +266,6 @@ tutto=zampe_d+dentro_v+rotolo(180,360)+fondo+dietro+base(diva,516,826,214,6)+gam
 corpo_v=clip(VQ,v)
 tutto=zampe_d+dentro_v+rotolo(180,360)+fondo+dietro+base(L3_+clip(TG['L3'].giro(),TG['L3'].tratti(40,5.5,.3,.85,.16,1)),297,800,15,5)+base(diva,516,826,214,6)+gambe+base(flex,782,806,15,4)+clip(SOPRA,testa)+clip([(330,600),(700,600),(700,760),(330,760)],testa)+cr_+doccia+cattura+bolle
 davanti=clip([(0,VY)]+el(VX,VY,RX,RY,180,0,40)+[(1200,VY),(1200,1200),(0,1200)],nero(VQ,20)+corpo_v)+rotolo(0,180)+zampe+fuori
+if FASE<4:exec(compile(open('alga_giovane.py').read(),'alga_giovane.py','exec'))
 FI2=f'<filter id="al" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="a"/><feComponentTransfer in="a" result="i"><feFuncA type="linear" slope="16" intercept="-2.6"/></feComponentTransfer><feFlood flood-color="{INK}"/><feComposite in2="i" operator="in" result="ne"/><feMerge><feMergeNode in="ne"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-open('strati/alga.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>{DEF}{FI2}</defs><g transform="translate(52 52) scale(.94)" filter="url(#al)">{tutto+davanti}</g></svg>')
+open(f'strati/alga{"" if FASE==4 else f"-{FASE}"}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>{DEF}{FI2}</defs><g transform="translate(52 52) scale(.94)" filter="url(#al)">{tutto+davanti}</g></svg>')
