@@ -1648,6 +1648,7 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 .oct-vaso.oct-folta:after{clip-path:polygon(24% 100%,22% 72%,8% 56%,20% 28%,34% 22%,49% 3%,66% 22%,80% 28%,90% 56%,76% 72%,74% 100%)}
 .oct-dentro #oct-v1:after,:is(.oct-furto,.oct-colata) .oct-vaso:after{pointer-events:none}
 .oct-vaso .oct-fg,.oct-vaso .oct-fi{transform-origin:51% 72%;transition:transform .5s,opacity .8s}
+.oct-vaso .oct-fa{opacity:0;transform-origin:51% 72%;transition:opacity .3s .3s,transform .6s cubic-bezier(.3,1.4,.5,1)}.oct-vaso .oct-fa.oct-on{opacity:1;transition:opacity .3s,transform .6s cubic-bezier(.3,1.4,.5,1)}
 .oct-vaso .oct-dond{position:absolute;inset:0;transform-origin:51% 72%;animation:oct-dond 5s ease-in-out infinite}
 #oct-v1 .oct-dond{animation-delay:-1.7s}#oct-v2 .oct-dond{animation-delay:-3.1s}
 @keyframes oct-dond{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
@@ -1657,7 +1658,7 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 @keyframes oct-segno{50%{transform:translateY(-5px)}}
 .oct-barra{position:absolute;left:22%;right:20%;bottom:-7%;height:9px;background:var(--ink);border-radius:5px;padding:2px}
 .oct-barra i{display:block;height:100%;width:0;background:var(--lime);border-radius:3px}
-.oct-sete .oct-barra i{background:#7fc4d4}.oct-pronta .oct-barra i{background:var(--arancio)}
+.oct-sete .oct-barra i{background:#7fc4d4}.oct-pronta .oct-barra i{background:var(--arancio)}.oct-indora .oct-barra i{background:#ffd34d}
 .oct-posto{border:3px dashed #d9a45a;border-radius:50%/40%;position:absolute;left:14%;right:14%;bottom:0;height:38%;display:grid;place-items:center;color:#ffd9a0;font-size:17px;line-height:1;background:#1a0f17b3}
 .oct-vola{position:absolute;z-index:6;width:44px;pointer-events:none;animation:oct-vola .9s ease-out forwards}
 @keyframes oct-vola{0%{transform:translate(-50%,0) scale(.5);opacity:0}25%{opacity:1;transform:translate(-50%,-22px) scale(1.1)}100%{transform:translate(calc(-50% + var(--x,0px)),-110px) scale(.8);opacity:0}}
@@ -1771,7 +1772,7 @@ html[data-oc-calm] .oc-volo{animation-duration:1.2s}
 .oct-bustina{position:relative;flex:none;width:clamp(134px,21vh,166px);aspect-ratio:380/510;padding:0;border:0;background:0 0;animation:oct-freme 2.4s ease-in-out infinite;transform-origin:50% 92%;touch-action:manipulation}.oct-bustina img{display:block;width:100%;height:100%}@keyframes oct-freme{0%,58%,100%{transform:none}64%{transform:rotate(-3deg)}70%{transform:rotate(3.4deg) scale(1.02)}76%{transform:rotate(-2.6deg)}82%{transform:rotate(1.8deg)}90%{transform:none}}
 .oct-bustina.oct-rotta{animation:oct-spalanca .42s cubic-bezier(.3,1.6,.5,1) both}@keyframes oct-spalanca{0%{transform:scale(.9,1.08)}45%{transform:scale(1.09,.95)}100%{transform:none}}.oct-bustina .oct-semino{position:absolute;left:34.6%;top:52%;width:31%;height:auto;animation:oct-emerge .5s .16s cubic-bezier(.3,1.5,.5,1) both}@keyframes oct-emerge{0%{transform:translateY(-62%) scale(.45);opacity:0}30%{opacity:1}100%{transform:none}}
 .oct-vaso.oct-vivo .oct-interra{filter:drop-shadow(1.5px 0 0 var(--arancio)) drop-shadow(-1.5px 0 0 var(--arancio)) drop-shadow(0 -1.5px 0 var(--arancio))}
-.oct-celle:is(.oct-tre,.oct-due) .oct-fig{height:50px}.oct-celle.oct-tre{grid-template-columns:repeat(3,minmax(0,1fr))}.oct-celle.oct-due{grid-template-columns:repeat(2,minmax(0,1fr))}.oct-cella.oct-scelto{box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--lime)}
+.oct-celle:is(.oct-tre,.oct-due) .oct-fig{height:50px}.oct-celle.oct-qua .oct-fig{height:46px}.oct-qua .oct-cella{padding-inline:3px;letter-spacing:-.1px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.oct-qua .oct-cella small{font-size:12.5px;white-space:nowrap}.oct-celle.oct-tre{grid-template-columns:repeat(3,minmax(0,1fr))}.oct-celle.oct-due{grid-template-columns:repeat(2,minmax(0,1fr))}.oct-cella.oct-scelto{box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--lime)}
 /* la scheda di un oggetto e la stanza intera */
 .oct-scheda{display:flex;align-items:center;gap:11px;background:#170e18;border-radius:10px 13px 11px 9px;padding:7px 11px 8px 8px;line-height:1.15}.oct-scheda>div{flex:1;min-width:0}.oct-scheda b{font-size:19px;color:#ffc07a;font-weight:600;margin-right:9px}.oct-scheda small{display:block;font-size:16px;line-height:1.16;margin-top:2px}
 .oct-fig{display:flex;align-items:center;justify-content:center;height:32px;font-size:26px;line-height:1}.oct-fig img{width:100%;height:100%;object-fit:contain}.oct-scheda .oct-fig{flex:none;width:72px;height:64px}
@@ -1865,7 +1866,7 @@ const OC_CONFIG={
  tana:{resa:.6,                                // un punto di baratto nella Tana = 0,6 secondi della produzione dell'orto
   stanza:.05,                                  // ogni livello di ogni oggetto dei clienti: +5% di Spore, orto dei vasi compreso
   livSec:[150,500,1400,3600],livCri:[5,10,18,30], // per salire al livello 2, 3, 4, 5: secondi di produzione, oppure Cristalli
-  semi:{brace:{sec:45,cri:2},occhio:{sec:150,cri:5}},busta:.3}, // un seme comprato; e quanto spesso un cliente lascia una bustina (alla quarta volta senza, di sicuro)
+  semi:{brace:{sec:45,cri:2},dente:{sec:20,cri:1},occhio:{sec:150,cri:5}},busta:.3}, // un seme comprato; e quanto spesso un cliente lascia una bustina (alla quarta volta senza, di sicuro)
 };
 const CHIAVE='oc_save_v1', NV=OC_CONFIG.vasi.length, NM=6;
 const API={};
@@ -1907,7 +1908,7 @@ const nums=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.ke
 // gli oggetti dei clienti nella Tana e chi li ha portati: arrivano col primo regalo. l = livello (0: non c'è ancora), t = secondi prima di poterlo usare
 const OGG_DI={neon:'zorbo',pentolino:'nebula',valvola:'kaktus',cassa:'micelio',zerbino:'sgrinfio',tela:'tarantola',buca:'lumacosmo',registro:'resina'};
 const stanza=()=>{const o=S.tana.ogg;let n=0;for(const k in o)n+=o[k].l;return n};
-function tanaVuota(){const p=()=>({r:0,v:0,a:0,t:0,u:0,d:0});return{p:{zorbo:p(),nebula:p(),kaktus:p(),micelio:p(),sgrinfio:p(),tarantola:p(),lumacosmo:p(),resina:p()},ultimo:'',turno:0,guardia:0,musica:0,mani:0,fili:0,scia:0,ambra:0,fine:0,busta:0,inv:{viola:0,brace:0,occhio:0},pre:{viola:0,brace:0,occhio:0},brodi:{cometa:0,rugiada:0,stella:0},semi:{brace:0,occhio:0},ins:0,ogg:Object.fromEntries(Object.keys(OGG_DI).map(k=>[k,{l:0,t:0}])),vasi:[{p:'viola',g:1,a:1,f:0},{p:'viola',g:.55,a:.25,f:0},null],migl:{lampada:0,acqua:0,terra:0,nonna:0,porta:0,turni:0,tubi:0,cassa:0,dischi:0,lombrico:0,zerbino:0,guanti:0,resto:0,tela:0,nodi:0,coperta:0,buca:0,vento:0,calzino:0,registro:0,fossile:0,laurea:0},aiuto:1}}
+function tanaVuota(){const p=()=>({r:0,v:0,a:0,t:0,u:0,d:0});return{p:{zorbo:p(),nebula:p(),kaktus:p(),micelio:p(),sgrinfio:p(),tarantola:p(),lumacosmo:p(),resina:p()},ultimo:'',turno:0,guardia:0,musica:0,mani:0,fili:0,scia:0,ambra:0,fine:0,busta:0,inv:{viola:0,brace:0,dente:0,occhio:0},pre:{viola:0,brace:0,dente:0,occhio:0},brodi:{cometa:0,rugiada:0,stella:0},semi:{brace:0,dente:0,occhio:0},ins:0,ogg:Object.fromEntries(Object.keys(OGG_DI).map(k=>[k,{l:0,t:0}])),vasi:[{p:'viola',g:1,a:1,f:0},{p:'viola',g:.55,a:.25,f:0},null],migl:{lampada:0,acqua:0,terra:0,nonna:0,porta:0,turni:0,tubi:0,cassa:0,dischi:0,lombrico:0,zerbino:0,guanti:0,resto:0,tela:0,nodi:0,coperta:0,buca:0,vento:0,calzino:0,registro:0,fossile:0,laurea:0},aiuto:1}}
 function pulisciTana(j){
  const d=tanaVuota(),o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};if(!j||typeof j!=='object'||!Array.isArray(j.vasi))return d;
  Object.keys(d.p).forEach(c=>{const x=o(o(j.p)[c]);d.p[c]={r:int(x.r,0,9999),v:int(x.v,0,1e6),a:x.a?1:0,t:x.t===-1?-1:num(x.t,0,600),u:int(x.u),d:int(x.d,0,3)}});
@@ -1917,7 +1918,7 @@ function pulisciTana(j){
  Object.keys(d.migl).forEach(k=>d.migl[k]=o(j.migl)[k]?1:0);
  [['nebula',9,'nonna'],['kaktus',4,'porta'],['kaktus',9,'turni'],['kaktus',15,'tubi'],['micelio',4,'cassa'],['micelio',9,'dischi'],['micelio',15,'lombrico'],['sgrinfio',4,'zerbino'],['sgrinfio',9,'guanti'],['sgrinfio',15,'resto'],['tarantola',4,'tela'],['tarantola',9,'nodi'],['tarantola',15,'coperta'],['lumacosmo',4,'buca'],['lumacosmo',9,'vento'],['lumacosmo',15,'calzino'],['resina',4,'registro'],['resina',9,'fossile'],['resina',15,'laurea']].forEach(([c,r,k])=>{if(d.p[c].r>=r)d.migl[k]=1});   // i favori seguono il rispetto
  d.ins=int(j.ins,0,200);Object.keys(OGG_DI).forEach(k=>{const x=o(o(j.ogg)[k]),p=d.p[OGG_DI[k]];d.ogg[k]=p.d>0||p.r>=4?{l:Math.max(1,int(x.l,1,5)),t:num(x.t,0,900)}:{l:0,t:0}});
- d.vasi=[0,1,2].map(i=>{const v=j.vasi[i];if(!v||typeof v!=='object')return i<2||d.p.zorbo.r>=9?{p:null}:null;if(!Object.keys(d.inv).includes(v.p))return{p:null};const z={p:v.p,g:num(v.g,0,1),a:num(v.a,0,1),f:int(v.f,0,2)};if(v.s)z.s=1;if(v.r)z.r=1;if(v.x)z.x=2;if(v.l)z.l=1;return z});
+ d.vasi=[0,1,2].map(i=>{const v=j.vasi[i];if(!v||typeof v!=='object')return i<2||d.p.zorbo.r>=9?{p:null}:null;if(!Object.keys(d.inv).includes(v.p))return{p:null};const z={p:v.p,g:num(v.g,0,1),a:num(v.a,0,1),f:int(v.f,0,2)};if(v.s)z.s=1;if(v.r)z.r=1;if(v.x)z.x=2;if(v.l)z.l=1;if(v.o&&z.g>=1)z.o=num(v.o,0,1);return z});
  [['brace',1],['occhio',3]].forEach(([k,n])=>{if(d.p.zorbo.v>=n&&!d.semi[k]&&!d.inv[k]&&!d.vasi.some(v=>v&&v.p===k))d.semi[k]=1});   // mai senza semi rari
  return d;
 }
@@ -3008,8 +3009,11 @@ const Tana=(()=>{
 const PIANTE={
  viola:{n:'Viola Notte',img:'pianta-comune',tempo:36,sp:4,rar:'comune'},
  brace:{n:'Brace Lenta',img:'pianta-brace',tempo:55,sp:7,rar:'insolita',da:1,peso:3},   // da = visite di Zorbo dopo cui la conosci, peso = quanto spesso sta nelle bustine
+ // eta = quattro disegni di crescita più quello col dente d'oro. una = il seme si consuma sempre, quindi costa meno di quello che rende l'oro. oro: pronta è già pronta, ma dopo altri «dopo» secondi rende «per» volte tanto
+ dente:{n:'Dente di Leone',img:'pianta-dente',eta:1,tempo:60,sp:7,rar:'insolita',da:2,peso:3,una:1,oro:{dopo:45,per:5}},
  occhio:{n:'Occhio Pigro',img:'pianta-occhio',tempo:100,sp:15,rar:'rara',da:3,peso:1}
 };
+const matura=v=>v.g>=1&&(!PIANTE[v.p].oro||v.o>=1),fase=v=>v.g<.3?1:v.g<.65?2:v.g<1?3:v.o>=1?5:4;
 const GRADI_Z=[[0,'Faccia nuova'],[4,'Faccia nota'],[9,'Affidabile'],[15,'Di casa']];
 const VISITE_Z=[
  {parla:[
@@ -3095,7 +3099,8 @@ const VISITE_N=[
 ];
 const GIRI_N=[
  {parla:[{t:'Ero di strada. La mia strada, si capisce.',s:[{t:'È sempre la benvenuta.',r:1,f:'contento',d:'Lo so. Ma fa piacere sentirlo ogni volta.'},{t:'Ha di nuovo la pentola.',r:0,d:'La pentola ha me, tesoro. È diverso.'}]}],vuole:{viola:3},pregio:1,offre:{spore:14,b_cometa:2},poi:'Copriti, quando esci. Nel corridoio c\'è corrente, e non viene da fuori.'},
- {parla:[{t:'Ho un bigodino in ritardo di mezza orbita. Brutto segno.',s:[{t:'Posso aiutarla?',r:1,f:'contento',d:'Hai già aiutato. Si è rimesso a girare.'},{t:'Segno di cosa?',r:0,d:'Di vento. O di Zorbo. Di solito di Zorbo.'}]}],vuole:{brace:2,viola:1},pregio:1,offre:{spore:20,b_rugiada:1,b_stella:1},poi:'Mestolo piccolo, mi raccomando. Con le stelle si esagera in fretta.'}
+ {parla:[{t:'Ho un bigodino in ritardo di mezza orbita. Brutto segno.',s:[{t:'Posso aiutarla?',r:1,f:'contento',d:'Hai già aiutato. Si è rimesso a girare.'},{t:'Segno di cosa?',r:0,d:'Di vento. O di Zorbo. Di solito di Zorbo.'}]}],vuole:{brace:2,viola:1},pregio:1,offre:{spore:20,b_rugiada:1,b_stella:1},poi:'Mestolo piccolo, mi raccomando. Con le stelle si esagera in fretta.'},
+ {parla:[{t:'Ho perso la dentiera nel brodo. O il brodo ha perso me.',s:[{t:'Le trovo dei denti freschi.',r:1,f:'contento',d:'Un cuore d\'oro. Anche i denti, se capita, vanno bene d\'oro.'},{t:'Ha provato col mestolo?',r:0,d:'Il mestolo l\'ha vista. Ma non parla: ha paura che morda.'}]}],vuole:{dente:2},pregio:1,offre:{spore:26,b_cometa:1,b_stella:1},poi:'Calzano a pennello. Uno mi ha già dato ragione.'}
 ];
 const TRATTA_N={
  garbo:{t:'Con garbo',e:'poco di più',p:1,k:1,d:['Come chiedi bene. Un goccio in più, allora.','Hai avuto una buona nonna, si sente.','E con questo la pentola è asciutta.']},
@@ -3210,7 +3215,8 @@ const VISITE_S=[
 ];
 const GIRI_S=[
  {parla:[{t:'Passavo a vedere se ti mancava qualcosa.',s:[{t:'Dimmelo tu.',r:1,f:'contento',d:'Per ora no. Ma sono appena entrato.'},{t:'Svuota le tasche.',r:0,d:'Non abbiamo tutto questo tempo.'}]}],vuole:{viola:4},offre:{spore:28,mano:2},bottino:['b_rugiada','s_brace','disco'],poi:'Chiudi bene la porta. In giro c\'è gente come me.'},
- {parla:[{t:'Ho una cosa che potrebbe essere tua. O di chi abita sotto.',s:[{t:'La riconosco: è mia.',r:1,f:'contento',d:'Allora l\'ho tenuta bene. Si vede, no?'},{t:'Ridalla a chi abita sotto.',r:0,d:'Giusto. Appena esce di casa.'}]}],vuole:{brace:2,occhio:1},offre:{spore:70,mano:3,s_occhio:1},bottino:['b_cometa','guardia','b_stella'],poi:'Ci vediamo. Cioè: io vedo te.'}
+ {parla:[{t:'Ho una cosa che potrebbe essere tua. O di chi abita sotto.',s:[{t:'La riconosco: è mia.',r:1,f:'contento',d:'Allora l\'ho tenuta bene. Si vede, no?'},{t:'Ridalla a chi abita sotto.',r:0,d:'Giusto. Appena esce di casa.'}]}],vuole:{brace:2,occhio:1},offre:{spore:70,mano:3,s_occhio:1},bottino:['b_cometa','guardia','b_stella'],poi:'Ci vediamo. Cioè: io vedo te.'},
+ {parla:[{t:'Di notte passo a prendere i denti da sotto i cuscini. Ho finito i cuscini.',s:[{t:'Qui crescono in vaso.',r:1,f:'contento',d:'Lo so. Ne ho già contati quaranta dalla finestra.'},{t:'E lasci una moneta?',r:0,d:'La stessa, da anni. Torna sempre indietro da sola.'}]}],vuole:{dente:2,viola:1},offre:{spore:48,mano:2,s_dente:1},bottino:['s_dente','disco','b_rugiada'],poi:'Se ti sveglia un rumore di denti, non sono i tuoi. Dormi.'}
 ];
 /* Tarantola 404: niente trattativa e niente porta, scende dal soffitto. Porta un filo di seta annodato: lo si scioglie seguendolo col dito, senza fretta. Tre strappi e si spezza */
 const VISITE_T=[
@@ -3380,7 +3386,8 @@ const VISITE_R=[
 ];
 const GIRI_R=[
  {parla:[{t:'Passavo. Cioè: ho iniziato a staccarmi dalla sedia martedì.',s:[{t:'La sedia come sta?',r:1,f:'contento',d:'È venuta con me. L\'ho lasciata sulle scale.'},{t:'Le offro da sedere?',r:0,d:'Meglio di no. Poi me la dovresti regalare.'}]}],vuole:{viola:3,brace:1},offre:{spore:36,ambra:1},poi:'Compiti per la prossima volta: niente. E falli bene.'},
- {parla:[{t:'C\'è un errore nel tuo soffitto.',s:[{t:'Dove?',r:1,f:'contento',d:'In alto. Come tutti gli errori importanti.'},{t:'È sempre stato così.',r:0,d:'Anch\'io. Non è una scusa.'}]}],vuole:{brace:2,occhio:1},offre:{spore:74,ambra:1,s_occhio:1},poi:'Se qualcuno chiede di me, sono in classe. La classe è vuota: è così che la preferisco.'}
+ {parla:[{t:'C\'è un errore nel tuo soffitto.',s:[{t:'Dove?',r:1,f:'contento',d:'In alto. Come tutti gli errori importanti.'},{t:'È sempre stato così.',r:0,d:'Anch\'io. Non è una scusa.'}]}],vuole:{brace:2,occhio:1},offre:{spore:74,ambra:1,s_occhio:1},poi:'Se qualcuno chiede di me, sono in classe. La classe è vuota: è così che la preferisco.'},
+ {parla:[{t:'Mi serve un reperto che morde. Per la lezione di educazione.',s:[{t:'Ho la pianta giusta.',r:1,f:'contento',d:'Lo so. Prima, passando, mi ha corretto lei un congiuntivo.'},{t:'Morde davvero?',r:0,d:'Solo chi arriva impreparato. Quindi tutti.'}]}],vuole:{dente:2,brace:1},offre:{spore:52,ambra:1,s_dente:1},poi:'Lo metto in cattedra. Io mi siedo al banco: è più sicuro.'}
 ];
 const SPIEGA='Tre vetri. Tieni premuto e la resina scende. Lascia un attimo prima dell\'orlo: l\'ultimo filo cade sempre.',
  PRESENTA={becher:['La felce. Vetro largo: sale piano, e non ha fretta di aiutarti.','Di nuovo la felce. Lei non si è mossa. Tu?'],beuta:['La chiave. Il collo è stretto: alla fine corre.','La chiave. Della porta di sopra: ecco perché non apro.'],pallone:['L\'insetto. Dorme in pancia, ma attenzione al collo.','L\'insetto. Non svegliarlo: ha lezione alle otto.']},
@@ -3389,7 +3396,7 @@ const SPIEGA='Tre vetri. Tieni premuto e la resina scende. Lascia un attimo prim
  8:['Otto. Preciso, senza esibizioni.','Otto. Così si lavora: poi si tace.'],9:['Nove. Il punto che manca lo tengo io. Per abitudine.','Nove. Sto cercando un difetto. Dammi un secolo.'],10:['Dieci. Lo scrivo piano, così dura di più.','Dieci. Il sopracciglio si è alzato da solo.'],11:['Sopra l\'orlo, e non cade. Dieci e lode. Questo non l\'ho insegnato io.']};
 // quello che dice per distrarti, quando lo fermi, quando se la cava, quando allunghi la mano troppo presto
 const CIANCE=['Bello, il soffitto. È nuovo?','Guarda là. No, più a sinistra. Ancora.','Hai sentito? Il frigo ha detto il tuo nome.','Hai una scarpa slacciata. Quale? Tutte.','Quel tubo è sempre stato lì? Controlla pure.','Dietro di te c\'è una mensola bellissima.'],
- FERMATO={s_brace:'Va bene. Il seme era di Zorbo: ha tre occhi e non se n\'è accorto.',s_occhio:'Tienilo. Quel seme mi fissava da due giorni.',b_rugiada:'Il brodo è di Nebula. Se chiede, è evaporato.',b_cometa:'Il brodo è di Nebula. Se chiede, è evaporato.',b_stella:'Il brodo è di Nebula. Se chiede, è evaporato.',disco:'Il disco è di Micelio. Girava da solo, l\'ho accompagnato.',guardia:'Il turno è di Kowalski. L\'ho trovato. Addosso a lui.'},
+ FERMATO={s_brace:'Va bene. Il seme era di Zorbo: ha tre occhi e non se n\'è accorto.',s_occhio:'Tienilo. Quel seme mi fissava da due giorni.',s_dente:'Ahi. Va bene, te lo lascio. Ha già provato a tenersi un dito.',b_rugiada:'Il brodo è di Nebula. Se chiede, è evaporato.',b_cometa:'Il brodo è di Nebula. Se chiede, è evaporato.',b_stella:'Il brodo è di Nebula. Se chiede, è evaporato.',disco:'Il disco è di Micelio. Girava da solo, l\'ho accompagnato.',guardia:'Il turno è di Kowalski. L\'ho trovato. Addosso a lui.'},
  SFUGGITO=['Quale mano? Io parlo e basta.','Era lì un attimo fa? Che strano, i banconi d\'oggi.','Non guardare me. Io ero distratto quanto te.'],INDICAVO='Piano. Stavo solo indicando.';
 const BRODI={
  cometa:{n:'Brodo di cometa',e:'cresce di colpo'},
@@ -3476,7 +3483,7 @@ let atteso='zorbo',rinviato='',voluto='';   // voluto: chi hai chiamato dal frig
 const bussa=()=>!!$('mondo')&&$('mondo').classList.contains('oct-bussa'),sopra=()=>atteso=='tarantola',lento=()=>atteso=='lumacosmo',ambrato=()=>atteso=='resina',portaViva=()=>$('porta').classList.toggle('oct-vivo',bussa()&&!sopra()),richiamo=()=>sopra()?SU.tin():SU.toc();   // lei non bussa: cala un ago dal soffitto. Lui bussa una volta sola, e prima di lui arriva la scia. Da Resina entra luce color ambra, e la mano gli resta attaccata alla porta
 // le figure piccole che compaiono solo più avanti: si scaricano adesso, così ci sono anche senza rete
 let icone=0;
-function scorta(){icone=1;[...CHI.map(c=>c+'-mini'),'disco','guardia','mano-svelta','mano-aperta','mano-chiusa','zerbino','cassa','cassa-sveglia','seme-in-terra','seme-viola','seme-brace','seme-occhio','bustina','bustina-aperta','pentolino','pentolino-bolle','valvola','valvola-aperta','calata','rocchetto','busta','ok','no','scia','lunga','traccia','specchio','buca','calza','fiore-ambra','registro','laurea','pelo','riccio','getto','mestolo',...Object.keys(VETRI).flatMap(v=>STRATI.map(n=>v+'-'+n)),'pezza','ago','nodo','ragna','legatura','brodo-cometa','brodo-rugiada','brodo-stella','fiore-viola','fiore-brace','fiore-occhio','pianta-brace','pianta-occhio','pianta-foglie','foglia-secca','goccia'].forEach(n=>{const i=new Image();i.onerror=()=>{icone=0};i.src=CART+n+'.webp'})}
+function scorta(){icone=1;[...CHI.map(c=>c+'-mini'),'disco','guardia','mano-svelta','mano-aperta','mano-chiusa','zerbino','cassa','cassa-sveglia','seme-in-terra','seme-viola','seme-brace','seme-dente','seme-occhio','bustina','bustina-aperta','pentolino','pentolino-bolle','valvola','valvola-aperta','calata','rocchetto','busta','ok','no','scia','lunga','traccia','specchio','buca','calza','fiore-ambra','registro','laurea','pelo','riccio','getto','mestolo',...Object.keys(VETRI).flatMap(v=>STRATI.map(n=>v+'-'+n)),'pezza','ago','nodo','ragna','legatura','legatura-dente','brodo-cometa','brodo-rugiada','brodo-stella','fiore-viola','fiore-brace','fiore-dente','fiore-occhio','dente-oro','pianta-brace','pianta-dente','pianta-dente-1','pianta-dente-2','pianta-dente-3','pianta-dente-4','pianta-occhio','pianta-foglie','foglia-secca','goccia'].forEach(n=>{const i=new Image();i.onerror=()=>{icone=0};i.src=CART+n+'.webp'})}
 function chiama(){atteso=prossimo();if(!atteso)return;if(facce[atteso]!==2){prepara(atteso);conto=facce[atteso]===-1?20:1;return}$('facce').innerHTML='';$('mondo').classList.toggle('oct-sopra',sopra());$('mondo').classList.toggle('oct-lento',lento());$('mondo').classList.toggle('oct-ambrata',ambrato());$('toc').textContent=lento()?'TOC…':ambrato()?'TOC… STAC':'TOC TOC';$('mondo').classList.add('oct-bussa');richiamo();if(modo=='casa')fronte()}
 function apri(){
  if(scena)return;
@@ -3702,7 +3709,7 @@ let merce='brace';
 // mai al primissimo scambio; poi a caso, e dopo tre scambi senza bustina arriva di sicuro. Ognuno ha il suo seme preferito
 function bustina(){
  if(CHI.reduce((n,c)=>n+S.tana.p[c].v,0)<2)return'';if(S.tana.busta<3&&Math.random()>=OC_CONFIG.tana.busta){S.tana.busta++;return''}
- const l=inVendita().flatMap(k=>Array(PIANTE[k].peso+(({zorbo:'occhio',kaktus:'brace',tarantola:'occhio',resina:'brace'})[scena.c]==k?2:0)).fill(k));if(!l.length)return'';const k=caso(l);S.tana.busta=0;S.tana.semi[k]++;return k
+ const l=inVendita().flatMap(k=>Array(PIANTE[k].peso+(({zorbo:'occhio',kaktus:'brace',tarantola:'occhio',resina:'brace',nebula:'dente',sgrinfio:'dente'})[scena.c]==k?2:0)).fill(k));if(!l.length)return'';const k=caso(l);S.tana.busta=0;S.tana.semi[k]++;return k
 }
 function porge(){scena.fase='attendi';fronte();di(BUSTINA[scena.c],'neutro',()=>{scena.fase='busta';SU.toc();fronte()})}
 function strappa(){if(!scena||scena.fase!='busta'||scena.rotta)return;scena.rotta=1;SU.tin();posa('contento');fronte();setTimeout(()=>SU.ok(),260)}
@@ -3768,21 +3775,22 @@ const tacche=l=>`<span class="oct-tacche" role="img" aria-label="Livello ${l} di
 /* piante */
 const legati=()=>1+S.tana.migl.nodi;   // fiori in più per ogni filo di seta
 function semina(p,a){const v={p,g:S.tana.migl.coperta?.2:0,a,f:0};if(S.tana.fili>0){S.tana.fili--;v.l=1}return v}
-function raccogli(v,meno){const n=(2+(v.f==2?1:0)+S.tana.migl.terra+(v.l?legati():0))*(v.x||1)-meno,cur=!v.s||S.tana.migl.calzino;S.tana.inv[v.p]+=n;if(cur)S.tana.pre[v.p]+=n;const sp=Math.round(PIANTE[v.p].sp*valore()*(S.tana.migl.tela?2:1));guadagna(sp);daiXp(2+S.liv*.5);conta('racc');if(v.p!='viola')S.tana.semi[v.p]++;return{n,cur,sp}}
-// una mano svelta raccoglie e ripianta lo stesso seme. Un fiore se lo tiene, finché Sgrinfio non diventa complice
+function raccogli(v,meno){const n=(2+(v.f==2?1:0)+S.tana.migl.terra+(v.l?legati():0))*(v.x||1)-meno,cur=!v.s||S.tana.migl.calzino,P=PIANTE[v.p],oro=!!P.oro&&v.o>=1,seme=v.p!='viola'&&!P.una;S.tana.inv[v.p]+=n;if(cur)S.tana.pre[v.p]+=n;const sp=Math.round(P.sp*(oro?P.oro.per:1)*valore()*(S.tana.migl.tela?2:1));guadagna(sp);daiXp(2+S.liv*.5);conta('racc');if(oro)conta('oro');if(seme)S.tana.semi[v.p]++;return{n,cur,sp,oro,seme}}
+// una mano svelta raccoglie e ripianta lo stesso seme; se è di quelli che si consumano e sono finiti, mette Viola Notte. Un fiore se lo tiene, finché Sgrinfio non diventa complice
 let svelte=0;
-function manoSvelta(i){const v=S.tana.vasi[i],r=raccogli(v,S.tana.migl.guanti?0:1);S.tana.mani--;if(v.p!='viola')S.tana.semi[v.p]--;S.tana.vasi[i]=semina(v.p,1);return r}
+function manoSvelta(i){const v=S.tana.vasi[i],r=raccogli(v,S.tana.migl.guanti?0:1);S.tana.mani--;r.p=v.p=='viola'||S.tana.semi[v.p]>0?v.p:'viola';if(r.p!='viola')S.tana.semi[r.p]--;S.tana.vasi[i]=semina(r.p,1);return r}
 function vaso(i){
  const v=S.tana.vasi[i];if(modo=='versa'){versa(i);return}sel=i;
  if(!v){avviso('Il terzo vaso arriva quando Zorbo ti ritiene affidabile.');return}
  if(!v.p){modo=scena?modo:'semi';if(scena)avviso('Prima finisci con '+scena.g.n+'.');else fronte();return}
- if(v.g>=1){const{n,cur,sp}=raccogli(v,0);vola(i,[...Array(n).fill('fiore-'+v.p),'spora']);avviso(`${n} fiori di ${PIANTE[v.p].n}${cur?' curati':''}, ${fmt(sp)} Spore${v.p!='viola'?' e il suo seme':''}`);SU.ok();S.tana.vasi[i]={p:null};S.tana.aiuto=Math.max(S.tana.aiuto,2);if(!scena&&modo!='semi')modo='casa'}
+ if(v.g>=1&&!matura(v)&&!v.q){v.q=1;avviso(`Aspetta ${Math.ceil((1-(v.o||0))*PIANTE[v.p].oro.dopo/velOra())} secondi ed esce il dente d'oro: cinque volte le Spore. Se hai fretta, toccala ancora.`);SU.tin()}   // chi ha fretta tocca due volte: così nessuno perde l'oro per sbaglio
+ else if(v.g>=1){const{n,cur,sp,oro,seme}=raccogli(v,0);vola(i,[...(oro?['dente-oro']:[]),...Array(n).fill('fiore-'+v.p),'spora']);avviso(`${oro?'Dente d\'oro! ':''}${n} fiori di ${PIANTE[v.p].n}${cur?' curati':''}, ${fmt(sp)} Spore${seme?' e il suo seme':''}`);if(oro)SU.tin();SU.ok();S.tana.vasi[i]={p:null};S.tana.aiuto=Math.max(S.tana.aiuto,2);if(!scena&&modo!='semi')modo='casa'}
  else if(v.f==1){v.f=2;vola(i,['foglia-secca']);avviso('Foglia secca tolta: un fiore in più al raccolto');SU.ok()}
  else if(v.a<.75){v.a=1;vola(i,['goccia','goccia']);SU.acqua()}
  else avviso(`${PIANTE[v.p].n}: ${Math.ceil((1-v.g)*PIANTE[v.p].tempo/velOra())} secondi. Non ha sete.`);
  salva();testata();disegna();fronte();
 }
-function pianta(p){const v=S.tana.vasi[sel];if(!v||v.p)return;if(p!='viola'){if(!S.tana.semi[p])return;S.tana.semi[p]--}const z=S.tana.vasi[sel]=semina(p,.6);modo='casa';SU.acqua();if(z.l)avviso(`Rami legati col filo di seta: ${legati()>1?'due fiori':'un fiore'} in più al raccolto`);salva();disegna();fronte()}
+function pianta(p){const v=S.tana.vasi[sel];if(!v||v.p)return;if(p!='viola'){if(!S.tana.semi[p])return;S.tana.semi[p]--}const z=S.tana.vasi[sel]=semina(p,.6);conta('pi_'+p);modo='casa';SU.acqua();if(z.l)avviso(`Rami legati col filo di seta: ${legati()>1?'due fiori':'un fiore'} in più al raccolto`);salva();disegna();fronte()}
 const vel=()=>1+S.tana.migl.lampada*.35+S.tana.migl.nonna*.2+S.tana.migl.cassa*.15,velOra=()=>vel()*(S.tana.musica>0?1.5:1);
 const puo=(v,k)=>v&&v.p&&v.g<1&&!(k=='rugiada'&&v.r)&&!(k=='stella'&&v.x);
 function versa(i){
@@ -3801,14 +3809,16 @@ function disegna(){
   if(k=='tela'){const n=c?Math.floor((1-o.t/carica1(k))*7+.01):0;if(e.dataset.n!=n){e.dataset.n=n;[...e.children].forEach((x,i)=>x.classList.toggle('oct-on',i<n))}}}
  if($('stato').dataset.h!=st){$('stato').dataset.h=st;$('stato').innerHTML=st}
  S.tana.vasi.forEach((v,i)=>{const e=$('v'+i),k=v?v.p?v.p+(v.l?'-l':''):'vuoto':'no';
-  if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=k=='no'?'<span class="oct-posto">Vaso<br>in arrivo</span>':img('vaso')+(v.p?`<span class="oct-dond">${img('pianta-foglie','fg')}${img(PIANTE[v.p].img,'fi')}${v.l?img('legatura','le'):''}</span>`:'')+'<span class="oct-s"></span><span class="oct-barra"><i></i></span>'}
+  if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=k=='no'?'<span class="oct-posto">Vaso<br>in arrivo</span>':img('vaso')+(v.p?`<span class="oct-dond">${PIANTE[v.p].eta?[1,2,3,4,5].map(n=>img(PIANTE[v.p].img+(n<5?'-'+n:''),'fa')).join(''):img('pianta-foglie','fg')+img(PIANTE[v.p].img,'fi')}${v.l?img(PIANTE[v.p].eta?'legatura-'+v.p:'legatura','le'):''}</span>`:'')+'<span class="oct-s"></span><span class="oct-barra"><i></i></span>'}
   if(!v){e.className='oct-vaso';e.setAttribute('aria-label','Posto per il terzo vaso');return}
-  const pr=v.p&&v.g>=1,st=v.p&&!pr&&v.a<=.3,fo=v.p&&!pr&&v.f==1;
-  e.className=pre('vaso'+(v.p?v.g>=.55?' folta':' piena':'')+(pr?' pronta':'')+(st?' sete':'')+(modo=='versa'?(puo(v,mestolo)?' vivo':''):pr||st||fo||!v.p&&!scena?' vivo':''));
-  e.setAttribute('aria-label',v.p?`${PIANTE[v.p].n}, ${pr?'pronta da raccogliere':fo?'foglia secca da togliere':st?'ha sete':'cresce, '+Math.floor(v.g*100)+'%'}`:'Vaso vuoto, pianta un seme');
+  const pr=v.p&&v.g>=1,ma=pr&&matura(v),st=v.p&&!pr&&v.a<=.3,fo=v.p&&!pr&&v.f==1;   // pr: si può cogliere, ma: conviene
+  e.className=pre('vaso'+(v.p?v.g>=.55?' folta':' piena':'')+(pr?' pronta':'')+(pr&&PIANTE[v.p].oro?' indora':'')+(st?' sete':'')+(modo=='versa'?(puo(v,mestolo)?' vivo':''):ma||st||fo||!v.p&&!scena?' vivo':''));
+  e.setAttribute('aria-label',v.p?`${PIANTE[v.p].n}, ${ma?PIANTE[v.p].oro?'col dente d\'oro, da raccogliere':'pronta da raccogliere':pr?'pronta, il dente d\'oro sta uscendo: '+Math.floor((v.o||0)*10)*10+'%':fo?'foglia secca da togliere':st?'ha sete':'cresce, '+Math.floor(v.g*100)+'%'}`:'Vaso vuoto, pianta un seme');
   const s=pr?'':fo?'foglia-secca':st?'goccia':!v.p&&!scena?'seme-in-terra':'',se=e.querySelector('.oct-s');if(se.dataset.s!=s){se.dataset.s=s;se.innerHTML=s?img(s,s=='seme-in-terra'?'interra':'segno'):''}
   e.querySelector('.oct-barra').style.visibility=v.p?'':'hidden';
-  if(v.p){const a=e.querySelector('.oct-fg'),b=e.querySelector('.oct-fi'),l=e.querySelector('.oct-le'),g=v.g;if(l)l.style.opacity=g>=.6?1:0;a.style.transform=`scale(${.2+Math.min(1,g/.6)*.8})`;const h=Math.max(0,Math.min(1,(g-.5)/.5));b.style.opacity=h>0?1:0;b.style.transform=`scale(${.62+h*.38})`;a.style.opacity=h>.9?0:1;e.querySelector('i').style.width=(st?v.a:g)*100+'%'}
+  if(v.p){const l=e.querySelector('.oct-le'),g=v.g;if(l)l.style.opacity=g>=(PIANTE[v.p].eta?.65:.6)?1:0;e.querySelector('i').style.width=(st?v.a:pr&&!ma?v.o||0:g)*100+'%';
+   if(PIANTE[v.p].eta){const f=fase(v),q=f==1?.5+g/.3*.5:f==2?.88+(g-.3)/.35*.12:f==3?.9+(g-.65)/.35*.1:1;e.querySelectorAll('.oct-fa').forEach((x,n)=>{x.classList.toggle('oct-on',n==f-1);x.style.transform=n==f-1?`scale(${q.toFixed(3)})`:n<f-1?'':'scale(.86)'});return}
+   const a=e.querySelector('.oct-fg'),b=e.querySelector('.oct-fi');a.style.transform=`scale(${.2+Math.min(1,g/.6)*.8})`;const h=Math.max(0,Math.min(1,(g-.5)/.5));b.style.opacity=h>0?1:0;b.style.transform=`scale(${.62+h*.38})`;a.style.opacity=h>.9?0:1}
  });
 }
 /* testata e fronte del bancone */
@@ -3832,14 +3842,17 @@ function consiglio(){
  if(senzaRete)return '<b>I disegni della Tana si scaricano la prima volta con la rete.</b> Intanto l\'orto dei vasi funziona anche così.';
  if(bussa())return sopra()?'<b>Un filo scende dal soffitto.</b> Tiralo e scopri chi c\'è attaccato.':lento()?'<b>Una scia di stelle entra da sotto la porta.</b> Apri: qualcuno, prima o poi, bussa.':ambrato()?'<b>Da sotto la porta esce luce color ambra.</b> Hanno bussato, e la mano è rimasta attaccata.':'<b>Bussano.</b> Tocca la porta per aprire.';
  const v=S.tana.vasi.filter(Boolean),r=pronti();if(r.length&&!S.st.usa)return '<b>Gli oggetti dei clienti ora si usano.</b> Tocca quelli col bordo arancio: danno Spore, regali e altro.';
- if(v.some(x=>x.p&&x.g>=1))return 'Il bordo arancio dice cosa puoi toccare. <b>Una pianta è pronta:</b> toccala per raccogliere.';
+ if(v.some(x=>x.p&&x.g>=1&&x.o>=1))return '<b>È uscito il dente d\'oro.</b> Coglilo adesso: cinque volte le Spore.';
+ if(v.some(x=>x.p&&matura(x)))return 'Il bordo arancio dice cosa puoi toccare. <b>Una pianta è pronta:</b> toccala per raccogliere.';
  if(v.some(x=>x.p&&x.f==1))return '<b>Una foglia si è seccata.</b> Toglila e avrai un fiore in più.';
  if(pieno('valvola')&&v.filter(x=>x.p&&x.g<1&&x.a<=.45).length>1)return `<b>Le piante hanno sete.</b> Gira la valvola${vede('valvola')?' sul tubo':' lassù (tocca la freccia)'} e le bagni tutte insieme.`;
  if(v.some(x=>x.p&&x.a<=.3))return '<b>Una pianta ha sete.</b> Toccala per bagnarla: '+(S.tana.migl.calzino?'all\'asciutto smette di crescere.':'se si secca, il fiore non vale come curato.');
+ if(v.some(x=>x.p&&x.g>=1))return '<b>Il Dente di Leone è pronto, ma sta mettendo l\'ultimo dente.</b> Se aspetti è d\'oro: cinque volte le Spore.';
+ const nu=inVendita().find(k=>PIANTE[k].oro&&!S.st['pi_'+k]&&!S.tana.inv[k]);if(nu&&Math.floor(Date.now()/9e3)%3==0)return `<b>C'è un seme nuovo: ${PIANTE[nu].n}.</b> ${S.tana.semi[nu]?'Ce l\'hai: piantalo da «Semi».':'Lo compri da «Semi», e a volte lo lascia chi bussa.'}`;
  if(v.some(x=>!x.p))return '<b>Un vaso aspetta il suo seme.</b> Toccalo e scegli quale piantare.';
  if(r.length){const k=r[Math.floor(Date.now()/9e3)%r.length];return OGG[k].tip+(vede(k)?'':' È in alto: tocca la freccia.')}
  const q=richieste();if(q)return q;
- const bi=inVendita().find(k=>!S.tana.semi[k]&&!v.some(x=>x.p==k)&&S.spore>=daSec(OC_CONFIG.tana.semi[k].sec)*2);if(bi)return `Hai finito i semi di <b>${PIANTE[bi].n}</b>. Da «Semi» li compri con le Spore.`;
+ const bi=inVendita().find(k=>k!=nu&&!S.tana.semi[k]&&!v.some(x=>x.p==k)&&S.spore>=daSec(OC_CONFIG.tana.semi[k].sec)*2);if(bi)return `Hai finito i semi di <b>${PIANTE[bi].n}</b>. Da «Semi» li compri con le Spore.`;
  if(S.tana.p.zorbo.v&&S.liv<4&&S.spore>=costoLiv(0,0,S.vasi[0][0])*3)return 'Con le Spore potenzi i vasi: passa dall\'<b>Orto</b>. Anche lì si sale di livello.';
  return 'Le piante crescono. Tutto tranquillo, per ora.';
 }
@@ -3852,9 +3865,9 @@ function fronte(){
  else if(modo=='brodi')h=`<p>Un mestolo per pianta, mentre cresce. Quale versi?</p><div class="oct-file oct-tre">${Object.keys(BRODI).map(k=>b('mestolo',`${img('brodo-'+k)}<small>${BRODI[k].e}, × ${S.tana.brodi[k]}</small>`,'br',`data-k="${k}" aria-label="${BRODI[k].n}, ${S.tana.brodi[k]}" ${S.tana.brodi[k]?'':'disabled'}`)).join('')}</div><div class="oct-file" style="margin-top:0">${b('casa','Indietro')}</div>`;
  else if(modo=='versa')h=`<p><b>${BRODI[mestolo].n}</b>, ne hai ${S.tana.brodi[mestolo]}. ${S.tana.vasi.some(v=>puo(v,mestolo))?'Tocca una pianta che cresce.':'Ora non c\'è nessuna pianta a cui darlo.'}</p><div class="oct-file">${b('brodi','Rimetti il mestolo')}</div>`;
  else if(modo=='semi'){const libero=S.tana.vasi.findIndex(v=>v&&!v.p);if(!(S.tana.vasi[sel]&&!S.tana.vasi[sel].p))sel=libero;
-  h=`<p>${libero<0?'I vasi sono tutti occupati. Ecco i semi che hai.':'Cosa pianti nel vaso '+['a sinistra','al centro','a destra'][sel]+'?'}</p><div class="oct-file oct-celle oct-tre">${Object.keys(PIANTE).map(k=>{const n=k=='viola'?1:S.tana.semi[k],P=PIANTE[k],ok=n&&libero>=0,v=!ok&&k!='viola'&&conosci(k),f=`<span class="oct-fig">${img('seme-'+k)}</span>${P.n}`;return v?b('negozio',`${f}<small>${n?'× '+n:'si compra'}</small>`,'cella',`data-k="${k}"`):b('pianta',`${f}<small>${n?(k=='viola'?'sempre':'× '+n)+`, ${Math.round(P.tempo/velOra())} s`:'dal baratto'}</small>`,'v cella',`data-k="${k}" ${ok?'':'disabled'}`)}).join('')}</div><div class="oct-file${inVendita().length?' oct-due':''}" style="margin-top:0">${inVendita().length?b('negozio','Compra semi'):''}${b('casa','Indietro')}</div>`}
+  h=`<p>${libero<0?'I vasi sono tutti occupati. Ecco i semi che hai.':'Cosa pianti nel vaso '+['a sinistra','al centro','a destra'][sel]+'?'}</p><div class="oct-file oct-celle oct-qua">${Object.keys(PIANTE).map(k=>{const n=k=='viola'?1:S.tana.semi[k],P=PIANTE[k],ok=n&&libero>=0,v=!ok&&k!='viola'&&conosci(k),f=`<span class="oct-fig">${img('seme-'+k)}</span>${P.n}`;return v?b('negozio',`${f}<small>${n?'× '+n:'si compra'}</small>`,'cella',`data-k="${k}"`):b('pianta',`${f}<small>${n?(k=='viola'?'sempre':'× '+n)+`, ${Math.round(P.tempo/velOra())} s`:'dal baratto'}</small>`,'v cella',`data-k="${k}" ${ok?'':'disabled'}`)}).join('')}</div><div class="oct-file${inVendita().length?' oct-due':''}" style="margin-top:0">${inVendita().length?b('negozio','Compra semi'):''}${b('casa','Indietro')}</div>`}
  else if(modo=='negozio'){const l=inVendita();if(!l.includes(merce))merce=l[0]||'brace';const k=merce,P=PIANTE[k],c=OC_CONFIG.tana.semi[k],p=daSec(c.sec);
-  h=`<p><b>${P.n}</b>, pianta ${P.rar}. Pronta in ${Math.round(P.tempo/velOra())} secondi, e quando la raccogli ridà il suo seme.</p>${l.length>1?`<div class="oct-file oct-celle oct-${l.length>2?'tre':'due'}">${l.map(q=>b('negozio',`<span class="oct-fig">${img('seme-'+q)}</span><small>${S.tana.semi[q]?'ne hai '+S.tana.semi[q]:'nessuno'}</small>`,'cella'+(q==k?' scelto':''),`data-k="${q}" aria-pressed="${q==k}" aria-label="${PIANTE[q].n}, ne hai ${S.tana.semi[q]}"`)).join('')}</div>`:''}<div class="oct-file oct-due" style="margin-top:0">${b('compra',`Compra un seme<small>${fmt(p)} Spore</small>`,'v',`data-k="${k}" data-c="0" ${S.spore<p?'disabled':''}`)}${b('compra',`Compra un seme<small>${c.cri} Cristalli 🔮</small>`,'v',`data-k="${k}" data-c="1" ${S.cri<c.cri?'disabled':''}`)}</div><div class="oct-file oct-due" style="margin-top:0">${b('semi','Pianta')}${b('casa','Indietro')}</div>`}
+  h=`<p><b>${P.n}</b>, pianta ${P.rar}. Pronta in ${Math.round(P.tempo/velOra())} secondi${P.oro?`. Dopo altri ${Math.round(P.oro.dopo/velOra())} esce il dente d'oro: cinque volte le Spore.`:P.una?'.':', e quando la raccogli ridà il suo seme.'}${P.una?' Il seme si consuma: ogni volta ne serve uno nuovo.':''}</p>${l.length>1?`<div class="oct-file oct-celle oct-${l.length>2?'tre':'due'}">${l.map(q=>b('negozio',`<span class="oct-fig">${img('seme-'+q)}</span><small>${S.tana.semi[q]?'ne hai '+S.tana.semi[q]:'nessuno'}</small>`,'cella'+(q==k?' scelto':''),`data-k="${q}" aria-pressed="${q==k}" aria-label="${PIANTE[q].n}, ne hai ${S.tana.semi[q]}"`)).join('')}</div>`:''}<div class="oct-file oct-due" style="margin-top:0">${b('compra',`Compra un seme<small>${fmt(p)} Spore</small>`,'v',`data-k="${k}" data-c="0" ${S.spore<p?'disabled':''}`)}${b('compra',`Compra un seme<small>${c.cri} Cristall${c.cri>1?'i':'o'} 🔮</small>`,'v',`data-k="${k}" data-c="1" ${S.cri<c.cri?'disabled':''}`)}</div><div class="oct-file oct-due" style="margin-top:0">${b('semi','Pianta')}${b('casa','Indietro')}</div>`}
  else if(modo=='banco')h=`<p>Con i Cristalli 🔮 migliori la Tana. Ne hai <b>${fmt(S.cri)}</b>: arrivano da missioni e livelli.</p><div class="oct-file oct-tre">${[['acqua','Vasi col fondo','sete più lenta',4],['lampada','Lampada viola','crescita +35%',8],['terra','Terra grassa','un fiore in più',14]].map(([k,t,d,c])=>b('migliora',`${t}<small>${S.tana.migl[k]?'fatto':d+', '+c+' 🔮'}</small>`,S.tana.migl[k]?'':'v',`data-k="${k}" data-c="${c}" ${S.tana.migl[k]||S.cri<c?'disabled':''}`)).join('')}</div><div class="oct-file" style="margin-top:0">${b(miei().length?'stanza':'casa','Indietro')}</div>`;
  else if(modo=='stanza')h=`<p><b>${rango()}.</b> Più potenzi gli oggetti dei clienti, più rende tutto, orto dei vasi compreso: ora <b>+${resa()}%</b>.</p><div class="oct-file oct-celle">${Object.keys(OGG).map(k=>{const l=S.tana.ogg[k].l,c=OGG_DI[k];return l?b('scheda',`<span class="oct-fig">${img(OGG[k].im)}</span><small>${pieno(k)?'da usare':'livello '+l}</small>`,'cella'+(pieno(k)?' f':''),`data-k="${k}" aria-label="${OGG[k].n}, livello ${l}${pieno(k)?', da usare':''}"`):b('scheda',`<span class="oct-fig">?</span><small>${noto(c)?'da '+breve(c):'più avanti'}</small>`,'cella','disabled')}).join('')}</div><div class="oct-file oct-due" style="margin-top:0">${b('banco','Attrezzi<small>con i Cristalli 🔮</small>')}${b('casa','Indietro')}</div>`;
  else if(modo=='oggetto'){const o=OGG[ogg],x=S.tana.ogg[ogg],l=x.l,mx=tetto(ogg),g=GENTE[OGG_DI[ogg]],c=OC_CONFIG.tana.livCri[l-1],p=l<5?prezzo(l):0;
@@ -3887,12 +3900,12 @@ function passo(dt,lontano){
  for(const k in S.tana.ogg){const o=S.tana.ogg[k];if(o.t>0)o.t=Math.max(0,o.t-dt)}   // gli oggetti si caricano anche quando non ci sei
  const m=Math.min(dt,S.tana.musica),dg=dt+m*.5;S.tana.musica-=m;   // dg = tempo di crescita, più lungo se gira un disco
  if(lontano){   // le mani svelte lavorano anche adesso, un giro per vaso alla volta, finché ce n'è
-  const T=[dg,dg,dg];for(let g=1;g;){g=0;S.tana.vasi.forEach((v,i)=>{if(!v||!v.p)return;if(v.g<1&&T[i]>0){const k=(1-v.g)*PIANTE[v.p].tempo/vel();if(k>T[i]){v.g=Math.min(1,v.g+T[i]*vel()/PIANTE[v.p].tempo);T[i]=0}else{T[i]-=k;v.g=1;if(v.f==1){v.f=0;v.s=1}}}if(v.g>=1&&S.tana.mani>0){manoSvelta(i);svelte++;g=1}})}
+  const T=[dg,dg,dg];for(let g=1;g;){g=0;S.tana.vasi.forEach((v,i)=>{if(!v||!v.p)return;if(v.g<1&&T[i]>0){const k=(1-v.g)*PIANTE[v.p].tempo/vel();if(k>T[i]){v.g=Math.min(1,v.g+T[i]*vel()/PIANTE[v.p].tempo);T[i]=0}else{T[i]-=k;v.g=1;if(v.f==1){v.f=0;v.s=1}}}if(v.g>=1&&!matura(v)&&T[i]>0){const q=PIANTE[v.p].oro.dopo/vel(),k=(1-(v.o||0))*q;if(k>T[i]){v.o=(v.o||0)+T[i]/q;T[i]=0}else{T[i]-=k;v.o=1}}if(matura(v)&&S.tana.mani>0){manoSvelta(i);svelte++;g=1}})}
   return}
  const ferma=S.tana.guardia>0||scena&&S.tana.migl.porta;S.tana.guardia=Math.max(0,S.tana.guardia-dt);
  if(!scena&&!bussa())CHI.forEach(c=>{const p=S.tana.p[c];if(p.t>0){p.t-=dt;if(p.t<=0){if(manca(ordine(c)).length){p.t=-1;p.r=Math.max(0,p.r-2);avviso('Promessa scaduta. '+GENTE[c].no+'. Rispetto -2');SU.no();salva();testata()}else p.t=1}}});
- S.tana.vasi.forEach(v=>{if(!v||!v.p||v.g>=1)return;const t=PIANTE[v.p].tempo;if(!v.r&&!ferma)v.a=Math.max(0,v.a-dt/(S.tana.migl.acqua?60:30)/(S.tana.migl.tubi?2:1));if(v.a<=0)v.s=1;else v.g=Math.min(1,v.g+dg*vel()/t);if(v.f==0&&v.g>.42)v.f=S.tana.migl.lombrico?2:v.p=='viola'&&S.tana.p.zorbo.v==0?0:1;if(v.f==1&&v.g>=1){v.f=0;v.s=1}});
- if(!scena&&modo!='versa')S.tana.vasi.forEach((v,i)=>{if(!v||!v.p||v.g<1||S.tana.mani<1)return;v.m=(v.m||0)+dt;if(v.m<3)return;const r=manoSvelta(i);vola(i,[...Array(r.n).fill('fiore-'+v.p),'mano-svelta']);avviso(`Una mano svelta ha raccolto e ripiantato: ${PIANTE[v.p].n}`);SU.ok();salva();testata()});
+ S.tana.vasi.forEach(v=>{if(!v||!v.p)return;if(v.g>=1){if(!matura(v)){v.o=Math.min(1,(v.o||0)+dg*vel()/PIANTE[v.p].oro.dopo);if(v.o>=1&&!scena){avviso('È uscito il dente d\'oro. Coglilo quando vuoi: non cade.');SU.tin()}}return}const t=PIANTE[v.p].tempo;if(!v.r&&!ferma)v.a=Math.max(0,v.a-dt/(S.tana.migl.acqua?60:30)/(S.tana.migl.tubi?2:1));if(v.a<=0)v.s=1;else v.g=Math.min(1,v.g+dg*vel()/t);if(v.f==0&&v.g>.42)v.f=S.tana.migl.lombrico?2:v.p=='viola'&&S.tana.p.zorbo.v==0?0:1;if(v.f==1&&v.g>=1){v.f=0;v.s=1}});
+ if(!scena&&modo!='versa')S.tana.vasi.forEach((v,i)=>{if(!v||!v.p||!matura(v)||S.tana.mani<1)return;v.m=(v.m||0)+dt;if(v.m<3)return;const r=manoSvelta(i);vola(i,[...Array(r.n).fill('fiore-'+v.p),'mano-svelta']);avviso(r.p==v.p?`Una mano svelta ha raccolto e ripiantato: ${PIANTE[v.p].n}`:`Una mano svelta ha raccolto: ${PIANTE[v.p].n}. I semi sono finiti, ha piantato ${PIANTE[r.p].n}`);SU.ok();salva();testata()});
  if(!scena&&!bussa()){if(prossimo())conto-=dt;if(conto<=0){conto=12;chiama()}}
 }
 
@@ -3931,7 +3944,7 @@ function monta(){
 addEventListener('blur',()=>molla());
 function smonta(){const e=document.getElementById('ocTana');clearInterval(scritto);scritto=null;finisci=null;scena=null;modo='casa';dopo='';F=[];if(!e)return;e.remove();document.documentElement.classList.remove('oct-aperta');document.querySelectorAll('[data-oct-inert]').forEach(x=>{x.inert=false;delete x.dataset.octInert})}
 // riquadro in cima alla pagina dell'orto
-function porta(){const v=S.tana.vasi.filter(x=>x&&x.p&&x.g>=1).length,q=CHI.find(c=>S.tana.p[c].a),c=q||S.tana.ultimo||'zorbo';
+function porta(){const v=S.tana.vasi.filter(x=>x&&x.p&&matura(x)).length,q=CHI.find(c=>S.tana.p[c].a),c=q||S.tana.ultimo||'zorbo';
  return `<button type="button" class="oct-insegna" onclick="go('tana')"><img src="${CART}${noti()?c+'-mini':'fiore-viola'}.webp" alt="" width="64" height="64"><span><b>La Tana</b><small>${v?(v>1?v+' piante sono pronte sul bancone':'Una pianta è pronta sul bancone'):q?GENTE[q].n+' aspetta '+elenco(ordine(q)):stanza()?`Gli oggetti dei clienti: +${resa()}% di Spore`:'Tre piante da curare e qualcuno che bussa'}</small></span></button>`}
 return{monta,smonta,porta,giro:giroT,lontano:s=>passo(s,1),pausa(){finisci&&finisci();const c=suVetro();if(c&&(c.st=='versa'||c.st=='posa')){azzera();dice('Quando vuoi')}},inVisita:()=>!!scena};
 })();
