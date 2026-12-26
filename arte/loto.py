@@ -2,6 +2,7 @@
 from fumetto import *
 from finitura import sfoca
 random.seed(71)
+FASE=globals().get('FASE',4)   # 0 il seme ha gia' una bocca; 1 il bocciolo, col volto che preme sotto i petali; 2 occhi chiusi, tre a bordo; 3 si sveglia e ti guarda, cinque a bordo; 4 il traghettatore
 LE=('#d9c8a4','#7a6352','#1d141f')        # legno slavato
 AL=('#a9b46a','#445a3c','#0d1a1a')        # legno marcio d'alghe
 RS=('#ea9468','#96402f','#2a0e1c')        # vernice rossa
@@ -68,6 +69,8 @@ for i in range(n+1):
 HO=su+gi[::-1];HI_=[(CX+(x-CX)*.955-1,CY+(y-CY)*.945+5) for x,y in HO]
 luna=f'<rect x="400" y="100" width="420" height="420" fill="#241a52"/>'+sf(604,306,165,160,'#4a3a80',.45,1)+sf(604,306,146,146,'#d8f060',.55,0)
 LU_=cerchio(604,306,130,130,60);luna+=nero(LU_,9)+clip(LU_,volume(LU_,LN,(596,296),(165,165),70,12,.60,.42)+''.join(nero(cerchio(x,y,a,b,20),4.5)+f'<path d="{path(cerchio(x,y,a,b,20))}" fill="#6c8420"/>'+brush(el(x,y,a*.8,b*.8,20,150,10),b*.36,.3,.3,'#f8ffb0',.9,0)+hatch(el(x,y,a,b,190,350,8),el(x+2,y+3,a*.5,b*.5,190,350,8),7,2.6,0,lo=.5,hi=1) for x,y,a,b in((540,246,20,14),(604,206,13,8),(660,238,24,17),(574,290,10,7),(690,296,13,11),(512,312,12,13)))+''.join(brush(el(604,306,126-k*7,126-k*7,300+k*4,392-k*6,12),3.6,.2,.4,INK,.75) for k in range(4)))
+if FASE<4:   # la luna cresce con lui: nuova, falce, mezza, gobba, piena
+    tm=(-.86,-.42,.08,.56)[FASE];rl_=lambda P:[(604+(x-604)*.94-(y-306)*-.34,306+(x-604)*-.34+(y-306)*.94) for x,y in P];LS=rl_(el(604,306,134,134,-90,90,40)+el(604,306,134*tm,134,90,-90,40));luna+=clip(LU_,f'<path d="{path(LS)}" fill="#2d235c"/>'+brush(rl_(el(604,306,134*tm,134,90,-90,30)),5,.05,.05,INK,.9)+hatch(rl_(el(604,306,134*tm,134,80,-80,24)),rl_(el(604,306,134*tm+22,130,80,-80,24)),40,3.4,0,INK,.75,lo=.3,hi=1)+clip(LS,''.join(brush(el(x,y,a,b,0,350,14),2.6,.1,.1,'#41367e',.9) for x,y,a,b in((604,206,13,8),(660,238,24,17),(690,296,13,11),(640,352,20,13),(596,392,14,9))[:5 if FASE==0 else 3])))
 stel=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#efeaff"/>' for x,y,r in((470,220,2.4),(482,190,1.6),(734,206,2),(746,250,1.6),(742,330,2.2),(462,340,2)))
 barca+=ombra(HO+HO[:1],20,.7,'b1',3,8)+nero(HO,13)+clip(HO,f'<path d="{path(HO)}" fill="#8f7a5a"/>'+hatch(su,[(x,y+26) for x,y in su],52,3,0,lo=.4,hi=1)+brush([(x+2,y+7) for x,y in su],5,.05,.05,'#f4f0b0',.9))+nero(HI_,7)+clip(HI_,luna+stel)+sf(604,230,180,100,'#e6ff7a',.07,3)
 barca+=''.join(brush([(at_s(s,y),y),(at_s(s,y)+R.uniform(-4,4),y-l*.5),(at_s(s,y)+R.uniform(-5,5),y-l)],4.6,.1,.8) for s,y,l in((-.32,172,34),(.05,146,28),(.36,178,40),(-.6,238,44),(.64,250,50)))
@@ -84,5 +87,6 @@ CP=cr([(280,300),(312,300),(326,320),(332,356),(340,386),(356,404),(296,416),(23
 camp=ombra(CP[len(CP)//5:len(CP)//2],20,.0001)+nero(CP,12)+nero(BC,12)+f'<path d="{path(BC)}" fill="#140c18"/>'+corda([(298,392),(300,420),(302,434)],[8,8,24],OT,0,1,1,5)+clip(CP+[],volume(CP,lambda x,y:tra(OT,VD,sm(.2,.9,.5+.5*math.sin(x*.07+y*.045)+.25*math.sin(y*.16))),(292,352),(56,76),48,10,.46)+brush(el(297,382,46,10,175,5,14),5,.1,.1)+brush(el(297,374,42,9,175,5,14),3,.1,.1,'#ffe9a8',.8)+hatch([(322,316),(330,350),(344,396)],[(306,318),(312,352),(318,398)],20,3.8,.04,lo=.4,hi=1)+brush([(282,316),(276,350),(268,384)],7,.3,.4,'#fff6cc',.85))+f'<path d="{path(el(297,404,59,14,0,180,24)+el(297,404,50,8,180,0,24))}" fill="#c08a3a"/>'
 exec(compile(open('loto_testa.py').read(),'loto_testa.py','exec'));exec(compile(open('loto_mano.py').read(),'loto_mano.py','exec'));exec(compile(open('loto_fiore.py').read(),'loto_fiore.py','exec'))
 fune+=corda([(596,58),(598,74),(607,80)],[15,17,13],CO_L,1,1,1,5)
-S_=barca+braccio+dietro_fiore+testa+davanti_fiore+falche+dita+davanti_barca+fune+camp+altare
-salva('strati/loto.svg',1200,1200,f'<g transform="translate(34 32) scale(.965)">{S_}</g>')
+if FASE<4:exec(compile(open('loto_giovane.py').read(),'loto_giovane.py','exec'))
+else:S_=barca+braccio+dietro_fiore+testa+davanti_fiore+falche+dita+davanti_barca+fune+camp+altare
+salva(f'strati/loto{"" if FASE==4 else f"-{FASE}"}.svg',1200,1200,f'<g transform="translate(34 32) scale(.965)">{S_}</g>')

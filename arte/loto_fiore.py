@@ -69,7 +69,7 @@ for i,c_ in enumerate('POSTI 8'):
     x+=w+13
 testo+=''.join(brush([(a,b),(a+c,b+1)],3.4,.2,.3,LE[1],.9) for a,b,c in [(R.uniform(300,560),R.uniform(1090,1124),R.uniform(8,26)) for _ in range(20)])   # la vernice si e' scrostata
 tac='';xt=800   # sette tacche: il conto dei saliti
-for i in range(7):
+for i in range((0,1,3,5,7)[FASE]):
     if i==4:P=[(xt-14*4-7,1122),(xt-7,1088)];xt+=8
     else:P=[(xt+R.uniform(-2,2),1086+R.uniform(-3,3)),(xt+R.uniform(-2,2),1124+R.uniform(-4,3))];xt+=14
     tac+=brush([(a+3.4,b+1) for a,b in P],4,.1,.2,'#f4e4b8',.9)+brush(P,6.6,.1,.2)

@@ -1,5 +1,5 @@
 # ═══ LA MANO: si e' aggrappato alla falchetta. sta per alzarsi ═══
-BM=(776,372,1060,800);Xd,Yd=campo(BM)
+MX,MY={3:(16,112),2:(38,262)}.get(FASE,(0,0));BM=(776,372,1060,800);Xd,Yd=campo(BM)   # nelle fasi giovani e' piu' in basso: sale lungo la falchetta
 DO=cr([(838,478),(852,456),(876,452),(896,474),(904,510),(900,546),(884,572),(860,582),(840,566),(830,524)],True,8)
 AV=Tubo([(796,790),(814,716),(836,640),(858,560),(866,520)],(58,48,40,46,50),seme=2,nodi=.02)
 DM=[([(850,490),(845,456),(855,422),(868,400),(878,380)],(30,36,20,28,12)),
@@ -28,3 +28,6 @@ for i,T in enumerate(TM):
     A_,B_=T.A[int(len(T.A)*.17):],T.B[int(len(T.B)*.17):];dita+=artiglio(T,(20,31,35,31,26)[i],(12,13,14,13,12)[i],(2,5,7,6,4)[i])
     dita+=brush(A_,10,.25,.02,INK,1,0)+brush(B_,10,.25,.02,INK,1,0)+nero(PM[i],8)+clip(PM[i],MANO)+clip(T.giro(),MANO+T.tratti(26,4,.25,.8,.16,.97))
     for t in((.30,.36,.42,.74,.80) if i else (.36,.44)):dita+=riga([T.p(t+.012,.12),T.p(t-.012,.48),T.p(t+.012,.84)],3.8,.35,.35,PO[0],-1,-3,op=.75)
+
+if FASE in(2,3):dita=ombra(AV.A,24,.5,'b1',-6,8)+nero(AV.giro(),13)+clip(AV.giro(),MANO+vene_+AV.tratti(44,5,.3,.8,.05,.85))+dita;braccio=''   # qui il braccio esce dall'acqua davanti ai petali di dietro
+if FASE in(2,3):sposta=lambda t:f'<g transform="translate({MX} {MY})">{t}</g>';braccio,dita=sposta(braccio),sposta(dita)
