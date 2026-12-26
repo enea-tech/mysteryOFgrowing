@@ -7,7 +7,7 @@ elif n.startswith(('pianta','fiore')):k=dict(onda=2.5,vol=.6,ao=.42,giri=60,line
 elif n.startswith('brodo') or n in('seme','spora','goccia','vaso','foglia-secca'):k=dict(onda=6,vol=.8,ao=.4,giri=200)
 if n.startswith('fungo'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
 if n.startswith('elettrico'):k=dict(onda=3,vol=.6,ao=.5,giri=26,linea=.7,morbido=.13)
-if n.startswith(('golosa','regina')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
+if n.startswith(('golosa','regina','ninfea')):k=dict(onda=3,vol=.6,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith(('micelio','sgrinfio','mano','zerbino','tarantola','cu-')):k=dict(onda=1.2 if n.startswith(('tarantola','cu-')) else 3,vol=.5,ao=.5,giri=30,linea=.7,morbido=.13)
 if n.startswith('lumacosmo'):k=dict(onda=1.2,vol=.38,ao=.42,giri=30,linea=.7,morbido=.13)
 if n.startswith('resina'):k=dict(onda=0,vol=.34,ao=.42,giri=24,linea=.8,morbido=.10)
