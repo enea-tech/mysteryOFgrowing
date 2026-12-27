@@ -57,7 +57,7 @@ def ciglia_():   # peli lunghi del sopracciglio, uno diverso dall'altro
 STELI=[([(500,270),(480,196),(430,152),(378,160),(350,206)],15,33,1),([(594,240),(582,150),(608,86),(666,72),(706,108)],16,37,2),([(744,262),(772,202),(824,180),(868,208),(880,252)],15,31,3),([(552,250),(540,198),(522,158)],10,19,4),([(872,520),(904,472),(944,470),(962,506)],12,25,5)]
 def steli():
     s=''
-    for P,w,g,q in(STELI[3],STELI[0],STELI[4],STELI[2],STELI[1]):
+    for P,w,g,q in [STELI[i] for i in(3,0,4,2,1) if STELI[i]]:
         H,m,t,u=tubo_h(P,lambda t:w*(1-.34*t),.95);H=np.maximum(H,0)+rm_(5,1500+q)*.9;C=luci(H,fondi(('#e8a07c','#a04a38','#2e1018'),OLIVA,sm(.35,.0,t)*.6),base=.34,forza=.62,cavo=.04,seme=1505+q,bagno=.2,luc=22,viola=.22);s+=posa(C,m,6.4,1510+q,(6,10,8,.45));C_=cr(P,False,12)
         for k in range(9):a=at(C_,.10+k*.085);s+=brush([(a[0]+w*.36,a[1]+2),(a[0]+1,a[1]+3),(a[0]-w*.22,a[1]+2)],2.6,.04,.9,INK,.85)
         a,b=P[-2],P[-1];an=math.atan2(b[1]-a[1],b[0]-a[0]);an=an if q==4 else an*.55+math.pi/2*.45 if b[0]>a[0] else (an if an>0 else an+2*math.pi)*.6+math.pi/2*.4
@@ -77,6 +77,7 @@ QT=np.hypot((XX-TX)/74,(YY-TY)/64)
 PIEG=(([(548,700),(510,728),(486,768),(478,812)],8),([(666,700),(700,724),(724,762),(732,800)],8),([(450,590),(474,614),(512,624),(552,610)],6),([(456,612),(486,636),(524,642),(550,630)],5),([(472,638),(500,656),(530,656)],4),([(440,548),(422,538),(404,542)],4.6),([(442,570),(422,570),(404,580)],4.6),([(452,470),(510,452),(566,456),(596,466)],5.4),([(624,466),(664,456),(704,466)],5.2),([(466,436),(524,418),(584,424)],5),([(496,398),(544,386),(582,392)],4.4),([(622,436),(652,430),(684,438)],4.6),([(584,516),(590,538),(583,560)],5.4),([(622,518),(616,540),(623,560)],5.4),([(550,694),(544,716),(557,733),(575,731)],5.6),([(664,694),(671,714),(658,733),(640,731)],5.6),([(724,634),(746,660),(750,704)],4.4),([(704,642),(722,676),(724,716)],4.4),([(512,802),(500,814),(498,832)],5.4),([(702,802),(714,812),(716,828)],5.4))
 CREPA=(([(634,600),(624,626),(632,646),(620,670)],5),([(432,640),(446,664),(436,690),(450,716),(444,742)],5.4),([(436,690),(418,700)],3.4),([(446,664),(466,674)],3),([(520,300),(504,326),(516,350),(496,378),(502,402)],5),([(516,350),(536,362),(548,358)],3.2),([(504,326),(482,332)],3))
 BUC=[(424,626,8),(456,724,10),(474,776,7),(536,668,6),(690,694,7),(752,748,9),(460,352,13),(548,340,8),(478,392,6),(430,500,7),(414,592,6),(496,700,5),(748,452,6)]
+CAVA,PIU,SCR=1,None,None   # per le fasi: c'e' gia' l'orbita vuota? altre gobbe della faccia; che cosa c'e' scritto
 @__import__('functools').lru_cache(1)
 def forma():
     m=masc(cr(TE_,True,4));H=sfoca(gonfia(m,112,2400),7);H+=(rm_(26,1600)*3+rm_(9,1601)*1.8+rm_(3.2,1602)*1.0)*m
@@ -89,7 +90,9 @@ def forma():
     bozza(H,606,800,110,26,14,0,3.)
     for q,w in CREPA:solco(H,q,w,22,3,.03,.6)
     for x,y,a in BUC:q=np.hypot((XX-x)/a,(YY-y)/(a*.8));H+=-a*.85*np.clip(1-q**2.4,0,1)+a*.36*np.exp(-((q-1.14)/.2)**2)
-    H+=-46*np.clip(1.05-QT,0,1)**.7+13*np.exp(-((QT-1.14)/.13)**2);return riempi(H,m),m
+    if CAVA:H+=-46*np.clip(1.05-QT,0,1)**.7+13*np.exp(-((QT-1.14)/.13)**2)
+    if PIU:PIU(H)
+    return riempi(H,m),m
 def testa():
     H,m=forma();p=fondi(SASSO,OLIVA,np.clip(.26+.40*rm_(58,1603)+.25*sm(700,880,YY)+.30*sm(690,800,XX)+.25*sm(470,400,YY),0,1));p=fondi(p,CARNE,np.clip(.60*np.exp(-((XX-608)/50)**2-((YY-718)/34)**2)+.46*np.exp(-((XX-OX)/72)**2-((YY-OY-14)/44)**2)+.55*np.exp(-((QT-1.05)/.22)**2)+.45*np.exp(-((XX-606)/110)**2-((YY-796)/32)**2),0,.62));C=luci(H,p,base=.31,forza=.68,cavo=.034,seme=1604,viola=.26,bagno=.10,luc=18)
     bu=.44*np.exp(-(((XX-OX)/74)**2+((YY-OY+20)/32)**2)**1.3)+.30*sm(690,830,XX+rm_(20,1605)*8)+.32*np.exp(-((XX-450)/40)**2-((YY-780)/60)**2)+.34*np.exp(-((XX-740)/46)**2-((YY-776)/50)**2)+.34*np.exp(-((XX-606)/110)**2-((YY-748)/16)**2)+.4*sm(820,900,YY);C=C*(1-np.clip(bu,0,.75)[...,None]*(1-.25*esa('#5a4ab0')));return posa(C,m,10,1606,(10,18,16,.6))
@@ -116,9 +119,9 @@ def occhio():
     s+=brush([(x-54,y-8),(x-30,y-28),(x,y-35),(x+32,y-30),(x+56,y-8)],5.4,.2,.25)
     for k in range(8):t=(k+1)/9;q=at(cr(A[:5],False),t);s+=brush([(q[0],q[1]-5),(q[0]+(t-.5)*6,q[1]-10),(q[0]+(t-.5)*12,q[1]-15)],3,.05,.9,INK,.85)
     return s
-# ═══ LA TANA: l'orbita vuota, e chi ci abita
-def tana():
-    D=cr(TANA,True,3);m=masc(D);s=nero((sfoca(m,4)-.16)*6);C=rampa(('#5c4668','#22162e','#07040c'),np.clip(.62-.55*(1-QT)-.25*sm(TY+20,TY-50,YY)+.05*rm_(6,1630),0,1));s+=immagine(C,m);b=''
+# ═══ IL TOPO, visto di faccia, e la sua zampa
+def ratto():
+    b=''
     # il ratto, nell'ombra: magro, un orecchio mangiato, gli incisivi fuori
     for i,E in enumerate(([(664,556),(646,546),(636,528),(644,510),(662,508),(676,520),(682,538)],[(722,538),(728,518),(738,508),(744,516),(752,508),(762,522),(756,534),(764,544),(744,558)])):
         e=masc(cr(E,True,4));x,y=((660,530),(744,532))[i];H=gonfia(e,10,140);bozza(H,x,y+3,13,14,-13,0,2.4);r=np.hypot(XX-x,YY-y-3)/19;b+=posa(luci(H,fondi(('#c08a88','#6e3c4a','#200c18'),TOPO,sm(.55,1.0,r)),base=.20,forza=.50,seme=1631,viola=.2),e,4.4,1632,(2,5,5,.7))
@@ -133,6 +136,19 @@ def tana():
     b+=shape([(691,599),(696,595),(701,597),(706,595),(711,599),(708,606),(701,609),(694,606)],'#a85868',f'stroke="{INK}" stroke-width="2.400"')+f'<ellipse cx="698" cy="599" rx="3" ry="1.500" fill="#f0b8bc"/><circle cx="696.400" cy="603.500" r="1.500" fill="{INK}"/><circle cx="705.600" cy="603.500" r="1.500" fill="{INK}"/>'+brush([(701,608),(701,612),(694,615)],2.2,.1,.5)+brush([(701,612),(708,615)],2.2,.1,.5)
     for a,l in((-.34,34),(-.05,44),(.24,38)):
         for v in(-1,1):b+=brush([(701+v*10,604),(701+v*(10+l*.5),602+math.sin(a)*l*.5-4),(701+v*(10+l),605+math.sin(a)*l)],1.8,.05,.6,'#cfc6d4',.8)
+    return b
+def zampa():
+    s=''
+    # la zampa sull'orlo: dita d'osso e pelle, unghie piantate nella pietra
+    for k,(x,y,l,d) in enumerate(((634,590,25,-7),(647,600,29,-4),(661,607,28,0),(674,609,23,4))):
+        P=[(x+7-d*.3,y-7),(x+2,y+2),(x+d*.35,y+l*.55),(x+d,y+l)];H,mm,t,u=tubo_h(P,lambda t:10.6*(1-.24*t+.34*math.exp(-((t-.30)/.10)**2)+.22*math.exp(-((t-.66)/.08)**2)),1.);H=np.maximum(H,0)+rm_(2.4,1650+k)*.5;e=d*.05
+        s+=shape([(x+d-4.4,y+l-3),(x+d+4.4,y+l-3),(x+d*1.25+3,y+l+6),(x+d*1.6,y+l+15),(x+d*1.25-3,y+l+6)],'#e8dab8',f'stroke="{INK}" stroke-width="2.600"')+posa(luci(H,fondi(ROSA,TOPO,.25),base=.33,forza=.62,cavo=.05,seme=1640+k,bagno=.15,luc=20),mm,4,1645+k,(4,6,5,.65))
+        for z in(.24,.36,.62,.70):q=at(cr(P,False),z);s+=brush([(q[0]-4.6,q[1]-.6),(q[0],q[1]+1.2),(q[0]+4.6,q[1]-.6)],2,.2,.2,INK,.85)
+    return s
+# ═══ LA TANA: l'orbita vuota, e chi ci abita
+def tana():
+    D=cr(TANA,True,3);m=masc(D);s=nero((sfoca(m,4)-.16)*6);C=rampa(('#5c4668','#22162e','#07040c'),np.clip(.62-.55*(1-QT)-.25*sm(TY+20,TY-50,YY)+.05*rm_(6,1630),0,1));s+=immagine(C,m)
+    b=ratto()
     om=np.clip(sfoca(np.roll(1-m,10,0),9)*1.35,0,.90)*m;s+=clip(D,b)+nero(om,'#06030a')
     # lo spessore della pietra: prende luce in basso a destra, dove guarda la lampada
     sp=np.clip(m-np.roll(np.roll(m,-7,0),-6,1),0,1);H,_=forma();s+=immagine(luci(rm_(5,1638)*3+rm_(2.4,1639)*1.2,SASSO,base=.44,forza=.42,seme=1639),sfoca(sp,.8))
@@ -140,12 +156,7 @@ def tana():
     for i in range(len(TANA)):   # l'orlo, a tratti di forza diversa
         a,c=TANA[i],TANA[(i+1)%len(TANA)];lu=(c[0]+a[0])/2<TX and (c[1]+a[1])/2<TY+20;s+=brush([a,((a[0]+c[0])/2,(a[1]+c[1])/2),c],8.5 if lu else 5,.0,.0,mn=.7)
     for q,w in(([(626,532),(612,520),(604,524),(592,514)],5),([(748,614),(760,628),(756,644),(766,656)],5),([(702,628),(706,642),(698,654),(702,668)],4.6),([(646,516),(638,500),(642,488)],4)):s+=brush(q[:2],w,.0,.1,mn=.5)+brush(q[1:],w*.7,.05,.8)
-    # la zampa sull'orlo: dita d'osso e pelle, unghie piantate nella pietra
-    for k,(x,y,l,d) in enumerate(((634,590,25,-7),(647,600,29,-4),(661,607,28,0),(674,609,23,4))):
-        P=[(x+7-d*.3,y-7),(x+2,y+2),(x+d*.35,y+l*.55),(x+d,y+l)];H,mm,t,u=tubo_h(P,lambda t:10.6*(1-.24*t+.34*math.exp(-((t-.30)/.10)**2)+.22*math.exp(-((t-.66)/.08)**2)),1.);H=np.maximum(H,0)+rm_(2.4,1650+k)*.5;e=d*.05
-        s+=shape([(x+d-4.4,y+l-3),(x+d+4.4,y+l-3),(x+d*1.25+3,y+l+6),(x+d*1.6,y+l+15),(x+d*1.25-3,y+l+6)],'#e8dab8',f'stroke="{INK}" stroke-width="2.600"')+posa(luci(H,fondi(ROSA,TOPO,.25),base=.33,forza=.62,cavo=.05,seme=1640+k,bagno=.15,luc=20),mm,4,1645+k,(4,6,5,.65))
-        for z in(.24,.36,.62,.70):q=at(cr(P,False),z);s+=brush([(q[0]-4.6,q[1]-.6),(q[0],q[1]+1.2),(q[0]+4.6,q[1]-.6)],2,.2,.2,INK,.85)
-    return s
+    return s+zampa()
 # ═══ LA BOCCA chiusa, con la coda che esce
 LS=[(508,800),(544,785),(584,778),(607,783),(632,778),(668,785),(706,803)];LG=[(512,803),(552,808),(606,806),(656,808),(702,806)]
 def labbro(P,W,q):
@@ -163,6 +174,11 @@ def coda():
 VAL=[(240,946),(300,940),(600,944),(900,939),(958,945),(964,970),(958,1044),(950,1100),(932,1126),(600,1131),(268,1127),(250,1102),(242,1044),(236,970)]
 def dietro():   # il fondo e l'orlo di dietro
     m=masc(cr([(262,950),(266,922),(288,902),(340,892),(600,889),(862,892),(914,902),(934,922),(940,950)],False,6));s=immagine(np.zeros((N,N,3),np.float32)+esa('#1a1018'),m);H,mm,t,u=tubo_h([(246,948),(262,900),(330,884),(600,880),(872,884),(942,900),(956,948)],lambda t:24,.85);H=np.maximum(H,0)+rm_(7,1700)*1.4;return posa(luci(H,CUOIO,base=.26,forza=.6,cavo=.04,seme=1701,viola=.2),mm,8,1702,(6,12,12,.5))+s
+luna_pezzi.LET['C']=[[(.95,.16),(.5,0),(.05,.3),(.05,.7),(.5,1),(.95,.84)]]
+def parole(t):   # centrate tra le due cinghie, ogni lettera col suo spazio
+    L=[.62 if c==' ' else .55 if c=='I' else 1.12 if c=='M' else 1. for c in t];u=min(33.8,404/(sum(L)-.3));x0=603-u*(sum(L)-.3)/2;cu=[sum(L[:i]) for i in range(len(L)+1)]
+    def f(a,b):i=min(len(t)-1,max(0,int(a+.06)));z=a-i;return (x0+u*(cu[i]+z-(.20 if t[i]=='I' else 0)),1064+b*36+math.sin(a*.9)*2)
+    return scritta(t,f,7.2*min(1,u/31),1).replace('#efe4cc','#f0e2c0')
 def valigia():
     m=masc(cr(VAL,True,4));H=gonfia(m,46,800)+rm_(34,1710)*4+rm_(9,1711)*.8+rm_(2.8,1712)*.7;pi=(([(420,962),(448,1000),(438,1046)],5),([(700,966),(720,1010),(760,1030)],5),([(470,1118),(500,1086),(560,1078)],4.4),([(890,980),(912,1030),(900,1080)],5),([(262,1010),(300,1030),(330,1024)],5))
     for q,w in pi:solco(H,q,w,8,5,.2,.6)
@@ -191,7 +207,9 @@ def valigia():
     P=[(528,984),(534,1016),(562,1034),(606,1037),(650,1034),(676,1016),(682,983)];H,mm,t,u=tubo_h(P,lambda t:17+7*math.sin(math.pi*t),.9);H=np.maximum(H,0)+rm_(5,1770)*1.0;s+=posa(luci(H,fondi(('#a88478','#4a2c34','#150a14'),('#dcc0a4','#94705c','#2e1c20'),np.exp(-((t-.5)/.2)**2)*.8),base=.34,forza=.64,seme=1771,bagno=.25,luc=20,viola=.2),mm,6.4,1772,(4,10,7,.7))
     for k in range(17):a=at(cr(P,False),.14+k*.045);s+=brush([(a[0],a[1]+9),(a[0]-2,a[1]+4),(a[0]-3,a[1]-1)],2.6,.04,.9,INK,.85)
     for x in(528,682):a=masc(cr([(x-17,974),(x+17,973),(x+15,996),(x,1002),(x-15,996)],True,4));s+=posa(luci(gonfia(a,8,70)+rm_(4,1775)*.8,fondi(OTTONE,RUGG,.3),base=.34,forza=.62,seme=1776,bagno=.35,luc=20),a,5,1777,(3,6,5,.6))+f'<circle cx="{x}" cy="984" r="5" fill="{INK}"/><circle cx="{x-1}" cy="982.800" r="3" fill="#e8c890"/>'
-    f=lambda a,b:(404+(a if a<5 else a-.35 if a<11 else a-.55)*33.8,1064+b*36+math.sin(a*.9)*2);random.seed(77);s+=scritta('PARTO DOMANI',f,7.2,1).replace('#efe4cc','#f0e2c0')
+    f=lambda a,b:(404+(a if a<5 else a-.35 if a<11 else a-.55)*33.8,1064+b*36+math.sin(a*.9)*2);random.seed(77)
+    if SCR:s+=parole(SCR)
+    else:s+=scritta('PARTO DOMANI',f,7.2,1).replace('#efe4cc','#f0e2c0')
     
     return s
 PARTI=[dietro,steli,testa,segni,isole,occhio,ciglio,tana,sotto,cappa,valigia,assaggio,barba,coda,sopra]

@@ -6,3 +6,4 @@ python3 luna_monta.py
 # le piante della Luna Storta, una alla volta
 OPENBLAS_NUM_THREADS=1 python3 crateria.py && OPENBLAS_NUM_THREADS=1 python3 crateria_fasi.py && node strati.js crateria crateria-0 crateria-1 crateria-2 crateria-3
 OPENBLAS_NUM_THREADS=1 python3 muschio.py && node strati.js muschio
+OPENBLAS_NUM_THREADS=1 python3 muschio_fasi.py && node strati.js muschio-0 muschio-1 muschio-2 muschio-3
