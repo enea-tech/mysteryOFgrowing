@@ -13,4 +13,4 @@ OPENBLAS_NUM_THREADS=1 python3 polverella.py && node strati.js polverella
 OPENBLAS_NUM_THREADS=1 python3 polverella_fasi.py && node strati.js polverella-0 polverella-1 polverella-2 polverella-3
 OPENBLAS_NUM_THREADS=1 python3 gesso.py && node strati.js gesso
 OPENBLAS_NUM_THREADS=1 python3 gesso_fasi.py && node strati.js gesso-0 gesso-1 gesso-2 gesso-3
-OPENBLAS_NUM_THREADS=1 python3 marea.py && node strati.js marea
+OPENBLAS_NUM_THREADS=1 python3 marea.py && node strati.js marea marea-vaso marea-pianeta marea-dietro marea-davanti marea-sassi0 marea-sassi1
