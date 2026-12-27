@@ -201,13 +201,14 @@ def cerotto():   # basta questo
     for a in(-32,-26,26,32):
         for b in(-6,0,6):q=f(a,b);s+=f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="1.700" fill="#5a2c22"/>'
     q=f(0,0);return s+sf(q[0]+3,q[1]+2,8,5,'#a02a24',.75,0)+brush([f(-16,-11),f(-17,0),f(-16,11)],2.6,.1,.1,INK,.8)+brush([f(16,-11),f(17,0),f(16,11)],2.6,.1,.1,INK,.8)
+PIE=(([(540,712),(504,742),(482,786),(480,838)],7),([(672,710),(708,738),(732,782),(734,832)],7),([(452,664),(476,684),(510,690),(546,682)],5),([(652,684),(690,694),(728,686),(750,664)],5),([(464,682),(488,703),(520,707)],4),([(678,706),(708,707),(736,692)],4),([(440,612),(420,602),(402,606)],4.4),([(442,634),(420,634),(400,644)],4.4),([(764,614),(786,602),(804,606)],4.4),([(762,638),(784,638),(804,648)],4.4),([(542,700),(536,720),(550,737),(568,735)],5.4),([(670,698),(676,718),(663,735),(645,733)],5.4),([(548,874),(602,864),(656,874)],6),([(604,886),(602,906)],5),([(536,880),(540,930),(532,980)],6),([(584,912),(588,950),(582,990)],5),([(652,908),(646,950),(654,990)],5),([(676,884),(668,930),(678,980)],6),([(442,588),(486,578),(530,594),(560,612)],8),([(764,588),(716,578),(670,592),(640,612)],8))
 def segni():   # la china sulla faccia, dentro la sagoma
     s=''
     for k,z in enumerate((1.40,1.78,2.16)):
         P=[(CX+RX*(.93-.03*k)*math.cos(g),CY+RY*z*math.sin(g)+4*math.sin(g*9+k)) for g in np.linspace(math.pi*(.93-.05*k),math.pi*(.07+.05*k),17)];s+=brush(P[:8],5.4,.25,.35,INK,.9)+brush(P[9:],5.4,.3,.2,INK,.9)
     for P,w in CREPE:   # bordi delle crepe
         for o in(-1,1):s+=brush([(x+o*(w*.92)*(1-i/(len(P)+1))+1,y+1) for i,(x,y) in enumerate(P)],2.8,.05,.5,INK,.9)
-    for q,w in(([(540,712),(504,742),(482,786),(480,838)],7),([(672,710),(708,738),(732,782),(734,832)],7),([(452,664),(476,684),(510,690),(546,682)],5),([(652,684),(690,694),(728,686),(750,664)],5),([(464,682),(488,703),(520,707)],4),([(678,706),(708,707),(736,692)],4),([(440,612),(420,602),(402,606)],4.4),([(442,634),(420,634),(400,644)],4.4),([(764,614),(786,602),(804,606)],4.4),([(762,638),(784,638),(804,648)],4.4),([(542,700),(536,720),(550,737),(568,735)],5.4),([(670,698),(676,718),(663,735),(645,733)],5.4),([(548,874),(602,864),(656,874)],6),([(604,886),(602,906)],5),([(536,880),(540,930),(532,980)],6),([(584,912),(588,950),(582,990)],5),([(652,908),(646,950),(654,990)],5),([(676,884),(668,930),(678,980)],6),([(442,588),(486,578),(530,594),(560,612)],8),([(764,588),(716,578),(670,592),(640,612)],8)):s+=brush(q,w,.2,.45,INK,.95)
+    for q,w in PIE:s+=brush(q,w,.2,.45,INK,.95)
     s+=shape([(572,728),(582,719),(596,725),(592,736),(580,738)],'#0c050c')+shape([(618,725),(631,718),(643,727),(634,737),(622,735)],'#0c050c')+brush([(590,738),(607,745),(624,737)],4.6,.2,.2)+brush([(598,752),(596,766)],3.6,.1,.7)+brush([(616,751),(619,765)],3.6,.1,.7)
     for x,y,a in BUCHE:
         el=lambda g,z=1.:(x+a*z*math.cos(g),y+a*.8*z*math.sin(g));s+=brush([el(g) for g in np.linspace(-3.3,.25,9)],min(5,2.2+a*.13),.3,.3)
@@ -232,13 +233,15 @@ def foglia(i):
     for x,y,a in B:q=np.hypot((XX-x)/a,(YY-y)/(a*.8));H+=-a*.8*np.clip(1-q**2.4,0,1)+a*.34*np.exp(-((q-1.15)/.22)**2)
     H+=rm_(9,400+i)*1.6+rm_(3,410+i)*.7;p=fondi(('#b0c4a0','#4c6e62','#12202c'),('#8fa0c0','#46507c','#161630'),np.clip(.35+.4*rm_(30,420+i)+.4*sm(.45,1.,t),0,1));p=fondi(p,CARNE,sm(.86,.99,t)*.8);C=luci(riempi(H,m),p,base=.36,forza=.60,cavo=.03,seme=430+i,bagno=.22,luc=20,viola=.22);C=C*(1-(.55*sm(.20,.02,t))[...,None]);s+=posa(C,m,8,440+i,(8,16,11,.6))+brush(P[:-1]+[at(C_,.93)],5.4,.05,.5)
     for x,y,a in B:s+=brush([(x+a*math.cos(g),y+a*.8*math.sin(g)) for g in np.linspace(-3.3,.3,8)],2.8,.3,.3)
-    for k in range(24):   # tratteggio sul lato sotto
+    zf=min(1,W/62)
+    for k in range(24):   # tratteggio sul lato sotto, piu' rado e fine sulle foglie piccole
+        if zf<1 and (k%2 or k>19):continue
         g=.10+k*.034;a=at(C_,g);b=at(C_,g+.02);dx,dy=b[0]-a[0],b[1]-a[1];n=math.hypot(dx,dy);nx,ny=-dy/n,dx/n
         if ny<0:nx,ny=-nx,-ny
-        v=w(g)*(.49-.12*(k%3));e=Q.uniform(16,34);s+=brush([(a[0]+nx*v,a[1]+ny*v),(a[0]+nx*(v-5)+dx/n*e*.5,a[1]+ny*(v-5)+dy/n*e*.5),(a[0]+nx*(v-8)+dx/n*e,a[1]+ny*(v-8)+dy/n*e)],3.6,.25,.7)
+        v=w(g)*(.49-.12*(k%3));e=Q.uniform(16,34)*zf;s+=brush([(a[0]+nx*v,a[1]+ny*v),(a[0]+nx*(v-5)+dx/n*e*.5,a[1]+ny*(v-5)+dy/n*e*.5),(a[0]+nx*(v-8)+dx/n*e,a[1]+ny*(v-8)+dy/n*e)],3.6*zf*zf,.25,.7)
     return s
 # ═══ LA PARABOLA, piena di polvere
-PX,PY,PRX,PRY=600.,972.,338.,62.
+PX,PY,PRX,PRY=600.,972.,338.,62.;SCRITTO=12;LUCE=('#ffb090','#d42e1c','#4a0a12')   # quante lettere ha gia' scritto; la spia del ricevitore
 SMAL=('#dfe0e4','#8c8a9c','#262238')
 def dietro():   # l'orlo di dietro e il braccio
     s='';r=np.hypot((XX-PX)/PRX,(YY-PY)/PRY);m=np.clip((1-r)*PRY+.5,0,1);s+=posa(luci(rm_(10,500)*2+(YY-PY)*.2,fondi(SMAL,RUGG,np.clip(.2+.4*rm_(24,501),0,1)),base=.22,forza=.5,seme=502),m,9,503,None);return s
@@ -269,7 +272,7 @@ def parabola():
     # la scritta, sulla curva
     w=22.5;t='NON E NIENTE';x0=PX-w*len(t)/2+4
     def dove(a,b):x=x0+a*w;q=(x-PX)/PRX;return (x,PY+PRY*math.sqrt(max(0,1-q*q))+30+b*31)
-    L=scritta(t,dove,6.4,1);q=dove(4.62,-.42);s+=L.replace('#efe4cc','#c8442c')+brush([(q[0]+1,q[1]+2),(q[0]-9,q[1]-6)],12,.05,.05)+brush([(q[0],q[1]+1),(q[0]-8,q[1]-5)],6,.05,.1,'#c8442c')   # E con l'accento
+    L=scritta(t[:SCRITTO],dove,6.4,1);q=dove(4.62,-.42);s+=L.replace('#efe4cc','#c8442c')+(brush([(q[0]+1,q[1]+2),(q[0]-9,q[1]-6)],12,.05,.05)+brush([(q[0],q[1]+1),(q[0]-8,q[1]-5)],6,.05,.1,'#c8442c') if SCRITTO>4 else '')   # E con l'accento
     for x,y,l in((452,1080,26),(470,1086,18),(716,1090,30),(772,1072,20),(350,1040,16)):s+=brush([(x,y),(x+1,y+l*.5),(x,y+l)],5,.05,.8,'#7a3a20',.8)
     R=random.Random(6)
     for k in range(34):   # tratteggio a destra e sotto
@@ -289,7 +292,7 @@ def braccio():   # il ricevitore, storto: ascolta ancora, ma nessuno chiama
     P=[f(*q) for q in((-26,-22),(-52,-36),(-60,-14),(-60,14),(-52,37),(-26,23))];m=masc(cr(P,True,4));s+=posa(luci(gonfia(m,22,200)+rm_(5,560)*1.4,fondi(SMAL,RUGG,np.clip(.3+.5*rm_(14,561),0,1)),base=.30,forza=.64,seme=562,viola=.22),m,7,563,(4,8,7,.5))   # la tromba
     a=math.atan2(.47,.88);X,Y=XX-f(-55,0)[0],YY-f(-55,0)[1];u,v=X*math.cos(a)+Y*math.sin(a),-X*math.sin(a)+Y*math.cos(a);r=np.hypot(u/12,v/33);m=np.clip((1-r)*12+.5,0,1);s+=posa(rampa(('#6a5468','#2a1c34','#08060e'),np.clip(.15+.7*r*(v>0)-.2*r*(v<0),0,1)),m,6,564,None)
     for z in(-18,-6,6,18):s+=brush([f(-63,z),f(-55,z+1),f(-46,z)],2.8,.2,.2,'#a890a8',.8)   # la griglia
-    c=f(18,-31);r=np.hypot((XX-c[0])/12,(YY-c[1])/11);m=np.clip((1-r)*11+.5,0,1);s+=posa(rampa(('#ffb090','#d42e1c','#4a0a12'),np.clip(1-r*.75,0,1)),m,6,559,None)+sf(c[0]-3.5,c[1]-3.5,4,2.6,'#fff',.85,0)
+    c=f(18,-31);r=np.hypot((XX-c[0])/12,(YY-c[1])/11);m=np.clip((1-r)*11+.5,0,1);s+=posa(rampa(LUCE,np.clip(1-r*.75,0,1)),m,6,559,None)+sf(c[0]-3.5,c[1]-3.5,4,2.6,'#fff',.85,0)
     for x,y in((-34,-24),(-34,24)):q=f(x,y*.8);s+=f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="4.600" fill="{INK}"/><circle cx="{q[0]-.8:.1f}" cy="{q[1]-1:.1f}" r="2.600" fill="#c8a48a"/>'
     return s
 PARTI=[dietro,polvere,braccio,corona,meteorite,testa,occhi,bocca,segni,orlo,cerotto,lambda:foglia(0),lambda:foglia(1),lambda:foglia(2),lambda:foglia(3),cumulo,parabola]

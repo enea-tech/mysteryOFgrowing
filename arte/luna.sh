@@ -4,4 +4,4 @@ mkdir -p strati fin usc; P="chiodo occhio casa luce caduto mucchio lastra1 lastr
 node fondo.js strati/luna_base.svg 1620 1860 strati/luna_base.png & node trasp.js 1620 1860 luna_corde luna_orlo & node strati.js $(printf 'lu-%s ' $P) & wait
 python3 luna_monta.py
 # le piante della Luna Storta, una alla volta
-OPENBLAS_NUM_THREADS=1 python3 crateria.py && node strati.js crateria
+OPENBLAS_NUM_THREADS=1 python3 crateria.py && OPENBLAS_NUM_THREADS=1 python3 crateria_fasi.py && node strati.js crateria crateria-0 crateria-1 crateria-2 crateria-3
