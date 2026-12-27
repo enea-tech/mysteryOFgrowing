@@ -11,3 +11,4 @@ OPENBLAS_NUM_THREADS=1 python3 girasasso.py && node strati.js girasasso
 OPENBLAS_NUM_THREADS=1 python3 girasasso_fasi.py && node strati.js girasasso-0 girasasso-1 girasasso-2 girasasso-3
 OPENBLAS_NUM_THREADS=1 python3 polverella.py && node strati.js polverella
 OPENBLAS_NUM_THREADS=1 python3 polverella_fasi.py && node strati.js polverella-0 polverella-1 polverella-2 polverella-3
+OPENBLAS_NUM_THREADS=1 python3 gesso.py && node strati.js gesso
