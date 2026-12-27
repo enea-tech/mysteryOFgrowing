@@ -21,4 +21,6 @@ python3 monta.py; PIANTE="$USCITA/" python3 ambrata.py; node strati.js ambra-com
 # i premi dei quattro della Palude: pizzo, lucciola, la barca nella nebbia, il fondale
 P="pizzo lucciola lucciola2 barca fondo-d fondo-a mani pesce"; echo $P | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 premi.py; node strati.js $(printf 'pr-%s ' $P); python3 premi.py esporta "$GIOCO/"
 # il bancone della palafitta: i sei semi, la goccia, la sanguisuga, il ceppo e il fango su cui stanno le piante
-P=$(python3 semi_palude.py nomi); echo $P | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 semi_palude.py; node strati.js $P; echo $P | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 xargs -P4 -n1 python3 lotto.py; python3 semi_palude.py esporta "$GIOCO/"; rm -rf "$T"
+P=$(python3 semi_palude.py nomi); echo $P | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 semi_palude.py; node strati.js $P; echo $P | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 xargs -P4 -n1 python3 lotto.py; python3 semi_palude.py esporta "$GIOCO/"
+# il terzo mondo, la Luna Storta: cielo e suolo, i pezzi, poi luci e ripiani (fin/luna.png, fin/lastra1.png, fin/lastra2.png)
+bash "$Q"/luna.sh; rm -rf "$T"
