@@ -268,6 +268,7 @@ def fiore():
     n=np.clip((33-DF-rm_(12,1821)*.8)+.5,0,1);return s+contorno(n,4,1822)+immagine(np.zeros((N,N,3),np.float32)+esa('#030106'),n)+brush([(FX+33.5*math.cos(h),FY+33.5*SCH*math.sin(h)) for h in np.linspace(2.0,4.6,12)],2.6,.3,.3,'#fff4c8',.95)
 # ═══ IL VASO: un casco da astronauta rovesciato, con il suo tubo dell'aria
 PX,PY,PRX,PRY,GH=600.,868.,232.,40.,46.
+VIS=dict(scr='VUOTO A RENDERE',pieno=1.,foro=True,crepe=None,briciole=(0,1,2,3,4))   # quello che cambia da una fase all'altra: targhetta, sagoma nella visiera, vetro, briciole
 arc=lambda rx,ry,y,a,b,n:[(PX+rx*math.cos(g),y+ry*math.sin(g)) for g in np.linspace(a,b,n)]
 def dietro():
     r=np.hypot((XX-PX)/PRX,(YY-PY)/PRY);m=np.clip((1-r)*PRY+.5,0,1);return posa(luci(rm_(10,1900)*2+(YY-PY)*.2,fondi(ALLU,FERRO,np.clip(.2+.3*rm_(24,1901),0,1)),base=.18,forza=.5,seme=1902),m,9,1903,None)
@@ -300,7 +301,8 @@ def casco():
     uv=(XX-600)/206;vv=(YY-1016)/72;rr=np.sqrt(np.abs(uv)**2.6+np.abs(vv)**2.4);oz=vv+.10+.42*uv*uv-.030*np.sin(uv*9+1)-.016*np.sin(uv*23);te=sm(-.014,.014,oz);cielo=.05+.22*sm(-.35,-1.,vv)+.04*rm_(30,1970);piana=.62-.46*np.clip(oz*1.1,0,1)**.8+.07*rm_(12,1971)*np.clip(oz*2.4,.25,1)+.05*np.sin(oz*34+rm_(30,1972)*2)*np.clip(oz*2,0,1);l=cielo*(1-te)+piana*te
     l=l+.62*np.exp(-((rr-.90)/.055)**2)*np.clip(.15+.85*sm(.2,-1.1,uv*.8+vv),0,1)+.30*np.exp(-((rr-.93)/.05)**2)*sm(.5,1.1,vv)-.40*sm(.45,1.,uv+.3*vv);C=rampa(ORO,np.clip(l,0,1));C=C+(1-C)*(np.exp(-((uv+.70+.10*vv)/.055)**2)*sm(.9,.3,np.abs(vv))*.55+np.exp(-((uv+.57+.10*vv)/.020)**2)*sm(.8,.2,np.abs(vv))*.45)[...,None]*esa('#ffe8b0')   # due strisce di riflesso: e' vetro curvo
     s+=immagine(np.clip(C*(1-.7*np.clip(sfoca(np.roll(1-mv,9,0),7)*1.2,0,1)[...,None]),0,1),mv);k_=stelle([(540,956),(740,960),(770,984),(700,992),(600,986),(540,980)],10,71,(.8,1.6),((716,976,26),))
-    X,Y=640,1024;om_=[(X-5.5,Y+1),(X-6,Y-9),(X-5.4,Y-19),(X-7.4,Y-13),(X-10,Y-15),(X-9.6,Y-25),(X-7,Y-31),(X-2.4,Y-33.5),(X-4,Y-38),(X-2.6,Y-43),(X+1,Y-45),(X+4.6,Y-43),(X+5.8,Y-38),(X+4.2,Y-33.5),(X+8.8,Y-31),(X+11.2,Y-25),(X+11.4,Y-15),(X+9,Y-13),(X+7,Y-19),(X+7.4,Y-9),(X+6.8,Y+1),(X+2.6,Y+1),(X+.8,Y-14),(X-1.4,Y+1)];k_+=shape([(X-5,Y),(X+6,Y),(X+36,Y+30),(X+62,Y+62),(X+38,Y+62),(X+14,Y+28)],'#1c0a08','opacity=".75"')+f'<path d="{path(cr(om_,True,5))}" fill="#06030c" stroke="#ffdf98" stroke-width="1.500"/>'+''.join(f'<circle cx="{X+a}" cy="{Y+b}" r="1" fill="#fff"/>' for a,b in((-3,-26),(4,-30),(1,-20),(1,-39),(-5,-10)))
+    X,Y=640,1024;om_=[(X-5.5,Y+1),(X-6,Y-9),(X-5.4,Y-19),(X-7.4,Y-13),(X-10,Y-15),(X-9.6,Y-25),(X-7,Y-31),(X-2.4,Y-33.5),(X-4,Y-38),(X-2.6,Y-43),(X+1,Y-45),(X+4.6,Y-43),(X+5.8,Y-38),(X+4.2,Y-33.5),(X+8.8,Y-31),(X+11.2,Y-25),(X+11.4,Y-15),(X+9,Y-13),(X+7,Y-19),(X+7.4,Y-9),(X+6.8,Y+1),(X+2.6,Y+1),(X+.8,Y-14),(X-1.4,Y+1)];k_+=shape([(X-5,Y),(X+6,Y),(X+36,Y+30),(X+62,Y+62),(X+38,Y+62),(X+14,Y+28)],'#1c0a08','opacity=".75"');pi=VIS['pieno']   # la sagoma si riempie dal basso, come uno stampo
+    if pi>0:k_+=(f'<path d="{path(cr(om_,True,5))}" fill="none" stroke="#ffdf98" stroke-width="1.500"/>'+clip([(X-20,Y+2),(X+20,Y+2),(X+20,Y-46*pi),(X-20,Y-46*pi)],f'<path d="{path(cr(om_,True,5))}" fill="#06030c"/>') if pi<1 else f'<path d="{path(cr(om_,True,5))}" fill="#06030c" stroke="#ffdf98" stroke-width="1.500"/>'+''.join(f'<circle cx="{X+a}" cy="{Y+b}" r="1" fill="#fff"/>' for a,b in((-3,-26),(4,-30),(1,-20),(1,-39),(-5,-10))))
     ex,ey,er=716,976,15;d=np.hypot(XX-ex,YY-ey);me=np.clip(er-d+.5,0,1);He=np.sqrt(np.clip(er*er-d*d,0,None));k=np.hypot(XX-ex+3,YY-ey-1);pa=fondi(('#ffe8c0','#c08850','#4a2018'),('#8cc4e8','#2c6ca8','#101c40'),sm(8.5,7.,k));pa=fondi(pa,('#08060c',)*3,sm(4.,3.2,k));k_+=contorno(me,3,1973)+immagine(scur(luci(He,pa,base=.44,forza=.5,cavo=0,seme=1974,bagno=.5,luc=20),me*.12),me)
     for x,y,e in((690,1058,16),(612,1064,12),(742,1036,12)):k_+=brush([(x+e*math.cos(g),y+e*.28*math.sin(g)) for g in np.linspace(math.pi,2*math.pi,7)],2.6,.3,.3,INK,.85)+brush([(x+e*math.cos(g),y+e*.30*math.sin(g)) for g in np.linspace(.3,2.8,7)],1.7,.3,.3,'#ffd88c',.8)
     # il buco nel vetro: dentro e' pieno di polvere
@@ -311,6 +313,7 @@ def casco():
         if i%2==0 or i==5:
             for _ in range(4):e=R.uniform(12,26);g+=R.uniform(-.3,.3);x+=e*math.cos(g);y+=e*.8*math.sin(g);q_.append((x,y))
             cre+=brush(q_,4.6,.02,.85,INK,.96)+brush([(u_-1.6,w_-1.6) for u_,w_ in q_[:4]],1.7,.05,.6,'#ffe9b0',.85)
+    if not VIS['foro']:fr='';cre=VIS['crepe']() if VIS['crepe'] else ''
     s+=clip(q,k_+cre+fr)+brush([(q[i][0],q[i][1]) for i in range(0,len(q),4)]+[q[0]],4.4,.02,.02,INK,.9)
     # i perni ai lati, da cui la visiera girava
     for x,z in((352,1),(848,-1)):
@@ -323,8 +326,8 @@ def casco():
         x,y=PX+(PRX+3)*math.cos(g),PY+PRY*math.sin(g)+h*.5;P=[(x-15,y-17),(x+15,y-17),(x+17,y-4),(x+13,y+21),(x-13,y+21),(x-17,y-4)];mk=masc(cr(P,True,4));s+=posa(luci(gonfia(mk,12,90)+rm_(4,1996)*.7,fondi(ALLU,RUGGI,np.clip(.2+.4*rm_(10,1997),0,1)),base=.36,forza=.64,seme=1998,bagno=.35,luc=18),mk,5.6,1999,(3,7,6,.65))+brush([(x-8,y-6),(x+8,y-6)],3.4,.2,.2,INK,.9)+brush([(x-7,y+4),(x+7,y+4)],3.,.2,.2,INK,.8)
     return s+targa()
 def targa():   # l'unica scritta: una targhetta avvitata sulla ghiera
-    f=lambda a,b:(600+a,PY+GH*.5+PRY*math.sqrt(max(0,1-(a/(PRX+4))**2))+b);P=[f(a,-20) for a in np.linspace(-150,150,13)]+[f(a,21) for a in np.linspace(152,-152,13)];m=masc(P);H=gonfia(m,9,120)+rm_(20,2000)*1.6+rm_(3,2001)*.6;s=posa(luci(H,fondi(('#e4dcc8','#a49884','#3a3034'),RUGGI,np.clip(.02+.35*sm(.6,1.6,rm_(14,2002)),0,.6)),base=.46,forza=.56,cavo=.03,seme=2003,bagno=.18,luc=18),m,6.4,2004,(4,8,7,.65));t='VUOTO A RENDERE';w=[.60 if c==' ' else 1. for c in t];cu=[sum(w[:i]) for i in range(len(w)+1)];uu=262/(cu[-1]-.22)
-    def dove(a,b):i=min(len(t)-1,max(0,int(a+.06)));z=-131+uu*(cu[i]+a-i);return f(z,-11.5+b*24+math.sin(a*1.3)*.8)
+    f=lambda a,b:(600+a,PY+GH*.5+PRY*math.sqrt(max(0,1-(a/(PRX+4))**2))+b);P=[f(a,-20) for a in np.linspace(-150,150,13)]+[f(a,21) for a in np.linspace(152,-152,13)];m=masc(P);H=gonfia(m,9,120)+rm_(20,2000)*1.6+rm_(3,2001)*.6;s=posa(luci(H,fondi(('#e4dcc8','#a49884','#3a3034'),RUGGI,np.clip(.02+.35*sm(.6,1.6,rm_(14,2002)),0,.6)),base=.46,forza=.56,cavo=.03,seme=2003,bagno=.18,luc=18),m,6.4,2004,(4,8,7,.65));t=VIS['scr'];w=[.60 if c==' ' else 1. for c in t];cu=[sum(w[:i]) for i in range(len(w)+1)];uu=min(23,262/(cu[-1]-.22))
+    def dove(a,b):i=min(len(t)-1,max(0,int(a+.06)));z=-uu*(cu[-1]-.22)/2+uu*(cu[i]+a-i);return f(z,-11.5+b*24+math.sin(a*1.3)*.8)
     random.seed(83);s+=scritta(t,dove,5.2,0)
     for a in(-142,142):x,y=f(a,0);s+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.800" fill="{INK}"/><circle cx="{x-.7:.1f}" cy="{y-1:.1f}" r="2.900" fill="#d8dcec"/>'
     return s
@@ -344,6 +347,7 @@ def zeppe():
         for _ in range(11):x,y=cx+R.uniform(0,50),R.uniform(1096,1130);l=R.uniform(10,26);k_+=brush([(x,y),(x-l*.5,y+3),(x-l,y+4)],3.6,.03,.9,INK,.9)
         s+=clip(P,k_+brush([(cx-22,1090),(cx-8,1106),(cx-16,1120)],4,.1,.6,INK,.9))
     for i,(x,y,a) in enumerate(((906,1118,20),(952,1126,12),(884,1130,8),(982,1130,7),(930,1132,5))):   # quello che e' caduto dal braccio
+        if i not in VIS['briciole']:continue
         R=random.Random(i+5);P=[(x+a*math.cos(g)*R.uniform(.8,1.1),y+a*.72*math.sin(g)*R.uniform(.8,1.1)) for g in np.linspace(0,6.283,8)[:-1]];m=masc(P);s+=posa(scur(luci(gonfia(m,a*.7,120)+rm_(4,2050+i)*1.4,fondi(GESSO,SASSO,np.clip(.25+.3*rm_(8,2051+i),0,1)),base=.34,forza=.66,cavo=.05,seme=2052+i),.5*sm(y,y+a*.7,YY)),m,6 if a>9 else 4.4,2053+i,(6,5,6,.6))
     return s
 PARTI=[dietro,polvere,corpo,segni,occhio,buco,bocca,spine,moncone,fiore,cumulo,tubo,casco,zeppe]
