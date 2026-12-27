@@ -210,12 +210,12 @@ def gamba():   # dietro a sinistra: spezzata in alto, la stagnola strappata, tre
     cx,cy=f(.862,0);a=math.atan2(.40,-.93);X,Y=(XX-cx)*math.cos(a)+(YY-cy)*math.sin(a),-(XX-cx)*math.sin(a)+(YY-cy)*math.cos(a);an=np.arctan2(Y/9,X/23);r=np.hypot(X/23.5,Y/10)/(1+.10*np.sin(an*5+1)+.07*np.sin(an*9));mo=np.clip((1-r)*12+.5,0,1);s+=posa(luci(rm_(4,925)*1.5-Y*.3,fondi(FERRO,ALLU,.55),base=.40,forza=.6,seme=926,bagno=.3,luc=18),mo,6,927,None)+nero(np.clip((.72-r)*12,0,1),'#0a060c')
     for o,l,g,c in((-11,27,11,'#d88a50'),(0,40,-2,'#b8c0d8'),(11,30,-11,'#a83038')):x,y=cx-o*.93,cy+o*.40;P=[(x,y+2),(x-3+g*.2,y-l*.45),(x+g,y-l*.8),(x+g*1.9,y-l)];s+=brush(P,7.4,.4,.3,INK)+brush([(u,v+.6) for u,v in P],3.4,.4,.35,c)   # fili tranciati
     return s
+ORME=((362,978,20,-.10),(414,1000,21,.02),(466,984,20,-.06))
 def polvere():   # la polvere del piatto: qualcuno ci e' passato sopra per arrivare a lei
     r=np.hypot((XX-PX)/(PRX-18),(YY-PY-3)/(PRY-8));m=np.clip((1-r)*(PRY-8)+.5,0,1);H=24*np.exp(-((XX-606)/140)**2-((YY-968)/28)**2)+rm_(14,930)*3+grana_(931,1.2);imp=np.zeros((N,N),np.float32)
-    PS=((362,978,20,-.10),(414,1000,21,.02),(466,984,20,-.06));o_=[]
-    for x,y,a,g in PS:X,Y=(XX-x)*math.cos(g)+(YY-y)*math.sin(g),-(XX-x)*math.sin(g)+(YY-y)*math.cos(g);e=np.abs(X/a)**2.6+np.abs(Y/(a*.40))**2.4;q=np.clip((1-e)*3,0,1);H+=-q*8+5*np.exp(-((e-1.5)/.5)**2);imp=np.maximum(imp,q)
+    for x,y,a,g in ORME:X,Y=(XX-x)*math.cos(g)+(YY-y)*math.sin(g),-(XX-x)*math.sin(g)+(YY-y)*math.cos(g);e=np.abs(X/a)**2.6+np.abs(Y/(a*.40))**2.4;q=np.clip((1-e)*3,0,1);H+=-q*8+5*np.exp(-((e-1.5)/.5)**2);imp=np.maximum(imp,q)
     C=luci(H,fondi(SASSO,GHIACCIO,np.clip(.35+.3*rm_(40,935),0,1)),base=.36,forza=.62,cavo=.045,seme=936);C=C*(1-(.60*np.exp(-((XX-618)/118)**2-((YY-960)/14)**2)+.45*sm(.72,1.,r)*sm(PY+14,PY-22,YY)+.25*imp)[...,None]);s=immagine(C,m);R=random.Random(15)
-    for x,y,a,g in PS:
+    for x,y,a,g in ORME:
         s+=brush([(x+a*1.02*math.cos(h),y+a*.44*math.sin(h)+x*0) for h in np.linspace(-3.4,.3,12)],3.4,.3,.3)
         for k in(-1.5,-.5,.5,1.5):s+=brush([(x+k*8-1,y-5.4*(1-abs(k)/4)),(x+k*8+1,y+5.4*(1-abs(k)/4))],3,.15,.3,INK,.85)
     for _ in range(70):g=R.uniform(0,6.28);z=R.uniform(.4,.96)**.6;s+=f'<circle cx="{PX+(PRX-24)*z*math.cos(g):.0f}" cy="{PY+3+(PRY-13)*z*math.sin(g):.0f}" r="{R.uniform(1.1,2.6):.1f}" fill="{INK}" opacity=".8"/>'
@@ -240,11 +240,13 @@ def piatto():
     H2,m2,t,u2=tubo_h(arc(PRX,PRY,PY,math.pi*1.0,0,40),lambda t:24,.8,3);s+=posa(luci(np.maximum(H2,0)+rm_(8,980)*1.4+rm_(3,981)*.5,fondi(ALLU,RUGG,np.clip(-.05+.5*rm_(20,982),0,1)),base=.38,forza=.62,seme=983,bagno=.4,luc=20,viola=.22),m2,7,984,(3,9,7,.65))
     for k in range(11):g=math.pi*(.06+.088*k);x,y=PX+PRX*math.cos(g),PY+PRY*math.sin(g);s+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.600" fill="{INK}"/><circle cx="{x-1:.1f}" cy="{y-1.4:.1f}" r="4" fill="#c4c8dc"/>'
     return s
+SCR,ACC='CHI E STATO?',4   # la scritta, e quale lettera porta l'accento
 def targa():   # la targhetta del modulo, avvitata sulla stagnola
     f=lambda a,b:(600+a,1062+b-.00022*a*a*1.0+0*a);P=[f(-128,-20),f(-60,-21),f(0,-21),f(60,-21),f(128,-20),f(131,-14),f(131,16),f(127,22),f(60,23),f(0,23),f(-60,23),f(-127,22),f(-131,16),f(-131,-14)];m=masc(P);H=gonfia(m,10,120)+rm_(20,990)*1.6+rm_(3,991)*.5;s=posa(luci(H,fondi(ALLU,('#c8c0b0','#8a7c74','#2a2028'),np.clip(.3+.4*rm_(22,992),0,1)),base=.44,forza=.56,cavo=.03,seme=993,bagno=.18,luc=18),m,7,994,(5,9,7,.65))
-    t='CHI E STATO?';w=[.62 if c==' ' else .56 if c=='I' else 1. for c in t];cu=[sum(w[:i]) for i in range(len(w)+1)];uu=212/(cu[-1]-.22)
-    def dove(a,b):i=min(len(t)-1,max(0,int(a+.06)));z=a-i;return f(-106+uu*(cu[i]+z-(.20 if t[i]=='I' else 0)),-9+b*23+math.sin(a*1.3)*1.)
-    random.seed(79);s+=scritta(t,dove,5.2,0);q=dove(4.52,-.24);s+=brush([(q[0]-6,q[1]-3),(q[0]+3,q[1]+2)],4.4,.05,.1,INK)
+    t=SCR;w=[{' ':.62,'I':.56,"'":.64,'!':.50}.get(c,1.) for c in t];cu=[sum(w[:i]) for i in range(len(w)+1)];uu=min(22.5,212/(cu[-1]-.22))
+    def dove(a,b):i=min(len(t)-1,max(0,int(a+.06)));z=a-i;return f(-uu*(cu[-1]-.22)/2+uu*(cu[i]+z-(.20 if t[i]=='I' else 0)),-9+b*23+math.sin(a*1.3)*1.)
+    random.seed(79);s+=scritta(t,dove,5.2,0);
+    if ACC:q=dove(ACC+.52,-.24);s+=brush([(q[0]-6,q[1]-3),(q[0]+3,q[1]+2)],4.4,.05,.1,INK)
     for a in(-119,119):
         for b in(-12,14):x,y=f(a,b);s+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.600" fill="{INK}"/><circle cx="{x-.7:.1f}" cy="{y-1:.1f}" r="2.700" fill="#d8dcec"/>'
     return s
