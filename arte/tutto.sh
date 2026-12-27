@@ -19,4 +19,6 @@ ls strati/*.png | grep -v '/onde' | xargs -n1 basename -s .png | OPENBLAS_NUM_TH
 for n in remo ottavio zanzara ilpalombaro; do echo $n; done | OPENBLAS_NUM_THREADS=1 xargs -P2 -n1 python3 espr_p.py volto
 python3 monta.py; PIANTE="$USCITA/" python3 ambrata.py; node strati.js ambra-comune ambra-dente ambra-capel ambra-orecchio; python3 ambrata.py salva; mkdir -p "$GIOCO"; cp "$USCITA"/*.webp "$GIOCO"; python3 palafittari.py "$GIOCO/"
 # i premi dei quattro della Palude: pizzo, lucciola, la barca nella nebbia, il fondale
-P="pizzo lucciola lucciola2 barca fondo-d fondo-a mani pesce"; echo $P | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 premi.py; node strati.js $(printf 'pr-%s ' $P); python3 premi.py esporta "$GIOCO/"; rm -rf "$T"
+P="pizzo lucciola lucciola2 barca fondo-d fondo-a mani pesce"; echo $P | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 premi.py; node strati.js $(printf 'pr-%s ' $P); python3 premi.py esporta "$GIOCO/"
+# il bancone della palafitta: i sei semi, la goccia, la sanguisuga, il ceppo e il fango su cui stanno le piante
+P=$(python3 semi_palude.py nomi); echo $P | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 semi_palude.py; node strati.js $P; echo $P | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 xargs -P4 -n1 python3 lotto.py; python3 semi_palude.py esporta "$GIOCO/"; rm -rf "$T"

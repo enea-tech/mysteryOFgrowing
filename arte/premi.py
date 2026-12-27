@@ -100,10 +100,10 @@ KE=('#7a9a5a','#2c4a38','#081418');KD=('#3f6a62','#173238','#06121a');PM=('#a8bf
 def nastro_a(x,l,w,on,fa,seme,pal,h=9.,dx=0.):   # un nastro d'alga: orlo arricciato, una costola in mezzo
     P=[(x+dx*t+math.sin(t*math.pi*on+fa)*l*.055*(.3+t),1215-l*t) for t in np.linspace(0,1,14)];s_,d,t,z=lin(P,w+14,10);L=l;g=w*np.interp(t,[0,.12,.5,.85,1.],[.55,.85,1.,.62,0.]);g=g*(1+.16*np.sin(t*L/19+z*1.3+seme)+.06*np.sin(t*L/8.3+seme*2));mm=np.clip(g-d+.5,0,1);u=d/np.maximum(g,1);Hh=h*np.sqrt(np.clip(1-u*u,0,1))+3.5*np.exp(-(d/3.4)**2)+2.8*np.sin(t*L/9.5+z*1.3+seme)*sm(.35,1.,u)
     H=np.zeros((N,N),np.float32);m=H.copy();H[s_]=Hh;m[s_]=mm;return '' if m.max()<.5 else lp(H+rm_(7,seme)*.4,m,pal,seme+1,4,(5,6,8,.45))
-def mano_f(x,y,k,ang,seme,flip=1,D=None,apri=1.):   # una mano che sale dal fango: polso sottile, dita lunghe, un po' di pelle tra l'una e l'altra
+def mano_f(x,y,k,ang,seme,flip=1,D=None,apri=1.,polso=None):   # una mano che sale dal fango: polso sottile, dita lunghe, un po' di pelle tra l'una e l'altra
     c,s_=math.cos(math.radians(ang)),math.sin(math.radians(ang));T=lambda a,b:(x+(a*flip*c-b*s_)*k,y+(a*flip*s_+b*c)*k)
     D=D or [([(-34,-86),(-52,-150),(-66,-206),(-70,-252)],25),([(-10,-98),(-16,-176),(-20,-240),(-16,-290)],27),([(16,-96),(24,-172),(32,-232),(44,-278)],26),([(38,-82),(58,-142),(76,-188),(96,-222)],22),([(-40,-26),(-78,-62),(-106,-104),(-116,-146)],28)]
-    pr=[([(6,330),(4,200),(0,90),(0,0)],lambda t:62-10*t+16*sm(.7,1.,t))];Hp,mp,_a,_b=tubo_h([T(*q) for q in pr[0][0]],lambda t:pr[0][1](t)*k);H=np.maximum(Hp,0);m=mp
+    pr=[polso or ([(6,330),(4,200),(0,90),(0,0)],lambda t:62-10*t+16*sm(.7,1.,t))];Hp,mp,_a,_b=tubo_h([T(*q) for q in pr[0][0]],lambda t:pr[0][1](t)*k);H=np.maximum(Hp,0);m=mp
     pa=masc(cr([T(*q) for q in((-34,34),(-46,-20),(-46,-74),(-34,-104),(0,-112),(34,-102),(50,-74),(46,-16),(32,34))],True));Hq=gonfia(pa,24*k,500);H=np.where((pa>.01)|(mp>.01),somma(Hq,H,26*k),0);m=np.maximum(m,pa)
     for q in((-24,-10),(-3,-14),(18,-12)):solco(H,[T(q[0],q[1]-78),T(q[0]*.6,q[1]-20),T(q[0]*.4,q[1]+30)],4*k,3.6*k,3,.3,.4)
     ug=''
