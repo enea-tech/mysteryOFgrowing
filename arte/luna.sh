@@ -5,3 +5,4 @@ node fondo.js strati/luna_base.svg 1620 1860 strati/luna_base.png & node trasp.j
 python3 luna_monta.py
 # le piante della Luna Storta, una alla volta
 OPENBLAS_NUM_THREADS=1 python3 crateria.py && OPENBLAS_NUM_THREADS=1 python3 crateria_fasi.py && node strati.js crateria crateria-0 crateria-1 crateria-2 crateria-3
+OPENBLAS_NUM_THREADS=1 python3 muschio.py && node strati.js muschio
