@@ -30,7 +30,8 @@ PIEG=NAS+(([(560,440),(536,456),(500,463),(458,448)],7,16,-8),([(548,468),(516,4
       ([(436,412),(418,404),(408,388)],5,11,-5),([(438,430),(420,434),(406,428)],4.6,10,-4),([(754,412),(774,404),(784,388)],5,11,5),([(752,430),(772,434),(786,428)],4.6,10,4),
       ([(574,312),(584,344),(572,378)],8,20,7),([(616,312),(607,344),(619,378)],8,20,-7),([(594,322),(595,352)],5,12,0),([(442,504),(452,556),(470,602)],5.4,15,6),([(746,504),(740,556),(722,602)],5.4,15,-6),([(546,688),(594,680),(644,688)],6,12,5),
       ([(438,268),(500,262),(556,276),(594,300),(636,274),(694,262),(752,270)],7,18,8),([(470,232),(530,230),(572,244),(596,258),(626,244),(668,230),(722,234)],5.8,15,7))
-KH=1.
+KH=1.;KP,SX,RUV=1.,1.,0;LID=(0,0)   # quanto e' cresciuto il pianeta, quanto e' ancora stretto, le palpebre chiuse: le fasi cambiano questi
+def PP(x,y):return PX+(x-600)*KP*SX,PY+(y-374)*KP
 def rilievo():   # occhiaie, zigomi, naso, pieghe e crateri, nelle coordinate in vigore
     V=np.zeros((N,N),np.float32)
     for v,(x,y) in zip((1,-1),OCC):
@@ -38,59 +39,64 @@ def rilievo():   # occhiaie, zigomi, naso, pieghe e crateri, nelle coordinate in
         bozza(V,X(498),340,78,18,36,-12*v,2.4);bozza(V,x,y,72,44,-54,0,2.6);bozza(V,x,y,58,36,24,0,2.6);bozza(V,X(440),474,46,34,32,-20*v);bozza(V,X(470),566,36,54,-30,14*v);bozza(V,X(404),392,20,34,-14);bozza(V,X(548),506,19,18,30,0,2.4)
     Hq,mq,tq,uq=tubo_h([(592,344),(588,410),(590,470),(593,534)],lambda t:42+56*min(1,t*1.35),1.);V+=np.where(mq>.01,np.clip(1-uq*uq,0,1)**1.6*(38+34*np.clip(tq*1.3,0,1))*sm(0,.26,tq)*sm(.98,.74,tq),0)*KH;bozza(V,592,494,36,29,54,0,2.4);bozza(V,594,626,104,50,14,0,3.);bozza(V,596,694,56,18,20,0,2.4)
     for q,w,h,l in PIEG:solco(V,q,w,h,l,.15,.25)
+    for (x,y),l in zip(OCC,LID):
+        if l:bozza(V,x,y-1,54,33,46*l,0,2.4)
     return V
 # ═══ IL PIANETA
 CRA=((398,226,28,.8),(520,130,20,.7),(772,232,30,.8),(806,404,26,.6),(388,398,24,.62),(366,300,14,.6),(700,142,15,.7),(444,556,19,.7),(596,628,20,.45),(840,322,12,.45),(646,112,9,.5),(500,612,11,.6),(780,500,10,.6),(408,476,9,.7))   # x, y, raggio, quanto e' schiacciato verso il bordo
-def sfera():return np.hypot(XX-PX,YY-PY)/RP
+def sfera():return np.hypot((XX-PX)/SX,YY-PY)/RP
 def limbo():   # il bordo: quasi tondo, morso dai crateri
     P=[]
     for g in np.linspace(0,6.283,121)[:-1]:
-        r=RP*(1+.006*math.sin(g*5+1)+.005*math.sin(g*11))
+        r=RP*(1+.006*math.sin(g*5+1)+.005*math.sin(g*11)+RUV*(math.sin(g*2+.9)+.7*math.sin(g*3+2.2)+.45*math.sin(g*7+.4)))
         for c,w,h in((-.62,.13,.030),(2.62,.11,.026),(1.05,.10,.022),(-2.35,.07,.016)):r-=RP*h*math.exp(-((math.atan2(math.sin(g-c),math.cos(g-c)))/w)**4)
-        P.append((PX+r*math.cos(g),PY+r*math.sin(g)))
+        P.append((PX+r*SX*math.cos(g),PY+r*math.sin(g)))
     return P
 _f=None
 def forma():
     global KH,_f
     if _f is not None:return _f
     foglio();m=masc(limbo());d=np.clip(sfera(),0,1);S=np.sqrt(np.clip(1-d*d,0,1))*RP*.62;entra(PIC);KH=PIC.k;V=rilievo();foglio();V=sfoca(V,1.8);C_=np.zeros((N,N),np.float32)
-    for x,y,a,k in CRA:
-        g=math.atan2(y-PY,x-PX);u=((XX-x)*math.cos(g)+(YY-y)*math.sin(g))/(a*max(.42,k)),(-(XX-x)*math.sin(g)+(YY-y)*math.cos(g))/a;q=np.maximum(0,np.hypot(*u)+rm_(8,int(x))*.05);C_+=-a*.62*np.clip(1-q**2.6,0,1)+a*.34*np.exp(-((q-1.14)/.20)**2)+(a*.20*np.exp(-(q/.22)**2) if a>18 else 0)
+    for x0,y,a,k in CRA:
+        (x,y),a=PP(x0,y),a*KP;g=math.atan2(y-PY,x-PX);u=((XX-x)*math.cos(g)+(YY-y)*math.sin(g))/(a*max(.42,k)),(-(XX-x)*math.sin(g)+(YY-y)*math.cos(g))/a;q=np.maximum(0,np.hypot(*u)+rm_(8,int(x0))*.05);C_+=-a*.62*np.clip(1-q**2.6,0,1)+a*.34*np.exp(-((q-1.14)/.20)**2)+(a*.20*np.exp(-(q/.22)**2) if a>18 else 0)
     H=S+V*1.05+C_+(rm_(30,3420)*4.+rm_(9,3421)*2.+rm_(3.2,3422)*1.1)*m;_f=(riempi(H*(m>.01),m),m,C_);return _f
 def notte():return sm(.18,.98,((XX-PX)*.80+(YY-PY)*.52)/RP+rm_(16,3425)*.02)   # il lato dove non arriva il sole
 def corpo():
-    H,m,C_=forma();d=sfera();cap=sm(.02,.10,(PY-RP*.70-YY+.16*(XX-PX))/RP+rm_(26,3430)*.050+rm_(8,3431)*.018);eq=np.exp(-(((YY-PY-40)+.20*(XX-PX)+rm_(40,3432)*22)/70)**2)
+    H,m,C_=forma();d=sfera();cap=sm(.02,.10,(PY-RP*.70-YY+.16*(XX-PX))/RP+rm_(26,3430)*.050+rm_(8,3431)*.018);eq=np.exp(-(((YY-PY-40*KP)+.20*(XX-PX)+rm_(40,3432)*22)/(70*KP))**2)
     p=fondi(SASSO,OLIVA,np.clip(.34+.40*rm_(60,3433),0,1));mari=sm(.35,.75,rm_(46,3434)*.8+rm_(12,3435)*.14);p=fondi(p,('#8f90ac','#4a4868','#14122a'),mari*.62);p=fondi(p,TERRA,np.clip(.50*eq*(1-.6*mari)+.20*sm(.55,1.,d)+.10*rm_(30,3436),0,.70));p=fondi(p,('#f4f4f6','#a9b2cc','#3a3a60'),cap*.86);entra(PIC);p=fondi(p,CARNE,np.clip(.46*sum(ga_(x,y+6,74,44) for x,y in OCC)+.42*ga_(592,508,40,24)+.32*ga_(594,634,110,50),0,.6))
     na=.26*ga_(584,452,12,46)+.22*ga_(585,488,19,13);bu=.62*sum(ga_(x,y-24,82,28,1.3) for x,y in OCC)+.40*sum(ga_(x,y+40,62,15,1.2) for x,y in OCC)+.30*(ga_(470,572,38,58)+ga_(724,574,36,56))+.42*ga_(592,532,60,11)+.30*ga_(596,574,70,11)+.30*ga_(594,338,22,40);foglio();n=notte()
-    C=luci(H,p,base=.33,forza=.70,cavo=.042,seme=3440,viola=.10,bagno=.10,luc=18);C=C+(1-C)*na[...,None]*esa('#d8d4e4');C=scur(C,bu+.80*n,.86);ri=np.exp(-((d-.972)/.016)**2)*n;C=C+(1-C)*(ri*.42)[...,None]*esa('#7f74d8');return posa(C,m,10,3441,(10,16,18,.55))
+    C=luci(H,p,base=.33,forza=.70,cavo=.042,seme=3440,viola=.10,bagno=.10,luc=18);C=C+(1-C)*na[...,None]*esa('#d8d4e4');C=scur(C,bu+.80*n,.86);ri=np.exp(-((d-.972)/.016)**2)*n;C=C+(1-C)*(ri*.42)[...,None]*esa('#7f74d8');return posa(C,m,10*KP**.4,3441,(10,16,18,.55))
+CREPE=([(330,246),(352,262),(350,284),(372,298)],[(352,262),(370,256)],[(688,612),(704,594),(700,574),(716,560)],[(556,96),(566,116),(558,134),(570,150)])
 def segni():
     R=random.Random(5);s='';D=limbo();foglio()
     for x,y,a,k in CRA:   # i crateri: mezza luna di china dal lato in ombra, e l'orlo che prende luce
-        g=math.atan2(y-PY,x-PX);e=max(.42,k);pt=lambda u,r:(x+r*a*e*math.cos(u-g)*math.cos(g)-r*a*math.sin(u-g)*math.sin(g),y+r*a*e*math.cos(u-g)*math.sin(g)+r*a*math.sin(u-g)*math.cos(g));w=min(6.5,2.4+a*.12);s+=brush([pt(u,1.) for u in np.linspace(2.5,5.7,11)],w,.3,.3,INK,.93)+brush([pt(u,1.16) for u in np.linspace(.2,2.0,8)],w*.6,.3,.4,INK,.8)
+        (x,y),a=PP(x,y),a*KP;g=math.atan2(y-PY,x-PX);e=max(.42,k);pt=lambda u,r:(x+r*a*e*math.cos(u-g)*math.cos(g)-r*a*math.sin(u-g)*math.sin(g),y+r*a*e*math.cos(u-g)*math.sin(g)+r*a*math.sin(u-g)*math.cos(g));w=min(6.5,2.4+a*.12);s+=brush([pt(u,1.) for u in np.linspace(2.5,5.7,11)],w,.3,.3,INK,.93)+brush([pt(u,1.16) for u in np.linspace(.2,2.0,8)],w*.6,.3,.4,INK,.8)
         if a>14:
             for j in range(int(a/2.4)):u=2.7+2.7*j/max(1,int(a/2.4)-1);l=R.uniform(.25,.55);s+=brush([pt(u,.96),pt(u+.05,.96-l*.5),pt(u+.08,.96-l)],2.8,.04,.9,INK,.85)
     for j in range(64):   # il tratteggio della notte segue la sfera
-        g=-.62+j*.0345;r0=.985;l=R.uniform(.16,.36)*(.55+.6*math.exp(-((g-.55)/.7)**2));z=[(PX+RP*(r0-l*q)*math.cos(g+.10*q*q),PY+RP*(r0-l*q)*math.sin(g+.10*q*q)) for q in(0,.35,.7,1)];s+=brush(z,R.uniform(4.2,6.),.03,.9,INK,.92)
-    for j in range(40):g=-.35+j*.045;r=R.uniform(.60,.74);l=R.uniform(.05,.12);s+=brush([(PX+RP*r*math.cos(g),PY+RP*r*math.sin(g)),(PX+RP*(r-l)*math.cos(g+.03),PY+RP*(r-l)*math.sin(g+.03))],3.,.05,.9,INK,.75) if not(.4<g<1.5 and r<.7) else ''
-    for j in range(34):g=2.2+j*.062;l=R.uniform(.03,.075);s+=brush([(PX+RP*.985*math.cos(g),PY+RP*.985*math.sin(g)),(PX+RP*(.985-l*.5)*math.cos(g+.02),PY+RP*(.985-l*.5)*math.sin(g+.02)),(PX+RP*(.985-l)*math.cos(g+.03),PY+RP*(.985-l)*math.sin(g+.03))],3.2,.03,.9,INK,.82)
-    for q in([(330,246),(352,262),(350,284),(372,298)],[(352,262),(370,256)],[(688,612),(704,594),(700,574),(716,560)],[(556,96),(566,116),(558,134),(570,150)]):s+=brush(q,4.6,.1,.7,INK,.92)+brush([(x+2.2,y+2) for x,y in q],1.8,.2,.7,'#eceaf6',.5)
+        g=-.62+j*.0345;r0=.985;l=R.uniform(.16,.36)*(.55+.6*math.exp(-((g-.55)/.7)**2));z=[(PX+SX*RP*(r0-l*q)*math.cos(g+.10*q*q),PY+RP*(r0-l*q)*math.sin(g+.10*q*q)) for q in(0,.35,.7,1)];s+=brush(z,R.uniform(4.2,6.),.03,.9,INK,.92)
+    for j in range(40):g=-.35+j*.045;r=R.uniform(.60,.74);l=R.uniform(.05,.12);s+=brush([(PX+SX*RP*r*math.cos(g),PY+RP*r*math.sin(g)),(PX+SX*RP*(r-l)*math.cos(g+.03),PY+RP*(r-l)*math.sin(g+.03))],3.,.05,.9,INK,.75) if not(.4<g<1.5 and r<.7) else ''
+    for j in range(34):g=2.2+j*.062;l=R.uniform(.03,.075);s+=brush([(PX+SX*RP*.985*math.cos(g),PY+RP*.985*math.sin(g)),(PX+SX*RP*(.985-l*.5)*math.cos(g+.02),PY+RP*(.985-l*.5)*math.sin(g+.02)),(PX+SX*RP*(.985-l)*math.cos(g+.03),PY+RP*(.985-l)*math.sin(g+.03))],3.2,.03,.9,INK,.82)
+    for q in CREPE:q=[PP(*p) for p in q];s+=brush(q,4.6,.1,.7,INK,.92)+brush([(x+2.2,y+2) for x,y in q],1.8,.2,.7,'#eceaf6',.5)
     s=clip(D,s);entra(PIC)
     for q,w,h,l in PIEG:s+=brush(q,w*1.1,.2,.4,INK,.95)
-    s+=shape([(606,520),(620,510),(634,515),(626,526),(611,527)],'#0c050c')+shape([(580,521),(566,511),(553,516),(561,527),(576,527)],'#0c050c')+brush([(578,532),(593,539),(609,531)],5,.2,.2)+brush([(642,492),(652,507),(645,522),(632,529)],6.4,.2,.3)+brush([(542,494),(533,509),(540,524),(553,530)],6.4,.2,.35)+brush([(587,548),(584,566)],3.6,.1,.7)+brush([(604,548),(606,566)],3.6,.1,.7)+brush([(612,430),(620,454),(634,476)],4.8,.7,.2,INK,.9)
+    s+=naso_(R);foglio();return s
+def naso_(R):   # narici, solchi e tratteggio del viso
+    s=shape([(606,520),(620,510),(634,515),(626,526),(611,527)],'#0c050c')+shape([(580,521),(566,511),(553,516),(561,527),(576,527)],'#0c050c')+brush([(578,532),(593,539),(609,531)],5,.2,.2)+brush([(642,492),(652,507),(645,522),(632,529)],6.4,.2,.3)+brush([(542,494),(533,509),(540,524),(553,530)],6.4,.2,.35)+brush([(587,548),(584,566)],3.6,.1,.7)+brush([(604,548),(606,566)],3.6,.1,.7)+brush([(612,430),(620,454),(634,476)],4.8,.7,.2,INK,.9)
     for j in range(14):y=420+j*5.8;s+=brush([(630+j*.9,y),(618+j*1.,y+3),(608+j*.9,y+3)],3.,.03,.9,INK,.75)
     for x0,v in((458,1),(738,-1)):
         for j in range(10):t=j/9;x,y=x0+v*16*t,530+70*t;l=22*R.uniform(.7,1.3);s+=brush([(x,y),(x+v*l*.5,y+l*.2),(x+v*l,y+l*.36)],3.6,.05,.85,INK,.85)
-    foglio();return s
+    return s
 # ═══ GLI OCCHI: stanchi, seguono di traverso il sasso che passa
-def occhio(i,ape,seme):
-    entra(PIC);T=PIC;(x,y),v=OCC[i],(1 if i==0 else -1);A=[(x+v*a,y+b*(ape if b<0 else 1)) for a,b in((-57,6),(-42,-14),(-9,-23),(27,-15),(54,8),(36,22),(3,26),(-32,20))];D=cr(A,True,8);m=masc(D);ix,iy=x+17+(3 if i else 0),y+5;d=np.hypot((XX-ix)*1.05,YY-iy);an=np.arctan2(YY-iy,XX-ix);r=np.hypot((XX-x)/62,(YY-y+1)/50);ri=21.5
-    H=(np.sqrt(np.clip(1-r*r,0,1))*52*T.k+rm_(6,seme)*.7);p=fondi(('#f4ecdc','#b8a8a4','#48304a'),('#d0685c','#8c302e','#2a0a18'),np.clip(sm(34,74,d)*.80+.2*rm_(9,seme+2),0,1));fib=.5+.5*np.sin(an*23+rm_(9,seme+3)*3);p=fondi(p,IRI,sm(ri+1,ri-1,d));p=fondi(p,('#fff0b8','#e8a848','#7a3a18'),np.exp(-((d-10.5)/3.4)**2)*.75*(.5+.5*fib));p=fondi(p,('#4a1c18','#2a0e14','#0a0408'),np.exp(-((d-ri)/2.6)**2)*.9+.34*fib*sm(ri,ri-3,d)*sm(7,13,d));p=fondi(p,('#07050c',)*3,sm(9.2,8.2,d))
+def occhio(i,ape,seme,gx=17,gy=5,pu=8.7,ci=0,giu=1.):
+    entra(PIC);T=PIC;(x,y),v=OCC[i],(1 if i==0 else -1);A=[(x+v*a,y+b*(ape if b<0 else giu)) for a,b in((-57,6),(-42,-14),(-9,-23),(27,-15),(54,8),(36,22),(3,26),(-32,20))];D=cr(A,True,8);m=masc(D);ix,iy=x+gx+(3 if i else 0),y+gy;d=np.hypot((XX-ix)*1.05,YY-iy);an=np.arctan2(YY-iy,XX-ix);r=np.hypot((XX-x)/62,(YY-y+1)/50);ri=21.5
+    H=(np.sqrt(np.clip(1-r*r,0,1))*52*T.k+rm_(6,seme)*.7);p=fondi(('#f4ecdc','#b8a8a4','#48304a'),('#d0685c','#8c302e','#2a0a18'),np.clip(sm(34,74,d)*.80+.2*rm_(9,seme+2),0,1));fib=.5+.5*np.sin(an*23+rm_(9,seme+3)*3);p=fondi(p,IRI,sm(ri+1,ri-1,d));p=fondi(p,('#fff0b8','#e8a848','#7a3a18'),np.exp(-((d-10.5)/3.4)**2)*.75*(.5+.5*fib));p=fondi(p,('#4a1c18','#2a0e14','#0a0408'),np.exp(-((d-ri)/2.6)**2)*.9+.34*fib*sm(ri,ri-3,d)*sm(7,13,d));p=fondi(p,('#07050c',)*3,sm(pu+.5,pu-.5,d))
     C=luci(H,p,base=.47,forza=.46,cavo=0,seme=seme+6,bagno=.22,luc=30);om=sfoca(np.roll(1-m,13,0),8);C=C*(1-np.clip(om*1.05,0,.80))[...,None]*(1-.22*(i==1));s=immagine(C,m);R=random.Random(seme);w=''
     for k in range(15):h=(k+R.uniform(0,1.))*.4189;z=R.uniform(-.24,.24);n_=R.uniform(3,14);w+=brush([(x+math.cos(h)*60,y+math.sin(h)*32),(ix+math.cos(h+z)*(ri+n_+14)+R.uniform(-3,3),iy+math.sin(h+z)*(ri+n_+8)),(ix+math.cos(h-z)*(ri+n_+5),iy+math.sin(h-z)*(ri+n_+2)),(ix+math.cos(h+z*.5)*(ri+n_),iy+math.sin(h+z*.5)*(ri+n_*.7))],R.uniform(1.8,3.),.02,.8,'#a02a24',.85)
-    gx,gy=T((ix-7,iy-8));s+=ORI['clip']([T(q) for q in D],w+f'<ellipse cx="{gx:.1f}" cy="{gy:.1f}" rx="5.4" ry="4.4" fill="#fdfff8" opacity=".95"/>')
+    gx,gy=T((ix-7,iy-8));s+=ORI['clip']([T(q) for q in D],w+f'<ellipse cx="{gx:.1f}" cy="{gy:.1f}" rx="{5.4*T.k/.9:.1f}" ry="{4.4*T.k/.9:.1f}" fill="#fdfff8" opacity=".95"/>')
     P=A[:5];s+=brush(P,14.5,.10,.10)+brush(A[4:]+[A[0]],7,.15,.15)+brush([(a+1,b+5.5) for a,b in A[4:]+[A[0]]],4.4,.25,.25,'#d89084',.9)+brush([(x-v*58,y-10),(x-v*38,y-29),(x-v*4,y-37),(x+v*30,y-28),(x+v*59,y-4)],6.4,.2,.25)+brush([(x-v*46,y-33),(x-v*8,y-46),(x+v*30,y-38)],3.8,.3,.5,INK,.8);L=cr(P,False)
     for j in range(10):t=(j+.7)/10.4;a=at(L,t);s+=brush([(a[0],a[1]-5),(a[0]+v*(t-.5)*6,a[1]-10),(a[0]+v*(t-.5)*10,a[1]-15)],3.2,.05,.9,INK,.85)
-    al=-13 if i else 0;B=cr([(x-v*82,y-44+al),(x-v*50,y-62+al),(x-v*10,y-62+al*.8),(x+v*28,y-48+al*.4),(x+v*60,y-28)],False)   # il sopracciglio: basso verso il naso; l'altro e' piu' alto
+    al=(-13 if i else 0)+ci;B=cr([(x-v*82,y-44+al),(x-v*50,y-62+al),(x-v*10,y-62+al*.8),(x+v*28,y-48+al*.4),(x+v*60,y-28)],False)   # il sopracciglio: basso verso il naso; l'altro e' piu' alto
     for k in range(2):
         for j in range(44):t=(j+.5*k)/44;a=at(B,t);l=R.uniform(10,18)*(.55+.8*math.sin(math.pi*min(1,t*.86+.14)));g=(-math.pi if v>0 else 0)+v*(.30+.75*t)+R.uniform(-.25,.25);q=[(a[0]+R.uniform(-2,2),a[1]+R.uniform(-4,5)),(a[0]+l*.5*math.cos(g),a[1]+l*.5*math.sin(g)-1),(a[0]+l*math.cos(g+.18*v),a[1]+l*math.sin(g+.18*v))];s+=brush(q,R.uniform(3.6,5.6),.05,.85,INK,.95)
     foglio();return s
@@ -221,11 +227,11 @@ def vaso():
             for j in range(int(a/2.6)):g=2.7+2.8*j/max(1,int(a/2.6)-1);l=R.uniform(.25,.5);k+=brush([(x+a*e*.96*math.cos(g),y+a*.96*math.sin(g)),(x+a*e*(.96-l)*math.cos(g),y+a*(.96-l)*math.sin(g)+2)],2.8,.04,.9,INK,.85)
     for q in([(520,994),(512,1014),(524,1030),(514,1052)],[(524,1030),(540,1038)],[(660,1134),(668,1114),(656,1101)],[(330,1010),(346,1020),(344,1040)]):k+=brush(q,4.8,.1,.7,INK,.92)+brush([(x+2.2,y+2) for x,y in q],1.8,.2,.7,'#eceaf6',.45)
     s+=clip(P,k)+brush([p for p in F],6,.05,.05,INK,.95);return s
-def targa():
-    f=lambda a,b:(604+a,1064+b+7*math.sqrt(max(0,1-(a/300)**2))-7);P=[f(a,-23) for a in np.linspace(-112,112,11)]+[f(a,23) for a in np.linspace(114,-114,11)];m=masc(P);H=gonfia(m,9,120)+rm_(20,4400)*1.6+rm_(3,4401)*.6;s=posa(luci(H,fondi(('#e4dcc8','#a49884','#3a3034'),RUGGI,np.clip(.02+.35*sm(.6,1.6,rm_(14,4402)),0,.6)),base=.46,forza=.56,cavo=.03,seme=4403,bagno=.18,luc=18),m,6.6,4404,(5,8,8,.65));t='MI GIRANO';w=[.50 if c==' ' else (.50 if c=='I' else 1.) for c in t];cu=[sum(w[:i]) for i in range(len(w)+1)];uu=min(26,172/(cu[-1]-.22))
+def targa(t='MI GIRANO',hw=112,uq=26):
+    f=lambda a,b:(604+a,1064+b+7*math.sqrt(max(0,1-(a/300)**2))-7);P=[f(a,-23) for a in np.linspace(-hw,hw,11)]+[f(a,23) for a in np.linspace(hw+2,-hw-2,11)];m=masc(P);H=gonfia(m,9,120)+rm_(20,4400)*1.6+rm_(3,4401)*.6;s=posa(luci(H,fondi(('#e4dcc8','#a49884','#3a3034'),RUGGI,np.clip(.02+.35*sm(.6,1.6,rm_(14,4402)),0,.6)),base=.46,forza=.56,cavo=.03,seme=4403,bagno=.18,luc=18),m,6.6,4404,(5,8,8,.65));w=[.50 if c==' ' else (.50 if c=='I' else 1.) for c in t];cu=[sum(w[:i]) for i in range(len(w)+1)];uu=min(uq,(hw-26)*2/(cu[-1]-.22))
     def dove(a,b):i=min(len(t)-1,max(0,int(a+.06)));z=-uu*(cu[-1]-.22)/2+uu*(cu[i]+(a-i)*(w[i] if t[i]=='I' else 1));return f(z,-13+b*26+math.sin(a*1.3)*.8)
     random.seed(83);s+=scritta(t,dove,5.8,0)
-    for a in(-101,101):x,y=f(a,0);s+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.800" fill="{INK}"/><circle cx="{x-.7:.1f}" cy="{y-1:.1f}" r="2.900" fill="#d8dcec"/>'
+    for a in(11-hw,hw-11):x,y=f(a,0);s+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.800" fill="{INK}"/><circle cx="{x-.7:.1f}" cy="{y-1:.1f}" r="2.900" fill="#d8dcec"/>'
     return s
 FOGL=[([(566,916),(500,846),(406,812),(302,836),(226,922)],88,1),([(640,916),(706,848),(798,816),(898,842),(970,930)],82,-1)]
 def foglia_(i):crateria.FOG[i]=FOGL[i];return crateria.foglia(i)
