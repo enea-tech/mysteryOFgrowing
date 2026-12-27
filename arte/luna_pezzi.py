@@ -54,14 +54,15 @@ def chiodo():
     for L in([(-.96,-.20),(-.70,-.10),(-.62,.10),(-.40,.16)],[(.40,-.88),(.30,-.60),(.40,-.40)],[(.05,.10),(.16,.02),(.30,.10)]):s+=brush([hp(*q) for q in L],6,.05,.7,INK,.9)
     return s
 # ═══ LA TERRA E' UN OCCHIO, e guarda qui
-def occhio():
+SGU=((.17,.27),(-.12,.46),(.27,.41),(.47,.30),(.03,.07))   # dove guarda: riposo, le tre colonne di vasi, dritto verso di te
+def occhio(k=0):
     s='';cx,cy,R_=520.,660.,330.;Q=random.Random(3)
     # il nervo: si perde nel cielo
     P=[(360,430),(290,330),(230,250),(150,190),(120,110),(60,60)]
     for i,(o,w,a) in enumerate(((-34,40,.85),(30,36,.7),(0,64,1.))):s+=tubi([(x+o*(1-.4*k)+9*math.sin(k*3+i),y+o*.7) for k,(x,y) in enumerate(P)][:4+(i>0)*1+(i>1)],lambda t,w=w:w*(1.5-1.38*t**.85),('#f0a0a4','#a04258','#3a0f22'),100+i*4,13,(8,14,12,.5),lambda t,u,m:np.cos(t*70+u*3)*2.2,bagno=.5,terra=0)
     r=np.hypot(XX-cx,YY-cy)/R_;m=np.clip((1-r)*R_+.5,0,1);z=np.sqrt(np.clip(1-r*r,0,1));H=z*R_*.82
     # l'iride guarda in basso a sinistra
-    ix,iy=.17,.27;vx,vy=(XX-cx)/R_,(YY-cy)/R_;iz=math.sqrt(1-ix*ix-iy*iy);c=vx*ix+vy*iy+z*iz;g=np.arccos(np.clip(c,-1,1));an=np.arctan2(vy-iy,vx-ix);RI_=.66
+    ix,iy=SGU[k];vx,vy=(XX-cx)/R_,(YY-cy)/R_;iz=math.sqrt(1-ix*ix-iy*iy);c=vx*ix+vy*iy+z*iz;g=np.arccos(np.clip(c,-1,1));an=np.arctan2(vy-iy,vx-ix);RI_=.66
     iri=sm(RI_+.012,RI_-.012,g+.012*np.sin(an*17));pup=sm(.232,.212,g+.0025*np.sin(an*9))
     ter=rm_(74,7)+.55*rm_(28,8)+.22*rm_(11,9);kt=sm(.30,.42,ter)*sm(.24,.34,g);H+=kt*7+rm_(5,10)*.5*kt
     p=fondi(('#fff6ea','#d8c8c4','#6a5470'),('#f0b0a8','#b06a78','#4a2440'),np.clip(sm(.62,1.05,r)*.8+.25*rm_(40,11),0,1))
@@ -247,9 +248,8 @@ def lastra(K):
         if i==1:di[-1]=(di[-1][0]-26,di[-1][1]-6);di[-2]=(di[-2][0]-6,di[-2][1]+3)
         fr=di+[(x+Q.uniform(-4,4),y+SP+Q.uniform(-7,8)) for x,y in di[::-1]];pal=(PIET,('#b8bcd0','#626684','#1c1c34'),('#c8bccc','#74647e','#241c34'),('#b4c4d8','#5a6c8c','#1a2238'))[(i+K)%4]
         m2=masc(fr);H=rm_(16,640+i+K*9)*5+rm_(5,650+i)*3+np.abs(rm_(9,655+i))*4;s+=fa(H,m2,pal,660+i+K*9,8,(6,16,12,.75),base=.16,forza=.5)
-        sc=((1,300,620),) if K==1 else((2,566,850),)
         for k in range(int((x1-x0)/9)):   # colpi di scalpello sull'orlo
-            x=x0+10+k*9+Q.uniform(-3,3);y=F_+Q.uniform(4,12);l=Q.uniform(12,30);s+=brush([(x,y),(x-3,y+l*.5),(x-7,y+l)],5,.05,.85,INK,.9) if i!=sc[0][0] else ''
+            x=x0+10+k*9+Q.uniform(-3,3);y=F_+Q.uniform(4,12);l=Q.uniform(12,30);s+=brush([(x,y),(x-3,y+l*.5),(x-7,y+l)],5,.05,.85,INK,.9)
         Pt=da+di[::-1];m1=masc(Pt);H=rm_(20,670+i+K*9)*3+rm_(7,680+i)*2.6+rm_(2.2,690+i)*1.3+np.abs(rm_(10,695+i))*3+np.clip(sfoca(m1,6)*2-1,0,1)*9;v=(YY-B)/(F_-B)
         for _ in range(3):bozza(H,Q.uniform(x0+40,x1-40),Q.uniform(B+20,F_-16),Q.uniform(10,22),Q.uniform(4,8),-12)
         C_=[(x0+(x1-x0)*Q.uniform(.3,.7),B+2)]
@@ -263,8 +263,7 @@ def lastra(K):
         for _ in range(12):x,y=Q.uniform(x0+20,x1-20),Q.uniform(B+12,F_-12);s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{Q.uniform(1.6,3.2):.1f}" fill="{INK}" opacity=".8"/>'
     for (a0,b0),(a1,b1) in zip(TAG,TAG[1:]):   # graffe di ferro: tengono insieme i pezzi
         xm=(b0+a1)/2;s+=tubi([(xm-30,F_+12),(xm-27,F_+20),(xm,F_+18),(xm+27,F_+20),(xm+30,F_+12)],lambda t:14,fondi(FERRO,RUGG,np.clip(rm_(12,730)*.6+.5,0,1)),731,10,(4,10,6,.7))+f'<circle cx="{xm-30:.0f}" cy="{F_+12}" r="8" fill="#b8763f" stroke="{INK}" stroke-width="5"/><circle cx="{xm+30:.0f}" cy="{F_+12}" r="8" fill="#b8763f" stroke="{INK}" stroke-width="5"/>'
-    # gli epitaffi, sul bordo
-    for t,x,z in((('IO ERO DRITTO',342,20.5),) if K==1 else(('NON SPINGERE',614,20.5),)):s+=scritta(t,lambda u,v:(x+u*z,F_+11+v*21),5,1)
+    # sul bordo niente scritte: nel gioco li' davanti stanno i cartellini dei vasi
     if K==1:   # la livella: qui non serve a niente, la bolla ti guarda
         P=[(700,346),(900,346),(904,378),(698,378)];m=masc(cr(P,True,2));s+=fa(gonfia(m,10,60)+rm_(14,740)*2,m,('#e0a45a','#8a4a24','#2a1210'),741,8,(6,12,8,.7),bagno=.4);e=np.hypot((XX-800)/50,(YY-361)/11.5);m=np.clip((1-e)*11.5+.5,0,1);s+=posa(rampa(('#f0ffb0','#a8d838','#3a5a18'),np.clip(.9-(YY-350)/26,0,1)),m,7,743,None);x=770;s+=f'<circle cx="{x}" cy="360" r="10.500" fill="{INK}"/><circle cx="{x}" cy="360" r="8.500" fill="#fdf6ea"/><circle cx="{x-2}" cy="361" r="4.600" fill="#c8342c"/><circle cx="{x-2}" cy="361" r="2.300" fill="{INK}"/>'+brush([(790,350),(790,371)],3,.05,.05)+brush([(816,350),(816,371)],3,.05,.05)+f'<ellipse cx="820" cy="354" rx="22" ry="2.400" fill="#fff" opacity=".7"/>'
     return s
@@ -272,6 +271,6 @@ def luce_casa():   # dove la casa e' accesa: finestre e fessura del portello
     M=np.zeros((N,N),np.float32)
     for k in(-1,1):M=np.maximum(M,masc(cr(TT([(600+k*(x-600),y) for x,y in((482,424),(574,440),(552,506),(512,508))]),True,3)))
     M=np.maximum(M,masc(TT([(538,546),(574,546),(568,610),(580,656),(538,654),(528,618)])));return immagine(np.ones((N,N,3),np.float32),M)
-PZ={'luce':luce_casa,'mucchio':mucchio,'lastra1':lambda:lastra(1),'lastra2':lambda:lastra(2),'chiodo':chiodo,'occhio':occhio,'casa':casa,'caduto':caduto}
+PZ={**{f'occhio{k}':(lambda k=k:occhio(k)) for k in range(1,5)},'luce':luce_casa,'mucchio':mucchio,'lastra1':lambda:lastra(1),'lastra2':lambda:lastra(2),'chiodo':chiodo,'occhio':occhio,'casa':casa,'caduto':caduto}
 if __name__=='__main__':
     for n in sys.argv[1:]:random.seed(3000);import foglia,lumacosmo;lumacosmo._n[0]=3000000+list(PZ).index(n)*10000;salva(f'strati/lu-{n}.svg',1200,1200,PZ[n]())

@@ -1,8 +1,8 @@
-# La Luna Storta tutta insieme: pezzi, ombre di contatto e luci. python3 luna_monta.py -> fin/luna.png (1080x1240), fin/lastra1.png, fin/lastra2.png
-import numpy as np,random,math
+# La Luna Storta tutta insieme: pezzi, ombre di contatto e luci. python3 luna_monta.py -> fin/luna.png (1080x1240), fin/lastra1.png, fin/lastra2.png. Con un numero da 1 a 4: solo l'occhio che guarda altrove (fin/sguardo-N.png)
+import numpy as np,random,math,sys
 from PIL import Image
 from finitura import sfoca
-F=1.5;W,H=1620,1860;D='strati/'
+SG=int(sys.argv[1]) if len(sys.argv)>1 else 0;F=1.5;W,H=1620,1860;D='strati/'
 ap=lambda n:np.asarray(Image.open(D+n+'.png').convert('RGBA'),np.float32)/255
 YY,XX=np.mgrid[0:H,0:W].astype(np.float32);X,Y=XX/F,YY/F
 esa=lambda c:np.array([int(c[i:i+2],16) for i in(1,3,5)],np.float32)/255
@@ -23,7 +23,7 @@ def corda(n):
     L=ap(n);C=C*(1-L[...,3:])+L[...,:3]*L[...,3:]
 OR=lambda x:446-.092*x+7*np.sin(x/83.+1)+4*np.sin(x/31.)+2.4*np.sin(x/13.+2)
 # occhio, corde, chiodo
-mo=metti('occhio',520,660,236,214,.245)
+mo=metti('occhio'+(str(SG) if SG else ''),520,660,236,214,.245)
 corda('luna_corde')
 metti('chiodo',800,330,612,146,.36,(10,16,10,.45))
 # casa: sotto i piedi l'ombra
@@ -64,7 +64,9 @@ L=np.clip(L+C*esa('#ffa040')*(calda*1.15)[...,None]+esa('#ff8a2a')*(calda2*.42)[
 em=np.maximum(LC,occhi)[...,None];L=L*(1-em)+np.clip(C*1.04,0,1)*em;L=1-(1-L)*(1-esa('#ffb030')*sfoca(occhi,9)[...,None]*.55)
 L=L*(1-mo[...,None]*.0);st=((C.min(2)>.80)*(Y<OR(X)-30)*(1-mo)*(1-mc)).astype(np.float32)[...,None];L=L*(1-st*.7)+C*st*.7
 L=L*(1-.0)+0;g=L.mean(2,keepdims=True);L=np.clip(g+(L-g)*1.16,0,1);L=np.clip(L,0,1)**1.04
-im=Image.fromarray((L*255+.5).astype('uint8')).resize((1080,1240),Image.LANCZOS);im.save('fin/luna.png')
+im=Image.fromarray((L*255+.5).astype('uint8')).resize((1080,1240),Image.LANCZOS)
+if SG:im.crop((140,118,332,310)).save(f'fin/sguardo-{SG}.png');sys.exit()
+im.save('fin/luna.png')
 # i ripiani, con la stessa notte
 for k,DY,h in((1,318,440),(2,866,374)):
     a=Image.open(D+f'lu-lastra{k}.png').convert('RGBA').convert('RGBa').resize((1080,1080),Image.LANCZOS).crop((0,0,1080,h));p=np.asarray(a,np.float32)/255;y,x=np.mgrid[0:h,0:1080].astype(np.float32);y+=DY

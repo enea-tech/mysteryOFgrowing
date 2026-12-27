@@ -1,8 +1,8 @@
 # Il paesaggio della Luna Storta, dalla cartella dove si trova. Poco piu' di un minuto
-mkdir -p strati fin usc; P="chiodo occhio casa luce caduto mucchio lastra1 lastra2"
+mkdir -p strati fin usc; P="chiodo occhio occhio1 occhio2 occhio3 occhio4 casa luce caduto mucchio lastra1 lastra2"
 ( (for k in 1 corde orlo; do echo "luna.py $k"; done; for n in $P; do echo "luna_pezzi.py $n"; done) | OPENBLAS_NUM_THREADS=1 xargs -P4 -L1 python3 )
 node fondo.js strati/luna_base.svg 1620 1860 strati/luna_base.png & node trasp.js 1620 1860 luna_corde luna_orlo & node strati.js $(printf 'lu-%s ' $P) & wait
-python3 luna_monta.py
+for k in 1 2 3 4; do python3 luna_monta.py $k & done; wait; python3 luna_monta.py
 # le piante della Luna Storta, una alla volta
 OPENBLAS_NUM_THREADS=1 python3 crateria.py && OPENBLAS_NUM_THREADS=1 python3 crateria_fasi.py && node strati.js crateria crateria-0 crateria-1 crateria-2 crateria-3
 OPENBLAS_NUM_THREADS=1 python3 muschio.py && node strati.js muschio
@@ -14,4 +14,6 @@ OPENBLAS_NUM_THREADS=1 python3 polverella_fasi.py && node strati.js polverella-0
 OPENBLAS_NUM_THREADS=1 python3 gesso.py && node strati.js gesso
 OPENBLAS_NUM_THREADS=1 python3 gesso_fasi.py && node strati.js gesso-0 gesso-1 gesso-2 gesso-3
 OPENBLAS_NUM_THREADS=1 python3 marea.py && node strati.js marea marea-vaso marea-pianeta marea-dietro marea-davanti marea-sassi0 marea-sassi1
-OPENBLAS_NUM_THREADS=1 python3 marea_fasi.py && node strati.js marea-0 marea-1 marea-2 marea-3
+OPENBLAS_NUM_THREADS=1 python3 marea_fasi.py && node strati.js marea-0 marea-1 marea-2 marea-3 marea-0-corpo marea-1-corpo marea-2-corpo marea-3-corpo
+# dentro il gioco
+python3 luna_gioco.py "${GIOCO:-usc/}"

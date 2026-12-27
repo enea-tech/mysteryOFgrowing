@@ -147,7 +147,7 @@ def monta(f,s):   # s: dizionario parte -> svg
     imposta(f);n=NCO[f];corpo=''.join(s[k] for k in range(n));o=sassi_();gh=ghiaia();met=lambda d,i,x,y,k,q:f'<g transform="translate({x:.1f},{y:.1f}) scale({k/3:.4f}) translate(-600,-600)"'+(f' style="filter:brightness({.60+.30*(d+1):.2f})"' if d<0 else '')+f'>{s[1000+i]}</g>'
     om='<filter id="sfo"><feGaussianBlur stdDeviation="7"/></filter><g filter="url(#sfo)" fill="#0c0514" opacity=".66">'+''.join(f'<ellipse cx="{x+15:.1f}" cy="{y+24:.1f}" rx="{q*k*.98:.1f}" ry="{q*k*.80:.1f}"/>' for d,i,x,y,k,q in o if d>0)+'</g>' if o else ''
     die=s.get(n,'')+'<g style="filter:brightness(.72)">'+''.join(g.grano(g.GHI[i],g.scala(d),x,y) for d,i,x,y in gh if d<0)+'</g>'+''.join(met(*q) for q in o if q[0]<0);dav=s.get(n+1,'')+''.join(g.grano(g.GHI[i],g.scala(d),x,y) for d,i,x,y in gh if d>=0)+''.join(met(*q) for q in o if q[0]>=0)
-    salva(f'strati/marea-{f}-corpo.svg',1200,1200,corpo);salva(f'strati/marea-{f}.svg',1200,1200,(die if o else '')+corpo+(ORI['clip'](g.limbo(),om)+dav if o else '')+''.join(s[k] for k in range(n+2,len(SEQ[f]))))
+    salva(f'strati/marea-{f}-corpo.svg',1200,1200,corpo if f<3 else s[n]+corpo+s[n+1]+s[n+2]);salva(f'strati/marea-{f}.svg',1200,1200,(die if o else '')+corpo+(ORI['clip'](g.limbo(),om)+dav if o else '')+''.join(s[k] for k in range(n+2,len(SEQ[f]))))
     json.dump(dict(anello=AN[f],gi=g.GI,sassi=[dict(i=i,g=g.SAS[i]['g'] if a is None else a,r=g.SAS[i]['r'] if r is None else r,k=k) for i,a,r,k in SAS_[f]],ghiaia=[i for _,i,_,_ in gh]),open(f'strati/marea-{f}.json','w'))
 if __name__=='__main__':
     from multiprocessing import Pool
