@@ -17,3 +17,5 @@ OPENBLAS_NUM_THREADS=1 python3 marea.py && node strati.js marea marea-vaso marea
 OPENBLAS_NUM_THREADS=1 python3 marea_fasi.py && node strati.js marea-0 marea-1 marea-2 marea-3 marea-0-corpo marea-1-corpo marea-2-corpo marea-3-corpo
 # dentro il gioco
 python3 luna_gioco.py "${GIOCO:-usc/}"
+# la casa lunare vista da dentro
+bash testa.sh
