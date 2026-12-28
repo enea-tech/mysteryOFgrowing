@@ -15,6 +15,8 @@ OPENBLAS_NUM_THREADS=1 python3 gesso.py && node strati.js gesso
 OPENBLAS_NUM_THREADS=1 python3 gesso_fasi.py && node strati.js gesso-0 gesso-1 gesso-2 gesso-3
 OPENBLAS_NUM_THREADS=1 python3 marea.py && node strati.js marea marea-vaso marea-pianeta marea-dietro marea-davanti marea-sassi0 marea-sassi1
 OPENBLAS_NUM_THREADS=1 python3 marea_fasi.py && node strati.js marea-0 marea-1 marea-2 marea-3 marea-0-corpo marea-1-corpo marea-2-corpo marea-3-corpo
+# i personaggi della Luna
+OPENBLAS_NUM_THREADS=1 python3 cosimo.py && node strati.js cosimo && cp strati/cosimo.png fin/cosimo.png
 # dentro il gioco
 python3 luna_gioco.py "${GIOCO:-usc/}"
 # la casa lunare vista da dentro
