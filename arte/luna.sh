@@ -19,6 +19,7 @@ OPENBLAS_NUM_THREADS=1 python3 marea_fasi.py && node strati.js marea-0 marea-1 m
 OPENBLAS_NUM_THREADS=1 python3 cosimo.py && node strati.js cosimo && cp strati/cosimo.png fin/cosimo.png
 OPENBLAS_NUM_THREADS=1 python3 eclissi.py && node strati.js eclissi && cp strati/eclissi.png fin/eclissi.png
 OPENBLAS_NUM_THREADS=1 python3 plenilunio.py && node strati.js plenilunio && cp strati/plenilunio.png fin/plenilunio.png
+OPENBLAS_NUM_THREADS=1 python3 sarta.py && node strati.js sarta && cp strati/sarta.png fin/sarta.png
 # dentro il gioco
 python3 luna_gioco.py "${GIOCO:-usc/}"
 # la casa lunare vista da dentro
