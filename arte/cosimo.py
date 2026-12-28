@@ -4,6 +4,7 @@ import sys
 from crateria import *
 from ottavio import snodi
 import ottavio,luna_pezzi
+from palpebre import palp,chiuso
 nero=__import__('fumetto').nero
 VI=.25*esa('#5a4ab0');LETT={**LET,**luna_pezzi.LET};LABB=('#a08894','#584656','#1c1020')
 def scur(C,b,t=.80):return C*(1-np.clip(b,0,t)[...,None]*(1-VI))
@@ -130,13 +131,13 @@ def segni():
             X0,Y0,X1,Y1=GOC[i+1][:4];a=((x0+X0)/2,(y0+Y0)/2+R.uniform(-6,10));b=((x0*.6+x1*.4+X0*.6+X1*.4)/2,min(y1,Y1)-R.uniform(16,34));m_=lambda q,z:(a[0]+(b[0]-a[0])*q+z,a[1]+(b[1]-a[1])*q);s+=brush([a,m_(.3,R.uniform(-6,6)),m_(.65,R.uniform(-6,6)),b],R.uniform(3.6,5.2),.75,.10,INK,.9)+(brush([m_(R.uniform(.1,.3),R.uniform(7,12)),m_(.5,R.uniform(6,10)),m_(.7,R.uniform(4,8))],2.6,.5,.5,INK,.75) if R.random()<.6 else '')
     return s
 def occhio(i):
-    x,y=OCC[i];v=1 if i==0 else -1;A=[(x+v*a,y+b) for a,b in((-54,4),(-40,-6),(-8,-10+4*i),(26,-5+3*i),(52,10),(34,21),(2,26),(-32,18))];D=cr(A,True,8);m=masc(D);ix,iy=x+4,y+5;d=np.hypot((XX-ix)*1.02,YY-iy);an=np.arctan2(YY-iy,XX-ix);r=np.hypot((XX-x)/58,(YY-y-1)/48);ri=21.;sd=5100+20*i
+    x,y=OCC[i];v=1 if i==0 else -1;A=[(x+v*a,y+b) for a,b in((-54,4),(-40,-6),(-8,-10+4*i),(26,-5+3*i),(52,10),(34,21),(2,26),(-32,18))];A=palp(A);D=cr(A,True,8);m=masc(D);ix,iy=x+4,y+5;d=np.hypot((XX-ix)*1.02,YY-iy);an=np.arctan2(YY-iy,XX-ix);r=np.hypot((XX-x)/58,(YY-y-1)/48);ri=21.;sd=5100+20*i
     H=np.sqrt(np.clip(1-r*r,0,1))*48+rm_(6,sd)*.7;p=fondi(('#efe8dc','#b4a8a8','#443050'),('#d0685c','#8c302e','#2a0a18'),np.clip(sm(32,66,d)*.80+.2*rm_(9,sd+2),0,1));fib=.5+.5*np.sin(an*23+rm_(9,sd+3)*3);p=fondi(p,('#a8b8d0','#5c6c90','#1c2036'),sm(ri+1,ri-1,d));p=fondi(p,('#ffe0a0','#e09040','#6a3018'),np.exp(-((d-9.5)/3.2)**2)*.8*(.4+.6*fib));p=fondi(p,('#20203c','#12101e','#0a0408'),np.exp(-((d-ri)/2.5)**2)*.9+.30*fib*sm(ri,ri-3,d)*sm(7,13,d));p=fondi(p,('#07050c',)*3,sm(6.8,5.8,d))
     C=luci(H,p,base=.47,forza=.46,cavo=0,seme=sd+6,bagno=.15,luc=30);C=C*(1-np.clip(sfoca(np.roll(1-m,12,0),7)*1.05,0,.80))[...,None];lu=np.clip((YY-iy)/20,0,1)*sm(ri+2,ri-4,d)*sm(6,10,d);C=C+(1-C)*(lu*.55)[...,None]*esa('#ffb04a');s=immagine(C,m);R=random.Random(sd);w=''   # la luce entra dal basso
     for k in range(15):h=(k+R.uniform(0,1.))*.4189;z=R.uniform(-.24,.24);n_=R.uniform(3,14);w+=brush([(x+math.cos(h)*56,y+math.sin(h)*28),(ix+math.cos(h+z)*(ri+n_+14),iy+math.sin(h+z)*(ri+n_+6)),(ix+math.cos(h-z)*(ri+n_+4),iy+math.sin(h-z)*(ri+n_+1)),(ix+math.cos(h+z*.5)*(ri+n_),iy+math.sin(h+z*.5)*(ri+n_*.6))],R.uniform(1.7,2.8),.02,.8,'#a02a24',.85)
     s+=clip(D,w+f'<ellipse cx="{ix+5}" cy="{iy+10}" rx="5.200" ry="3.200" fill="#ffe9a8"/><ellipse cx="{ix-7}" cy="{iy-6}" rx="2.800" ry="2.300" fill="#f4f6ff" opacity=".9"/>')
     P=A[:5];s+=brush(P,14,.10,.10)+brush(A[4:]+[A[0]],6.6,.15,.15)+brush([(a+1,b+5.5) for a,b in A[4:]+[A[0]]],4.2,.25,.25,'#e09a70',.92)+brush([(x-v*57,y-6),(x-v*36,y-19),(x-v*4,y-25),(x+v*28,y-19),(x+v*57,y+2)],6,.2,.25)+brush([(x-v*46,y-24),(x-v*8,y-39),(x+v*30,y-33)],3.6,.3,.5,INK,.8);L=cr(P,False)
-    for j in range(9):t=(j+.7)/9.4;a=at(L,t);s+=brush([(a[0],a[1]-5),(a[0]+v*(t-.5)*6,a[1]-9),(a[0]+v*(t-.5)*10,a[1]-13)],3.,.05,.9,INK,.85)
+    for j in range(9):t=(j+.7)/9.4;a=at(L,t);q_=-1 if chiuso() else 1;s+=brush([(a[0],a[1]-5*q_),(a[0]+v*(t-.5)*6,a[1]-9*q_),(a[0]+v*(t-.5)*10,a[1]-13*q_)],3.,.05,.9,INK,.85)
     return s
 def ciglia():   # le sopracciglia: fili lunghi, da vecchio, ognuno per conto suo
     s='';R=random.Random(12)

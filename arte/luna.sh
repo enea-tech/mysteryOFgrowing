@@ -20,7 +20,12 @@ OPENBLAS_NUM_THREADS=1 python3 cosimo.py && node strati.js cosimo && cp strati/c
 OPENBLAS_NUM_THREADS=1 python3 eclissi.py && node strati.js eclissi && cp strati/eclissi.png fin/eclissi.png
 OPENBLAS_NUM_THREADS=1 python3 plenilunio.py && node strati.js plenilunio && cp strati/plenilunio.png fin/plenilunio.png
 OPENBLAS_NUM_THREADS=1 python3 sarta.py && node strati.js sarta && cp strati/sarta.png fin/sarta.png
+# le loro espressioni (occhi, poi volto), i semi e gli oggetti piccoli della casa
+L4="cosimo eclissi plenilunio sarta"; echo $L4 | OPENBLAS_NUM_THREADS=1 MANI=1 xargs -P4 -n1 python3 espr_l.py && node strati.js $(for n in $L4; do echo $n-chiusi $n-contento $n-duro; done) && echo $L4 | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 python3 espr_l.py volto
+python3 semi_luna.py nomi | OPENBLAS_NUM_THREADS=1 xargs -P4 -n1 sh -c 'python3 semi_luna.py $0 && node strati.js $0 && python3 lotto.py $0'
 # dentro il gioco
 python3 luna_gioco.py "${GIOCO:-usc/}"
 # la casa lunare vista da dentro
 bash testa.sh
+# la casa, i quattro e i semi dentro il gioco
+mkdir -p "${ORTO:-usc/}scena"; python3 casa_gioco.py "${ORTO:-usc/}"

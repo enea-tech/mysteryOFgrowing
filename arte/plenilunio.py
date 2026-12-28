@@ -4,6 +4,7 @@ import sys
 from crateria import *
 import ottavio,ilpalombaro as pb
 from cosimo import scur,ga_
+from palpebre import palp
 from eclissi import ombra,posa,dentino
 random.seed(51);Q.seed(23)
 INC=-3.;PV=(600,930);_c,_s=math.cos(math.radians(INC)),math.sin(math.radians(INC))
@@ -184,7 +185,7 @@ def riporto():   # nasce dalla tempia e attraversa tutta la fronte: non ci ha ma
 def occhi():   # gli unici rimasti suoi
     s='';R=random.Random(9);K_=KO
     for i,(x,y) in enumerate(OC):
-        v=1 if i==0 else -1;q=lambda a,b:(x+v*a*K_,y+b*K_);A=[q(-32,6),q(-22,-4),q(-4,-9),q(16,-8),q(31,3),q(18,11),q(0,13),q(-20,12)];D=cr(A,True,8);m=masc(D);ix,iy=x+1,y+1.5;d=np.hypot(XX-ix,YY-iy)/K_;r=np.hypot((XX-x)/(38*K_),(YY-y-1)/(32*K_));H=np.sqrt(np.clip(1-r*r,0,1))*30*K_;an=np.arctan2(YY-iy,XX-ix);ri=13.2
+        v=1 if i==0 else -1;q=lambda a,b:(x+v*a*K_,y+b*K_);A=[q(-32,6),q(-22,-4),q(-4,-9),q(16,-8),q(31,3),q(18,11),q(0,13),q(-20,12)];A=palp(A);D=cr(A,True,8);m=masc(D);ix,iy=x+1,y+1.5;d=np.hypot(XX-ix,YY-iy)/K_;r=np.hypot((XX-x)/(38*K_),(YY-y-1)/(32*K_));H=np.sqrt(np.clip(1-r*r,0,1))*30*K_;an=np.arctan2(YY-iy,XX-ix);ri=13.2
         p=fondi(('#e6dccb','#a89c9a','#3a2a44'),('#c87468','#84302e','#2a0a18'),np.clip(sm(18,34,d)*.75+.2*rm_(8,8030+i),0,1));iri=.5+.5*np.sin(an*17+2*np.sin(an*5));p=fondi(p,('#b4bc9c','#64745e','#1c2028'),sm(ri+.6,ri-.6,d));C=rendi(H,m,p,base=.40,forza=.46,cavo=0,seme=8034,bagno=.1,luc=30,lampo=.8,l=260,zl=60)
         C=C*(1-.38*(iri*sm(ri,ri-2,d))[...,None]);b=(sm(ri+1.2,ri-.8,d)*sm(ri-3.4,ri-1.2,d))[...,None];C=C*(1-b*.78);k=sm(5.9,5.1,d)[...,None];C=C*(1-k)+esa('#07030a')*k;C=C*(1-np.clip(sfoca(np.roll(1-m,11,0),6)*1.05,0,.8))[...,None];s+=immagine(C,m);w=''
         for k in range(8):h=(k+R.uniform(0,1))*.785;w+=brush([(x+math.cos(h)*48,y+math.sin(h)*22),(ix+math.cos(h+.2)*(ri+9)*K_,iy+math.sin(h+.2)*(ri+2)*K_),(ix+math.cos(h)*(ri+3)*K_,iy+math.sin(h)*(ri-2)*K_)],2.,.02,.8,'#a02a24',.75)

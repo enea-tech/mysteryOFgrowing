@@ -4,6 +4,7 @@ import sys
 from crateria import *
 import ilpalombaro as pb,capelvenere as K
 from cosimo import scur,ga_
+from palpebre import palp,ciglio
 from eclissi import ombra,posa
 random.seed(61);Q.seed(67)
 INC=-4.;PV=(595,760);_c,_s=math.cos(math.radians(INC)),math.sin(math.radians(INC))
@@ -105,13 +106,13 @@ def segni():
             t=(j+.3)/120;a=at(B,min(.97,t));a1=at(B,min(1,t+.03));l=R.uniform(10,17)*(1-.35*t);g=math.atan2(a1[1]-a[1],a1[0]-a[0])+(.55*(1-t)+R.uniform(-.14,.14))*v;o=(a[0],a[1]+R.uniform(-3.6,3.6)*(1-.7*t));s+=brush([o,(o[0]+l*.5*math.cos(g),o[1]+l*.5*math.sin(g)),(o[0]+l*math.cos(g-.1*v),o[1]+l*math.sin(g-.1*v))],R.uniform(1.1,1.7),.15,.85,R.choice((INK,INK,'#3a3048','#a8a0b0')),.9)
     return s
 def occhio(i):
-    x,y=OC[i];v=1-2*i;A=[(x+a*v,y+b) for a,b in((-46,5),(-32,-5),(-8,-9.5),(20,-7),(45,9),(28,16),(1,19),(-28,14))];D=cr(A,True,8);m=masc(D);ix,iy=x+5,y+1;d=np.hypot((XX-ix)*1.02,YY-iy);r=np.hypot((XX-x)/56,(YY-y-1)/46);ri=19.5;an=np.arctan2(YY-iy,XX-ix);H=np.sqrt(np.clip(1-r*r,0,1))*46+rm_(6,8200)*.7;cu=(XX-x)*v
+    x,y=OC[i];v=1-2*i;A=[(x+a*v,y+b) for a,b in((-46,5),(-32,-5),(-8,-9.5),(20,-7),(45,9),(28,16),(1,19),(-28,14))];A=palp(A);D=cr(A,True,8);m=masc(D);ix,iy=x+5,y+1;d=np.hypot((XX-ix)*1.02,YY-iy);r=np.hypot((XX-x)/56,(YY-y-1)/46);ri=19.5;an=np.arctan2(YY-iy,XX-ix);H=np.sqrt(np.clip(1-r*r,0,1))*46+rm_(6,8200)*.7;cu=(XX-x)*v
     p=fondi(('#ebe4d6','#aaa0a4','#40304c'),('#c8685c','#84302e','#2a0a18'),np.clip(sm(28,60,d)*.62+.2*rm_(9,8202),0,1));ra=.5+.5*np.sin(an*23+2*np.sin(an*5+i)+rm_(3,8203+i));q=np.clip(d/ri,0,1);pi=fondi(('#e8ecf2','#8e9cb4','#2a3048'),('#f4e6b4','#b49a68','#3c2c34'),np.clip(sm(.62,.36,q)*.9,0,1));pi=fondi(pi,('#3a4058','#181a2c','#06060e'),np.clip(.55*ra*sm(.35,.7,q)+sm(.80,.98,q),0,1));pi=fondi(pi,('#08060c',)*3,sm(8.6,7.4,d));p=fondi(p,pi,sm(ri+1,ri-1,d))
     C=rendi(H,m,p,base=.44,forza=.42,cavo=0,seme=8206+i,bagno=.12,luc=30,L=LT,lampo=.7,l=170);C=C*(1-np.clip(sfoca(np.roll(1-m,11,0),7)*1.02,0,.78))[...,None];s=immagine(C,m);R=random.Random(9+i);w=''
     for k in range(11):h=(k+R.uniform(0,1.))*.571;z=R.uniform(-.24,.24);n_=R.uniform(5,13);w+=brush([(x+math.cos(h)*54,y+math.sin(h)*27),(ix+math.cos(h+z)*(ri+n_+13),iy+math.sin(h+z)*(ri+n_+5)),(ix+math.cos(h-z)*(ri+n_+4),iy+math.sin(h-z)*(ri+n_+1))],R.uniform(1.5,2.4),.02,.8,'#a02a24',.8)
     G=np.linspace(-1.15,1.15,12);sp=[(ix+3+9.6*math.cos(g),iy-1+9.6*math.sin(g)) for g in G]+[(ix+.2+8.4*math.cos(g),iy-1+9.*math.sin(g)*.98) for g in G[::-1]];s+=clip(D,w+f'<path d="{path(sp)}" fill="#fff8dc"/><ellipse cx="{ix-7}" cy="{iy-7}" rx="2.600" ry="2.100" fill="#eceeff" opacity=".85"/>')   # nell'occhio, lo spicchio
     P=A[:5];s+=brush(P,8.2,.14,.16)+brush([(x-41*v,y+1),(x-50*v,y+2),(x-57*v,y-1)],3.6,.1,.75)+brush(A[4:]+[A[0]],5.4,.15,.15)+brush([(a+1,b+5) for a,b in A[4:]+[A[0]]],3.4,.25,.25,'#c89080',.85);L=cr(P,False)
-    for j in range(12):t=(j+.3)/12.2;a=at(L,t);k=(t-.42)*v;g=-math.pi/2+k*1.7;l=5+6*(1-t)**1.2+R.uniform(-1.5,1.5);s+=brush([(a[0],a[1]),(a[0]+l*.55*math.cos(g),a[1]+l*.55*math.sin(g)),(a[0]+l*math.cos(g+.5*(1 if k>0 else -1)),a[1]+l*math.sin(g+.5*(1 if k>0 else -1)))],2.8,.02,.85,INK,.92)
+    for j in range(12):t=(j+.3)/12.2;a=at(L,t);k=(t-.42)*v;g=ciglio(-math.pi/2+k*1.7);l=5+6*(1-t)**1.2+R.uniform(-1.5,1.5);s+=brush([(a[0],a[1]),(a[0]+l*.55*math.cos(g),a[1]+l*.55*math.sin(g)),(a[0]+l*math.cos(g+.5*(1 if k>0 else -1)),a[1]+l*math.sin(g+.5*(1 if k>0 else -1)))],2.8,.02,.85,INK,.92)
     L=cr(A[4:]+[A[0]],False)
     for j in range(8):t=(j+.8)/8.6;a=at(L,t);g=math.pi/2+(t-.5)*1.3*v;l=R.uniform(5,9);s+=brush([a,(a[0]+l*.5*math.cos(g),a[1]+l*.5*math.sin(g)),(a[0]+l*math.cos(g+.3*v),a[1]+l*math.sin(g+.3*v))],2.,.02,.85,INK,.8)
     return s

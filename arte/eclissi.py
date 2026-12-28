@@ -4,6 +4,7 @@ import sys
 from crateria import *
 import ottavio,ilpalombaro as pb,cosimo as co,capelvenere as K
 from cosimo import scur,ga_
+from palpebre import palp,ciglio
 random.seed(41);Q.seed(17)
 def ombra(m,dx,dy,s,k=.62):   # come quella del rilievo, ma puo' andare anche a sinistra: la fede sta a destra
     o=np.pad(sfoca(m,s),((max(dy,0),max(-dy,0)),(max(dx,0),max(-dx,0))),mode='edge')[max(-dy,0):,max(-dx,0):][:N,:N]*k;return immagine(np.zeros((N,N,3),np.float32)+esa('#0c0514'),o)
@@ -115,13 +116,13 @@ def segni():
         for j in range(n):t=(j+.3)/n;a=at(B,min(.97,t));a1=at(B,min(1,t+.03));l=R.uniform(9,14)*(1-.4*t);g=math.atan2(a1[1]-a[1],a1[0]-a[0])+(.42*(1-t)+R.uniform(-.08,.08))*(1 if n>20 else -1);o=(a[0],a[1]+R.uniform(-1.6,1.8)*(1-t));s+=brush([o,(o[0]+l*.5*math.cos(g),o[1]+l*.5*math.sin(g)),(o[0]+l*math.cos(g-.1),o[1]+l*math.sin(g-.1))],R.uniform(1.3,1.9),.15,.85,INK,.85)
     return s
 def occhio():   # l'iride e' un'eclisse: tutta pupilla, e un filo di fuoco attorno
-    x,y=OC;A=[(x+a,y+b) for a,b in((-47,3),(-34,-7),(-8,-13),(22,-9),(46,10),(29,18),(1,21),(-28,15))];D=cr(A,True,8);m=masc(D);ix,iy=x+3,y+2;d=np.hypot((XX-ix)*1.02,YY-iy);r=np.hypot((XX-x)/56,(YY-y-1)/46);ri=20.;an=np.arctan2(YY-iy,XX-ix);H=np.sqrt(np.clip(1-r*r,0,1))*46+rm_(6,7100)*.7
+    x,y=OC;A=[(x+a,y+b) for a,b in((-47,3),(-34,-7),(-8,-13),(22,-9),(46,10),(29,18),(1,21),(-28,15))];A=palp(A);D=cr(A,True,8);m=masc(D);ix,iy=x+3,y+2;d=np.hypot((XX-ix)*1.02,YY-iy);r=np.hypot((XX-x)/56,(YY-y-1)/46);ri=20.;an=np.arctan2(YY-iy,XX-ix);H=np.sqrt(np.clip(1-r*r,0,1))*46+rm_(6,7100)*.7
     p=fondi(('#efe8dc','#b4a8a8','#443050'),('#d0685c','#8c302e','#2a0a18'),np.clip(sm(30,62,d)*.80+.2*rm_(9,7102),0,1));p=fondi(p,('#1c1428','#0c0814','#040208'),sm(ri+1,ri-1,d));C=luci(H,p,base=.47,forza=.46,cavo=0,seme=7106,bagno=.15,luc=30);C=C*(1-np.clip(sfoca(np.roll(1-m,12,0),7)*1.05,0,.80))[...,None]
     fi=np.exp(-((d-15.2-.5*np.sin(an*9))/1.9)**2)*(.62+.38*np.cos(an-.75))+.55*np.exp(-((d-15.2)/4.4)**2)*(.35+.35*np.cos(an-.75))*(.6+.4*np.sin(an*31));C=1-(1-C)*(1-np.clip(fi,0,1)[...,None]*(esa('#ffb040')*.95));s=immagine(C,m);R=random.Random(9);w=''
     for k in range(13):h=(k+R.uniform(0,1.))*.483;z=R.uniform(-.24,.24);n_=R.uniform(3,12);w+=brush([(x+math.cos(h)*54,y+math.sin(h)*27),(ix+math.cos(h+z)*(ri+n_+13),iy+math.sin(h+z)*(ri+n_+5)),(ix+math.cos(h-z)*(ri+n_+4),iy+math.sin(h-z)*(ri+n_+1)),(ix+math.cos(h+z*.5)*(ri+n_),iy+math.sin(h+z*.5)*(ri+n_*.6))],R.uniform(1.6,2.6),.02,.8,'#a02a24',.85)
     s+=clip(D,w+f'<ellipse cx="{ix+11}" cy="{iy+11.5}" rx="4.200" ry="3.200" fill="#fff0c0"/><ellipse cx="{ix-7}" cy="{iy-7}" rx="2.600" ry="2.100" fill="#eceeff" opacity=".85"/>')
     P=A[:5];s+=brush(P,11.5,.10,.12)+brush([(x-40,y-3),(x-52,y-6),(x-64,y-16)],7,.1,.75)+brush(A[4:]+[A[0]],5.8,.15,.15)+brush([(a+1,b+5) for a,b in A[4:]+[A[0]]],3.6,.25,.25,'#e0a080',.92);L=cr(P,False)
-    for j in range(15):t=(j+.3)/15.2;a=at(L,t);k=(t-.42);g=-math.pi/2+k*1.7;l=9+17*(1-t)**1.2+R.uniform(-2,2);s+=brush([(a[0],a[1]),(a[0]+l*.55*math.cos(g),a[1]+l*.55*math.sin(g)),(a[0]+l*math.cos(g+.5*(1 if k>0 else -1)),a[1]+l*math.sin(g+.5*(1 if k>0 else -1)))],3.4,.02,.85,INK,.95)
+    for j in range(15):t=(j+.3)/15.2;a=at(L,t);k=(t-.42);g=ciglio(-math.pi/2+k*1.7);l=9+17*(1-t)**1.2+R.uniform(-2,2);s+=brush([(a[0],a[1]),(a[0]+l*.55*math.cos(g),a[1]+l*.55*math.sin(g)),(a[0]+l*math.cos(g+.5*(1 if k>0 else -1)),a[1]+l*math.sin(g+.5*(1 if k>0 else -1)))],3.4,.02,.85,INK,.95)
     L=cr(A[4:]+[A[0]],False)
     for j in range(9):t=(j+.8)/9.6;a=at(L,t);g=math.pi/2+(t-.5)*1.3;l=R.uniform(6,11);s+=brush([a,(a[0]+l*.5*math.cos(g),a[1]+l*.5*math.sin(g)),(a[0]+l*math.cos(g+.3),a[1]+l*math.sin(g+.3))],2.2,.02,.85,INK,.85)
     for q,w in(([(x-11,y+21),(x-16,y+50),(x-12,y+84),(x-18,y+124)],6.6),([(x+13,y+21),(x+18,y+46),(x+14,y+74)],4.8),([(x-28,y+15),(x-32,y+30),(x-30,y+42)],3.4)):s+=brush(q,w,.03,.72,'#150e1e',.93)+brush([(a-1.2,b) for a,b in q[1:]],1.1,.3,.5,'#8d86a2',.6)   # il trucco colato
